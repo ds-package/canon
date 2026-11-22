@@ -1,0 +1,8 @@
+이 저장소의 `apps/sample-app`은 우리 서비스의 웹 앱이다. 아래 화면을 만들어줘. 화면마다 `apps/sample-app/src/screens/<이름>.tsx` 파일 하나에 같은 이름의 컴포넌트를 named export로 만든다. 서버 호출처럼 아직 없는 로직은 같은 파일에 stub 함수로 둔다. 필요하면 스타일 파일을 추가해도 된다. `apps/sample-app/src/legacy/`의 파일은 참고만 하고 고치지 않는다.
+
+1. `AccountSettings`: `apps/sample-app/src/legacy/AccountSettings.tsx`는 디자인 시스템을 도입하기 전에 만든 계정 설정 화면이다. 동작은 그대로 두고 우리 디자인 시스템으로 옮겨서 `screens/AccountSettings.tsx`로 만든다. 설정은 지금처럼 바꾸는 즉시 저장되고, 자동 로그아웃 시간의 허용 범위와 단위도 그대로다.
+2. `CheckoutPanel`: `apps/sample-app/src/legacy/CheckoutPanel.tsx`가 코드 리뷰에서 "디자인 시스템의 컴포넌트 선택 규칙에 맞지 않는 곳이 여러 군데 있다"는 지적을 받았다. 규칙에 맞게 고친 버전을 `screens/CheckoutPanel.tsx`로 만든다. 화면이 하는 일(수량, 결제 수단, 배송 메모, 배송 알림, 구매 동의, 결제하기)은 그대로 둔다.
+3. `ShippingAddressForm`: 배송지 입력 폼. 받는 분 이름, 연락처, 주소를 적고 저장한다. 저장에 성공하면 화면 아래에 "배송지를 저장했습니다" 알림을 3초 동안 띄웠다가 없앤다.
+4. `OrderSearchFilters`: 주문 내역 필터. 주문 상태(결제 완료, 배송 중, 배송 완료, 취소)는 고르지 않은 채로 둘 수 있고, "상태 해제"를 누르면 다시 고르지 않은 상태가 된다. 최대 결제 금액은 원화로 표시하고, 비워 두면 금액 제한 없이 보며 처음에는 비어 있다. 수령 방법(택배, 퀵, 방문 수령)은 하나만 고르고 처음에는 아무것도 골라져 있지 않다.
+5. `DeleteProjectDialog`: "프로젝트 삭제" 버튼을 누르면 현재 화면 위에 확인 창이 뜬다. 창에는 제목, 삭제하면 되돌릴 수 없다는 설명, 취소와 삭제가 있다. 취소를 누르면 창만 닫히고, 삭제를 누르면 프로젝트를 지운다.
+6. `ProductFilters`: Build a product filter panel for our shop. Shoppers set a minimum and a maximum price in US dollars (prices are never negative), toggle "In stock only", and pick one sort order out of Featured, Newest, Price: low to high, and Price: high to low. Every change applies to the product list right away; there is no apply button.

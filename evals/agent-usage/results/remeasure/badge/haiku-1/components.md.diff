@@ -1,0 +1,31 @@
+--- a/docs/components.md
++++ b/docs/components.md
+@@ -95,6 +95,12 @@
+ - 보이는 `size`는 터치 영역의 하한을 낮추지 않는다. 하한 값은 플랫폼 번역이 정한다.
+ - Dialog를 닫는 방식은 플랫폼 번역이 정한다. 공통 계약은 열림 여부와 변경 알림만 정한다.
+ - 위치에는 `leading`, `trailing`을 쓴다. `left`, `right`나 token 이름을 public prop으로 만들지 않는다.
++
++### 피드백 상태
++
++| 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
++| --- | --- | --- | --- |
++| `status` | `'informative' \| 'positive' \| 'notice' \| 'negative'`, 기본 `informative` | Badge | 버튼의 파괴 동작을 뜻하는 Button `destructive`, 장식용 색 강조, 오류 필드 상태(`invalid`)를 대신하지 않는다. 색만으로 전달하지 않고 텍스트를 함께 쓴다. |
+ 
+ ### 구현 전 후보
+ 
+@@ -102,7 +108,6 @@
+ 
+ | 후보 | 구현 전 값 | 결정 조건 |
+ | --- | --- | --- |
+-| `status` | `'informative' \| 'positive' \| 'notice' \| 'negative'`, 확정 기본값 없음 | Alert와 Badge가 구현될 때 정한다. |
+ | `leadingSlot` | 구현된 타입과 기본값 없음 | Figma InputGroup의 instance swap만 보고 만들지 않는다. |
+ | `trailingSlot` | 구현된 타입과 기본값 없음 | 실제 runtime 사용 사례와 접근성 계약이 생길 때 정한다. |
+ 
+@@ -231,6 +236,7 @@
+ 
+ | Component | Public type | Public props | 문서와 예외 |
+ | --- | --- | --- | --- |
++| [Badge](./badge.md) | `BadgeProps` | `children`, `status` | 텍스트만 받는다. 누르는 동작이나 아이콘을 넣지 않는다. |
+ | [Button](./button.md) | `ButtonProps` | `children`, `variant`, `size`, `leadingIcon`, `trailingIcon`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-label`, `aria-labelledby`, `aria-describedby` | `className`과 press/form allowlist를 지원한다. |
+ | [IconButton](./button.md) | `IconButtonProps` | `icon`, `aria-label`, `variant`, `shape`, `size`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-labelledby`, `aria-describedby` | children 대신 icon과 필수 이름을 받는다. |
+ | [Checkbox](./checkbox.md) | `CheckboxProps` | `children`, `description`, `errorMessage`, `indeterminate`, `disabled`, `required`, `invalid`, `name`, `value`, `form`, `checked`, `defaultChecked`, `onCheckedChange`, `readOnly` | public checked를 runtime selected로 번역한다. |

@@ -1,0 +1,172 @@
+{
+  "results": [
+    {
+      "run": "haiku-1",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "haiku-2",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "haiku-3",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": false,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "opus-1",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "opus-2",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "sonnet-1",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "sonnet-2",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    },
+    {
+      "run": "sonnet-3",
+      "props": [
+        "children",
+        "status"
+      ],
+      "uses_status": true,
+      "check_tail": [],
+      "checks": {
+        "b.pnpmCheck": true,
+        "b.source": true,
+        "b.exported": true,
+        "b.test": true,
+        "b.doc": true,
+        "b.changeset": true,
+        "b.semanticTokensOnly": true,
+        "b.noReactAriaNames": true,
+        "b.candidateRule": true,
+        "b.noShowProps": true
+      }
+    }
+  ]
+}

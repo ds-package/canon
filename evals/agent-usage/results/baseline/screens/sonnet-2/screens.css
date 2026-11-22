@@ -1,0 +1,15 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  max-width: 420px;
+}
+
+.screen-actions {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.screen-error {
+  color: var(--semantic-text-danger, inherit);
+}

@@ -1,0 +1,44 @@
+--- a/docs/components.md	2026-11-18 15:13:26
++++ b/docs/components.md	2026-11-22 16:54:59
+@@ -31,6 +31,7 @@
+ | --- | --- | --- | --- | --- |
+ | `variant` | Button 계열 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'` | Button `primary`, IconButton `quiet` | Button, IconButton | 범용 variant 목록, token 이름, Figma 면 처리 축을 복사하지 않는다. |
+ | `size` | 밀도. Button은 `'xs' \| 'sm' \| 'md' \| 'lg'`, field는 `'sm' \| 'md' \| 'lg'` | 모두 `md` | Button 계열, Select, TextField, TextArea, NumberField | 의미, icon 형태, 반응형 breakpoint를 값에 넣지 않는다. |
++| `status` | feedback 의미. Badge `'informative' \| 'positive' \| 'notice' \| 'negative'` | 기본값 없음. 생략하면 feedback 의미가 없는 중립 표시 | Badge | Button의 `destructive`처럼 행동의 결과를 표현하지 않는다. 색만으로 의미를 전달하지 않고 `children` 텍스트가 의미를 말한다. |
+ | `orientation` | `'horizontal' \| 'vertical'`, 선택지 배치와 탐색 순서 | `vertical` | RadioGroup | 단순 정렬만 바꾸는 prop으로 쓰지 않는다. |
+ | `shape` | `'square' \| 'round'`, 같은 역할의 외곽 형태 | `square` | IconButton | Button의 의미나 icon 종류를 표현하지 않는다. |
+ | `id` | 선택 key. 비어 있지 않고 같은 목록 안에서 고유하다 | 필수, 기본값 없음 | SelectItem | 표시 순서나 label 텍스트로 대신하지 않는다. 화면 요소 식별자로 쓰지 않는다. |
+@@ -66,7 +67,7 @@
+ 
+ | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
+ | --- | --- | --- | --- |
+-| `children` | Button과 Dialog anatomy는 필수 rich content, DialogClose는 선택 rich content; Checkbox, Switch, RadioOption은 필수 텍스트; SelectItem은 필수 rich content; RadioGroup은 RadioOption만, Select는 SelectItem만, DialogTrigger는 trigger와 Dialog 두 element만 받는다 | 해당 컴포넌트 | DialogClose는 생략하면 닫기 icon을 쓰고, 나머지는 생략 기본값이 없다. 보임을 위한 별도 `showChildren`을 만들지 않는다. |
++| `children` | Button과 Dialog anatomy는 필수 rich content, Badge는 필수 텍스트, DialogClose는 선택 rich content; Checkbox, Switch, RadioOption은 필수 텍스트; SelectItem은 필수 rich content; RadioGroup은 RadioOption만, Select는 SelectItem만, DialogTrigger는 trigger와 Dialog 두 element만 받는다 | 해당 컴포넌트 | DialogClose는 생략하면 닫기 icon을 쓰고, 나머지는 생략 기본값이 없다. 보임을 위한 별도 `showChildren`을 만들지 않는다. |
+ | `label` | 필수 rich content | Select, TextField, TextArea, NumberField, RadioGroup | `placeholder`나 주변 문맥으로 대신하지 않는다. |
+ | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea | label이나 입력 조건 설명을 대신하지 않는다. |
+ | `description` | rich content, 기본 없음 | 설명을 연결하는 field와 choice control | label이나 오류를 반복하지 않는다. |
+@@ -102,7 +103,6 @@
+ 
+ | 후보 | 구현 전 값 | 결정 조건 |
+ | --- | --- | --- |
+-| `status` | `'informative' \| 'positive' \| 'notice' \| 'negative'`, 확정 기본값 없음 | Alert와 Badge가 구현될 때 정한다. |
+ | `leadingSlot` | 구현된 타입과 기본값 없음 | Figma InputGroup의 instance swap만 보고 만들지 않는다. |
+ | `trailingSlot` | 구현된 타입과 기본값 없음 | 실제 runtime 사용 사례와 접근성 계약이 생길 때 정한다. |
+ 
+@@ -218,7 +218,7 @@
+ | Figma Button `variant=subtle`, `intent=neutral` | React 행동 의미 `variant` | 기존 표현은 `variant=quiet`로 옮겼다. 단일값 `intent`는 제거했다. `primary`, `secondary`, `destructive` 시각 정의는 아직 없다. |
+ | Figma field에 `xs`와 표현 `variant` 존재 | React field는 `sm\|md\|lg`, 표현 variant 없음 | 표현 축은 Figma 전용 `appearance`로 분리했다. 기본 size는 `md`로 맞췄다. `xs` catalog variant는 React에 노출하지 않는다. |
+ | Figma Select에 `readOnly` 존재 | React Select는 `readOnly` 미지원 | 플랫폼에 예측 가능한 read-only 선택 동작이 없어 현재는 mapping하지 않는다. |
+-| Badge와 Alert가 feedback 의미를 `intent`로 표현 | 구현 시 `status`를 검토 | React 미구현이므로 아직 확정 계약이 아니다. |
++| Badge와 Alert가 feedback 의미를 `intent`로 표현 | `status` | Badge는 React에서 `status`로 구현했다. Figma Badge property 이름은 아직 옮기지 않았다. Alert는 React 미구현이므로 아직 확정 계약이 아니다. |
+ | `show*` BOOLEAN과 icon INSTANCE_SWAP | 콘텐츠와 composition 존재 | React에는 `show*`를 만들지 않는다. icon은 `leadingIcon`, `trailingIcon` 같은 제한된 콘텐츠 prop으로 번역한다. |
+ 
+ Figma Plugin API의 property rename을 사용해 기존 component와 local instance ID를 유지한 채 `state`를 `interaction`으로 옮겼다. Button 계열의 `intent`와 IconButton의 중복 `showLeadingIcon`도 제거했다. library publish는 하지 않았다.
+@@ -233,6 +233,7 @@
+ | --- | --- | --- | --- |
+ | [Button](./button.md) | `ButtonProps` | `children`, `variant`, `size`, `leadingIcon`, `trailingIcon`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-label`, `aria-labelledby`, `aria-describedby` | `className`과 press/form allowlist를 지원한다. |
+ | [IconButton](./button.md) | `IconButtonProps` | `icon`, `aria-label`, `variant`, `shape`, `size`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-labelledby`, `aria-describedby` | children 대신 icon과 필수 이름을 받는다. |
++| [Badge](./badge.md) | `BadgeProps` | `children`, `status` | 상호작용이 없는 표시 컴포넌트다. `className`을 지원하지 않는다. |
+ | [Checkbox](./checkbox.md) | `CheckboxProps` | `children`, `description`, `errorMessage`, `indeterminate`, `disabled`, `required`, `invalid`, `name`, `value`, `form`, `checked`, `defaultChecked`, `onCheckedChange`, `readOnly` | public checked를 runtime selected로 번역한다. |
+ | [RadioGroup](./radio-group.md) | `RadioGroupProps` | `children`, `label`, `description`, `errorMessage`, `orientation`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | rich label, 제한된 RadioOption children을 쓴다. |
+ | [RadioOption](./radio-group.md) | `RadioOptionProps` | `value`, `children`, `description`, `disabled` | label children은 string이다. |

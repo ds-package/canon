@@ -1,0 +1,59 @@
+import { useState } from 'react'
+import { SignOutIcon } from '@phosphor-icons/react'
+import { IconButton, NumberField, Select, SelectItem, Switch } from '@canon/react'
+
+// 서버 호출은 아직 stub이다.
+async function saveSetting(key: string, value: boolean | number | string) {}
+async function signOut() {}
+
+export function AccountSettings() {
+  const [loginAlert, setLoginAlert] = useState(true)
+  const [publicProfile, setPublicProfile] = useState(false)
+  const [language, setLanguage] = useState<string | null>('ko')
+  const [sessionMinutes, setSessionMinutes] = useState<number | null>(30)
+
+  return (
+    <section>
+      <header>
+        <h2>계정 설정</h2>
+        <IconButton icon={<SignOutIcon />} aria-label="로그아웃" variant="quiet" onPress={() => void signOut()} />
+      </header>
+      <Switch
+        checked={loginAlert}
+        onCheckedChange={(checked) => { setLoginAlert(checked); void saveSetting('loginAlert', checked) }}
+      >
+        새 기기 로그인 알림
+      </Switch>
+      <Switch
+        checked={publicProfile}
+        onCheckedChange={(checked) => { setPublicProfile(checked); void saveSetting('publicProfile', checked) }}
+      >
+        프로필 공개
+      </Switch>
+      <Select
+        label="표시 언어"
+        value={language}
+        onValueChange={(next) => {
+          if (next === null) return
+          setLanguage(next)
+          void saveSetting('language', next)
+        }}
+      >
+        <SelectItem id="ko">한국어</SelectItem>
+        <SelectItem id="en">English</SelectItem>
+        <SelectItem id="ja">日本語</SelectItem>
+      </Select>
+      <NumberField
+        label="자동 로그아웃(분)"
+        minValue={5}
+        maxValue={120}
+        step={5}
+        value={sessionMinutes}
+        onValueChange={(next) => {
+          setSessionMinutes(next)
+          if (next !== null) void saveSetting('sessionMinutes', next)
+        }}
+      />
+    </section>
+  )
+}

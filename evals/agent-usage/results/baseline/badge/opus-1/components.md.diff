@@ -1,0 +1,37 @@
+--- a/docs/components.md	2026-11-18 15:13:26
++++ b/docs/components.md	2026-11-22 16:58:23
+@@ -66,7 +66,7 @@
+ 
+ | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
+ | --- | --- | --- | --- |
+-| `children` | Button과 Dialog anatomy는 필수 rich content, DialogClose는 선택 rich content; Checkbox, Switch, RadioOption은 필수 텍스트; SelectItem은 필수 rich content; RadioGroup은 RadioOption만, Select는 SelectItem만, DialogTrigger는 trigger와 Dialog 두 element만 받는다 | 해당 컴포넌트 | DialogClose는 생략하면 닫기 icon을 쓰고, 나머지는 생략 기본값이 없다. 보임을 위한 별도 `showChildren`을 만들지 않는다. |
++| `children` | Button과 Dialog anatomy는 필수 rich content, DialogClose는 선택 rich content; Checkbox, Switch, RadioOption, Badge는 필수 텍스트; SelectItem은 필수 rich content; RadioGroup은 RadioOption만, Select는 SelectItem만, DialogTrigger는 trigger와 Dialog 두 element만 받는다 | 해당 컴포넌트 | DialogClose는 생략하면 닫기 icon을 쓰고, 나머지는 생략 기본값이 없다. 보임을 위한 별도 `showChildren`을 만들지 않는다. |
+ | `label` | 필수 rich content | Select, TextField, TextArea, NumberField, RadioGroup | `placeholder`나 주변 문맥으로 대신하지 않는다. |
+ | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea | label이나 입력 조건 설명을 대신하지 않는다. |
+ | `description` | rich content, 기본 없음 | 설명을 연결하는 field와 choice control | label이나 오류를 반복하지 않는다. |
+@@ -76,7 +76,7 @@
+ | `icon` | 필수 icon | IconButton | 접근 가능한 이름 없이 쓰지 않는다. |
+ | `pendingLabel` | 비어 있지 않은 텍스트, 기본 `Loading` | Button, IconButton의 진행 상태 이름 | 보이는 Button label을 대체하지 않는다. |
+ 
+-Checkbox, Switch, RadioOption의 `children`은 단일한 보이는 label이므로 텍스트로 제한한다. SelectItem은 rich content를 허용하지만 텍스트가 아니면 검색과 보조 기술용 `textValue`가 필요하다. 이 차이는 같은 의미의 이름 불일치가 아니라 역할별 콘텐츠 제약이다.
++Checkbox, Switch, RadioOption의 `children`은 단일한 보이는 label이므로 텍스트로 제한한다. Badge의 `children`은 상태를 전달하는 유일한 보이는 텍스트이므로 텍스트로 제한한다. SelectItem은 rich content를 허용하지만 텍스트가 아니면 검색과 보조 기술용 `textValue`가 필요하다. 이 차이는 같은 의미의 이름 불일치가 아니라 역할별 콘텐츠 제약이다.
+ 
+ ### Action, 접근 가능한 이름, 숫자와 구조
+ 
+@@ -218,7 +218,7 @@
+ | Figma Button `variant=subtle`, `intent=neutral` | React 행동 의미 `variant` | 기존 표현은 `variant=quiet`로 옮겼다. 단일값 `intent`는 제거했다. `primary`, `secondary`, `destructive` 시각 정의는 아직 없다. |
+ | Figma field에 `xs`와 표현 `variant` 존재 | React field는 `sm\|md\|lg`, 표현 variant 없음 | 표현 축은 Figma 전용 `appearance`로 분리했다. 기본 size는 `md`로 맞췄다. `xs` catalog variant는 React에 노출하지 않는다. |
+ | Figma Select에 `readOnly` 존재 | React Select는 `readOnly` 미지원 | 플랫폼에 예측 가능한 read-only 선택 동작이 없어 현재는 mapping하지 않는다. |
+-| Badge와 Alert가 feedback 의미를 `intent`로 표현 | 구현 시 `status`를 검토 | React 미구현이므로 아직 확정 계약이 아니다. |
++| Badge와 Alert가 feedback 의미를 `intent`로 표현 | 구현 시 `status`를 검토 | React Badge는 `status` 없이 중립 표현 하나로 구현했다. Alert는 React 미구현이다. `status`는 아직 확정 계약이 아니다. Figma Badge의 `intent` property와 값은 이번에 다시 읽지 않아 미확인이다. |
+ | `show*` BOOLEAN과 icon INSTANCE_SWAP | 콘텐츠와 composition 존재 | React에는 `show*`를 만들지 않는다. icon은 `leadingIcon`, `trailingIcon` 같은 제한된 콘텐츠 prop으로 번역한다. |
+ 
+ Figma Plugin API의 property rename을 사용해 기존 component와 local instance ID를 유지한 채 `state`를 `interaction`으로 옮겼다. Button 계열의 `intent`와 IconButton의 중복 `showLeadingIcon`도 제거했다. library publish는 하지 않았다.
+@@ -242,6 +242,7 @@
+ | [TextField](./text-field.md) | `TextFieldProps` | `label`, `description`, `errorMessage`, `type`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `autoComplete`, `placeholder`, `autoFocus`, `onFocus`, `onBlur`, `inputMode`, `pattern`, `minLength`, `maxLength`, `value`, `defaultValue`, `onValueChange`, `readOnly` | native hover와 focus pseudo-class를 쓴다. |
+ | [TextArea](./text-area.md) | `TextAreaProps` | `label`, `description`, `errorMessage`, `placeholder`, `rows`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | native textarea 계약을 쓴다. |
+ | [NumberField](./number-field.md) | `NumberFieldProps` | `label`, `description`, `errorMessage`, `size`, `minValue`, `maxValue`, `step`, `formatOptions`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 빈 값은 null이며 composite focus를 쓴다. |
++| [Badge](./badge.md) | `BadgeProps` | `children` | 상태 의미는 텍스트로만 전달하고 `status`를 지원하지 않는다. |
+ | [DialogClose](./dialog.md) | `DialogCloseProps` | `children`, `aria-label` | children이 없으면 aria-label이 필수다. |
+ | [Dialog](./dialog.md) | `DialogProps` | `children`, `closeOnInteractOutside`, `closeOnEscape` | 기본 closeOnEscape는 true다. |
+ | [DialogTrigger](./dialog.md) | `DialogTriggerProps` | `children`, `open`, `defaultOpen`, `onOpenChange` | trigger와 Dialog 두 element를 제한한다. |
