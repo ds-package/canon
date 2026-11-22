@@ -22,7 +22,7 @@
 ### Working In This Directory
 
 - `CanonTokens/Generated/*.swift`는 커밋하는 생성 파일이다. SwiftPM 사용자는 Node를 실행하지 않고 git tag의 소스를 그대로 빌드한다. 토큰 JSON이나 `build-mobile.js`를 바꾸면 `pnpm --filter @canon/tokens build:mobile`로 다시 만든다.
-- 공개 타입은 `CanonColors`, `CanonSpacing`, `CanonRadius`, `CanonShadow`(`CanonShadowLayer`), `CanonTypography`(`CanonTextStyle`)와 축 enum `CanonTint`, `CanonBrand`, `CanonShape`다. 프리미티브(`Primitive`)와 축 팔레트(`TintPalette`, `BrandPalette`)는 `internal`이다.
+- 공개 타입은 `CanonColors`, `CanonSpacing`, `CanonControl`, `CanonIcon`, `CanonBorder`, `CanonRadius`, `CanonShadow`(`CanonShadowLayer`), `CanonTypography`(`CanonTextStyle`)와 축 enum `CanonTint`, `CanonBrand`, `CanonShape`다. 프리미티브(`Primitive`)와 축 팔레트(`TintPalette`, `BrandPalette`)는 `internal`이다.
 - semantic 색은 `CanonColors.light(tint:brand:)`, `CanonColors.dark(tint:brand:)`가 축 팔레트를 인자로 받아 만든다. CSS `var()` 별칭 체인과 같은 구조다.
 - 손으로 작성하는 코드는 생성 파일과 섞지 않고 `CanonTokens/` 아래 `Generated/` 밖에 둔다.
 - `EnvironmentValues.canonTheme`의 setter는 `internal`이다. 앱은 루트의 `.canonTheme(tint:brand:shape:)`로만 축을 정하고, 중첩 호출은 `CanonDebug.check`(기본 `assertionFailure`)로 알린다. light·dark는 사용하는 지점의 `colorScheme`으로 `theme.colors(_:)`가 고른다.

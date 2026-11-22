@@ -33,7 +33,7 @@ Canon Android library의 독립 Gradle 빌드다. pnpm workspace(`packages/*`, `
 
 - `src/generated/kotlin/canon/tokens/*.kt`는 커밋하는 생성 파일이다. 토큰 JSON이나 `build-mobile.js`를 바꾸면 `pnpm --filter @canon/tokens build:mobile`로 다시 만든다.
 - Kotlin package는 `canon.tokens`이고 생성 폴더와 손으로 쓰는 폴더 모두 디렉터리가 package와 일치한다. 생성기는 생성 폴더 바로 아래의 `.kt`만 지우고 다시 쓴다. Maven groupId를 정하면 `build-mobile.js`의 `KOTLIN_PACKAGE`, 출력 경로, `namespace`를 함께 바꾼다.
-- 공개 타입은 `CanonColors`, `CanonSpacing`, `CanonRadius`, `CanonShadow`(`CanonShadowLayer`), `CanonTypography`(`TextStyle`)와 축 enum `CanonTint`, `CanonBrand`, `CanonShape`다. `Primitive`, `TintPalette`, `BrandPalette`, `lightColors`, `darkColors`는 `internal`이다.
+- 공개 타입은 `CanonColors`, `CanonSpacing`, `CanonControl`, `CanonIcon`, `CanonBorder`, `CanonRadius`, `CanonShadow`(`CanonShadowLayer`), `CanonTypography`(`TextStyle`)와 축 enum `CanonTint`, `CanonBrand`, `CanonShape`다. `Primitive`, `TintPalette`, `BrandPalette`, `lightColors`, `darkColors`는 `internal`이다.
 - Canon은 `MaterialTheme`을 감싸거나 Material `ColorScheme`에 매핑하지 않는다(결정 8).
 - 손으로 작성하는 코드는 생성 파일과 섞지 않고 `src/main/kotlin/canon/tokens/`에 둔다. 생성된 `CanonTypography`는 이 폴더의 내부 `Pretendard`를 참조한다.
 - `CanonTheme`의 중첩 호출 검사(`canonDebugCheck`)는 소비 앱이 debuggable이면 예외를, 그 밖에는 `Log.w`만 남긴다. 검사 함수는 `canon-tokens` 내부이고 `:canon-ui`에는 공개하지 않는다.

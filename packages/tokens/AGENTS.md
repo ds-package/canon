@@ -52,7 +52,7 @@
 
 ### Working In This Directory
 - `dist/`는 직접 편집하지 않는다. `dist/css/variables.css`와 `dist/tailwind/preset.js`는 `scripts/build.js`가, `dist/index.*`는 `tsup`이 만든다.
-- 토큰 JSON을 바꾸면 `pnpm --filter @canon/tokens build`와 `pnpm --filter @canon/tokens build:mobile`을 함께 실행하고 모바일 생성 파일(`Sources/CanonTokens/Generated/`, `android/canon-tokens/src/generated/kotlin/canon/tokens/`)도 커밋한다. `scripts/build-mobile.test.js`의 신선도 검사가 누락을 잡는다. 모바일은 `docs/decisions/mobile-tokens.md` 결정 4에 따라 `semantic` 색, `spacing`, `radius`, `shadow`, `typography`만 공개하고 `size`, `control.height`, `icon.size`, `border.width`는 생성하지 않는다. 새 공개 CSS 변수는 `src/index.ts`에도 추가해야 한다(`scripts/build.test.js`가 양방향 일치를 검사한다).
+- 토큰 JSON을 바꾸면 `pnpm --filter @canon/tokens build`와 `pnpm --filter @canon/tokens build:mobile`을 함께 실행하고 모바일 생성 파일(`Sources/CanonTokens/Generated/`, `android/canon-tokens/src/generated/kotlin/canon/tokens/`)도 커밋한다. `scripts/build-mobile.test.js`의 신선도 검사가 누락을 잡는다. 모바일은 `docs/decisions/mobile-tokens.md` 결정 4에 따라 `semantic` 색, `spacing`, `radius`, `shadow`, `typography`와 컴포넌트 치수 `control.height`(`CanonControl`), `icon.size`(`CanonIcon`), `border.width`(`CanonBorder`)만 공개하고 프리미티브 `size`는 생성하지 않는다. 새 공개 CSS 변수는 `src/index.ts`에도 추가해야 한다(`scripts/build.test.js`가 양방향 일치를 검사한다).
 - 같은 셀렉터에서 CSS 변수명이 겹치면 빌드가 `Duplicate CSS variable`로 실패한다. 이름은 경로를 kebab-case로 이어 만든다. `semantic`과 축의 모드 세그먼트, `shape.<mode>`는 이름에서 빠진다(`shape.soft.radius.md` → `--radius-md`).
 - 테마 속성은 문서 최상위 `html`에만 둔다(`data-theme`, `data-tint`, `data-brand`, `data-shape`). 중첩 테마는 지원하지 않는다.
 - 색을 바꿀 때는 WCAG 대비 검사(`scripts/build.test.js`)를 통과해야 한다. Figma와 일부러 다르게 둔 값은 `docs/foundations/color.md`의 「5. Values that differ from Figma」에만 기록한다.

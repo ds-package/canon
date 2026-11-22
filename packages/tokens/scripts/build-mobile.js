@@ -32,7 +32,17 @@ const PUBLIC_GROUPS = {
   radius: 'CanonRadius',
   shadow: 'CanonShadow',
   typography: 'CanonTypography',
+  control: 'CanonControl',
+  icon: 'CanonIcon',
+  border: 'CanonBorder',
 }
+
+// 컴포넌트 치수 그룹이다. spacing처럼 CSS px 값을 숫자 그대로 옮긴다(결정 4, 5).
+const DIMENSION_GROUPS = [
+  ['control', 'CanonControl', '컨트롤의 보이는 높이'],
+  ['icon', 'CanonIcon', '아이콘 크기'],
+  ['border', 'CanonBorder', '테두리 두께'],
+]
 
 const upperFirst = (text) => text[0].toUpperCase() + text.slice(1)
 
@@ -236,6 +246,17 @@ export const mobileModel = (allTokens) => {
   const spacing = memberNames(spacingTokens.map((token) => cssRest(token.path, 'spacing')), 'spacing')
     .map((name, index) => ({ name, value: parsePx(spacingTokens[index].$value) }))
 
+  const dimensions = DIMENSION_GROUPS.map(([group, type, description]) => {
+    const tokens = byGroup(group)
+    if (tokens.length === 0) throw new Error(`Dimension group ${group} has no tokens`)
+    return {
+      type,
+      description,
+      members: memberNames(tokens.map((token) => cssRest(token.path, group)), group)
+        .map((name, index) => ({ name, value: parsePx(tokens[index].$value) })),
+    }
+  })
+
   const shapeTokens = byGroup('shape')
   const shapeModes = modesOf(shapeTokens, 1)
   if (!shapeModes.includes(AXES.shape)) throw new Error(`shape has no default mode ${AXES.shape}`)
@@ -275,7 +296,7 @@ export const mobileModel = (allTokens) => {
       }
     })
 
-  return { primitives, palettes, colorSets, spacing, radius, shapeModes, shadow, typography }
+  return { primitives, palettes, colorSets, spacing, dimensions, radius, shapeModes, shadow, typography }
 }
 
 const header = (version) =>
@@ -383,6 +404,15 @@ const swiftFiles = (model, version) => {
     model.spacing.map(({ name, value }) => `    public static let ${name}: CGFloat = ${value}`),
     '}',
   )
+
+  for (const { type, description, members } of model.dimensions) {
+    files[`${type}.swift`] = lines(
+      `/// ${description}(pt)다. CSS px 값을 숫자 그대로 옮긴다.`,
+      `public enum ${type} {`,
+      members.map(({ name, value }) => `    public static let ${name}: CGFloat = ${value}`),
+      '}',
+    )
+  }
 
   files['CanonRadius.swift'] = lines(
     '/// shape 축 모드의 모서리 반경 스케일(pt)이다.',
@@ -543,6 +573,16 @@ const kotlinFiles = (model, version) => {
     model.spacing.map(({ name, value }) => `    val ${name}: Dp = ${kotlinDp(value)}`),
     '}',
   )
+
+  for (const { type, description, members } of model.dimensions) {
+    files[`${type}.kt`] = lines(
+      ['androidx.compose.ui.unit.Dp', 'androidx.compose.ui.unit.dp'],
+      `/** ${description}(dp)다. CSS px 값을 숫자 그대로 옮긴다. */`,
+      `object ${type} {`,
+      members.map(({ name, value }) => `    val ${name}: Dp = ${kotlinDp(value)}`),
+      '}',
+    )
+  }
 
   files['CanonRadius.kt'] = lines(
     ['androidx.compose.runtime.Immutable', 'androidx.compose.ui.unit.Dp', 'androidx.compose.ui.unit.dp'],

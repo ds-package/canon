@@ -124,6 +124,9 @@ const members = {
   spacing: expectedMembers('spacing', restsOf('spacing')),
   radius: expectedMembers('radius', restsOf('radius')),
   shadow: expectedMembers('shadow', restsOf('shadow')),
+  control: expectedMembers('control', restsOf('control')),
+  icon: expectedMembers('icon', restsOf('icon')),
+  border: expectedMembers('border', restsOf('border')),
   typography: expectedMembers('typography', [...new Set(restsOf('typography').map((rest) => {
     assert.match(rest, TYPOGRAPHY_PROPERTY)
     return rest.replace(TYPOGRAPHY_PROPERTY, '')
@@ -219,6 +222,15 @@ const platformModel = (platform) => {
     ? [...spacingSource.matchAll(/^ {4}public static let (\w+): CGFloat = (-?[\d.]+)$/gm)].map(([, n, v]) => [n, Number(v)])
     : [...spacingSource.matchAll(/^ {4}val (\w+): Dp = (.+)$/gm)].map(([, n, v]) => [n, kotlinDp(v)]))
 
+  // 컴포넌트 치수 그룹은 CanonSpacing과 같은 모양이다.
+  const dimension = (type) => {
+    const source = file(type)
+    return new Map(platform === 'swift'
+      ? [...source.matchAll(/^ {4}public static let (\w+): CGFloat = (-?[\d.]+)$/gm)].map(([, n, v]) => [n, Number(v)])
+      : [...source.matchAll(/^ {4}val (\w+): Dp = (.+)$/gm)].map(([, n, v]) => [n, kotlinDp(v)]))
+  }
+  const dimensions = { control: dimension('CanonControl'), icon: dimension('CanonIcon'), border: dimension('CanonBorder') }
+
   const radiusSource = file('CanonRadius')
   const radiusPattern = platform === 'swift'
     ? /^ {4}static let (\S+) = CanonRadius\(\n([\s\S]*?)\n {4}\)/gm
@@ -264,7 +276,7 @@ const platformModel = (platform) => {
       : enumCases(axes, type, /^\s+(\w+),?$/gm).map((m) => m.toLowerCase()),
   ]))
 
-  return { evaluate, palettes, colorSets, colorMembers, spacing, radius, radiusMembers, shadow, typography, modes }
+  return { evaluate, palettes, colorSets, colorMembers, spacing, dimensions, radius, radiusMembers, shadow, typography, modes }
 }
 
 const platforms = { swift: platformModel('swift'), kotlin: platformModel('kotlin') }
@@ -278,6 +290,10 @@ for (const [platform, model] of Object.entries(platforms)) {
       assert.deepEqual(sorted(model.colorSets.get(scheme).keys()), sorted(members.semantic.values()), `${scheme} color set`)
     }
     assert.deepEqual(sorted(model.spacing.keys()), sorted(members.spacing.values()))
+    for (const group of ['control', 'icon', 'border']) {
+      assert.ok(members[group].size > 0, `CSS has no --${group}-* variables`)
+      assert.deepEqual(sorted(model.dimensions[group].keys()), sorted(members[group].values()), group)
+    }
     assert.deepEqual(sorted(model.radiusMembers), sorted(members.radius.values()))
     assert.deepEqual(sorted(model.shadow.keys()), sorted(members.shadow.values()))
     assert.deepEqual(sorted(model.typography.keys()), sorted(members.typography.values()))
@@ -318,6 +334,11 @@ for (const [platform, model] of Object.entries(platforms)) {
             }
             for (const [rest, member] of members.spacing) {
               check(`${combo} --spacing-${rest}`, model.spacing.get(member), cssLength(resolve(env, `--spacing-${rest}`)))
+            }
+            for (const group of ['control', 'icon', 'border']) {
+              for (const [rest, member] of members[group]) {
+                check(`${combo} --${group}-${rest}`, model.dimensions[group].get(member), cssLength(resolve(env, `--${group}-${rest}`)))
+              }
             }
             for (const [rest, member] of members.shadow) {
               check(`${combo} --shadow-${rest}`, model.shadow.get(member), cssShadow(resolve(env, `--shadow-${rest}`)))
@@ -364,10 +385,10 @@ test('the system dark block repeats the explicit dark block', () => {
   assert.deepEqual([...system], [...explicit])
 })
 
-// 결정 4: semantic 색, spacing, radius, shadow, typography와 그 값 타입, 결정 7·10의 축 enum만 공개한다.
+// 결정 4: semantic 색, spacing, radius, shadow, typography, 컴포넌트 치수(control, icon, border)와 그 값 타입, 결정 7·10의 축 enum만 공개한다.
 const PUBLIC_TYPES = {
-  swift: ['CanonBrand', 'CanonColors', 'CanonRadius', 'CanonShadow', 'CanonShadowLayer', 'CanonShape', 'CanonSpacing', 'CanonTextStyle', 'CanonTint', 'CanonTypography'],
-  kotlin: ['CanonBrand', 'CanonColors', 'CanonRadius', 'CanonShadow', 'CanonShadowLayer', 'CanonShape', 'CanonSpacing', 'CanonTint', 'CanonTypography'],
+  swift: ['CanonBorder', 'CanonBrand', 'CanonColors', 'CanonControl', 'CanonIcon', 'CanonRadius', 'CanonShadow', 'CanonShadowLayer', 'CanonShape', 'CanonSpacing', 'CanonTextStyle', 'CanonTint', 'CanonTypography'],
+  kotlin: ['CanonBorder', 'CanonBrand', 'CanonColors', 'CanonControl', 'CanonIcon', 'CanonRadius', 'CanonShadow', 'CanonShadowLayer', 'CanonShape', 'CanonSpacing', 'CanonTint', 'CanonTypography'],
 }
 
 test('generated files declare only the public types of decision 4', () => {
