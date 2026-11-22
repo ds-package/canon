@@ -11,3 +11,4 @@ out/
 .build/
 .swiftpm/
 __pycache__/
+.omc/

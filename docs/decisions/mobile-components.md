@@ -65,7 +65,7 @@ foundation 결정 7번에 따라 토큰 출력이 확정되기 전에는 컴포�
 
 ### 구현 범위와 선행 조건
 
-- **선행 조건:** 컴포넌트는 [Mobile tokens](./mobile-tokens.md) 결정 7, 9, 10의 `CanonTheme` 진입점(SwiftUI environment와 `.canonTheme(tint:brand:shape:)`, Compose composition local과 `CanonTheme(darkTheme, tint, brand, shape)`)으로 토큰을 읽는다. 2026-11-22 저장소에는 생성 토큰(`Sources/CanonTokens/Generated/`, `android/canon-tokens/src/generated/`)만 있고 이 진입점과 Pretendard 등록은 없다. 첫 컴포넌트 PR 전에 진입점 PR이 필요하다.
+- **선행 조건:** 컴포넌트는 [Mobile tokens](./mobile-tokens.md) 결정 7, 9, 10의 `CanonTheme` 진입점(SwiftUI environment와 `.canonTheme(tint:brand:shape:)`, Compose composition local과 `CanonTheme(darkTheme, tint, brand, shape)`)으로 토큰을 읽는다. 진입점과 Pretendard 등록은 첫 컴포넌트보다 먼저 `CanonTokens`(`Sources/CanonTokens/`, `android/canon-tokens/src/main/`)에 구현했다([Mobile tokens](./mobile-tokens.md)의 결과와 제약).
 - **모듈:** 컴포넌트는 `Package.swift`의 `CanonUI` target과 `android/`의 `:canon-ui` 모듈에 둔다. Kotlin package는 `canon.ui`다([Mobile tokens](./mobile-tokens.md) 결정 16). API surface 파일의 package도 이 이름이다.
 - **첫 구현 순서(2026-11-22 사용자 결정):** CanonTheme 진입점 PR → Button, IconButton → Checkbox, Switch → TextField 순이다. Button 계열은 `variant`와 `pending` 접근성을, Checkbox와 Switch는 선택 상태 접근성을, TextField는 `CanonValidation`과 focus 전달(재검토 조건 3)을 검증한다. RadioGroup, Select, TextArea, NumberField, Dialog의 순서는 정하지 않았다.
 - **AlertDialog:** 이 문서의 범위 밖이다(2026-11-22 사용자 결정). 공통 계약은 [AlertDialog](./alert-dialog.md) 제안이 다루고, 그 제안이 채택되면 모바일 signature를 이 문서나 후속 문서에 더한다. Dialog의 모바일 표현(결정 17)은 AlertDialog와 겹치지 않도록 그 제안의 경계를 따른다.

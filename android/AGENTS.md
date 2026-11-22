@@ -11,17 +11,21 @@ Canon Android library의 독립 Gradle 빌드다. pnpm workspace(`packages/*`, `
 
 | File | Description |
 |------|-------------|
+| `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Gradle 8.13 wrapper. Gradle 공식 배포본(`gradle wrapper --gradle-version 8.13`)이 만든 파일이고 CI가 `wrapper-validation`으로 jar를 확인한다. |
 | `settings.gradle.kts` | 저장소 설정과 `:canon-tokens` 모듈. 컴포넌트 모듈 `:canon-ui`는 이후 추가한다. |
-| `build.gradle.kts` | Android Gradle Plugin과 Kotlin, Compose compiler plugin 버전. |
+| `build.gradle.kts` | Android Gradle Plugin 8.13.2, Kotlin과 Compose compiler plugin 2.2.21. AGP 8.13은 Gradle 8.13 이상이 필요하다. |
 | `gradle.properties` | `android.useAndroidX=true`. |
-| `canon-tokens/build.gradle.kts` | `src/generated/kotlin`을 main source set에 등록한다. `namespace = "canon.tokens"`, `compileSdk = 36`, `minSdk = 26`, Compose BOM `2025.08.00`(Compose UI 1.9). |
+| `canon-tokens/build.gradle.kts` | `src/generated/kotlin`을 main source set에 등록한다. `namespace = "canon.tokens"`, `compileSdk = 36`, `minSdk = 26`, Compose BOM `2025.08.00`(Compose UI 1.9). unit test는 JUnit 4다. |
 
 ## Subdirectories
 
 | Directory | Purpose |
 |-----------|---------|
 | `canon-tokens/src/generated/kotlin/canon/tokens/` | `packages/tokens/scripts/build-mobile.js`가 만드는 토큰 Kotlin 파일. package는 `canon.tokens`다. `canon-tokens/build.gradle.kts`가 main source set에 등록한다. 직접 고치지 않는다. |
-| `canon-tokens/src/main/kotlin/canon/tokens/` | 손으로 작성하는 `CanonTheme` 등의 자리. 아직 파일이 없어 디렉터리도 없다. |
+| `canon-tokens/src/main/kotlin/canon/tokens/` | 손으로 작성하는 진입점. `CanonTheme.kt`(`CanonTheme` composable과 accessor object, composition local, 내부 `canonColors`와 `canonDebugCheck`), `CanonFonts.kt`(내부 `Pretendard` `FontFamily`), `CanonShadowModifier.kt`(`Modifier.canonShadow`). |
+| `canon-tokens/src/main/res/font/` | Pretendard 1.3.9 static OTF 네 개(`pretendard_regular`, `_medium`, `_semibold`, `_bold`). 배포 zip의 `public/static/`에서 이름만 바꾸고 내용은 수정하지 않았다. |
+| `canon-tokens/src/main/resources/META-INF/pretendard/` | Pretendard의 SIL OFL 1.1 `LICENSE.txt`. AAR에 함께 들어간다. |
+| `canon-tokens/src/test/kotlin/canon/tokens/` | JVM unit test. 테마 축 선택, 다크 선택, debug check, 폰트 매핑, typography 글꼴, shadow 층 순서를 Robolectric 없이 값으로 검사한다. |
 
 ## For AI Agents
 
@@ -31,20 +35,23 @@ Canon Android library의 독립 Gradle 빌드다. pnpm workspace(`packages/*`, `
 - Kotlin package는 `canon.tokens`이고 생성 폴더와 손으로 쓰는 폴더 모두 디렉터리가 package와 일치한다. 생성기는 생성 폴더 바로 아래의 `.kt`만 지우고 다시 쓴다. Maven groupId를 정하면 `build-mobile.js`의 `KOTLIN_PACKAGE`, 출력 경로, `namespace`를 함께 바꾼다.
 - 공개 타입은 `CanonColors`, `CanonSpacing`, `CanonRadius`, `CanonShadow`(`CanonShadowLayer`), `CanonTypography`(`TextStyle`)와 축 enum `CanonTint`, `CanonBrand`, `CanonShape`다. `Primitive`, `TintPalette`, `BrandPalette`, `lightColors`, `darkColors`는 `internal`이다.
 - Canon은 `MaterialTheme`을 감싸거나 Material `ColorScheme`에 매핑하지 않는다(결정 8).
-- `CanonTheme` composable, composition local, Pretendard `res/font/`, shadow modifier는 손으로 작성하는 코드이고 아직 없다. 생성 파일과 섞지 않고 `src/main/kotlin/canon/tokens/`에 둔다.
-- Gradle wrapper는 아직 없다. wrapper jar를 추가할 때는 Gradle 공식 배포본을 쓴다.
+- 손으로 작성하는 코드는 생성 파일과 섞지 않고 `src/main/kotlin/canon/tokens/`에 둔다. 생성된 `CanonTypography`는 이 폴더의 내부 `Pretendard`를 참조한다.
+- `CanonTheme`의 중첩 호출 검사(`canonDebugCheck`)는 소비 앱이 debuggable이면 예외를, 그 밖에는 `Log.w`만 남긴다. 검사 함수는 `canon-tokens` 내부이고 `:canon-ui`에는 공개하지 않는다.
+- Gradle wrapper를 바꿀 때는 Gradle 공식 배포본의 `gradle wrapper`로 다시 만든다.
 
 ### Testing Requirements
 
 - 신선도와 CSS 대조는 `packages/tokens/scripts/build-mobile.test.js`가 `pnpm test`에서 검사한다.
-- Gradle 빌드는 아직 CI에 없다.
+- `./gradlew :canon-tokens:assembleDebug :canon-tokens:testDebugUnitTest`(`android/`에서). `ANDROID_HOME` 또는 `local.properties`의 `sdk.dir`이 필요하다. CI는 `.github/workflows/android.yml`이다.
 
 ## Dependencies
 
 ### External
 
 - Android Gradle Plugin, Kotlin Android, Kotlin Compose compiler plugin
-- Compose BOM의 `runtime`, `ui-graphics`, `ui-text`, `ui-unit`
+- Compose BOM의 `runtime`, `ui`, `ui-graphics`, `ui-text`, `ui-unit`(api)과 `foundation`(implementation, `isSystemInDarkTheme`)
+- JUnit 4.13.2(test)
+- Pretendard 1.3.9(SIL OFL 1.1, Reserved Font Name `Pretendard`)
 
 ## Manual Notes
 

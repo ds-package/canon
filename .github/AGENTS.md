@@ -10,7 +10,7 @@ GitHub 저장소 설정을 담는 컨테이너 디렉터리다. 현재는 GitHub
 
 | Directory | Purpose |
 |-----------|---------|
-| `workflows/` | CI, iOS 빌드, 문서 Pages 배포, changesets 릴리스 워크플로 (see `workflows/AGENTS.md`) |
+| `workflows/` | CI, iOS·Android 빌드, 문서 Pages 배포, changesets 릴리스 워크플로 (see `workflows/AGENTS.md`) |
 
 ## Manual Notes
 

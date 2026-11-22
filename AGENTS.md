@@ -26,8 +26,9 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 | `packages/` | 배포 패키지 `tokens`, `react`, `cli` (see `packages/AGENTS.md`) |
 | `apps/` | docs 사이트 `apps/docs` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
 | `scripts/` | 패키지 소비 검증 테스트와 문서 검증기 (see `scripts/AGENTS.md`) |
-| `Sources/` | `Package.swift`의 Swift target 소스. 토큰 생성 파일 `CanonTokens/Generated/` (see `Sources/AGENTS.md`) |
-| `android/` | 독립 Gradle 빌드와 `:canon-tokens` 모듈. pnpm workspace 밖이다 (see `android/AGENTS.md`) |
+| `Sources/` | `Package.swift`의 Swift target 소스. 토큰 생성 파일 `CanonTokens/Generated/`, 손으로 작성하는 `CanonTheme` 진입점, Pretendard resource (see `Sources/AGENTS.md`) |
+| `Tests/` | `Package.swift`의 Swift test target (see `Tests/AGENTS.md`) |
+| `android/` | 독립 Gradle 빌드(Gradle 8.13 wrapper)와 `:canon-tokens` 모듈. pnpm workspace 밖이다 (see `android/AGENTS.md`) |
 | `.github/` | CI, docs 배포, 릴리스 workflow (see `.github/AGENTS.md`) |
 | `evals/agent-usage/` | AI agent가 Canon을 맞게 쓰는지 재는 eval 도구와 결과. `pnpm check`에 포함되지 않는다 (see `evals/agent-usage/AGENTS.md`) |
 | `docs/` | 설계 규칙과 결정의 정본 Markdown. AGENTS.md를 둘 수 없어 아래 "docs/"에서 설명한다. |

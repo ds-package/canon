@@ -1,0 +1,36 @@
+# Tests
+
+**Parent context:** `../AGENTS.md`
+**Generated:** 2026-11-22 · **Updated:** 2026-11-22
+
+## Purpose
+
+루트 `Package.swift`의 Swift test target 소스다. 소스 target은 `../Sources/`(see `../Sources/AGENTS.md`)에 있다.
+
+## Subdirectories
+
+| Directory | Purpose |
+|-----------|---------|
+| `CanonTokensTests/` | `CanonTokens`의 XCTest. 테마 축 선택, appearance별 색 선택, environment 기본값과 전달, 중첩 `.canonTheme` 검사, Pretendard 등록과 PostScript 이름, Dynamic Type별 행 높이·자간, modifier 렌더링을 검사한다. |
+
+## For AI Agents
+
+### Working In This Directory
+
+- `@testable import`로 내부 값(`CanonTheme.init`, `CanonColors.light(tint:brand:)`, `CanonTextMetrics`, `CanonDebug.failureHandler`)을 직접 검사한다. debug assertion은 `CanonDebug.failureHandler`를 바꿔 기록하고 `tearDown`에서 되돌린다.
+- view는 `ImageRenderer`로 렌더링해 `body`를 평가한다. 앱 host 없이 simulator의 xctest에서 돈다.
+
+### Testing Requirements
+
+- `xcodebuild test -scheme Canon -destination 'platform=iOS Simulator,name=<설치된 iPhone>,OS=<runtime>'`. 설치된 기기는 `xcrun simctl list devices available`로 확인한다. Xcode가 지원하지 않는 runtime의 기기는 destination으로 고를 수 없다.
+- macOS 대상 `swift test`는 `Package.swift`가 iOS만 선언하므로 쓰지 않는다.
+
+## Dependencies
+
+### External
+
+- XCTest, SwiftUI, UIKit
+
+## Manual Notes
+
+이 제목 아래의 내용은 사람이 작성하며 재생성 시 보존된다.

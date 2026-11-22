@@ -168,18 +168,20 @@ iOS 16을 지원하므로 iOS 17 이상의 `@Entry` macro 대신 `EnvironmentKey
 - Pretendard는 SIL OFL 1.1이고 Reserved Font Name이 `Pretendard`다. subset이나 수정한 파일은 같은 이름으로 배포할 수 없으므로 원본 파일을 그대로 넣는다. OTF 네 개는 약 6.3MB이고, 가변 `PretendardVariable.ttf`는 6.7MB다. 크기 차이가 작은 데다 static 파일은 PostScript 이름과 `Font(resId, weight)`로 굵기를 정확히 고를 수 있어 가변 폰트 대신 static을 택한다. 이 크기는 앱 용량에 그대로 더해진다.
 - `font.family.mono`(JetBrains Mono)는 이번 번들 대상이 아니다. 모바일 출력에서 `font.family`는 Pretendard만 쓴다.
 - SwiftPM resource 번들은 앱 main bundle이 아니므로 `UIAppFonts` Info.plist 항목으로 등록할 수 없다. `Bundle.module`의 URL로 런타임에 등록한다.
+- 진입점 구현(2026-11-22): Swift는 `Sources/CanonTokens/`의 `CanonTheme`, `.canonTheme(tint:brand:shape:)`, `CanonFonts.register()`, `.canonTextStyle(_:)`, `.canonShadow(_:in:)`이고, Kotlin은 `android/canon-tokens/src/main/kotlin/canon/tokens/`의 `CanonTheme`, `Modifier.canonShadow(layers, shape)`, 내부 `Pretendard` `FontFamily`다. 생성된 Kotlin `CanonTypography`는 `fontFamily = Pretendard`를 쓴다. Compose는 `TextStyle`의 em 행간·자간으로 결정 12를 충족하므로 text modifier를 두지 않는다.
+- Pretendard 번들: [v1.3.9 release](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)의 `Pretendard-1.3.9.zip`(47,304,526 bytes)에서 `public/static/`의 OTF 네 개와 `LICENSE.txt`를 수정 없이 넣었다. iOS는 `Sources/CanonTokens/Resources/`, Android는 `android/canon-tokens/src/main/res/font/pretendard_*.otf`(Android resource 이름 규칙 때문에 파일 이름만 바꿨다)와 `src/main/resources/META-INF/pretendard/LICENSE.txt`다. PostScript 이름은 `Pretendard-Regular`, `Pretendard-Medium`, `Pretendard-SemiBold`, `Pretendard-Bold`이고 `CanonTextStyle.fontName`과 같다.
+- Android 툴체인(2026-11-22): Gradle wrapper 8.13, Android Gradle Plugin 8.13.2, Kotlin 2.2.21, Compose BOM `2025.08.00`, JDK 17이다. `./gradlew :canon-tokens:assembleDebug :canon-tokens:testDebugUnitTest`로 실행했다.
 - 버전과 배포: 생성 파일 머리말에 `@canon/tokens` 버전을 기록하는 것까지만 정한다. iOS tag 규칙과 Android Maven 위치는 [Mobile foundation](./mobile-foundation.md)의 미정으로 남긴다. 토큰 값 변경이 모바일 버전을 어떻게 올리는지도 그 결정을 따른다.
 
 ## 미정
 
 - Maven groupId. 정하면 Kotlin package 앞에 붙인다(`<groupId>.canon.tokens`). 바꿀 곳은 `build-mobile.js`의 package 상수(`KOTLIN_PACKAGE`)와 생성 파일 경로(`android/canon-tokens/src/generated/kotlin/canon/tokens/`), `android/canon-tokens/build.gradle.kts`의 `namespace`다.
 - CSS `blur`를 SwiftUI shadow `radius`로 옮기는 정확한 배율과, iOS에서 spread를 근사할지 여부
-- CSS `blur`를 Compose `Shadow`의 `radius`로 옮기는 배율
+- CSS `blur`를 Compose `Shadow`의 `radius`로 옮기는 배율. 확정 전까지 `Modifier.canonShadow`는 `blur`를 그대로 쓴다.
 - SwiftUI sheet, `fullScreenCover`, 별도 window에서 custom environment 값이 전달되는지 검증하는 일과, 전달되지 않을 때의 대응
 - 컴포넌트별 Dynamic Type 범위 제한 목록
 - 프리미티브 색과 brand 스케일을 앱에 공개할지 여부
 - UIKit·View 화면을 위한 `UIColor`나 XML resource 출력 여부. 현재는 interop 화면에서 SwiftUI·Compose 컴포넌트를 쓰는 것만 지원한다.
-- Pretendard 번들과 Android 툴체인 버전은 CanonTheme 진입점 PR에서 정한다. 지금 `android/*.gradle.kts`의 버전은 로컬 캐시 기준 임시값이고 Gradle로 실행해 보지 않았다.
 - Bold Text 접근성 설정(iOS `legibilityWeight`, Android `fontWeightAdjustment`)을 굵기에 반영하는 방법
 
 ## 재검토 조건

@@ -606,10 +606,12 @@ const kotlinFiles = (model, version) => {
     '    trim = LineHeightStyle.Trim.None,',
     ')',
     '',
-    '/** 합성 글자 스타일이다. 글자 크기는 sp, 행간은 글자 크기에 대한 비율(em), 자간은 em이다. */',
+    '/** 합성 글자 스타일이다. 글꼴은 번들한 Pretendard, 글자 크기는 sp, 행간은 글자 크기에 대한 비율(em), 자간은 em이다. */',
     'object CanonTypography {',
     model.typography.map(({ name, weight, size, lineHeight, letterSpacing }) => [
       `    val ${name}: TextStyle = TextStyle(`,
+      // Pretendard는 손으로 작성하는 src/main/kotlin/canon/tokens/CanonFonts.kt의 FontFamily다.
+      '        fontFamily = Pretendard,',
       `        fontWeight = FontWeight.W${weight},`,
       `        fontSize = ${size}.sp,`,
       `        lineHeight = (${lineHeight}f / ${size}f).em,`,

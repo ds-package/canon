@@ -10,6 +10,16 @@ let package = Package(
     ],
     targets: [
         // Sources/CanonTokens/Generated/는 packages/tokens/scripts/build-mobile.js가 만든다.
-        .target(name: "CanonTokens", path: "Sources/CanonTokens"),
+        // Resources/는 수정하지 않은 Pretendard OTF 네 개와 OFL 라이선스다(docs/decisions/mobile-tokens.md 결정 14).
+        .target(
+            name: "CanonTokens",
+            path: "Sources/CanonTokens",
+            resources: [.process("Resources")]
+        ),
+        .testTarget(
+            name: "CanonTokensTests",
+            dependencies: ["CanonTokens"],
+            path: "Tests/CanonTokensTests"
+        ),
     ]
 )

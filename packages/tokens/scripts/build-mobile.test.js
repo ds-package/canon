@@ -251,7 +251,7 @@ const platformModel = (platform) => {
         weight: { Regular: 400, Medium: 500, SemiBold: 600, Bold: 700 }[weight],
         size: Number(size), lineHeight: Number(lineHeight), letterSpacing: Number(letterSpacing), textStyle,
       }])
-    : [...typographySource.matchAll(/val (\w+): TextStyle = TextStyle\(\n\s+fontWeight = FontWeight\.W(\d+),\n\s+fontSize = ([\d.]+)\.sp,\n\s+lineHeight = \(([\d.]+)f \/ ([\d.]+)f\)\.em,\n\s+letterSpacing = \((-?[\d.]+)\)\.em,\n\s+lineHeightStyle = CanonLineHeightStyle,\n/g)]
+    : [...typographySource.matchAll(/val (\w+): TextStyle = TextStyle\(\n\s+fontFamily = Pretendard,\n\s+fontWeight = FontWeight\.W(\d+),\n\s+fontSize = ([\d.]+)\.sp,\n\s+lineHeight = \(([\d.]+)f \/ ([\d.]+)f\)\.em,\n\s+letterSpacing = \((-?[\d.]+)\)\.em,\n\s+lineHeightStyle = CanonLineHeightStyle,\n/g)]
       .map(([, name, weight, size, lineHeight, base, letterSpacing]) => {
         assert.equal(base, size, `${name} lineHeight em must be relative to its own font size`)
         return [name, { weight: Number(weight), size: Number(size), lineHeight: Number(lineHeight), letterSpacing: Number(letterSpacing) }]
