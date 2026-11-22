@@ -142,12 +142,13 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 
 ### iOS and Android
 
-모바일은 Button과 IconButton을 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
+모바일은 Button, IconButton, Checkbox, Switch를 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
 
 - 지원 범위는 SwiftUI와 Compose이며 최소 버전은 iOS 16과 Android minSdk 26입니다.
 - 잘못된 사용은 가능한 한 타입으로 막습니다. 런타임 검사는 debug assertion으로 두고 production crash를 만들지 않습니다.
 - 컴포넌트는 [Mobile tokens 결정](../decisions/mobile-tokens.md)의 생성 토큰을 `CanonTheme` 진입점으로만 읽습니다.
-- 모바일 구현의 치수, 상태 색, pending 표시는 [Mobile components 결정](../decisions/mobile-components.md)의 Button 절이 정합니다.
+- 모바일 구현의 치수, 상태 색, pending 표시, 아이콘, 필수 문구는 [Mobile components 결정](../decisions/mobile-components.md)의 Button 절과 Checkbox와 Switch 절이 정합니다.
+- Checkbox의 체크·혼합 아이콘은 모바일에서 Phosphor `bold`로 그립니다. [Icons](./icons.md)의 컨트롤 안 `bold` 규칙과 같습니다. React는 아직 regular weight로 그립니다.
 
 #### Button
 
@@ -202,3 +203,51 @@ CanonIconButton(_ icon: Image, accessibilityLabel: String, variant: CanonIconBut
 
 - 이름 없는 IconButton은 init과 함수 signature에서 만들 수 없습니다. 빈 문자열과 공백만 있는 이름은 debug assertion입니다.
 - 의도적으로 없는 것: 보이는 label, `leadingIcon`, `trailingIcon`, nullable 이름, `destructive`. 아이콘만 있는 위험 동작은 label이 있는 Button을 씁니다.
+
+#### Checkbox
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `children` | `_ label: String` | `label: String` |
+| `checked`, `onCheckedChange` | `checked: Binding<Bool>` | `checked: Boolean`, `onCheckedChange: (Boolean) -> Unit` |
+| `indeterminate` | `Bool = false` | 같음 |
+| `description` | `String?` | `String?` |
+| `required` | `Bool = false` | 같음 |
+| `invalid`, `errorMessage` | `validation: CanonValidation = .valid` | `validation: CanonValidation = CanonValidation.Valid` |
+| `disabled` | `.disabled()` | `enabled` |
+| `readOnly` | 없음 | 없음 |
+
+```swift
+CanonCheckbox(_ label: String, checked: Binding<Bool>, indeterminate: Bool = false,
+              description: String? = nil, required: Bool = false, validation: CanonValidation = .valid)
+```
+
+```kotlin
+@Composable fun CanonCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, indeterminate: Boolean = false,
+    description: String? = null, required: Boolean = false, validation: CanonValidation = CanonValidation.Valid)
+```
+
+- 탭은 `!checked`를 씁니다. `indeterminate` 해제와 하위 항목 갱신은 호출자가 합니다. 세 번째 값 타입(`ToggleableState`)을 public으로 받지 않습니다.
+- 접근성: iOS는 [Mobile foundation 결정](../decisions/mobile-foundation.md)대로 button trait과 `accessibilityValue`(checked, unchecked, mixed)이고, Compose는 `triStateToggleable(role = Role.Checkbox)`입니다.
+- 의도적으로 없는 것: `readOnly`, `name`·`value`·`form`, `defaultChecked`.
+
+#### Switch
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `children` | `_ label: String` | `label: String` |
+| `checked`, `onCheckedChange` | `checked: Binding<Bool>` | `checked`, `onCheckedChange` |
+| `description` | `String?` | `String?` |
+| `disabled` | `.disabled()` | `enabled` |
+
+```swift
+CanonSwitch(_ label: String, checked: Binding<Bool>, description: String? = nil)
+```
+
+```kotlin
+@Composable fun CanonSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, description: String? = null)
+```
+
+- 의도적으로 없는 것: `required`, `validation`, `readOnly`. React의 `required`·`invalid`·`errorMessage` 미지원과 같고 `readOnly`는 [Mobile components 결정](../decisions/mobile-components.md) 결정 11에 따라 없습니다.

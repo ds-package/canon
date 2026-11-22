@@ -248,7 +248,7 @@ fun CanonIconButton(
  * @param enabled checkbox를 사용할 수 없게 하려면 `false`다. Canon `disabled` property를 뒤집은 값이다.
  * @param indeterminate 자식 항목 일부만 선택되었을 때 `true`다.
  * @param description 선택의 결과나 조건을 설명하는 텍스트다.
- * @param required 계속하기 전에 form이 이 항목의 선택을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+ * @param required 계속하기 전에 form이 이 항목의 선택을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. Canon은 검증하지 않는다.
  * @param validation 검증 결과다. 기본값은 [CanonValidation.Valid]다.
  */
 @Composable

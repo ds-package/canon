@@ -89,53 +89,17 @@ Button과 IconButton은 2026-11-22 구현했다. 표와 signature는 [Component 
 - **iOS pending 알림:** VoiceOver가 켜져 있을 때만 `AccessibilityFocusState`로 focus를 추적하고, focus가 있는 동안 pending이 시작되면 `pendingLabel`을 알린다. `ImageRenderer`가 `accessibilityFocused`가 붙은 view를 그리지 못하기 때문이기도 하다.
 - **검증:** iOS는 `ImageRenderer` 픽셀 검사, Compose는 JVM 값 테스트와 에뮬레이터 `androidTest`(`ui-test-junit4`)다. CI는 `androidTest`를 컴파일만 한다.
 
-### Checkbox
+### Checkbox와 Switch
 
-| 공통 계약 | SwiftUI | Compose |
-| --- | --- | --- |
-| `children` | `_ label: String` | `label: String` |
-| `checked`, `onCheckedChange` | `checked: Binding<Bool>` | `checked: Boolean`, `onCheckedChange: (Boolean) -> Unit` |
-| `indeterminate` | `Bool = false` | 같음 |
-| `description` | `String?` | `String?` |
-| `required` | `Bool = false` | 같음 |
-| `invalid`, `errorMessage` | `validation: CanonValidation = .valid` | `validation: CanonValidation = CanonValidation.Valid` |
-| `disabled` | `.disabled()` | `enabled` |
-| `readOnly` | 없음 | 없음 |
+Checkbox와 Switch는 2026-11-22 구현했다. 표와 signature는 [Component Properties](../foundations/properties.md)의 `### iOS and Android` 절로 옮겼다. 구현 전에 정하지 않았던 선택은 2026-11-22 사용자 결정으로 아래와 같이 정했다. 색과 치수는 React `styles.css`의 Checkbox, Switch와 같은 토큰이다.
 
-```swift
-CanonCheckbox(_ label: String, checked: Binding<Bool>, indeterminate: Bool = false,
-              description: String? = nil, required: Bool = false, validation: CanonValidation = .valid)
-```
-
-```kotlin
-@Composable fun CanonCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String,
-    modifier: Modifier = Modifier, enabled: Boolean = true, indeterminate: Boolean = false,
-    description: String? = null, required: Boolean = false, validation: CanonValidation = CanonValidation.Valid)
-```
-
-- 탭은 `!checked`를 쓴다. `indeterminate` 해제와 하위 항목 갱신은 호출자가 한다. 세 번째 값 타입(`ToggleableState`)을 public으로 받지 않는다.
-- 접근성: iOS는 [Mobile foundation](./mobile-foundation.md)대로 button trait과 `accessibilityValue`(checked, unchecked, mixed)이고, Compose는 `triStateToggleable(role = Role.Checkbox)`다.
-- 의도적으로 없는 것: `readOnly`, `name`·`value`·`form`, `defaultChecked`.
-
-### Switch
-
-| 공통 계약 | SwiftUI | Compose |
-| --- | --- | --- |
-| `children` | `_ label: String` | `label: String` |
-| `checked`, `onCheckedChange` | `checked: Binding<Bool>` | `checked`, `onCheckedChange` |
-| `description` | `String?` | `String?` |
-| `disabled` | `.disabled()` | `enabled` |
-
-```swift
-CanonSwitch(_ label: String, checked: Binding<Bool>, description: String? = nil)
-```
-
-```kotlin
-@Composable fun CanonSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String,
-    modifier: Modifier = Modifier, enabled: Boolean = true, description: String? = null)
-```
-
-- 의도적으로 없는 것: `required`, `validation`, `readOnly`. React의 `required`·`invalid`·`errorMessage` 미지원과 같고 `readOnly`는 결정 11에 따라 없다.
+- **아이콘:** Checkbox의 체크와 혼합 표시는 Phosphor `check`, `minus`의 bold path다. `@phosphor-icons/react` 2.1.10(MIT)의 `dist/defs/Check.es.js`, `dist/defs/Minus.es.js`에서 bold `d` 문자열을 수정하지 않고 옮겼다. SwiftUI는 `Sources/CanonUI/CanonPhosphorIcons.swift`가 그 문자열을 `Path`로 해석하고, Compose는 `CanonPhosphorIcons`가 `ImageVector`로 만든다. 라이선스는 `Sources/CanonUI/Resources/Phosphor-LICENSE.txt`와 `android/canon-ui/src/main/resources/META-INF/phosphor/LICENSE.txt`다. 새 의존성은 없다. weight는 [아이콘](../icons.md)의 규칙(컨트롤 안은 bold)을 따른다. React Checkbox는 regular로 그리며 migration 대상이다([컴포넌트 프로퍼티 모델](../components.md)의 React 절).
+- **required:** 화면에는 필수 표시를 두지 않는다(React와 같다). 보조 기술에는 Canon 고정 문구 `Required`를 iOS accessibility value와 Android state description 끝에 덧붙인다(`unchecked, Required`).
+- **description과 오류:** iOS는 control의 accessibility hint로 description과 오류 메시지를 잇는다. Compose는 control, label, description, 오류 메시지를 한 node로 합치고 `error` semantics로 오류를 알린다. 두 플랫폼 모두 컴포넌트 전체가 하나의 접근성 요소다. 터치 영역은 React와 같이 control과 label 행뿐이고, description과 오류 메시지를 눌러도 선택은 바뀌지 않는다(2026-11-22 사용자 결정).
+- **상태:** Button과 같다. hover는 그리지 않고, pressed는 선택된 상태에서만 `control/selected-pressed`다. Compose는 keyboard focus일 때 control에 `border/focus` 외곽선을 그리고 iOS는 시스템 focus에 맡긴다.
+- **치수:** Checkbox control은 `spacing.250` 정사각형에 `radius.sm`, 아이콘은 `icon.size.14`다. Switch는 `spacing.200`+`spacing.250` 너비, `spacing.250` 높이, `spacing.025` 안쪽 여백, `spacing.200` thumb과 `shadow.sm`이다. label과 control 사이는 `spacing.100`, label은 `label.14`, description과 오류는 `body.14`다. control과 label 행의 최소 높이는 44pt, 48dp다. Dynamic Type과 글꼴 크기에서 control은 label 글자 스타일과 같은 비율로 커진다.
+- **Switch 동작:** thumb은 120ms ease-out으로 옮기고 동작 줄이기 설정에서는 바로 옮긴다. SwiftUI는 `Toggle`과 Canon `ToggleStyle`로 native switch 의미를 유지하고, Compose는 `toggleable(role = Role.Switch)`다.
+- **검증:** iOS는 `ImageRenderer` 픽셀 검사와 `UIHostingController` 접근성 요소 검사(요소 하나, 행 높이의 접근성 frame), Compose는 JVM 값 테스트와 에뮬레이터 `androidTest`(description을 눌러도 상태가 바뀌지 않음)다.
 
 ### RadioGroup과 RadioOption
 

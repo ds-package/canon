@@ -215,7 +215,7 @@ internal fun CanonButtonChrome(
 }
 
 /** keyboard focus 표시다. React focus-visible과 같이 border/focus 색, focus 두께, 2dp 바깥 간격이다. */
-private fun Modifier.canonFocusRing(color: Color, radius: Dp): Modifier = drawWithContent {
+internal fun Modifier.canonFocusRing(color: Color, radius: Dp): Modifier = drawWithContent {
     drawContent()
     val width = CanonBorder.widthFocus.toPx()
     val inset = 2.dp.toPx() + width / 2

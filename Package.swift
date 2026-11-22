@@ -21,7 +21,9 @@ let package = Package(
         .target(
             name: "CanonUI",
             dependencies: ["CanonTokens"],
-            path: "Sources/CanonUI"
+            path: "Sources/CanonUI",
+            // Resources/는 Checkbox 아이콘 path를 옮겨 온 Phosphor의 MIT 라이선스다.
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "CanonUITests",

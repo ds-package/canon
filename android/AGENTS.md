@@ -26,9 +26,10 @@ Canon Android library의 독립 Gradle 빌드다. pnpm workspace(`packages/*`, `
 | `canon-tokens/src/main/res/font/` | Pretendard 1.3.9 static OTF 네 개(`pretendard_regular`, `_medium`, `_semibold`, `_bold`). 배포 zip의 `public/static/`에서 이름만 바꾸고 내용은 수정하지 않았다. |
 | `canon-tokens/src/main/resources/META-INF/pretendard/` | Pretendard의 SIL OFL 1.1 `LICENSE.txt`. AAR에 함께 들어간다. |
 | `canon-ui/build.gradle.kts` | 컴포넌트 모듈. `namespace = "canon.ui"`, `api(project(":canon-tokens"))`, Compose `foundation`. JVM test는 JUnit 4, 기기 test는 `ui-test-junit4`와 `androidx.test:runner`다. |
-| `canon-ui/src/main/kotlin/canon/ui/` | 컴포넌트. `CanonButtonTypes.kt`(`CanonButtonVariant`, `CanonIconButtonVariant`, `CanonButtonSize`, `CanonIconButtonShape`), `CanonButton.kt`(`CanonButton`, `CanonIconButton`), `CanonButtonStyle.kt`(내부 색·치수 해석, chrome, focus 외곽선, spinner, debug check). public signature와 KDoc은 `docs/decisions/mobile-components/CanonUI.kt`와 `docs/components.md`의 iOS와 Android 절을 따른다. |
-| `canon-ui/src/test/kotlin/canon/ui/` | JVM unit test. variant 값, size 치수 토큰, debug check를 값으로 검사한다. |
-| `canon-ui/src/androidTest/kotlin/canon/ui/` | 에뮬레이터 test. 색 바인딩, click 차단, semantics(role, state description, content description), 터치 영역, 글꼴 배율, 렌더 픽셀을 검사한다. |
+| `canon-ui/src/main/kotlin/canon/ui/` | 컴포넌트. `CanonButtonTypes.kt`(`CanonButtonVariant`, `CanonIconButtonVariant`, `CanonButtonSize`, `CanonIconButtonShape`), `CanonButton.kt`(`CanonButton`, `CanonIconButton`), `CanonButtonStyle.kt`(내부 색·치수 해석, chrome, focus 외곽선, spinner, debug check), `CanonValidation.kt`, `CanonCheckbox.kt`, `CanonSwitch.kt`, `CanonToggleStyle.kt`(Checkbox·Switch 색, 필수 state description, Phosphor bold `check`·`minus` path 문자열의 `ImageVector`). public signature와 KDoc은 `docs/decisions/mobile-components/CanonUI.kt`와 `docs/components.md`의 iOS와 Android 절을 따른다. |
+| `canon-ui/src/main/resources/META-INF/phosphor/` | Checkbox 아이콘 path를 옮겨 온 Phosphor의 MIT `LICENSE.txt`. AAR에 함께 들어간다. |
+| `canon-ui/src/test/kotlin/canon/ui/` | JVM unit test. variant 값, size 치수 토큰, debug check, 필수 state description, Phosphor path 해석을 값으로 검사한다. |
+| `canon-ui/src/androidTest/kotlin/canon/ui/` | 에뮬레이터 test. 색 바인딩, click 차단·전환, description 탭이 상태를 바꾸지 않음, semantics(role, toggleable state, state description, error, 합친 text, content description), 터치 영역, 글꼴 배율, 렌더 픽셀을 검사한다. |
 | `canon-tokens/src/test/kotlin/canon/tokens/` | JVM unit test. 테마 축 선택, 다크 선택, debug check, 폰트 매핑, typography 글꼴, shadow 층 순서를 Robolectric 없이 값으로 검사한다. |
 
 ## For AI Agents
