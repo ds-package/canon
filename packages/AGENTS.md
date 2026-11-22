@@ -22,6 +22,7 @@ npm에 배포하는 Canon 패키지 세 개를 담는 workspace 디렉터리다.
 - 의존 방향은 `tokens` ← `react`(peer), `tokens` ← `cli`(실행 시 소비 프로젝트에 설치된 `@canon/tokens`를 찾는다)다. `tokens`는 다른 Canon 패키지에 의존하지 않는다.
 - 각 패키지의 `package.json` `files`가 배포 범위를 정한다. `scripts/package-smoke.test.js`와 `scripts/package-consumption.test.mjs`가 실제로 pack한 묶음을 소비 프로젝트에서 검증하므로, `exports`나 `files`를 바꾸면 이 테스트를 함께 확인한다.
 - 버전과 `CHANGELOG.md`는 changesets가 관리한다. 직접 고치지 않고 루트에서 `pnpm changeset`으로 변경을 기록한다.
+- 모바일(Swift Package, Android library)은 `packages/` 밖의 루트 `Package.swift`·`Sources/`와 `android/`에 둔다. 배치와 범위는 `docs/decisions/mobile-foundation.md`, 토큰 출력은 `docs/decisions/mobile-tokens.md`가 정한다. 현재는 `packages/tokens/scripts/build-mobile.js`가 만드는 토큰 생성 파일만 있다.
 
 ### Testing Requirements
 

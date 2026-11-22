@@ -1,0 +1,45 @@
+name: iOS
+
+# Swift Package(CanonTokens)를 iOS Simulator 대상으로 빌드한다. macOS runner 비용을 줄이려고 관련 경로가 바뀔 때만 실행한다.
+# ci.yml에 paths 필터를 걸면 기존 pnpm check job도 함께 걸러지므로 별도 workflow로 둔다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - Package.swift
+      - 'Sources/**'
+      - 'packages/tokens/**'
+      - .github/workflows/ios.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - Package.swift
+      - 'Sources/**'
+      - 'packages/tokens/**'
+      - .github/workflows/ios.yml
+
+# 저장소를 읽기만 한다.
+permissions:
+  contents: read
+
+# 같은 브랜치의 이전 실행은 새 push가 오면 취소한다.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build CanonTokens for iOS Simulator
+    # runner 이미지와 Xcode 버전은 아직 정하지 않았다. 기본 이미지의 기본 Xcode를 쓴다.
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          xcodebuild -scheme Canon \
+            -destination 'generic/platform=iOS Simulator' \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            build

@@ -44,14 +44,13 @@ Canon은 `@canon/react`에서 Button, IconButton, Checkbox, Dialog, NumberField,
 - Compose Material3 `AlertDialog`는 `icon`, `title`, `text`를 composable slot으로 받고, `DialogProperties`의 `dismissOnClickOutside`, `dismissOnBackPress`로 닫기 조건을 정할 수 있어 Dialog의 내용 대부분을 표현할 수 있다. 그래도 두 플랫폼에서 같은 이름이 같은 의미를 갖도록, iOS alert와 짝을 이루는 Compose `AlertDialog`도 Dialog의 번역으로 두지 않고 AlertDialog에 대응시킨다. Compose에서 Dialog를 `AlertDialog`, `BasicAlertDialog`, `Dialog` 중 무엇으로 구현할지는 Dialog의 모바일 표현과 함께 정한다.
 - 모바일에는 HTML form이 없으므로 form 제출 연결 prop을 만들지 않는다.
 - 공통 계약의 `size` 값 중 모바일에서 `xs`를 제공할지는 Button 구현 때 정한다.
-- 모바일 토큰 결정 문서는 Swift와 Kotlin 출력 형식, pt·dp·sp 단위와 행간·자간 변환, 다크 appearance, brand·tint 테마 전달, shadow와 elevation 대응, Pretendard 번들링과 Dynamic Type 스케일 곡선을 다룬다.
+- 모바일 토큰 결정 문서는 Swift와 Kotlin 출력 형식, pt·dp·sp 단위와 행간·자간 변환, 다크 appearance, brand·tint 테마 전달, shadow와 elevation 대응, Pretendard 번들링과 Dynamic Type 스케일 곡선을 다룬다. 출력 형식과 생성 도구는 [Mobile tokens](./mobile-tokens.md)가 정했다.
 - SwiftPM은 저장소 루트의 `1.2.3` 또는 `v1.2.3` 형태 git tag로 버전을 읽는다. changesets의 `@canon/react@x.y.z` tag와 한 저장소에 공존하므로 iOS 버전을 JS와 독립적으로 올리는 방식은 첫 배포 전에 정한다.
 
 ## Open questions
 
 - AlertDialog의 공통 계약과 React 번역
 - Dialog의 모바일 표현(full-screen cover, custom overlay 등 무엇에 대응할지). sheet는 별도 컴포넌트 후보로 따로 다룬다.
-- 모바일 토큰 출력의 구체 형식과 생성 도구
 - iOS 버전 tag 규칙과 Android Maven 배포 위치
 - 모바일 Select 표시 방식(iOS `Menu`·`Picker`, Android dropdown·bottom sheet)
 - 모바일 focus API(`@FocusState`, `FocusRequester`)의 공개 범위

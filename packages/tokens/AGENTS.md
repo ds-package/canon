@@ -45,14 +45,14 @@
 
 - 계층: 프리미티브(`color`, `size`) → 축(`tint`, `brand`, `shape`) → `semantic`. 컴포넌트의 색은 `semantic`만 소비하고, 크기는 `spacing`, `control.height`, `icon.size`, `border.width`, `radius`를 쓴다.
 - 축 이름과 기본 모드는 `scripts/build.js`의 `AXES`(`tint: cool`, `brand: default`, `shape: default`)가 정한다. 기본 모드는 `:root`에, 나머지는 `[data-<axis>="<mode>"]`에 출력된다. 새 축은 `AXES`와 `src/index.ts`를 함께 고친다.
-- 소비처: `scripts/build.js`(CSS·Tailwind 생성), `packages/cli/src/commands/eject.ts`(소비 프로젝트의 `canon/tokens/`로 `*.json` 복사), `./tokens/*.json` export(원본 직접 import), 패키지 테스트.
+- 소비처: `scripts/build.js`(CSS·Tailwind 생성), `scripts/build-mobile.js`(Swift·Kotlin 생성), `packages/cli/src/commands/eject.ts`(소비 프로젝트의 `canon/tokens/`로 `*.json` 복사), `./tokens/*.json` export(원본 직접 import), 패키지 테스트.
 - **`tokens/`에는 `AGENTS.md`나 토큰이 아닌 파일을 추가하지 않는다.** `package.json`의 `files`가 `tokens` 디렉터리 전체를 npm에 배포하고, 빌드 소스 glob이 `tokens/**/*.json`이며, `eject`가 `.json` 파일을 전부 복사한다. `scripts/package-smoke.test.js`는 `readdir`로 이 디렉터리를 나열해 `npm pack` 파일 목록과 비교하고, `scripts/package-consumption.test.mjs`는 eject 결과가 정확히 이 12개 JSON인지 단언한다.
 
 ## For AI Agents
 
 ### Working In This Directory
 - `dist/`는 직접 편집하지 않는다. `dist/css/variables.css`와 `dist/tailwind/preset.js`는 `scripts/build.js`가, `dist/index.*`는 `tsup`이 만든다.
-- 토큰 JSON을 바꾸면 `pnpm --filter @canon/tokens build`를 실행한다. 새 공개 CSS 변수는 `src/index.ts`에도 추가해야 한다(`scripts/build.test.js`가 양방향 일치를 검사한다).
+- 토큰 JSON을 바꾸면 `pnpm --filter @canon/tokens build`와 `pnpm --filter @canon/tokens build:mobile`을 함께 실행하고 모바일 생성 파일(`Sources/CanonTokens/Generated/`, `android/canon-tokens/src/generated/kotlin/canon/tokens/`)도 커밋한다. `scripts/build-mobile.test.js`의 신선도 검사가 누락을 잡는다. 모바일은 `docs/decisions/mobile-tokens.md` 결정 4에 따라 `semantic` 색, `spacing`, `radius`, `shadow`, `typography`만 공개하고 `size`, `control.height`, `icon.size`, `border.width`는 생성하지 않는다. 새 공개 CSS 변수는 `src/index.ts`에도 추가해야 한다(`scripts/build.test.js`가 양방향 일치를 검사한다).
 - 같은 셀렉터에서 CSS 변수명이 겹치면 빌드가 `Duplicate CSS variable`로 실패한다. 이름은 경로를 kebab-case로 이어 만든다. `semantic`과 축의 모드 세그먼트, `shape.<mode>`는 이름에서 빠진다(`shape.soft.radius.md` → `--radius-md`).
 - 테마 속성은 문서 최상위 `html`에만 둔다(`data-theme`, `data-tint`, `data-brand`, `data-shape`). 중첩 테마는 지원하지 않는다.
 - 색을 바꿀 때는 WCAG 대비 검사(`scripts/build.test.js`)를 통과해야 한다. Figma와 일부러 다르게 둔 값은 `docs/foundations/color.md`의 「5. Values that differ from Figma」에만 기록한다.
@@ -61,6 +61,7 @@
 ### Testing Requirements
 - 패키지 단독: `pnpm --filter @canon/tokens test` (`pnpm build && node --test scripts/*.test.js`). `preview/*.test.js`는 포함하지 않는다.
 - 레포 전체: 루트에서 `pnpm test`가 `packages/tokens/scripts/*.test.js`와 `packages/tokens/preview/*.test.js`를 모두 실행한다. `pnpm check`는 여기에 `test:docs`와 `typecheck`를 더한다.
+- 모바일 생성: `pnpm --filter @canon/tokens build:mobile` (`node scripts/build-mobile.js`). npm에 배포하지 않는다(`files`에 없다).
 - 개발: `pnpm --filter @canon/tokens dev` (`tsup --watch src --watch tokens --watch scripts/build.js`).
 
 ### Common Patterns

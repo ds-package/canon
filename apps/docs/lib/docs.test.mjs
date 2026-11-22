@@ -65,7 +65,13 @@ test('authored navigation metadata covers the complete left navigation corpus', 
       { key: 'foundation', routes: ['/docs/foundations/color', '/docs/foundations/typography', '/docs/foundations/icons', '/docs/foundations/properties'] },
       {
         key: 'architecture',
-        routes: ['/docs/decisions/docs-platform', '/docs/decisions/interaction-foundation', '/docs/decisions/mobile-foundation', '/docs/decisions/action-style'],
+        routes: [
+          '/docs/decisions/docs-platform',
+          '/docs/decisions/interaction-foundation',
+          '/docs/decisions/mobile-foundation',
+          '/docs/decisions/action-style',
+          '/docs/decisions/mobile-tokens',
+        ],
       },
     ],
   )

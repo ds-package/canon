@@ -5,17 +5,17 @@ import { fileURLToPath } from 'url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 
-// Theme axes that vary independently of the light/dark scheme (semantic.light/dark).
-// axis -> mode applied on :root; every other mode becomes [data-<axis>="<mode>"].
-const AXES = { tint: 'cool', brand: 'default', shape: 'default' }
+// light·dark(semantic.light/dark)와 따로 바뀌는 테마 축이다.
+// 값은 :root에 적용하는 기본 모드이고, 나머지 모드는 [data-<axis>="<mode>"]가 된다.
+export const AXES = { tint: 'cool', brand: 'default', shape: 'default' }
 
-const toKebab = (segment) =>
+export const toKebab = (segment) =>
   String(segment)
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .replace(/[.\s]+/g, '-')
     .toLowerCase()
 
-const cssPath = (pathSegments) => {
+export const cssPath = (pathSegments) => {
   const tokenPath = [...pathSegments]
 
   if (tokenPath[0] === 'shape') {
