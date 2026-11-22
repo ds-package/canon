@@ -375,7 +375,7 @@ enum class CanonRadioGroupOrientation {
  * @param enabled 모든 선택지를 사용할 수 없게 하려면 `false`다. Canon `disabled` property를 뒤집은 값이다.
  * @param orientation 레이아웃이다. 기본값은 [CanonRadioGroupOrientation.Vertical]이다.
  * @param description 고르는 방법을 설명하는 텍스트다.
- * @param required form이 선택을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+ * @param required form이 선택을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
  * @param validation 검증 결과다. 기본값은 [CanonValidation.Valid]다.
  */
 @Composable
@@ -448,7 +448,7 @@ data class CanonSelectItem<K : Any>(
  * @param placeholder 아무것도 선택되지 않은 동안 보이는 텍스트다. label이 아니다.
  * @param description 선택을 돕는 텍스트다.
  * @param size 밀도다. 기본값은 [CanonFieldSize.Md]다.
- * @param required form이 선택을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+ * @param required form이 선택을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
  * @param validation 검증 결과다. 기본값은 [CanonValidation.Valid]다.
  */
 @Composable
@@ -519,7 +519,7 @@ enum class CanonTextFieldType {
  * @param placeholder 비어 있는 동안 보이는 예시 텍스트다. label이나 안내문이 아니다.
  * @param description 입력 조건을 설명하는 텍스트다.
  * @param size 밀도다. 기본값은 [CanonFieldSize.Md]다.
- * @param required form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+ * @param required form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
  * @param validation 검증 결과다. 기본값은 [CanonValidation.Valid]다.
  * @param keyboardOptions IME 액션, 대문자화, 자동 수정이다.
  * @param keyboardActions IME 액션의 처리기다.
@@ -576,7 +576,7 @@ fun CanonTextField(
  * @param placeholder 비어 있는 동안 보이는 예시 텍스트다. label이 아니다.
  * @param description 입력 조건을 설명하는 텍스트다.
  * @param size 밀도다. 기본값은 [CanonFieldSize.Md]다.
- * @param required form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+ * @param required form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
  * @param validation 검증 결과다. 기본값은 [CanonValidation.Valid]다.
  */
 @Composable
@@ -665,7 +665,7 @@ sealed interface CanonNumberFormat {
  * @param format 표시 규칙이다. 기본값은 [CanonNumberFormat.Decimal]이다.
  * @param description 입력 조건을 설명하는 텍스트다.
  * @param size 밀도다. 기본값은 [CanonFieldSize.Md]다.
- * @param required form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+ * @param required form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
  * @param validation 검증 결과다. 기본값은 [CanonValidation.Valid]다.
  */
 @Composable

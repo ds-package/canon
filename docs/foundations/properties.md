@@ -142,12 +142,12 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 
 ### iOS and Android
 
-모바일은 Button, IconButton, Checkbox, Switch를 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
+모바일은 Button, IconButton, Checkbox, Switch, TextField를 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
 
 - 지원 범위는 SwiftUI와 Compose이며 최소 버전은 iOS 16과 Android minSdk 26입니다.
 - 잘못된 사용은 가능한 한 타입으로 막습니다. 런타임 검사는 debug assertion으로 두고 production crash를 만들지 않습니다.
 - 컴포넌트는 [Mobile tokens 결정](../decisions/mobile-tokens.md)의 생성 토큰을 `CanonTheme` 진입점으로만 읽습니다.
-- 모바일 구현의 치수, 상태 색, pending 표시, 아이콘, 필수 문구는 [Mobile components 결정](../decisions/mobile-components.md)의 Button 절과 Checkbox와 Switch 절이 정합니다.
+- 모바일 구현의 치수, 상태 색, pending 표시, 아이콘, 필수 문구는 [Mobile components 결정](../decisions/mobile-components.md)의 Button 절, Checkbox와 Switch 절, TextField 절이 정합니다.
 - Checkbox의 체크·혼합 아이콘은 모바일에서 Phosphor `bold`로 그립니다. [Icons](./icons.md)의 컨트롤 안 `bold` 규칙과 같습니다. React는 아직 regular weight로 그립니다.
 
 #### Button
@@ -251,3 +251,37 @@ CanonSwitch(_ label: String, checked: Binding<Bool>, description: String? = nil)
 ```
 
 - 의도적으로 없는 것: `required`, `validation`, `readOnly`. React의 `required`·`invalid`·`errorMessage` 미지원과 같고 `readOnly`는 [Mobile components 결정](../decisions/mobile-components.md) 결정 11에 따라 없습니다.
+
+#### TextField
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `label`, `placeholder`, `description` | `String`, `String?`, `String?` | 같음 |
+| `value`, `onValueChange` | `text: Binding<String>` | `value: String`, `onValueChange: (String) -> Unit` |
+| (React 번역 차용) `type` | `type: CanonTextFieldType`, `.text/.search/.email/.password/.url/.tel` | `CanonTextFieldType`, `Text/Search/Email/Password/Url/Tel` |
+| `size`, `required`, `invalid`·`errorMessage` | `CanonFieldSize`, `Bool`, `CanonValidation` | 같음 |
+| `readOnly` | `readOnly: Bool = false` | `readOnly: Boolean = false` |
+| `disabled` | `.disabled()` | `enabled` |
+| React `autoComplete` | native `.textContentType()`(field에 붙입니다) | 미정 |
+
+`type`은 공통 계약이 아니라 위 「Native form, focus, and extra props」 표에 있는 React prop입니다. 모바일도 keyboard 종류, 자동 수정, secure entry를 고를 입력 종류가 필요하고 React의 값 집합이 두 플랫폼 keyboard 유형에 그대로 대응하므로 이름과 값 집합을 빌립니다.
+
+```swift
+CanonTextField(_ label: String, text: Binding<String>, type: CanonTextFieldType = .text,
+    placeholder: String? = nil, description: String? = nil, size: CanonFieldSize = .md,
+    required: Bool = false, readOnly: Bool = false, validation: CanonValidation = .valid)
+```
+
+```kotlin
+@Composable fun CanonTextField(value: String, onValueChange: (String) -> Unit, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, readOnly: Boolean = false,
+    type: CanonTextFieldType = CanonTextFieldType.Text, placeholder: String? = null,
+    description: String? = null, size: CanonFieldSize = CanonFieldSize.Md, required: Boolean = false,
+    validation: CanonValidation = CanonValidation.Valid,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardActions: KeyboardActions = KeyboardActions.Default)
+```
+
+- `type`은 keyboard, 자동 수정, secure entry를 정합니다. Compose는 `keyboardOptions.keyboardType`이 `KeyboardType.Unspecified`일 때만 `type`으로 채웁니다.
+- SwiftUI는 keyboard와 IME 특성을 native modifier(`.submitLabel`, `.onSubmit`, `.textInputAutocapitalization`)로 받고, Compose는 Material과 같은 `keyboardOptions`, `keyboardActions`로 받습니다. 각 플랫폼 관례가 다르므로 맞추지 않습니다. 2026-11-22 구현에서 SwiftUI `.textContentType`, `.submitLabel`, `.focused`가 Canon field 내부 입력에 전달되고, Compose `Modifier.focusRequester`가 내부 입력에 focus를 옮기는 것을 테스트로 확인했습니다.
+- SwiftUI read-only는 SwiftUI `TextField`에 편집 불가 모드가 없어 field 모양 안에 `textSelection(.enabled)` 텍스트로 그립니다. Compose는 native `readOnly`를 씁니다.
+- 의도적으로 없는 것: `pattern`, `minLength`, `maxLength`, `inputMode`, prefix·suffix, clear button, password reveal, `name`·`form`. 길이 제한은 호출자가 binding이나 callback에서 처리합니다.

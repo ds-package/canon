@@ -9,7 +9,7 @@ navigationOrder: 3
 
 ## Context
 
-Canon은 `@canon/react`에서 Button, IconButton, Checkbox, Dialog, NumberField, RadioGroup, Select, Switch, TextArea, TextField를 제공한다. 2026-11-23부터 사용 문서와 Playground는 Button과 IconButton에만 있고, 나머지 컴포넌트는 React 구현만 있다. 모바일은 아직 구현과 public interface가 없다.
+Canon은 `@canon/react`에서 Button, IconButton, Checkbox, Dialog, NumberField, RadioGroup, Select, Switch, TextArea, TextField를 제공한다. 2026-11-23부터 사용 문서와 Playground는 Button과 IconButton에만 있고, 나머지 컴포넌트는 React 구현만 있다. 모바일은 Button, IconButton, Checkbox, Switch, TextField를 구현했다.
 
 [Interaction foundation](./interaction-foundation.md)의 재검토 조건 4번은 React 이외의 runtime을 같은 interaction model로 제공해야 할 때다. 모바일은 React Aria를 쓰지 않으므로 이 결정은 React runtime에만 적용하고, 모바일의 기준은 이 문서에서 따로 정한다.
 

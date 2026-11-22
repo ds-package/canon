@@ -451,7 +451,7 @@ public struct CanonRadioGroup<Value: Hashable>: View {
     ///   - selection: 선택된 선택지의 값이다. 고르기 전에는 `nil`이다.
     ///   - orientation: 레이아웃이다. 기본값은 ``CanonRadioGroupOrientation/vertical``이다.
     ///   - description: 고르는 방법을 설명하는 텍스트다.
-    ///   - required: form이 선택을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+    ///   - required: form이 선택을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
     ///   - validation: 검증 결과다. 기본값은 ``CanonValidation/valid``다.
     ///   - options: 선택지다. ``CanonRadioOption``으로만 만든다.
     public init(
@@ -582,7 +582,7 @@ public struct CanonSelect<ID: Hashable>: View {
     ///   - placeholder: 아무것도 선택되지 않은 동안 보이는 텍스트다. label이 아니다.
     ///   - description: 선택을 돕는 텍스트다.
     ///   - size: 밀도다. 기본값은 ``CanonFieldSize/md``다.
-    ///   - required: form이 선택을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+    ///   - required: form이 선택을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
     ///   - validation: 검증 결과다. 기본값은 ``CanonValidation/valid``다.
     ///   - items: 항목이다. ``CanonSelectItem``으로만 만든다.
     public init(
@@ -678,7 +678,7 @@ public struct CanonTextField: View {
     ///   - placeholder: 비어 있는 동안 보이는 예시 텍스트다. label이나 안내문이 아니다.
     ///   - description: 입력 조건을 설명하는 텍스트다.
     ///   - size: 밀도다. 기본값은 ``CanonFieldSize/md``다.
-    ///   - required: form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+    ///   - required: form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
     ///   - readOnly: 편집을 막고 값만 보여 주려면 `true`다. 기본값은 `false`다.
     ///   - validation: 검증 결과다. 기본값은 ``CanonValidation/valid``다.
     public init(
@@ -752,7 +752,7 @@ public struct CanonTextArea: View {
     ///   - placeholder: 비어 있는 동안 보이는 예시 텍스트다. label이 아니다.
     ///   - description: 입력 조건을 설명하는 텍스트다.
     ///   - size: 밀도다. 기본값은 ``CanonFieldSize/md``다.
-    ///   - required: form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+    ///   - required: form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
     ///   - readOnly: 편집을 막고 값만 보여 주려면 `true`다. 기본값은 `false`다.
     ///   - validation: 검증 결과다. 기본값은 ``CanonValidation/valid``다.
     public init(
@@ -836,7 +836,7 @@ where Format.FormatInput == Double, Format.FormatOutput == String {
     ///   - format: locale을 따르는 표시와 해석 규칙이다. 예: `.number`, `.percent`, `.currency(code:)`.
     ///   - description: 입력 조건을 설명하는 텍스트다.
     ///   - size: 밀도다. 기본값은 ``CanonFieldSize/md``다.
-    ///   - required: form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+    ///   - required: form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
     ///   - readOnly: 편집을 막고 값만 보여 주려면 `true`다. 기본값은 `false`다.
     ///   - validation: 검증 결과다. 기본값은 ``CanonValidation/valid``다.
     public init(
@@ -885,7 +885,7 @@ extension CanonNumberField where Format == FloatingPointFormatStyle<Double> {
     ///   - step: 버튼과 adjustable 동작의 증감 단위다. 생략하면 맞춤 없이 1이다.
     ///   - description: 입력 조건을 설명하는 텍스트다.
     ///   - size: 밀도다. 기본값은 ``CanonFieldSize/md``다.
-    ///   - required: form이 값을 요구할 때 `true`다. 필수 표시를 보여 준다. Canon은 검증하지 않는다.
+    ///   - required: form이 값을 요구할 때 `true`다. 보조 기술에 필수임을 알린다. 화면에는 표시가 없다. Canon은 검증하지 않는다.
     ///   - readOnly: 편집을 막고 값만 보여 주려면 `true`다. 기본값은 `false`다.
     ///   - validation: 검증 결과다. 기본값은 ``CanonValidation/valid``다.
     public init(

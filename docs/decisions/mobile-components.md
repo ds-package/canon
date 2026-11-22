@@ -32,7 +32,7 @@ foundation 결정 7번에 따라 토큰 출력이 확정되기 전에는 컴포�
 | 11 | `readOnly` | TextField, TextArea, NumberField에만 `readOnly: Bool = false`를 둔다. 변경 채널(`Binding`, callback)은 계속 필수이고 read-only 동안 쓰지 않는다. callback을 빠뜨리면 조용히 read-only가 되는 overload 방식보다 컴파일 오류가 나는 쪽을 택했다. Checkbox, Switch, RadioGroup, Select는 두 플랫폼 모두 native read-only 선택 동작이 없어 노출하지 않는다(공통 계약의 "안정적인 read-only 동작이 없으면 노출하지 않는다"). |
 | 12 | 자식 제한 | RadioGroup과 Select의 자식 제한은 타입으로 막는다. SwiftUI는 `@CanonRadioOptionBuilder`, `@CanonSelectItemBuilder` result builder가 해당 값 타입만 받고, Compose는 `List<CanonRadioOption<T>>`, `List<CanonSelectItem<K>>`를 받는다. Dialog content closure는 `CanonDialog`만 반환할 수 있다. |
 | 13 | 런타임 검사 | 타입으로 막을 수 없는 조건(빈 문자열, 중복 key, 비유한 숫자, `rows < 1`)은 debug assertion이다. SwiftUI는 `assert`를 쓰며 `-O` 빌드에서는 평가하지 않는다. Compose는 소비 앱이 debuggable일 때만 예외를 던지고 그 밖에는 경고 log만 남기는 내부 검사 함수를 쓴다. production crash를 만들지 않는다. |
-| 14 | focus | Canon focus 인자를 만들지 않는다. SwiftUI는 Canon field에 `.focused(_:equals:)`를, Compose는 `modifier`에 `Modifier.focusRequester`를 붙인다. React의 `autoFocus`, `onFocus`, `onBlur`는 옮기지 않는다. 두 메커니즘이 Canon field의 내부 입력으로 전달되는지는 구현 때 검증한다(재검토 조건 3). |
+| 14 | focus | Canon focus 인자를 만들지 않는다. SwiftUI는 Canon field에 `.focused(_:equals:)`를, Compose는 `modifier`에 `Modifier.focusRequester`를 붙인다. React의 `autoFocus`, `onFocus`, `onBlur`는 옮기지 않는다. 두 메커니즘이 Canon field의 내부 입력으로 전달되는 것은 TextField 구현에서 테스트로 확인했다(2026-11-22, 재검토 조건 3). |
 | 15 | `pending` 알림 | pending 동안 Button은 label과 focus를 유지하고 action만 막는다. `pendingLabel`을 iOS `accessibilityValue`, Android `stateDescription`으로 노출한다. 상태 전환 알림은 iOS에서 Button이 VoiceOver focus를 가진 경우에만(`AccessibilityFocusState`) `UIAccessibility.post(notification: .announcement, ...)`로 보낸다. iOS 17의 `AccessibilityNotification.Announcement`는 쓰지 않는다. Android는 focus된 node의 `stateDescription` 변경 낭독에 맡기고 live region을 쓰지 않는다. |
 | 16 | `xs` size | 모바일 Button은 `sm`, `md`, `lg`만 제공한다. `xs`는 데스크톱의 밀도 높은 도구 영역용이고 [Button](../components/button.md)은 작은 크기를 모바일 주 동작에 쓰지 않는다고 정한다. 2026-11-23에 React에 추가된 `xl`의 모바일 제공 여부는 미정이다. 터치 영역 하한 때문에 `xs`는 보이는 크기만 줄어 밀도 이득이 없다. |
 | 17 | Dialog 표현 | Dialog는 화면 전체를 덮는 scrim 위의 중앙 modal surface다. Compose는 `androidx.compose.ui.window.Dialog`와 `DialogProperties`로 별도 window에 그린다. iOS 16.0에는 투명 배경 full-screen 표시가 없으므로(`presentationBackground`는 iOS 16.4) 구현은 `UIModalPresentationStyle.overFullScreen` bridge로 띄운다. public API는 `.canonDialog(open:)` modifier다. AlertDialog와 sheet는 별도 후속 컴포넌트다. |
@@ -165,37 +165,14 @@ CanonSelect<ID: Hashable>(_ label: String, selection: Binding<ID?>, placeholder:
 
 ### TextField
 
-| 공통 계약 | SwiftUI | Compose |
-| --- | --- | --- |
-| `label`, `placeholder`, `description` | `String`, `String?`, `String?` | 같음 |
-| `value`, `onValueChange` | `text: Binding<String>` | `value: String`, `onValueChange: (String) -> Unit` |
-| (React 번역 차용) `type` | `type: CanonTextFieldType`, `.text/.search/.email/.password/.url/.tel` | `CanonTextFieldType`, `Text/Search/Email/Password/Url/Tel` |
-| `size`, `required`, `invalid`·`errorMessage` | `CanonFieldSize`, `Bool`, `CanonValidation` | 같음 |
-| `readOnly` | `readOnly: Bool = false` | `readOnly: Boolean = false` |
-| `disabled` | `.disabled()` | `enabled` |
-| React `autoComplete` | native `.textContentType()` | 미정 |
+TextField는 2026-11-22 구현했다. 표와 signature는 [Component Properties](../foundations/properties.md)의 `### iOS and Android` 절로 옮겼다. 구현 전에 정하지 않았던 선택은 2026-11-22 사용자 결정으로 아래와 같이 정했다. 색과 치수는 React `styles.css`의 TextField와 같은 토큰이다.
 
-`type`은 공통 계약이 아니라 [Component Properties](../foundations/properties.md)의 React 번역 「Native form, focus, and extra props」 표에 있는 prop이다. 모바일도 keyboard 종류, 자동 수정, secure entry를 고를 입력 종류가 필요하고 React의 값 집합이 두 플랫폼 keyboard 유형에 그대로 대응하므로 이름과 값 집합을 빌린다.
-
-```swift
-CanonTextField(_ label: String, text: Binding<String>, type: CanonTextFieldType = .text,
-    placeholder: String? = nil, description: String? = nil, size: CanonFieldSize = .md,
-    required: Bool = false, readOnly: Bool = false, validation: CanonValidation = .valid)
-```
-
-```kotlin
-@Composable fun CanonTextField(value: String, onValueChange: (String) -> Unit, label: String,
-    modifier: Modifier = Modifier, enabled: Boolean = true, readOnly: Boolean = false,
-    type: CanonTextFieldType = CanonTextFieldType.Text, placeholder: String? = null,
-    description: String? = null, size: CanonFieldSize = CanonFieldSize.Md, required: Boolean = false,
-    validation: CanonValidation = CanonValidation.Valid,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardActions: KeyboardActions = KeyboardActions.Default)
-```
-
-- `type`은 keyboard, 자동 수정, secure entry를 정한다. Compose는 `keyboardOptions.keyboardType`이 `KeyboardType.Unspecified`일 때만 `type`으로 채운다.
-- SwiftUI는 keyboard와 IME 특성을 native modifier(`.submitLabel`, `.onSubmit`, `.textInputAutocapitalization`)로 받고, Compose는 Material과 같은 `keyboardOptions`, `keyboardActions`로 받는다. 각 플랫폼 관례가 다르므로 맞추지 않는다. SwiftUI modifier가 Canon field 내부 입력에 전달되는지는 아직 확인하지 않았다(이 문서의 미정 절, focus는 재검토 조건 3).
-- SwiftUI read-only는 SwiftUI `TextField`에 편집 불가 모드가 없어 field 모양 안에 `textSelection(.enabled)` 텍스트로 그린다. Compose는 native `readOnly`를 쓴다.
-- 의도적으로 없는 것: `pattern`, `minLength`, `maxLength`, `inputMode`, prefix·suffix, clear button, password reveal, `name`·`form`. 길이 제한은 호출자가 binding이나 callback에서 처리한다.
+- **type:** `type`이 keyboard, 자동 수정, 대문자화, 보안 입력, 검색 IME 액션을 정한다. text는 플랫폼 기본값, search는 iOS `.webSearch`와 Compose `ImeAction.Search`, email은 iOS `.emailAddress`·Compose `KeyboardType.Email`이고 자동 수정과 대문자화를 끈다. password는 iOS `SecureField`, Compose `KeyboardType.Password`와 `PasswordVisualTransformation`이고 자동 수정을 끈다. url은 iOS `.URL`·Compose `KeyboardType.Uri`이고 자동 수정과 대문자화를 끈다. tel은 iOS `.phonePad`·Compose `KeyboardType.Phone`이다. Compose는 호출자 `keyboardOptions`에서 지정하지 않은 값만 `type`으로 채운다.
+- **required:** React는 field에도 보이는 필수 표시를 두지 않으므로 모바일도 두지 않는다. 보조 기술에는 이름 끝에 `Required`를 덧붙인다("Email, Required"). Checkbox는 accessibility value 끝에 덧붙이지만, field의 iOS accessibility value는 입력한 텍스트라 같은 자리를 쓸 수 없어 이름 끝에 둔다.
+- **focus 표시:** 편집 중(focus)이면 React와 같이 `border/focus` 테두리와 `border.width.focus` 두께, 2pt·2dp 바깥 간격의 외곽선을 그린다. React는 텍스트 입력의 focus를 pointer로 옮겨도 표시하므로, Button·Checkbox의 keyboard focus 규칙과 다르다. invalid 테두리는 focus 중에도 남는다(React와 같다).
+- **터치 영역과 label:** 입력 상자의 보이는 높이는 `control.height`이고 터치 영역은 44pt, 48dp까지 넓힌다. label을 탭하면 입력에 focus가 간다. description과 오류 문구를 눌러도 focus는 가지 않는다(React와 같다). 접근성 요소는 입력 하나이고, description과 오류는 iOS hint와 Compose semantics(`error`, 숨긴 description 문장)로 전달한다.
+- **상태 색:** surface/default 배경, border/default 테두리, text/default 글자, text/placeholder placeholder다. invalid는 status/negative/default 테두리, disabled는 control/disabled 배경·border/disabled 테두리·text/disabled 글자와 placeholder, readOnly는 surface/tinted 배경이다. label은 `label.14.strong`, 입력은 size별 `label.13`·`label.14`·`label.16`이다.
+- **검증:** iOS는 `ImageRenderer` 픽셀 검사(입력 상자 여백에서 읽는다. `ImageRenderer`는 UIKit 입력을 그리지 못한다)와 `UIHostingController`의 `UITextField` 속성(textContentType, returnKeyType, keyboard, 자동 수정, 대문자화, placeholder 색, `.focused` 전달), Compose는 JVM 값 테스트와 에뮬레이터 `androidTest`(semantics, `focusRequester` 전달, label·description 탭, readOnly, password)다. iOS 접근성 이름과 hint는 테스트 환경에서 `UITextField` 접근성 요소를 읽을 수 없어 값 함수만 검사했다.
 
 ### TextArea
 
@@ -433,7 +410,6 @@ v1에서 v2로 바꾼 것은 세 가지다.
 - Compose TextField의 autofill 연결(React `autoComplete`, iOS `.textContentType()`에 대응). Compose semantics `contentType` 기반 autofill API를 사용할 Compose 버전이 정해지면 결정한다.
 - Android `pending` 상태 변경 낭독. focus된 node의 `stateDescription` 변경을 TalkBack이 읽는지 실제 기기로 확인한 뒤, 읽지 않으면 `liveRegion` 사용을 다시 정한다. iOS 알림도 VoiceOver로 검증하기 전에는 접근성 검증 완료로 보지 않는다.
 - 선택 control(Checkbox, Switch, RadioGroup)의 `readOnly`. 제품에서 "보이지만 바꿀 수 없는 선택 상태"의 반복 요구가 생기고, 두 플랫폼의 보조 기술이 그 상태를 일관되게 읽는 방식이 확인되면 정한다.
-- SwiftUI `.textContentType()`, `.keyboardType()`이 Canon field 내부 입력에 environment로 전달되는지. 공식 문서에 전달 범위가 없어 구현 때 확인하고, 전달되지 않으면 `CanonTextField`에 인자를 추가한다.
 
 ## 재검토 조건
 
