@@ -17,5 +17,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "canon-android"
 
-// Package.swift의 CanonTokens target과 1:1이다. 컴포넌트는 이후 :canon-ui에 둔다.
+// Package.swift의 CanonTokens, CanonUI target과 1:1이다.
 include(":canon-tokens")
+include(":canon-ui")

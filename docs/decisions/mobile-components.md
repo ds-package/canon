@@ -76,57 +76,18 @@ foundation 결정 7번에 따라 토큰 출력이 확정되기 전에는 컴포�
 
 ### Button
 
-| 공통 계약 | SwiftUI | Compose |
-| --- | --- | --- |
-| `children` | `_ label: String` | `label: String` |
-| `onPress` | trailing `action` closure | `onClick` |
-| `variant` | `CanonButtonVariant`, 기본 `.secondary` | `CanonButtonVariant`, 기본 `Secondary` |
-| `size` | `CanonButtonSize` `.sm/.md/.lg`, 기본 `.lg` | `CanonButtonSize` `Sm/Md/Lg`, 기본 `Lg` |
-| `leadingIcon`, `trailingIcon` | `Image?` | `Painter?` |
-| `disabled` | `.disabled()` | `enabled` |
-| `pending`, `pendingLabel` | `Bool`, `String = "Loading"` | 같음 |
+Button과 IconButton은 2026-11-22 구현했다. 표와 signature는 [Component Properties](../foundations/properties.md)의 `### iOS and Android` 절로 옮겼다. 구현 전에 정하지 않았던 선택은 2026-11-22 사용자 결정으로 아래와 같이 정했고, 2026-11-28에 [Action style](./action-style.md) 결정(2026-11-23)과 main의 React `styles.css`에 맞췄다. 값의 정본은 React `styles.css`와 같은 토큰이며 이 목록은 그 토큰을 모바일에서 어떻게 쓰는지만 정한다.
 
-```swift
-CanonButton(_ label: String, variant: CanonButtonVariant = .secondary, size: CanonButtonSize = .lg,
-            leadingIcon: Image? = nil, trailingIcon: Image? = nil,
-            pending: Bool = false, pendingLabel: String = "Loading", action: @escaping () -> Void)
-```
-
-```kotlin
-@Composable fun CanonButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier,
-    enabled: Boolean = true, variant: CanonButtonVariant = CanonButtonVariant.Secondary,
-    size: CanonButtonSize = CanonButtonSize.Lg, leadingIcon: Painter? = null,
-    trailingIcon: Painter? = null, pending: Boolean = false, pendingLabel: String = "Loading")
-```
-
-- 의도적으로 없는 것: rich children, `xs`, `xl`(미정), `type`·`form`·`name`·`value`, `className`, `id`, `autoFocus`, `aria-*`. 링크 이동은 Button이 아니라 navigation API가 맡는다.
-- debug assertion: `pending`일 때 `pendingLabel`이 비어 있으면 실패한다.
-
-### IconButton
-
-| 공통 계약 | SwiftUI | Compose |
-| --- | --- | --- |
-| `icon` | `_ icon: Image`, 필수 | `icon: Painter`, 필수 |
-| 접근 가능한 이름 | `accessibilityLabel: String`, 필수 init 인자 | `contentDescription: String`, non-null 필수 |
-| `variant` | `CanonIconButtonVariant` `.primary/.secondary/.quiet`, 기본 `.secondary` | `CanonIconButtonVariant` `Primary/Secondary/Quiet`, 기본 `Secondary` |
-| `shape` | `CanonIconButtonShape` `.square/.round`, 기본 `.square` | `Square/Round`, 기본 `Square` |
-| `size`, `disabled`, `pending`, `pendingLabel`, `onPress` | Button과 같다 | Button과 같다 |
-
-```swift
-CanonIconButton(_ icon: Image, accessibilityLabel: String, variant: CanonIconButtonVariant = .secondary,
-                shape: CanonIconButtonShape = .square, size: CanonButtonSize = .lg,
-                pending: Bool = false, pendingLabel: String = "Loading", action: @escaping () -> Void)
-```
-
-```kotlin
-@Composable fun CanonIconButton(onClick: () -> Unit, icon: Painter, contentDescription: String,
-    modifier: Modifier = Modifier, enabled: Boolean = true, variant: CanonIconButtonVariant = CanonIconButtonVariant.Secondary,
-    shape: CanonIconButtonShape = CanonIconButtonShape.Square, size: CanonButtonSize = CanonButtonSize.Lg,
-    pending: Boolean = false, pendingLabel: String = "Loading")
-```
-
-- 이름 없는 IconButton은 init과 함수 signature에서 만들 수 없다. 빈 문자열과 공백만 있는 이름은 debug assertion이다.
-- 의도적으로 없는 것: 보이는 label, `leadingIcon`, `trailingIcon`, nullable 이름, `destructive`.
+- **치수:** 보이는 최소 높이는 `control.height`(`sm` 32, `md` 40, `lg` 48), 아이콘은 `icon.size`(14, 18, 20), 가로 여백은 `spacing`(100, 150, 200), 모서리는 `radius`(md, lg, 2xl), 글자는 `label.13`, `label.14`, `label.16`, label과 아이콘 사이는 `spacing.100`이다. React size와 같은 토큰이다. 모바일 토큰 출력은 [Mobile tokens](./mobile-tokens.md) 결정 4가 정한다.
+- **터치 영역:** 보이는 높이는 위 값으로 두고 터치 영역만 44pt, 48dp까지 투명하게 넓힌다. 그래서 `sm`과 `md`의 레이아웃 높이는 44pt, 48dp다.
+- **Dynamic Type과 글꼴 크기:** 범위를 제한하지 않는다. 최소 높이와 아이콘은 label의 글자 스타일과 같은 비율로 커지고 label은 줄바꿈한다. iOS는 label 스타일의 text style로, Compose는 sp 변환(Android 14 비선형 배율 포함)으로 배율한다.
+- **색:** React `styles.css`의 variant 색을 그대로 쓴다. `primary`는 `control/accent` 배경과 `text/on-status` 글자, `secondary`는 테두리 없는 `control/neutral` 배경과 `text/default` 글자, `quiet`는 투명 배경과 `text/default` 글자, `destructive`는 `status/negative/default` 배경과 `text/on-status` 글자다. IconButton은 `destructive`를 뺀 세 값을 같은 색으로 그린다.
+- **상태:** pressed만 그린다. `primary`와 `destructive`는 `overlay/pressed-inverse`, `secondary`와 `quiet`는 `overlay/pressed`를 얹는다. hover는 그리지 않는다.
+- **focus:** iOS는 시스템 focus(Full Keyboard Access)에 맡긴다. Compose는 keyboard focus일 때 `border/focus` 색, `border.width.focus` 두께, 2dp 바깥 간격의 외곽선을 그린다. React focus-visible과 같은 값이다.
+- **disabled:** pending이 아닐 때 `control/disabled` 배경, `border/disabled` 테두리, `text/disabled` 글자다. pending은 원래 색을 유지한다.
+- **pending 시각:** label과 아이콘을 투명하게 두어 폭을 유지하고 같은 자리에 아이콘 크기의 원호를 그린다. 2pt·2dp 선, 3/4 원, 640ms 회전이고 동작 줄이기(iOS Reduce Motion, Android 애니메이션 제거) 설정에서는 회전하지 않는다. Material3 indicator는 쓰지 않는다.
+- **iOS pending 알림:** VoiceOver가 켜져 있을 때만 `AccessibilityFocusState`로 focus를 추적하고, focus가 있는 동안 pending이 시작되면 `pendingLabel`을 알린다. `ImageRenderer`가 `accessibilityFocused`가 붙은 view를 그리지 못하기 때문이기도 하다.
+- **검증:** iOS는 `ImageRenderer` 픽셀 검사, Compose는 JVM 값 테스트와 에뮬레이터 `androidTest`(`ui-test-junit4`)다. CI는 `androidTest`를 컴파일만 한다.
 
 ### Checkbox
 

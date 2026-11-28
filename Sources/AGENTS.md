@@ -12,10 +12,11 @@
 | Directory | Purpose |
 |-----------|---------|
 | `CanonTokens/` | 손으로 작성하는 진입점. `CanonTheme.swift`(`CanonTheme`, `EnvironmentValues.canonTheme`, `.canonTheme(tint:brand:shape:)`, 내부 `CanonDebug`), `CanonFonts.swift`(`CanonFonts.register()`), `CanonTextStyleModifier.swift`(`.canonTextStyle(_:)`, 내부 `CanonTextMetrics`), `CanonShadowModifier.swift`(`.canonShadow(_:in:)`). |
+| `CanonUI/` | 컴포넌트 target. `CanonButtonTypes.swift`(`CanonButtonVariant`, `CanonIconButtonVariant`, `CanonButtonSize`, `CanonIconButtonShape`), `CanonButton.swift`, `CanonIconButton.swift`, `CanonButtonStyle.swift`(내부 색·치수 해석, `ButtonStyle`, spinner, pending 접근성). public signature와 DocC는 `docs/decisions/mobile-components/CanonUI.swift`와 `docs/components.md`의 iOS와 Android 절을 따른다. 토큰은 `CanonTheme` environment와 생성 토큰으로만 읽는다. |
 | `CanonTokens/Generated/` | `packages/tokens/scripts/build-mobile.js`가 만드는 토큰 Swift 파일. 직접 고치지 않는다. |
 | `CanonTokens/Resources/` | Pretendard 1.3.9 static OTF 네 개(`Pretendard-Regular`, `-Medium`, `-SemiBold`, `-Bold`)와 SIL OFL 1.1 `Pretendard-LICENSE.txt`. 배포 zip의 `public/static/`과 루트 `LICENSE.txt`를 수정 없이 넣었다. 파일 이름이 PostScript 이름과 같다. `Package.swift`가 `.process("Resources")`로 넣는다. |
 
-`CanonTokens/`, `Generated/`, `Resources/`의 설명도 이 파일에 쓴다. target 디렉터리에는 Swift 소스와 Pretendard resource만 둔다.
+`CanonTokens/`, `Generated/`, `Resources/`, `CanonUI/`의 설명도 이 파일에 쓴다. target 디렉터리에는 Swift 소스와 Pretendard resource만 둔다.
 
 ## For AI Agents
 
@@ -32,8 +33,8 @@
 ### Testing Requirements
 
 - 신선도와 CSS 대조는 `packages/tokens/scripts/build-mobile.test.js`가 `pnpm test`에서 검사한다.
-- 단위 테스트는 `Tests/CanonTokensTests/`(see `../Tests/AGENTS.md`)에 있다. `xcodebuild test -scheme Canon -destination 'platform=iOS Simulator,name=<설치된 iPhone>'`로 실행한다.
-- 컴파일 확인: `xcodebuild -scheme Canon -destination 'generic/platform=iOS Simulator' build`. macOS 대상 `swift build`는 `Package.swift`가 iOS만 선언하므로 SwiftUI 가용성 오류가 난다.
+- 단위 테스트는 `Tests/CanonTokensTests/`(see `../Tests/AGENTS.md`)에 있다. `xcodebuild test -scheme Canon-Package -destination 'platform=iOS Simulator,name=<설치된 iPhone>'`로 실행한다.
+- 컴파일 확인: `xcodebuild -scheme Canon-Package -destination 'generic/platform=iOS Simulator' build`. macOS 대상 `swift build`는 `Package.swift`가 iOS만 선언하므로 SwiftUI 가용성 오류가 난다.
 
 ## Dependencies
 

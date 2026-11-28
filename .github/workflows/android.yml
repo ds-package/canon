@@ -1,6 +1,6 @@
 name: Android
 
-# android/의 Gradle 빌드(:canon-tokens)를 빌드하고 JVM unit test를 실행한다. ios.yml과 같이 관련 경로가 바뀔 때만 실행한다.
+# android/의 Gradle 빌드(:canon-tokens, :canon-ui)를 빌드하고 JVM unit test를 실행한다. 에뮬레이터가 필요한 androidTest는 컴파일만 한다. ios.yml과 같이 관련 경로가 바뀔 때만 실행한다.
 # ci.yml에 paths 필터를 걸면 기존 pnpm check job도 함께 걸러지므로 별도 workflow로 둔다.
 on:
   push:
@@ -18,7 +18,7 @@ on:
 
 jobs:
   build:
-    name: Build and test canon-tokens
+    name: Build and test the Android library
     runs-on: ubuntu-latest
 
     defaults:
@@ -41,4 +41,4 @@ jobs:
           java-version: 17
 
       - name: Build and test
-        run: ./gradlew --no-daemon :canon-tokens:assembleDebug :canon-tokens:testDebugUnitTest
+        run: ./gradlew --no-daemon assembleDebug testDebugUnitTest :canon-ui:assembleDebugAndroidTest

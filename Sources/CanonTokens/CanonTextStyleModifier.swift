@@ -96,3 +96,11 @@ private extension UIFont.TextStyle {
         }
     }
 }
+
+/// Canon 컴포넌트가 글자 스타일과 같은 비율로 치수를 키울 때 쓰는 값이다.
+///
+/// `value`를 `style`의 Dynamic Type 기준 text style로 배율한다. 같은 package의 `CanonUI`만 쓴다.
+package func canonScaledValue(_ value: CGFloat, relativeTo style: CanonTextStyle, dynamicTypeSize: DynamicTypeSize) -> CGFloat {
+    let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(canon: dynamicTypeSize))
+    return UIFontMetrics(forTextStyle: UIFont.TextStyle(canon: style.textStyle)).scaledValue(for: value, compatibleWith: traits)
+}

@@ -139,3 +139,66 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 - `DialogTrigger`에는 트리거(native `button` 또는 Canon `Button`)와 `Dialog`를 이 순서로 넣습니다.
 - Dialog의 제목, 설명, 본문, 푸터는 각각 rich `children`으로 구성합니다.
 - `DialogClose`의 `children`은 선택 사항입니다. 생략하면 닫기 아이콘을 표시하며 `aria-label`을 지정합니다.
+
+### iOS and Android
+
+모바일은 Button과 IconButton을 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
+
+- 지원 범위는 SwiftUI와 Compose이며 최소 버전은 iOS 16과 Android minSdk 26입니다.
+- 잘못된 사용은 가능한 한 타입으로 막습니다. 런타임 검사는 debug assertion으로 두고 production crash를 만들지 않습니다.
+- 컴포넌트는 [Mobile tokens 결정](../decisions/mobile-tokens.md)의 생성 토큰을 `CanonTheme` 진입점으로만 읽습니다.
+- 모바일 구현의 치수, 상태 색, pending 표시는 [Mobile components 결정](../decisions/mobile-components.md)의 Button 절이 정합니다.
+
+#### Button
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `children` | `_ label: String` | `label: String` |
+| `onPress` | trailing `action` closure | `onClick` |
+| `variant` | `CanonButtonVariant` `.primary/.secondary/.quiet/.destructive`, 기본 `.secondary` | `CanonButtonVariant` `Primary/Secondary/Quiet/Destructive`, 기본 `Secondary` |
+| `size` | `CanonButtonSize` `.sm/.md/.lg`, 기본 `.lg` | `CanonButtonSize` `Sm/Md/Lg`, 기본 `Lg` |
+| `leadingIcon`, `trailingIcon` | `Image?` | `Painter?` |
+| `disabled` | `.disabled()` | `enabled` |
+| `pending`, `pendingLabel` | `Bool`, `String = "Loading"` | 같음 |
+
+```swift
+CanonButton(_ label: String, variant: CanonButtonVariant = .secondary, size: CanonButtonSize = .lg,
+            leadingIcon: Image? = nil, trailingIcon: Image? = nil,
+            pending: Bool = false, pendingLabel: String = "Loading", action: @escaping () -> Void)
+```
+
+```kotlin
+@Composable fun CanonButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier,
+    enabled: Boolean = true, variant: CanonButtonVariant = CanonButtonVariant.Secondary,
+    size: CanonButtonSize = CanonButtonSize.Lg, leadingIcon: Painter? = null,
+    trailingIcon: Painter? = null, pending: Boolean = false, pendingLabel: String = "Loading")
+```
+
+- 의도적으로 없는 것: rich children, `xs`, `xl`(모바일 제공 여부 미정), `type`·`form`·`name`·`value`, `className`, `id`, `autoFocus`, `aria-*`. 링크 이동은 Button이 아니라 navigation API가 맡습니다.
+- debug assertion(Compose는 debug check): `label`이 비어 있거나, `pending`일 때 `pendingLabel`이 비어 있으면 실패합니다. [Mobile components 결정](../decisions/mobile-components.md) 결정 13의 빈 문자열 검사입니다.
+
+#### IconButton
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `icon` | `_ icon: Image`, 필수 | `icon: Painter`, 필수 |
+| 접근 가능한 이름 | `accessibilityLabel: String`, 필수 init 인자 | `contentDescription: String`, non-null 필수 |
+| `variant` | `CanonIconButtonVariant` `.primary/.secondary/.quiet`, 기본 `.secondary` | `CanonIconButtonVariant` `Primary/Secondary/Quiet`, 기본 `Secondary` |
+| `shape` | `CanonIconButtonShape` `.square/.round`, 기본 `.square` | `Square/Round`, 기본 `Square` |
+| `size`, `disabled`, `pending`, `pendingLabel`, `onPress` | Button과 같습니다 | Button과 같습니다 |
+
+```swift
+CanonIconButton(_ icon: Image, accessibilityLabel: String, variant: CanonIconButtonVariant = .secondary,
+                shape: CanonIconButtonShape = .square, size: CanonButtonSize = .lg,
+                pending: Bool = false, pendingLabel: String = "Loading", action: @escaping () -> Void)
+```
+
+```kotlin
+@Composable fun CanonIconButton(onClick: () -> Unit, icon: Painter, contentDescription: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, variant: CanonIconButtonVariant = CanonIconButtonVariant.Secondary,
+    shape: CanonIconButtonShape = CanonIconButtonShape.Square, size: CanonButtonSize = CanonButtonSize.Lg,
+    pending: Boolean = false, pendingLabel: String = "Loading")
+```
+
+- 이름 없는 IconButton은 init과 함수 signature에서 만들 수 없습니다. 빈 문자열과 공백만 있는 이름은 debug assertion입니다.
+- 의도적으로 없는 것: 보이는 label, `leadingIcon`, `trailingIcon`, nullable 이름, `destructive`. 아이콘만 있는 위험 동작은 label이 있는 Button을 씁니다.

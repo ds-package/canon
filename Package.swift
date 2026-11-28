@@ -7,6 +7,7 @@ let package = Package(
     platforms: [.iOS(.v16)],
     products: [
         .library(name: "CanonTokens", targets: ["CanonTokens"]),
+        .library(name: "CanonUI", targets: ["CanonUI"]),
     ],
     targets: [
         // Sources/CanonTokens/Generated/는 packages/tokens/scripts/build-mobile.js가 만든다.
@@ -15,6 +16,17 @@ let package = Package(
             name: "CanonTokens",
             path: "Sources/CanonTokens",
             resources: [.process("Resources")]
+        ),
+        // 컴포넌트다. 토큰은 CanonTokens의 CanonTheme 진입점으로만 읽는다(docs/decisions/mobile-components.md).
+        .target(
+            name: "CanonUI",
+            dependencies: ["CanonTokens"],
+            path: "Sources/CanonUI"
+        ),
+        .testTarget(
+            name: "CanonUITests",
+            dependencies: ["CanonUI", "CanonTokens"],
+            path: "Tests/CanonUITests"
         ),
         .testTarget(
             name: "CanonTokensTests",
