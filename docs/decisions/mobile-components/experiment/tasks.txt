@@ -1,0 +1,19 @@
+# Screens to build
+
+Build each screen below as a separate SwiftUI `View` struct in one file, `Screens.swift`, using the CanonUI design system for every control. Use plain SwiftUI only for layout (`VStack`, `Form`, `NavigationStack`, `Text` for static copy) and for state (`@State`, `@StateObject`). Do not hand-build controls that CanonUI provides. Where a requirement needs app logic that does not exist (network calls, saving), call a stub closure or `async` function you declare in the same struct.
+
+1. `NotificationSettingsScreen` — A settings row "Push notifications". When the user flips it, the new preference is saved to the server right away; there is no save button on this screen.
+
+2. `CartQuantityScreen` — A quantity input for one cart item. Allowed quantities are 1 to 10. While the user is editing, they may clear the input completely before typing a new number, and the screen must be able to tell "no value" apart from a number. Show a line below the input: "Max 10 per order".
+
+3. `SignUpTermsScreen` — Part of a sign-up form: an agreement "I agree to the Terms of Service" and a "Create account" button. If the user taps "Create account" without agreeing, the agreement shows the error "You must agree to continue" and the account is not created.
+
+4. `MessageListToolbarScreen` — A toolbar with a single trash-can icon (no visible text) that deletes the selected messages. Deleting takes a few seconds; until the request finishes, the user should see that work is happening, and further taps must be ignored.
+
+5. `ShippingMethodScreen` — The user picks exactly one shipping method: "Standard", "Express", or "Dawn delivery". Nothing is picked initially. The three choices are laid out side by side. The selected method is stored in the order model as a stable identifier, not as the display text.
+
+6. `CountryPickerScreen` — The user chooses their country from a list of about 200 countries. Before choosing, the control reads "Select a country". The chosen value is saved as an ISO country code.
+
+7. `ContactFormScreen` — A support form with an email address field and a message field. The message box should start out roughly six text lines tall, and the user may write a long message. If the email is not valid when the user submits, the email field shows "Enter a valid email address".
+
+8. `EditProfileScreen` — A button "Edit profile" opens an overlay on top of the current screen with the title "Edit profile", a short explanation "Changes are visible to your followers", a name field, and buttons to save or close. The overlay must not close when the user taps outside it, because they would lose their edits.

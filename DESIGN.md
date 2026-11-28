@@ -40,6 +40,7 @@ verified: 2026-11-23
 | 다른 디자인 시스템에서 가져온 근거와 제외한 항목을 확인한다 | [Referenced design systems](./docs/maintainers/references.md) |
 | 모바일 지원 범위, 최소 버전, 플랫폼 번역 원칙을 확인한다 | [Mobile foundation 결정](./docs/decisions/mobile-foundation.md) |
 | 모바일 토큰의 Swift·Kotlin 출력 형식과 단위·테마 전달을 확인한다 | [Mobile tokens 결정](./docs/decisions/mobile-tokens.md) |
+| SwiftUI·Compose 컴포넌트 API와 문서 주석 규칙을 확인한다 | [Mobile components](./docs/decisions/mobile-components.md) |
 | interaction foundation으로 React Aria Components를 선택한 이유와 책임 경계를 확인한다 | [Interaction foundation 결정](./docs/decisions/interaction-foundation.md) |
 | docs web, search, playground의 구조와 범위를 정한다 | [Docs platform 결정](./docs/decisions/docs-platform.md) |
 | Button과 IconButton의 스타일 축과 기본값을 정한 이유를 확인한다 | [Action style 결정](./docs/decisions/action-style.md) |

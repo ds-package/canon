@@ -589,14 +589,11 @@ async function validateDocExamples(root, checker, propTypes, componentsSource, c
   }
 }
 
-// 앵커 링크 검사에서 제외하는 경로다. 모바일 컴포넌트 제안은 결정 전 기록이라 이번 검사 도입 시점의 형태를 보존한다.
-const ANCHOR_EXCLUDED_PREFIXES = ['docs/decisions/mobile-components']
 
 // docs 사이트(`apps/docs/components/MarkdownPage.jsx`)는 remark-gfm만 쓰고 heading id를 만들지 않으므로 `#` 앵커는 이동하지 않는다.
 async function validateAnchorLinks(root, errors) {
   const files = ['DESIGN.md', ...(await markdownFiles(root, 'docs'))]
   for (const file of files) {
-    if (ANCHOR_EXCLUDED_PREFIXES.some((prefix) => file.startsWith(prefix))) continue
     let source
     try {
       source = await readFile(path.join(root, file), 'utf8')

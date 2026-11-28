@@ -497,11 +497,6 @@ test('rejects anchor links because the docs site generates no heading ids', asyn
   const root = await fixture(t)
   await writeFile(path.join(root, 'DESIGN.md'), `${REQUIRED_DESIGN}\n[Docs](./docs/README.md) [External](https://example.com/#top)`)
   await writeFile(path.join(root, 'docs/README.md'), '# Docs\n\n```md\n[code](#ignored)\n```\n')
-  await mkdir(path.join(root, 'docs/decisions/mobile-components'), { recursive: true })
-  await writeFile(
-    path.join(root, 'docs/decisions/mobile-components.md'),
-    '---\nid: mobile-components\nstatus: proposed\nverified: 2026-11-01\n---\n[규칙](#주석-규칙)\n',
-  )
   assert.deepEqual(await validateDocs(root), [])
 
   await writeFile(
@@ -511,10 +506,15 @@ test('rejects anchor links because the docs site generates no heading ids', asyn
   assert.deepEqual(await validateDocs(root), [])
 
   await writeFile(path.join(root, 'docs/color.md'), '# Color\n\n[아래](#토큰) [Workflow](./workflow.md#순서)\n')
+  await writeFile(
+    path.join(root, 'docs/decisions/mobile-components.md'),
+    '---\nid: mobile-components\nstatus: proposed\nverified: 2026-11-01\n---\n[규칙](#주석-규칙)\n',
+  )
   const reason = 'does not move to a heading because the docs site renders Markdown with remark-gfm only and generates no heading ids; link the document without #'
   assert.deepEqual(await validateDocs(root), [
     `docs/color.md: anchor link #토큰 ${reason}`,
     `docs/color.md: anchor link ./workflow.md#순서 ${reason}`,
+    `docs/decisions/mobile-components.md: anchor link #주석-규칙 ${reason}`,
   ])
 })
 
