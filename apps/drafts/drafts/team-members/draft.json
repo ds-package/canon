@@ -1,0 +1,11 @@
+{
+  "title": "팀 멤버 관리",
+  "states": [
+    { "id": "default", "label": "멤버 여러 명" },
+    { "id": "empty", "label": "혼자 쓰는 팀" },
+    { "id": "error", "label": "초대 오류" },
+    { "id": "role", "label": "권한 바꾸기" },
+    { "id": "remove", "label": "내보내기 확인" }
+  ],
+  "directions": ["a", "b", "c"]
+}

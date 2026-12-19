@@ -24,7 +24,7 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 | Directory | Purpose |
 |-----------|---------|
 | `packages/` | 배포 패키지 `tokens`, `react`, `cli` (see `packages/AGENTS.md`) |
-| `apps/` | docs 사이트 `apps/docs` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
+| `apps/` | docs 사이트 `apps/docs`와 시안 도구 `apps/drafts` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
 | `scripts/` | 패키지 소비 검증 테스트와 문서 검증기 (see `scripts/AGENTS.md`) |
 | `Sources/` | `Package.swift`의 Swift target 소스. 토큰 생성 파일 `CanonTokens/Generated/`, 손으로 작성하는 `CanonTheme` 진입점, Pretendard resource, 컴포넌트 `CanonUI/` (see `Sources/AGENTS.md`) |
 | `Tests/` | `Package.swift`의 Swift test target (see `Tests/AGENTS.md`) |

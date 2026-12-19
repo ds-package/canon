@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots> [시안 이름]
+import { execFile } from 'node:child_process'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
+import { build } from 'esbuild'
+import { checkDirection, tokenNames, typeErrors } from './check.mjs'
+import { contextMarkdown } from './context.mjs'
+
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const ROOT = path.resolve(APP, '../..')
+const DIST = path.join(APP, 'dist')
+const TOKENS = path.join(ROOT, 'packages/tokens/dist/css/variables.css')
+const FONTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }
+const CHROME = process.env.CANON_CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const run = promisify(execFile)
+
+function fail(message) {
+  console.error(message)
+  process.exit(1)
+}
+
+function load(name) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) fail('시안 이름은 영어 소문자, 숫자, -로 적습니다')
+  const dir = path.join(APP, 'drafts', name)
+  if (!existsSync(path.join(dir, 'draft.json'))) fail(`drafts/${name}/draft.json이 없습니다`)
+  const config = JSON.parse(readFileSync(path.join(dir, 'draft.json'), 'utf8'))
+  if (!config.title || !config.states?.length || !config.directions?.length) fail('draft.json에는 title, states, directions가 필요합니다')
+  if (config.directions.length > 4) fail('방향은 4개까지 그립니다')
+  for (const id of [...config.directions, ...config.states.map((state) => state.id)]) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) fail(`id "${id}"는 영어 소문자, 숫자, -로 적습니다`)
+  }
+  const files = config.directions.map((id) => path.join(dir, `${id}.tsx`))
+  for (const file of files) if (!existsSync(file)) fail(`${path.relative(APP, file)}가 없습니다`)
+  return { name, dir, config, files }
+}
+
+const entry = ({ config, files }) => [
+  ...files.map((file, index) => `import D${index}, { meta as m${index} } from ${JSON.stringify(file)}`),
+  `export const config = ${JSON.stringify(config)}`,
+  `export const directions = [${config.directions.map((id, index) => `{ id: ${JSON.stringify(id)}, meta: m${index}, Component: D${index} }`).join(', ')}]`,
+].join('\n')
+
+const bundle = (contents, options) => build({
+  stdin: { contents, resolveDir: path.join(APP, 'src'), loader: 'tsx' },
+  bundle: true, write: false, jsx: 'automatic', logLevel: 'silent', ...options,
+})
+
+// 방향과 상태를 서버 렌더링으로 한 번씩 그려서 Canon 컴포넌트가 던지는 오류와 빈 meta를 찾는다.
+// Dialog 안과 넓은 배치는 여기서 그려지지 않는다. 그 부분은 `shots`가 연 상태로 확인한다.
+async function renderErrors(draft) {
+  const outfile = path.join(DIST, draft.name, '.render.mjs')
+  const result = await bundle(`${entry(draft)}
+    import { createElement } from 'react'
+    import { renderToString } from 'react-dom/server'
+    const blank = directions.flatMap(({ id, meta }) => ['title', 'idea', 'tradeoff'].filter((key) => !meta?.[key]?.trim()).map((key) => id + ': meta.' + key + '가 비어 있습니다'))
+    export const errors = blank.concat(directions.flatMap(({ id, Component }) => config.states.flatMap(({ id: state }) => {
+      try { renderToString(createElement(Component, { state })); return [] }
+      catch (error) { return [id + '/' + state + ': ' + error.message] }
+    })))`, {
+    platform: 'node', format: 'esm', outfile,
+    banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
+  })
+  mkdirSync(path.dirname(outfile), { recursive: true })
+  writeFileSync(outfile, result.outputFiles[0].contents)
+  try {
+    return (await import(`${pathToFileURL(outfile)}?${Date.now()}`)).errors
+  } finally {
+    rmSync(outfile, { force: true })
+  }
+}
+
+async function check(draft) {
+  const tokens = tokenNames(TOKENS)
+  const errors = []
+  for (const file of draft.files) {
+    const result = checkDirection(file, tokens, path.join(APP, 'src/kit.tsx'))
+    errors.push(...result.errors)
+    console.log(`${path.basename(file, '.tsx')}: Canon에 없는 부품 ${result.gaps.length ? result.gaps.join(', ') : '없음'}`)
+  }
+  errors.push(...typeErrors(draft.files, path.join(APP, 'tsconfig.json')))
+  if (!errors.length) errors.push(...await renderErrors(draft))
+  if (errors.length) fail([...new Set(errors)].join('\n'))
+  console.log(`검사 통과: 방향 ${draft.files.length}개, 상태 ${draft.config.states.length}개`)
+}
+
+async function buildDraft(draft) {
+  await check(draft)
+  const out = path.join(DIST, draft.name)
+  mkdirSync(out, { recursive: true })
+  const result = await bundle(`${entry(draft)}
+    import { mount } from './viewer'
+    mount(config, directions)`, {
+    platform: 'browser', format: 'iife', minify: true, define: { 'process.env.NODE_ENV': '"production"' },
+  })
+  const script = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
+  const fontCss = Object.entries(FONTS).map(([weight, file]) => {
+    copyFileSync(path.join(ROOT, `Sources/CanonTokens/Resources/Pretendard-${file}.otf`), path.join(out, `Pretendard-${file}.otf`))
+    return `@font-face { font-family: Pretendard; font-weight: ${weight}; src: url("Pretendard-${file}.otf"); }`
+  }).join('\n')
+  copyFileSync(path.join(ROOT, 'Sources/CanonTokens/Resources/Pretendard-LICENSE.txt'), path.join(out, 'Pretendard-LICENSE.txt'))
+  const css = [fontCss, readFileSync(TOKENS, 'utf8'), readFileSync(path.join(ROOT, 'packages/react/styles.css'), 'utf8'), readFileSync(path.join(APP, 'src/viewer.css'), 'utf8')].join('\n')
+  const title = draft.config.title.replace(/[&<>]/g, (character) => `&#${character.charCodeAt(0)};`)
+  const html = path.join(out, 'index.html')
+  writeFileSync(html, `<!doctype html>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${css}</style></head>
+<body><div id="root"></div><script>${script}</script></body></html>
+`)
+  console.log(`시안: ${html}`)
+  return html
+}
+
+const MAX_HEIGHT = 8000
+
+// 첫 화면을 찍고, 내용이 더 길면 전체 높이로 한 장을 더 찍는다. 높이를 늘리면 Dialog 위치가 달라지므로 첫 화면도 남긴다.
+async function capture(url, params, png) {
+  const profile = path.join(DIST, `.chrome-${process.pid}-${path.basename(png, '.png')}`)
+  const common = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, '--virtual-time-budget=3000']
+  const shoot = async (height, file) => {
+    const query = new URLSearchParams({ ...params, height })
+    const args = [...common, `--window-size=${Math.max(params.width, 500)},${height}`]
+    await run(CHROME, [...args, `--screenshot=${file}`, `${url}?${query}`], { timeout: 30000 })
+    if (!existsSync(file)) throw new Error('캡처 파일이 만들어지지 않았습니다')
+    return { args, address: `${url}?${query}` }
+  }
+  try {
+    const { args, address } = await shoot(params.height, png)
+    const { stdout } = await run(CHROME, [...args, '--dump-dom', address], { timeout: 30000, maxBuffer: 1 << 26 })
+    const report = stdout.match(/data-report="([^"]*)"/)?.[1].replaceAll('&quot;', '"')
+    if (!report) return { error: '시안이 화면 상태를 보고하지 않았습니다' }
+    const result = JSON.parse(report)
+    if (result.height > params.height) await shoot(Math.min(result.height, MAX_HEIGHT), png.replace(/\.png$/, '-full.png'))
+    if (result.height > MAX_HEIGHT) result.error ||= `${MAX_HEIGHT}px 아래는 캡처에 없습니다`
+    return result
+  } finally {
+    rmSync(profile, { recursive: true, force: true })
+  }
+}
+
+async function shots(draft) {
+  if (!existsSync(CHROME)) fail('Chrome을 찾지 못했습니다. CANON_CHROME에 실행 파일 경로를 넣습니다')
+  const html = await buildDraft(draft)
+  const out = path.join(path.dirname(html), 'shots')
+  // 앞선 실행의 캡처를 지운다. 이 폴더에는 이 명령이 만든 파일만 있다.
+  rmSync(out, { recursive: true, force: true })
+  mkdirSync(out, { recursive: true })
+  const jobs = draft.config.directions.flatMap((id) => draft.config.states.flatMap((state) =>
+    [[390, 844], [1280, 800]].map(([width, height]) => ({ id, state: state.id, width, height }))))
+  const problems = []
+  const worker = async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      const params = { shot: job.id, state: job.state, width: job.width, height: job.height }
+      const name = `${job.id}-${job.state}-${job.width}`
+      const report = await capture(pathToFileURL(html).href, params, path.join(out, `${name}.png`))
+        .catch((error) => ({ error: error.message.split('\n')[0] }))
+      if (report.error) problems.push(`${name}: ${report.error}`)
+      if (report.overflow) problems.push(`${name}: 가로로 ${report.overflow}px 넘칩니다`)
+    }
+  }
+  await Promise.all(Array.from({ length: 3 }, worker))
+  console.log(`캡처: ${out}`)
+  if (problems.length) fail(problems.join('\n'))
+}
+
+function create(name) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) fail('시안 이름은 영어 소문자, 숫자, -로 적습니다')
+  const dir = path.join(APP, 'drafts', name)
+  if (existsSync(dir)) fail(`drafts/${name}이 이미 있습니다`)
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(path.join(dir, 'brief.md'), `# ${name}\n\n## 요청\n\n## 사용자가 하려는 일\n\n## 화면에 있어야 하는 것\n\n## 상태\n\n## 정하지 않은 것\n`)
+  writeFileSync(path.join(dir, 'draft.json'), `${JSON.stringify({ title: name, states: [{ id: 'default', label: '기본' }], directions: ['a', 'b'] }, null, 2)}\n`)
+  for (const id of ['a', 'b']) {
+    writeFileSync(path.join(dir, `${id}.tsx`), `import { text, type DirectionMeta, type DirectionProps } from '../../src/kit'
+
+export const meta: DirectionMeta = { title: '', idea: '', tradeoff: '' }
+
+export default function Direction({ state }: DirectionProps) {
+  return <main style={{ padding: 'var(--spacing-200)' }}><h1 style={text('heading-24')}>{state}</h1></main>
+}
+`)
+  }
+  console.log(dir)
+}
+
+const [command, name] = process.argv.slice(2)
+if (command !== 'new' && !existsSync(TOKENS)) fail("먼저 pnpm --filter './packages/*' build를 실행합니다")
+if (command === 'context') {
+  mkdirSync(DIST, { recursive: true })
+  writeFileSync(path.join(DIST, 'context.md'), contextMarkdown(ROOT))
+  console.log(path.join(DIST, 'context.md'))
+} else if (command === 'new') create(name)
+else if (command === 'check') await check(load(name))
+else if (command === 'build') await buildDraft(load(name))
+else if (command === 'shots') await shots(load(name))
+else fail('사용: draft <context|new|check|build|shots> [시안 이름]')

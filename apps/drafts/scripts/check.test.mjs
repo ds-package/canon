@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { checkDirection, checkSource } from './check.mjs'
+
+const tokens = new Set(['--semantic-text-default', '--spacing-200', '--color-blue-500', '--icon-size-16', '--border-width-default', '--semantic-border-default'])
+const check = (body) => checkSource('x.tsx', body, tokens)
+const errorsOf = (body) => check(body).errors
+
+test('토큰과 배치 값은 통과한다', () => {
+  assert.deepEqual(errorsOf(`const x = <div style={{ color: 'var(--semantic-text-default)', padding: 'var(--spacing-200) 0', margin: '0 auto', maxWidth: 840 }} />`), [])
+})
+
+test('임의 색과 치수를 막는다', () => {
+  for (const style of [`color: '#fff'`, `background: 'red'`, `boxShadow: '0 1px 2px rgba(0,0,0,.1)'`, `padding: 12`, `margin: -4`, `fontSize: '15px'`, `gap: wide ? 'var(--spacing-200)' : 7`]) {
+    assert.equal(errorsOf(`const x = <div style={{ ${style} }} />`).length > 0, true, style)
+  }
+})
+
+test('없는 토큰과 원시 색 토큰을 막는다', () => {
+  assert.match(errorsOf(`const x = { color: 'var(--semantic-text-nope)' }`)[0], /없는 토큰/)
+  assert.match(errorsOf(`const x = { color: 'var(--color-blue-500)' }`)[0], /원시 색/)
+})
+
+test('손으로 만든 컨트롤은 Gap 안에서만 허용하고 목록에 남긴다', () => {
+  assert.match(errorsOf('const x = <button>저장</button>')[0], /<button>/)
+  assert.deepEqual(check('const x = <Gap name="Link"><a href="#">자세히</a></Gap>'), { errors: [], gaps: ['Link'], imports: [] })
+})
+
+test('다른 패키지와 className을 막는다', () => {
+  assert.equal(errorsOf(`import x from 'lodash'`).length, 1)
+  assert.equal(errorsOf('const x = <div className="a" />').length, 1)
+})
+
+test('아이콘 크기는 토큰이어야 한다', () => {
+  assert.equal(errorsOf('const x = <PlusIcon size={16} />').length, 1)
+  assert.deepEqual(errorsOf('const x = <PlusIcon size="var(--icon-size-16)" />'), [])
+})
+
+test('text(role)의 모든 글자 토큰이 토큰 정본에 있다', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
+  const typography = JSON.parse(readFileSync(path.join(root, 'packages/tokens/tokens/typography.json'), 'utf8'))
+  const roles = readFileSync(path.join(root, 'apps/drafts/src/kit.tsx'), 'utf8').match(/TEXT_ROLES = \[([\s\S]*?)\]/)[1].match(/[a-z]+-[a-z0-9-]+/g)
+  const exists = (parts, node) => !parts.length || (node !== null && typeof node === 'object'
+    && parts.some((_, index) => exists(parts.slice(index + 1), node[parts.slice(0, index + 1).join('-')])))
+  for (const role of roles) assert.equal(exists(role.split('-'), typography.typography), true, role)
+})
+
+test('가져온 파일의 위반과 Gap도 방향의 결과에 넣는다', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'canon-drafts-'))
+  try {
+    writeFileSync(path.join(dir, 'a.tsx'), `import { Row } from './shared'\nconst x = <Row />`)
+    writeFileSync(path.join(dir, 'shared.tsx'), `export const Row = () => <Gap name="Badge"><span style={{ padding: 3 }} /></Gap>`)
+    const result = checkDirection(path.join(dir, 'a.tsx'), tokens, '')
+    assert.deepEqual(result.gaps, ['Badge'])
+    assert.equal(result.errors.length, 1)
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
+})
+
+test('다시 내보내기와 동적 import로 검사를 피할 수 없다', () => {
+  assert.equal(errorsOf(`export { Button } from 'react-aria-components'`).length, 1)
+  assert.equal(errorsOf(`const x = import('lodash')`).length, 1)
+  assert.deepEqual(check(`export * from './raw'`).imports, ['./raw'])
+})
+
+test('덜 쓰는 style과 맞지 않는 토큰도 막는다', () => {
+  for (const style of [`font: '700 13px Arial'`, `textShadow: '0 0 4px red'`, `filter: 'drop-shadow(0 0 2px #f00)'`, `WebkitTextFillColor: 'red'`, `'--x': '#fff'`, `outlineWidth: 3`, `color: 'var(--spacing-200)'`, `padding: 'var(--semantic-text-default)'`, `padding: 'calc(var(--spacing-200) + 3px)'`]) {
+    assert.equal(errorsOf(`const x = <div style={{ ${style} }} />`).length, 1, style)
+  }
+  assert.equal(errorsOf('const x = <PlusIcon size="16px" />').length, 1)
+  assert.equal(errorsOf('const x = <span role="button" />').length, 1)
+  assert.equal(errorsOf('const x = <div onClick={f} />').length, 1)
+  assert.equal(errorsOf(`const box = { padding: 13 }; const x = <div style={box} />`).length, 1)
+})
+
+test('조건, 제품 데이터, 토큰만 쓴 식은 통과한다', () => {
+  for (const source of [
+    `const x = <div style={{ color: role === 'admin' && 'var(--semantic-text-default)' }} />`,
+    `const products = [{ color: '빨강', gap: 3 }]`,
+    `const x = <Product color="red" />`,
+    `const x = <div style={{ margin: 'calc(var(--spacing-200) * -1)', padding: 'calc(var(--spacing-200) + env(safe-area-inset-bottom))' }} />`,
+    `const x = <div style={{ boxShadow: 'inset 0 var(--border-width-default) var(--semantic-border-default)' }} />`,
+  ]) assert.deepEqual(errorsOf(source), [], source)
+})
