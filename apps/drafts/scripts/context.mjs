@@ -30,8 +30,29 @@ function draftParts(root) {
   })
 }
 
+// 정본 문서의 한 절을 그대로 옮긴다. 절 이름이 바뀌면 조용히 빠지지 않고 멈춘다.
+export function section(source, heading) {
+  const level = heading.match(/^#+/)[0].length
+  const lines = source.split('\n')
+  const start = lines.indexOf(heading)
+  if (start < 0) throw new Error(`정본에 "${heading}" 절이 없습니다. scripts/context.mjs의 FOUNDATIONS를 고칩니다`)
+  const rest = lines.slice(start + 1)
+  const end = rest.findIndex((line) => /^#+ /.test(line) && line.match(/^#+/)[0].length <= level)
+  return rest.slice(0, end < 0 ? undefined : end).join('\n').trim().replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^#+ /gm, '#### ')
+}
+
+// 화면을 그릴 때 지킬 규칙이 있는 절이다. 값 표와 변경 이력은 싣지 않는다.
+const FOUNDATIONS = [
+  ['제품 원칙', 'DESIGN.md', ['## Product principles']],
+  ['색', 'docs/foundations/color.md', ['### Groups', '### Intensity vocabulary', '### Rules']],
+  ['글자', 'docs/foundations/typography.md', ['## 2. Naming and role rules']],
+  ['아이콘', 'docs/foundations/icons.md', ['## 4. Rules']],
+  ['움직임', 'docs/foundations/motion.md', ['## 1. Measured values', '## 2. Rules', '## 3. Proposed for drafts']],
+]
+
 export function contextMarkdown(root) {
   const read = (file) => readFileSync(path.join(root, file), 'utf8')
+  const rules = FOUNDATIONS.map(([label, file, headings]) => `### ${label}\n\n정본: \`${file}\`\n\n${headings.map((heading) => section(read(file), heading)).join('\n\n')}`)
   const css = read('packages/tokens/dist/css/variables.css')
   const names = [...new Set([...css.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((match) => match[1]))]
   const matrix = read('docs/components/README.md')
@@ -51,6 +72,7 @@ export function contextMarkdown(root) {
   return [
     '# Canon 시안 context',
     '생성물입니다. 고치려면 정본을 고치고 `draft context`를 다시 실행합니다.',
+    '## 디자인 기준', '아래 절은 정본에서 그대로 옮긴 것입니다. 시안에서는 아이콘을 `@phosphor-icons/react`에서 바로 가져오고, 움직임은 `kit`의 `transition`, `appear`, `step`, `play`, `repeat`으로만 넣습니다.', ...rules,
     '## 고르는 기준', ...selection,
     '## 아직 없는 컴포넌트', '아래 부품이 필요하면 부품 시안을 만듭니다. 이 목록은 계획을 약속하지 않습니다.', planned.join('\n'),
     '## 이미 만든 부품 시안', draftParts(root).join('\n') || '- 없음',

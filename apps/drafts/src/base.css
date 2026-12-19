@@ -5,3 +5,7 @@ body {
   color: var(--semantic-text-default);
   font-family: var(--font-family-sans);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

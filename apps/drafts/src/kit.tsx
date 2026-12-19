@@ -98,8 +98,40 @@ export function createPart<Props extends object>(id: string, config: PartConfig,
   }
 }
 
-/** 화면에 새로 나타나는 요소를 짧게 떠오르게 한다. 움직임을 줄인 사용자에게는 그대로 보인다. */
+/** 움직임의 길이(ms)다. 정본은 `docs/foundations/motion.md`이고, `surface`만 시안에서 제안한 값이다. */
+const DURATION = { state: 120, enter: 160, surface: 240, wait: 640 } as const
+/** 새로 나타나는 요소가 움직이는 거리다. Dialog와 같은 8px이다. */
+const RISE = 'var(--spacing-100)'
+/** 화면이나 단계를 앞뒤로 넘길 때 움직이는 거리다. */
+const STEP = 'var(--spacing-300)'
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** 상태가 바뀔 때 부드럽게 이을 속성을 고른다. 길이와 곡선은 Canon Switch와 같다. */
+export function transition(...properties: ('background' | 'opacity' | 'transform')[]) {
+  return properties.map((property) => `${property} ${DURATION.state}ms ease-out`).join(', ')
+}
+
+/** 정해진 길이로 한 번 움직인다. 끝나면 `done`을 부르고, 움직임을 줄인 사용자에게는 바로 부른다. */
+export function play(element: HTMLElement | null, frames: Keyframe[], length: 'state' | 'enter' | 'surface', done?: () => void) {
+  if (!element || still()) return done?.()
+  // 끝난 모습을 잡아 두어야 화면에서 빠지기 전에 원래 자리가 잠깐 보이지 않는다.
+  const animation = element.animate(frames, { duration: DURATION[length], easing: 'ease-out', fill: done ? 'forwards' : 'none' })
+  // 가려진 탭에서는 애니메이션이 멈춰 onfinish가 오지 않는다. 화면이 갇히지 않도록 시간을 재서 끝낸다.
+  setTimeout(() => { animation.finish(); done?.() }, DURATION[length])
+}
+
+/** 기다리는 동안 되풀이한다. 한 번의 길이는 Button의 대기 표시와 같다. */
+export function repeat(element: HTMLElement | null, frames: Keyframe[], offset = 0) {
+  if (!element || still()) return
+  element.animate(frames, { duration: DURATION.wait, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -offset * DURATION.wait })
+}
+
+/** 화면에 새로 나타나는 요소를 Dialog처럼 떠오르게 한다. `ref`에 넣는다. */
 export function appear(element: HTMLElement | null) {
-  if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  element.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' })
+  play(element, [{ opacity: 0, transform: `translateY(${RISE})` }, { opacity: 1, transform: 'none' }], 'enter')
+}
+
+/** 앞으로 가면(1) 오른쪽에서, 돌아오면(-1) 왼쪽에서, 같은 깊이면(0) 제자리에서 나타난다. */
+export function step(element: HTMLElement | null, direction: number) {
+  play(element, [{ opacity: 0, transform: `translateX(calc(${STEP} * ${Math.sign(direction)}))` }, { opacity: 1, transform: 'none' }], 'enter')
 }

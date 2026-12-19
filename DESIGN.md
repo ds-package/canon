@@ -28,6 +28,7 @@ verified: 2026-11-23
 | 컬러 토큰의 이름, 값, 계층, 바인딩을 정한다 | [Color](./docs/foundations/color.md) |
 | 타이포 역할과 Figma 텍스트 스타일을 정한다 | [Typography](./docs/foundations/typography.md) |
 | 아이콘 규격과 Phosphor 사용 방식을 정한다 | [Icons](./docs/foundations/icons.md) |
+| 움직임의 길이, 곡선, 거리와 움직임 줄이기를 정한다 | [Motion](./docs/foundations/motion.md) |
 
 ## Building Canon
 

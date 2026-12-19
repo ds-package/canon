@@ -58,6 +58,9 @@ export function checkSource(file, source, tokens, part = false) {
     if (name === 'filter' && valueLiterals(initializer).some(({ value }) => /drop-shadow/.test(value))) {
       return report(initializer, 'filter의 drop-shadow 대신 boxShadow와 --shadow-* 토큰을 씁니다')
     }
+    if (/^(transition|animation)/.test(name) && valueLiterals(initializer).some(({ value }) => value !== 'none')) {
+      return report(initializer, `${name}: 길이와 곡선을 직접 적지 않고 kit의 transition(...)을 씁니다`)
+    }
     const isColor = COLOR.test(name)
     const allowed = isColor ? COLOR_TOKENS : METRIC_TOKENS.find(([pattern]) => pattern.test(name))?.[1]
     if (!allowed) return
@@ -107,6 +110,9 @@ export function checkSource(file, source, tokens, part = false) {
   }
 
   const visit = (node, insideGap) => {
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'animate') {
+      report(node, 'animate 대신 kit의 appear, step, play, repeat을 씁니다')
+    }
     if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier) checkImport(node, node.moduleSpecifier.text)
     if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword || node.expression.getText(tree) === 'require')) {
       report(node, '동적 import와 require는 시안에서 쓸 수 없습니다')
@@ -173,7 +179,7 @@ export function checkDirection(file, tokens, { kitFile, partsDir }, seen = new S
       continue
     }
     const part = partsDir && target.startsWith(partsDir + path.sep) ? path.join(partsDir, path.relative(partsDir, target).split(path.sep)[0]) : ''
-    if (part && !file.startsWith(part + path.sep) && target !== path.join(part, 'index.tsx')) {
+    if (part && !file.startsWith(part + path.sep) && !['index.tsx', 'props.ts'].includes(path.relative(part, target))) {
       errors.push(`${name}: "${from}" 대신 parts/${path.basename(part)}에서 가져옵니다. 후보를 직접 가져오면 고른 후보가 쓰이지 않습니다`)
     }
     const nested = checkDirection(target, tokens, { kitFile, partsDir }, seen)

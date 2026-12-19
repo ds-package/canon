@@ -5,6 +5,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkDirection, checkSource } from './check.mjs'
+import { contextMarkdown, section } from './context.mjs'
 
 const tokens = new Set(['--semantic-text-default', '--spacing-200', '--color-blue-500', '--icon-size-16', '--border-width-default', '--semantic-border-default'])
 const check = (body) => checkSource('x.tsx', body, tokens)
@@ -110,4 +111,19 @@ test('화면이 쓰는 부품 이름을 part.json에서 읽는다', () => {
   } finally {
     rmSync(dir, { recursive: true })
   }
+})
+
+test('움직임의 길이와 곡선을 직접 적지 못한다', () => {
+  assert.equal(check(`const a = <div style={{ transition: 'opacity .2s' }} />`).errors.length, 1)
+  assert.equal(check(`const a = <div style={{ animationDuration: '300ms' }} />`).errors.length, 1)
+  assert.equal(check(`element.animate([{ opacity: 0 }], 300)`).errors.length, 1)
+  assert.deepEqual(check(`const a = <div style={{ transition: transition('opacity') }} />`).errors, [])
+  assert.deepEqual(check(`const a = <div style={{ transition: 'none' }} />`).errors, [])
+})
+
+test('context에 디자인 기준이 실리고, 정본의 절이 없어지면 멈춘다', () => {
+  const root = path.resolve(import.meta.dirname, '../../..')
+  const context = contextMarkdown(root)
+  for (const rule of ['hover와 pressed는 overlay를 얹어서 만든다', '굵기는 역할에 고정한다', 'weight는 컴포넌트가 정하고', '나타나는 요소는 조금만 움직인다', '좋은 기본 디자인']) assert.ok(context.includes(rule), rule)
+  assert.throws(() => section('# A\n\n## B', '## C'), /절이 없습니다/)
 })
