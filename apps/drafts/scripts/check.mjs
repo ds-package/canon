@@ -41,7 +41,8 @@ function valueLiterals(node) {
   return []
 }
 
-export function checkSource(file, source, tokens) {
+// `part`이면 부품 후보다. 후보 자체가 Canon에 없는 부품이므로 컨트롤을 직접 만들 수 있고, 값은 똑같이 토큰이어야 한다.
+export function checkSource(file, source, tokens, part = false) {
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const errors = []
   const gaps = []
@@ -102,7 +103,7 @@ export function checkSource(file, source, tokens) {
 
   const checkImport = (node, from) => {
     if (from.startsWith('.')) imports.push(from)
-    else if (!ALLOWED_PACKAGES.has(from)) report(node, `"${from}"은 시안에서 쓸 수 없습니다`)
+    else if (!ALLOWED_PACKAGES.has(from) && !(part && from === 'react-aria-components')) report(node, `"${from}"은 시안에서 쓸 수 없습니다`)
   }
 
   const visit = (node, insideGap) => {
@@ -149,24 +150,29 @@ export function checkSource(file, source, tokens) {
     }
     ts.forEachChild(node, (child) => visit(child, nowInside))
   }
-  visit(tree, false)
+  visit(tree, part)
   return { errors, gaps: [...new Set(gaps)], imports }
 }
 
 // 방향 파일과 그 파일이 가져오는 시안 파일을 모두 검사한다. `kitFile`은 도구의 일부라 검사하지 않는다.
-export function checkDirection(file, tokens, kitFile, seen = new Set()) {
+export function checkDirection(file, tokens, { kitFile, partsDir }, seen = new Set()) {
   if (file === kitFile || seen.has(file)) return { errors: [], gaps: [] }
   seen.add(file)
   const name = path.relative(process.cwd(), file)
-  const { errors, gaps, imports } = checkSource(name, readFileSync(file, 'utf8'), tokens)
+  const isPart = Boolean(partsDir) && file.startsWith(partsDir + path.sep)
+  const { errors, gaps, imports } = checkSource(name, readFileSync(file, 'utf8'), tokens, isPart)
+  if (isPart && path.basename(file) === 'index.tsx') {
+    gaps.push(JSON.parse(readFileSync(path.join(path.dirname(file), 'part.json'), 'utf8')).name)
+  }
   for (const from of imports) {
+    if (isPart && from === './part.json') continue
     const base = path.resolve(path.dirname(file), from)
-    const target = [base, `${base}.tsx`, `${base}.ts`].find((candidate) => /\.tsx?$/.test(candidate) && existsSync(candidate))
+    const target = [base, `${base}.tsx`, `${base}.ts`, path.join(base, 'index.tsx')].find((candidate) => /\.tsx?$/.test(candidate) && existsSync(candidate))
     if (!target) {
       errors.push(`${name}: "${from}"을 찾지 못했습니다. .ts와 .tsx 파일만 가져올 수 있습니다`)
       continue
     }
-    const nested = checkDirection(target, tokens, kitFile, seen)
+    const nested = checkDirection(target, tokens, { kitFile, partsDir }, seen)
     errors.push(...nested.errors)
     gaps.push(...nested.gaps)
   }

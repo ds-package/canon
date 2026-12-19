@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
 
 /** 방향 파일이 내보내는 `meta`다. 비교 화면의 제목과 설명이 된다. */
 export interface DirectionMeta {
@@ -59,4 +59,41 @@ export function useWide(min = 720) {
 export function Gap({ name, inline = false, children }: { name: string; inline?: boolean; children: ReactNode }) {
   const Tag = inline ? 'span' : 'div'
   return <Tag data-gap={name} style={{ display: inline ? 'inline-flex' : 'block' }}>{children}</Tag>
+}
+
+export interface PartConfig {
+  name: string
+  title: string
+  inline?: boolean
+  directions: string[]
+  recommended: string
+  chosen: string | null
+}
+
+export interface PartCandidate<Props> {
+  default: ComponentType<Props>
+  meta: DirectionMeta
+}
+
+export interface RegisteredPart {
+  id: string
+  config: PartConfig
+  titles: Record<string, string>
+}
+
+/** 이 화면이 가져온 부품이다. 비교 화면이 후보 선택 칸을 만들 때 읽는다. */
+export const parts: RegisteredPart[] = []
+
+/**
+ * Canon에 없는 부품의 후보를 화면에서 쓸 컴포넌트 하나로 묶는다.
+ * 사용자가 고른 후보, 비교 화면에서 고른 후보, 추천 후보 순서로 쓴다.
+ */
+export function createPart<Props extends object>(id: string, config: PartConfig, candidates: Record<string, PartCandidate<Props>>) {
+  parts.push({ id, config, titles: Object.fromEntries(config.directions.map((key) => [key, candidates[key].meta.title])) })
+  const preview = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get(`part-${id}`)
+  const picked = config.chosen ?? (preview && config.directions.includes(preview) ? preview : config.recommended)
+  const Candidate = candidates[picked].default
+  return function Part(props: Props) {
+    return <Gap name={config.name} inline={config.inline}><Candidate {...props} /></Gap>
+  }
 }

@@ -5,8 +5,9 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["react", "react-dom"],
     "noEmit": true,
+    "resolveJsonModule": true,
     "declaration": false,
     "declarationMap": false
   },
-  "include": ["src", "drafts"]
+  "include": ["src", "drafts", "parts"]
 }

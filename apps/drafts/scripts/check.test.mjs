@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
@@ -54,7 +54,7 @@ test('가져온 파일의 위반과 Gap도 방향의 결과에 넣는다', () =>
   try {
     writeFileSync(path.join(dir, 'a.tsx'), `import { Row } from './shared'\nconst x = <Row />`)
     writeFileSync(path.join(dir, 'shared.tsx'), `export const Row = () => <Gap name="Badge"><span style={{ padding: 3 }} /></Gap>`)
-    const result = checkDirection(path.join(dir, 'a.tsx'), tokens, '')
+    const result = checkDirection(path.join(dir, 'a.tsx'), tokens, {})
     assert.deepEqual(result.gaps, ['Badge'])
     assert.equal(result.errors.length, 1)
   } finally {
@@ -86,4 +86,25 @@ test('조건, 제품 데이터, 토큰만 쓴 식은 통과한다', () => {
     `const x = <div style={{ margin: 'calc(var(--spacing-200) * -1)', padding: 'calc(var(--spacing-200) + env(safe-area-inset-bottom))' }} />`,
     `const x = <div style={{ boxShadow: 'inset 0 var(--border-width-default) var(--semantic-border-default)' }} />`,
   ]) assert.deepEqual(errorsOf(source), [], source)
+})
+
+test('부품 후보는 컨트롤을 만들 수 있지만 값은 토큰이어야 한다', () => {
+  const part = (source) => checkSource('x.tsx', source, tokens, true).errors
+  assert.deepEqual(part(`import { Button } from 'react-aria-components'; const x = <button onClick={f} />`), [])
+  assert.equal(part('const x = <button style={{ padding: 3 }} />').length, 1)
+  assert.equal(errorsOf(`import { Button } from 'react-aria-components'`).length, 1)
+})
+
+test('화면이 쓰는 부품 이름을 part.json에서 읽는다', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'canon-drafts-'))
+  try {
+    const partsDir = path.join(dir, 'parts')
+    mkdirSync(path.join(partsDir, 'badge'), { recursive: true })
+    writeFileSync(path.join(dir, 'a.tsx'), `import { Badge } from './parts/badge'`)
+    writeFileSync(path.join(partsDir, 'badge/part.json'), '{ "name": "Badge" }')
+    writeFileSync(path.join(partsDir, 'badge/index.tsx'), `import config from './part.json'`)
+    assert.deepEqual(checkDirection(path.join(dir, 'a.tsx'), tokens, { partsDir }), { errors: [], gaps: ['Badge'] })
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
 })

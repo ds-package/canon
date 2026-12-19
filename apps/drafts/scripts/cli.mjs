@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots> [시안 이름]
+// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose> [시안 이름 또는 parts/부품 이름] [후보]
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs'
 import path from 'node:path'
@@ -16,31 +16,51 @@ const TOKENS = path.join(ROOT, 'packages/tokens/dist/css/variables.css')
 const FONTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }
 const CHROME = process.env.CANON_CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const run = promisify(execFile)
+const SCOPE = { kitFile: path.join(APP, 'src/kit.tsx'), partsDir: path.join(APP, 'parts') }
 
 function fail(message) {
   console.error(message)
   process.exit(1)
 }
 
+const PARTS = path.join(APP, 'parts')
+const ID = /^[a-z0-9][a-z0-9-]*$/
+
+// `parts/<이름>`이면 부품, 그 밖에는 화면 시안이다.
+function locate(name) {
+  const isPart = name?.startsWith('parts/') ?? false
+  const id = isPart ? name.slice('parts/'.length) : name
+  if (!ID.test(id ?? '')) fail('이름은 영어 소문자, 숫자, -로 적습니다. 부품은 앞에 parts/를 붙입니다')
+  const dir = path.join(isPart ? PARTS : path.join(APP, 'drafts'), id)
+  return { isPart, id, dir, configFile: path.join(dir, isPart ? 'part.json' : 'draft.json') }
+}
+
 function load(name) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) fail('시안 이름은 영어 소문자, 숫자, -로 적습니다')
-  const dir = path.join(APP, 'drafts', name)
-  if (!existsSync(path.join(dir, 'draft.json'))) fail(`drafts/${name}/draft.json이 없습니다`)
-  const config = JSON.parse(readFileSync(path.join(dir, 'draft.json'), 'utf8'))
-  if (!config.title || !config.states?.length || !config.directions?.length) fail('draft.json에는 title, states, directions가 필요합니다')
+  const { isPart, dir, configFile } = locate(name)
+  if (!existsSync(configFile)) fail(`${path.relative(APP, configFile)}이 없습니다`)
+  const config = JSON.parse(readFileSync(configFile, 'utf8'))
+  if (!config.title || !config.states?.length || !config.directions?.length) fail(`${path.basename(configFile)}에는 title, states, directions가 필요합니다`)
+  if (isPart) {
+    if (!config.name) fail('part.json에는 name이 필요합니다')
+    if (config.directions.length < 2) fail('부품 후보는 2개 이상 그립니다')
+    if (!config.directions.includes(config.recommended)) fail('part.json의 recommended는 directions 중 하나입니다')
+    if (config.chosen && !config.directions.includes(config.chosen)) fail('part.json의 chosen은 directions 중 하나거나 null입니다')
+    for (const file of ['index.tsx', 'sample.tsx']) if (!existsSync(path.join(dir, file))) fail(`parts의 ${file}가 없습니다`)
+  }
   if (config.directions.length > 4) fail('방향은 4개까지 그립니다')
   for (const id of [...config.directions, ...config.states.map((state) => state.id)]) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) fail(`id "${id}"는 영어 소문자, 숫자, -로 적습니다`)
   }
   const files = config.directions.map((id) => path.join(dir, `${id}.tsx`))
   for (const file of files) if (!existsSync(file)) fail(`${path.relative(APP, file)}가 없습니다`)
-  return { name, dir, config, files }
+  return { name, dir, config, files, isPart }
 }
 
-const entry = ({ config, files }) => [
+const entry = ({ config, files, dir, isPart }) => [
+  ...(isPart ? ["import { createElement as h } from 'react'", `import Sample from ${JSON.stringify(path.join(dir, 'sample.tsx'))}`] : []),
   ...files.map((file, index) => `import D${index}, { meta as m${index} } from ${JSON.stringify(file)}`),
   `export const config = ${JSON.stringify(config)}`,
-  `export const directions = [${config.directions.map((id, index) => `{ id: ${JSON.stringify(id)}, meta: m${index}, Component: D${index} }`).join(', ')}]`,
+  `export const directions = [${config.directions.map((id, index) => `{ id: ${JSON.stringify(id)}, meta: m${index}, Component: ${isPart ? `(props) => h(Sample, { ...props, Part: D${index} })` : `D${index}`} }`).join(', ')}]`,
 ].join('\n')
 
 const bundle = (contents, options) => build({
@@ -76,11 +96,13 @@ async function check(draft) {
   const tokens = tokenNames(TOKENS)
   const errors = []
   for (const file of draft.files) {
-    const result = checkDirection(file, tokens, path.join(APP, 'src/kit.tsx'))
+    const result = checkDirection(file, tokens, SCOPE)
     errors.push(...result.errors)
-    console.log(`${path.basename(file, '.tsx')}: Canon에 없는 부품 ${result.gaps.length ? result.gaps.join(', ') : '없음'}`)
+    if (!draft.isPart) console.log(`${path.basename(file, '.tsx')}: Canon에 없는 부품 ${result.gaps.length ? result.gaps.join(', ') : '없음'}`)
   }
-  errors.push(...typeErrors(draft.files, path.join(APP, 'tsconfig.json')))
+  const extra = draft.isPart ? ['index.tsx', 'sample.tsx'].map((file) => path.join(draft.dir, file)) : []
+  for (const file of extra) errors.push(...checkDirection(file, tokens, SCOPE).errors)
+  errors.push(...typeErrors([...draft.files, ...extra], path.join(APP, 'tsconfig.json')))
   if (!errors.length) errors.push(...await renderErrors(draft))
   if (errors.length) fail([...new Set(errors)].join('\n'))
   console.log(`검사 통과: 방향 ${draft.files.length}개, 상태 ${draft.config.states.length}개`)
@@ -116,6 +138,7 @@ const MAX_HEIGHT = 8000
 
 // 첫 화면을 찍고, 내용이 더 길면 전체 높이로 한 장을 더 찍는다. 높이를 늘리면 Dialog 위치가 달라지므로 첫 화면도 남긴다.
 async function capture(url, params, png) {
+  mkdirSync(DIST, { recursive: true })
   const profile = path.join(DIST, `.chrome-${process.pid}-${path.basename(png, '.png')}`)
   const common = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, '--virtual-time-budget=3000']
   const shoot = async (height, file) => {
@@ -165,9 +188,13 @@ async function shots(draft) {
 }
 
 function create(name) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(name ?? '')) fail('시안 이름은 영어 소문자, 숫자, -로 적습니다')
-  const dir = path.join(APP, 'drafts', name)
-  if (existsSync(dir)) fail(`drafts/${name}이 이미 있습니다`)
+  const target = locate(name)
+  const { dir } = target
+  if (existsSync(dir)) fail(`${path.relative(APP, dir)}이 이미 있습니다`)
+  if (target.isPart) {
+    createPartFolder(target)
+    return console.log(dir)
+  }
   mkdirSync(dir, { recursive: true })
   writeFileSync(path.join(dir, 'brief.md'), `# ${name}\n\n## 요청\n\n## 사용자가 하려는 일\n\n## 화면에 있어야 하는 것\n\n## 상태\n\n## 정하지 않은 것\n`)
   writeFileSync(path.join(dir, 'draft.json'), `${JSON.stringify({ title: name, states: [{ id: 'default', label: '기본' }], directions: ['a', 'b'] }, null, 2)}\n`)
@@ -184,7 +211,55 @@ export default function Direction({ state }: DirectionProps) {
   console.log(dir)
 }
 
-const [command, name] = process.argv.slice(2)
+function createPartFolder({ id, dir }) {
+  const name = id.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join('')
+  mkdirSync(dir, { recursive: true })
+  const write = (file, source) => writeFileSync(path.join(dir, file), source)
+  write('part.json', `${JSON.stringify({ name, title: name, inline: true, states: [{ id: 'default', label: '기본' }], directions: ['a', 'b', 'c'], recommended: 'a', chosen: null }, null, 2)}\n`)
+  write('props.ts', `export interface ${name}Props {\n  children: string\n}\n`)
+  for (const candidate of ['a', 'b', 'c']) {
+    write(`${candidate}.tsx`, `import { text, type DirectionMeta } from '../../src/kit'
+import type { ${name}Props } from './props'
+
+export const meta: DirectionMeta = { title: '', idea: '', tradeoff: '' }
+
+export default function ${name}({ children }: ${name}Props) {
+  return <span style={text('label-12')}>{children}</span>
+}
+`)
+  }
+  write('index.tsx', `import { createPart } from '../../src/kit'
+import * as a from './a'
+import * as b from './b'
+import * as c from './c'
+import config from './part.json'
+import type { ${name}Props } from './props'
+
+export const ${name} = createPart<${name}Props>('${id}', config, { a, b, c })
+`)
+  write('sample.tsx', `import type { ComponentType } from 'react'
+import { Button } from '@canon/react'
+import type { ${name}Props } from './props'
+
+// 후보를 기존 Canon 컴포넌트 옆에 놓아 톤을 비교한다.
+export default function Sample({ Part }: { Part: ComponentType<${name}Props>; state: string }) {
+  return <main style={{ padding: 'var(--spacing-200)' }}><Part>예시</Part><Button>Button</Button></main>
+}
+`)
+}
+
+// 사용자가 고른 후보를 기록한다. `none`이면 고르기 전으로 되돌린다.
+function choose(target, candidate) {
+  const { isPart, configFile } = locate(target)
+  if (!isPart) fail('choose는 parts/<부품>에 씁니다. 화면 시안은 choice.md에 적습니다')
+  const { config } = load(target)
+  if (candidate !== 'none' && !config.directions.includes(candidate)) fail(`후보는 ${config.directions.join(', ')} 중 하나입니다`)
+  config.chosen = candidate === 'none' ? null : candidate
+  writeFileSync(configFile, `${JSON.stringify(config, null, 2)}\n`)
+  console.log(`${config.name}: ${config.chosen ?? '고르지 않음'}`)
+}
+
+const [command, name, candidate] = process.argv.slice(2)
 if (command !== 'new' && !existsSync(TOKENS)) fail("먼저 pnpm --filter './packages/*' build를 실행합니다")
 if (command === 'context') {
   mkdirSync(DIST, { recursive: true })
@@ -194,4 +269,5 @@ if (command === 'context') {
 else if (command === 'check') await check(load(name))
 else if (command === 'build') await buildDraft(load(name))
 else if (command === 'shots') await shots(load(name))
-else fail('사용: draft <context|new|check|build|shots> [시안 이름]')
+else if (command === 'choose') choose(name, candidate)
+else fail('사용: draft <context|new|check|build|shots|choose> [시안 이름 또는 parts/부품 이름] [후보]')

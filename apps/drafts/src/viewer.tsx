@@ -1,7 +1,7 @@
 import { Component, StrictMode, useState, type ComponentType, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Button, Checkbox, Select, SelectItem } from '@canon/react'
-import { text, type DirectionMeta, type DirectionProps } from './kit'
+import { parts, text, type DirectionMeta, type DirectionProps } from './kit'
 
 export interface Direction {
   id: string
@@ -13,6 +13,8 @@ export interface DraftConfig {
   title: string
   states: { id: string; label: string }[]
   directions: string[]
+  chosen?: string | null
+  recommended?: string
 }
 
 const WIDTHS = { '390': '모바일 390', '768': '태블릿 768', '1280': '데스크톱 1280' }
@@ -63,6 +65,8 @@ function Viewer({ config, directions }: { config: DraftConfig; directions: Direc
   const [shape, setShape] = useState('default')
   const [gaps, setGaps] = useState(false)
   const [only, setOnly] = useState<string | null>(null)
+  const [picked, setPicked] = useState<Record<string, string>>({})
+  const open = parts.filter(({ config: part }) => !part.chosen)
   const pixels = Number(width)
   const shown = directions.filter((direction) => !only || direction.id === only)
 
@@ -76,6 +80,10 @@ function Viewer({ config, directions }: { config: DraftConfig; directions: Direc
           <Choice label="테마" value={theme} onChange={setTheme} options={{ light: '밝게', dark: '어둡게' }} />
           <Choice label="회색 톤" value={tint} onChange={setTint} options={{ gray: '기본', warm: '따뜻하게' }} />
           <Choice label="모서리" value={shape} onChange={setShape} options={{ default: '기본', sharp: '각지게', soft: '둥글게' }} />
+          {open.map(({ id, config: part, titles }) => (
+            <Choice key={id} label={`${part.title} 후보`} value={picked[id] ?? part.recommended} onChange={(next) => setPicked((all) => ({ ...all, [id]: next }))}
+              options={Object.fromEntries(part.directions.map((key) => [key, `${key.toUpperCase()}. ${titles[key]}${key === part.recommended ? ' (추천)' : ''}`]))} />
+          ))}
           <Checkbox checked={gaps} onCheckedChange={setGaps}>Canon에 없는 부품 표시</Checkbox>
         </div>
       </header>
@@ -84,10 +92,12 @@ function Viewer({ config, directions }: { config: DraftConfig; directions: Direc
           const params = new URLSearchParams({ frame: id, state, theme, gaps: gaps ? '1' : '0' })
           if (tint !== 'gray') params.set('tint', tint)
           if (shape !== 'default') params.set('shape', shape)
+          for (const [part, candidate] of Object.entries(picked)) params.set(`part-${part}`, candidate)
+          const mark = config.chosen === id ? ' (고름)' : !config.chosen && config.recommended === id ? ' (추천)' : ''
           return (
             <section key={id} aria-label={meta.title}>
               <div className="viewer-title">
-                <h2 style={text('heading-20')}>{id.toUpperCase()}. {meta.title}</h2>
+                <h2 style={text('heading-20')}>{id.toUpperCase()}. {meta.title}{mark}</h2>
                 {directions.length > 1 && (
                   <Button size="sm" variant="quiet" onPress={() => setOnly(only ? null : id)}>{only ? '모두 보기' : '이것만 보기'}</Button>
                 )}
