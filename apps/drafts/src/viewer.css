@@ -1,10 +1,3 @@
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  background: var(--semantic-background-default);
-  color: var(--semantic-text-default);
-  font-family: var(--font-family-sans);
-}
 [data-show-gaps] [data-gap] { outline: 2px dashed var(--semantic-status-notice-default); outline-offset: 2px; }
 [data-show-gaps] [data-gap]::after {
   content: "Canon에 없음: " attr(data-gap);

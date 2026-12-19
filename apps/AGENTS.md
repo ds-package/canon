@@ -17,15 +17,17 @@
 
 ## drafts/
 
-제품 요청을 여러 방향의 화면 시안으로 그리는 도구다. 쓰는 절차의 정본은 `.claude/skills/canon-drafts/SKILL.md`다. `pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose> [이름]`으로 실행하고, 먼저 `packages/*`를 빌드해야 한다.
+제품 요청을 여러 방향의 화면 시안으로 그리는 도구다. 쓰는 절차의 정본은 `.claude/skills/canon-drafts/SKILL.md`다. `pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [이름]`으로 실행하고, 먼저 `packages/*`를 빌드해야 한다.
 
 | 경로 | 설명 |
 |------|------|
 | `drafts/scripts/cli.mjs` | 명령 진입점. 결과는 커밋하지 않는 `drafts/dist/`에 쓴다. |
 | `drafts/scripts/check.mjs` | 방향 파일과 가져온 파일에서 임의 색·치수, 없는 토큰, 손으로 만든 컨트롤을 막는다. 변수나 함수로 만든 값은 읽지 못한다. |
+| `drafts/scripts/site.mjs` | `draft site`의 조건과, 고른 방향과 부품만 남기는 번들 설정. |
 | `drafts/scripts/context.mjs` | `docs/components/`, React 타입 선언, 토큰 CSS에서 시안용 context 한 파일을 만든다. |
-| `drafts/src/kit.tsx` | 시안이 쓰는 `text`, `useWide`, `Gap`, `createPart`. Canon 컴포넌트가 아니다. |
+| `drafts/src/kit.tsx` | 시안이 쓰는 `text`, `useWide`, `Gap`, `createPart`, `appear`. Canon 컴포넌트가 아니다. |
 | `drafts/src/viewer.tsx`, `drafts/src/viewer.css` | 방향 비교 화면. |
+| `drafts/src/site.tsx`, `drafts/src/base.css` | `draft site`가 고른 방향만 담아 만드는 페이지의 시작점과 두 화면이 함께 쓰는 바탕 CSS. |
 | `drafts/parts/<이름>/` | Canon에 없는 부품의 후보. `part.json`의 `chosen`은 사용자가 고른 후보이며 `draft choose`로만 바꾼다. 정식 컴포넌트가 아니다. |
 | `drafts/drafts/<이름>/` | 시안 하나. `brief.md`, `draft.json`, 방향마다 `<id>.tsx`. |
 

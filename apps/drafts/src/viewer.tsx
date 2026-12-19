@@ -15,6 +15,8 @@ export interface DraftConfig {
   directions: string[]
   chosen?: string | null
   recommended?: string
+  /** 이 시안의 기본 회색 톤과 모서리다. 비교 화면에서 바꿀 수 있다. */
+  theme?: { tint?: 'gray' | 'warm'; shape?: 'default' | 'sharp' | 'soft' }
 }
 
 const WIDTHS = { '390': '모바일 390', '768': '태블릿 768', '1280': '데스크톱 1280' }
@@ -29,11 +31,11 @@ class Boundary extends Component<{ children: ReactNode }, { message?: string }> 
   }
 }
 
-function applyTheme(params: URLSearchParams) {
+function applyTheme(params: URLSearchParams, theme: DraftConfig['theme']) {
   const root = document.documentElement
   root.dataset.theme = params.get('theme') ?? 'light'
-  for (const key of ['tint', 'shape']) {
-    const value = params.get(key)
+  for (const key of ['tint', 'shape'] as const) {
+    const value = params.get(key) ?? theme?.[key]
     if (value) root.dataset[key] = value
   }
   if (params.get('gaps') === '1') root.dataset.showGaps = ''
@@ -61,8 +63,8 @@ function Viewer({ config, directions }: { config: DraftConfig; directions: Direc
   const [state, setState] = useState(config.states[0].id)
   const [width, setWidth] = useState('390')
   const [theme, setTheme] = useState('light')
-  const [tint, setTint] = useState('gray')
-  const [shape, setShape] = useState('default')
+  const [tint, setTint] = useState<string>(config.theme?.tint ?? 'gray')
+  const [shape, setShape] = useState<string>(config.theme?.shape ?? 'default')
   const [gaps, setGaps] = useState(false)
   const [only, setOnly] = useState<string | null>(null)
   const [picked, setPicked] = useState<Record<string, string>>({})
@@ -89,9 +91,7 @@ function Viewer({ config, directions }: { config: DraftConfig; directions: Direc
       </header>
       <main>
         {shown.map(({ id, meta }) => {
-          const params = new URLSearchParams({ frame: id, state, theme, gaps: gaps ? '1' : '0' })
-          if (tint !== 'gray') params.set('tint', tint)
-          if (shape !== 'default') params.set('shape', shape)
+          const params = new URLSearchParams({ frame: id, state, theme, tint, shape, gaps: gaps ? '1' : '0' })
           for (const [part, candidate] of Object.entries(picked)) params.set(`part-${part}`, candidate)
           const mark = config.chosen === id ? ' (고름)' : !config.chosen && config.recommended === id ? ' (추천)' : ''
           return (
@@ -122,7 +122,7 @@ export function mount(config: DraftConfig, directions: Direction[]) {
   const shot = params.get('shot')
 
   if (frame) {
-    applyTheme(params)
+    applyTheme(params, config.theme)
     const direction = directions.find(({ id }) => id === frame)
     if (!direction) throw new Error(`없는 방향: ${frame}`)
     const { Component: Direction } = direction

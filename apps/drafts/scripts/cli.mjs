@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose> [시안 이름 또는 parts/부품 이름] [후보]
+// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [시안 이름 또는 parts/부품 이름] [후보]
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs'
 import path from 'node:path'
@@ -8,6 +8,7 @@ import { promisify } from 'node:util'
 import { build } from 'esbuild'
 import { checkDirection, tokenNames, typeErrors } from './check.mjs'
 import { contextMarkdown } from './context.mjs'
+import { chosenParts, siteEntry, siteProblem } from './site.mjs'
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ROOT = path.resolve(APP, '../..')
@@ -24,6 +25,7 @@ function fail(message) {
 }
 
 const PARTS = path.join(APP, 'parts')
+const THEMES = { tint: ['gray', 'warm'], shape: ['default', 'sharp', 'soft'] }
 const ID = /^[a-z0-9][a-z0-9-]*$/
 
 // `parts/<이름>`이면 부품, 그 밖에는 화면 시안이다.
@@ -46,6 +48,10 @@ function load(name) {
     if (!config.directions.includes(config.recommended)) fail('part.json의 recommended는 directions 중 하나입니다')
     if (config.chosen && !config.directions.includes(config.chosen)) fail('part.json의 chosen은 directions 중 하나거나 null입니다')
     for (const file of ['index.tsx', 'sample.tsx']) if (!existsSync(path.join(dir, file))) fail(`parts의 ${file}가 없습니다`)
+  }
+  if (!isPart && config.chosen && !config.directions.includes(config.chosen)) fail('draft.json의 chosen은 directions 중 하나거나 null입니다')
+  for (const [key, value] of Object.entries(config.theme ?? {})) {
+    if (!THEMES[key]?.includes(value)) fail(`draft.json의 theme.${key}에 "${value}"를 쓸 수 없습니다. tint는 ${THEMES.tint.join(', ')}, shape는 ${THEMES.shape.join(', ')} 중 하나입니다`)
   }
   if (config.directions.length > 4) fail('방향은 4개까지 그립니다')
   for (const id of [...config.directions, ...config.states.map((state) => state.id)]) {
@@ -70,11 +76,13 @@ const bundle = (contents, options) => build({
 
 // 방향과 상태를 서버 렌더링으로 한 번씩 그려서 Canon 컴포넌트가 던지는 오류와 빈 meta를 찾는다.
 // Dialog 안과 넓은 배치는 여기서 그려지지 않는다. 그 부분은 `shots`가 연 상태로 확인한다.
-async function renderErrors(draft) {
+async function renderReport(draft) {
   const outfile = path.join(DIST, draft.name, '.render.mjs')
   const result = await bundle(`${entry(draft)}
     import { createElement } from 'react'
     import { renderToString } from 'react-dom/server'
+    import { parts } from './kit'
+    export const openParts = parts.filter(({ config }) => !config.chosen).map(({ id }) => id)
     const blank = directions.flatMap(({ id, meta }) => ['title', 'idea', 'tradeoff'].filter((key) => !meta?.[key]?.trim()).map((key) => id + ': meta.' + key + '가 비어 있습니다'))
     export const errors = blank.concat(directions.flatMap(({ id, Component }) => config.states.flatMap(({ id: state }) => {
       try { renderToString(createElement(Component, { state })); return [] }
@@ -86,7 +94,8 @@ async function renderErrors(draft) {
   mkdirSync(path.dirname(outfile), { recursive: true })
   writeFileSync(outfile, result.outputFiles[0].contents)
   try {
-    return (await import(`${pathToFileURL(outfile)}?${Date.now()}`)).errors
+    const { errors, openParts } = await import(`${pathToFileURL(outfile)}?${Date.now()}`)
+    return { errors, openParts }
   } finally {
     rmSync(outfile, { force: true })
   }
@@ -103,34 +112,64 @@ async function check(draft) {
   const extra = draft.isPart ? ['index.tsx', 'sample.tsx'].map((file) => path.join(draft.dir, file)) : []
   for (const file of extra) errors.push(...checkDirection(file, tokens, SCOPE).errors)
   errors.push(...typeErrors([...draft.files, ...extra], path.join(APP, 'tsconfig.json')))
-  if (!errors.length) errors.push(...await renderErrors(draft))
+  const report = errors.length ? { errors: [], openParts: [] } : await renderReport(draft)
+  errors.push(...report.errors)
   if (errors.length) fail([...new Set(errors)].join('\n'))
   console.log(`검사 통과: 방향 ${draft.files.length}개, 상태 ${draft.config.states.length}개`)
+  return report
 }
+
+const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`)
 
 async function buildDraft(draft) {
   await check(draft)
-  const out = path.join(DIST, draft.name)
+  const html = await writePage(path.join(DIST, draft.name), {
+    contents: `${entry(draft)}\nimport { mount } from './viewer'\nmount(config, directions)`,
+    title: draft.config.title,
+    styles: ['src/base.css', 'src/viewer.css'],
+  })
+  console.log(`시안: ${html}`)
+  return html
+}
+
+// 고른 방향과 고른 부품 후보만 담은 페이지를 만든다. 비교 도구와 내부 설명은 들어가지 않는다.
+async function buildSite(draft) {
+  const problem = siteProblem(draft)
+  if (problem) fail(problem)
+  const { chosen, directions, site } = draft.config
+  const file = draft.files[directions.indexOf(chosen)]
+  const { openParts } = await check({ ...draft, files: [file], config: { ...draft.config, directions: [chosen] } })
+  if (openParts.length) fail(`아직 고르지 않은 부품이 있습니다: ${openParts.join(', ')}`)
+  const out = path.join(DIST, draft.name, 'site')
+  // 앞선 실행의 결과를 지운다. 이 폴더에는 이 명령이 만든 파일만 있다.
+  rmSync(out, { recursive: true, force: true })
+  const html = await writePage(out, {
+    contents: siteEntry({ config: draft.config, file }),
+    plugins: [chosenParts(PARTS)],
+    title: site.title,
+    description: site.description,
+    styles: ['src/base.css'],
+  })
+  console.log(`사이트: ${html}`)
+}
+
+async function writePage(out, { contents, plugins, title, description, styles }) {
   mkdirSync(out, { recursive: true })
-  const result = await bundle(`${entry(draft)}
-    import { mount } from './viewer'
-    mount(config, directions)`, {
-    platform: 'browser', format: 'iife', minify: true, define: { 'process.env.NODE_ENV': '"production"' },
+  const result = await bundle(contents, {
+    plugins, charset: 'utf8', platform: 'browser', format: 'iife', minify: true, define: { 'process.env.NODE_ENV': '"production"' },
   })
   const script = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
   const fontCss = Object.entries(FONTS).map(([weight, file]) => {
     copyFileSync(path.join(ROOT, `Sources/CanonTokens/Resources/Pretendard-${file}.otf`), path.join(out, `Pretendard-${file}.otf`))
-    return `@font-face { font-family: Pretendard; font-weight: ${weight}; src: url("Pretendard-${file}.otf"); }`
+    return `@font-face { font-family: Pretendard; font-weight: ${weight}; font-display: swap; src: url("Pretendard-${file}.otf"); }`
   }).join('\n')
   copyFileSync(path.join(ROOT, 'Sources/CanonTokens/Resources/Pretendard-LICENSE.txt'), path.join(out, 'Pretendard-LICENSE.txt'))
-  const css = [fontCss, readFileSync(TOKENS, 'utf8'), readFileSync(path.join(ROOT, 'packages/react/styles.css'), 'utf8'), readFileSync(path.join(APP, 'src/viewer.css'), 'utf8')].join('\n')
-  const title = draft.config.title.replace(/[&<>]/g, (character) => `&#${character.charCodeAt(0)};`)
+  const css = [fontCss, readFileSync(TOKENS, 'utf8'), readFileSync(path.join(ROOT, 'packages/react/styles.css'), 'utf8'), ...styles.map((file) => readFileSync(path.join(APP, file), 'utf8'))].join('\n')
   const html = path.join(out, 'index.html')
   writeFileSync(html, `<!doctype html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${css}</style></head>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title>${description ? `<meta name="description" content="${escapeHtml(description)}">` : ''}<style>${css}</style></head>
 <body><div id="root"></div><script>${script}</script></body></html>
 `)
-  console.log(`시안: ${html}`)
   return html
 }
 
@@ -248,15 +287,14 @@ export default function Sample({ Part }: { Part: ComponentType<${name}Props>; st
 `)
 }
 
-// 사용자가 고른 후보를 기록한다. `none`이면 고르기 전으로 되돌린다.
+// 사용자가 고른 후보나 화면 방향을 기록한다. `none`이면 고르기 전으로 되돌린다.
 function choose(target, candidate) {
-  const { isPart, configFile } = locate(target)
-  if (!isPart) fail('choose는 parts/<부품>에 씁니다. 화면 시안은 choice.md에 적습니다')
+  const { configFile } = locate(target)
   const { config } = load(target)
   if (candidate !== 'none' && !config.directions.includes(candidate)) fail(`후보는 ${config.directions.join(', ')} 중 하나입니다`)
   config.chosen = candidate === 'none' ? null : candidate
   writeFileSync(configFile, `${JSON.stringify(config, null, 2)}\n`)
-  console.log(`${config.name}: ${config.chosen ?? '고르지 않음'}`)
+  console.log(`${config.name ?? config.title}: ${config.chosen ?? '고르지 않음'}`)
 }
 
 const [command, name, candidate] = process.argv.slice(2)
@@ -270,4 +308,5 @@ else if (command === 'check') await check(load(name))
 else if (command === 'build') await buildDraft(load(name))
 else if (command === 'shots') await shots(load(name))
 else if (command === 'choose') choose(name, candidate)
-else fail('사용: draft <context|new|check|build|shots|choose> [시안 이름 또는 parts/부품 이름] [후보]')
+else if (command === 'site') await buildSite(load(name))
+else fail('사용: draft <context|new|check|build|shots|choose|site> [시안 이름 또는 parts/부품 이름] [후보]')

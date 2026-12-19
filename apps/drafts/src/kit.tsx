@@ -97,3 +97,9 @@ export function createPart<Props extends object>(id: string, config: PartConfig,
     return <Gap name={config.name} inline={config.inline}><Candidate {...props} /></Gap>
   }
 }
+
+/** 화면에 새로 나타나는 요소를 짧게 떠오르게 한다. 움직임을 줄인 사용자에게는 그대로 보인다. */
+export function appear(element: HTMLElement | null) {
+  if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  element.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' })
+}

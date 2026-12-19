@@ -104,6 +104,9 @@ test('화면이 쓰는 부품 이름을 part.json에서 읽는다', () => {
     writeFileSync(path.join(partsDir, 'badge/part.json'), '{ "name": "Badge" }')
     writeFileSync(path.join(partsDir, 'badge/index.tsx'), `import config from './part.json'`)
     assert.deepEqual(checkDirection(path.join(dir, 'a.tsx'), tokens, { partsDir }), { errors: [], gaps: ['Badge'] })
+    writeFileSync(path.join(partsDir, 'badge/b.tsx'), '')
+    writeFileSync(path.join(dir, 'a.tsx'), `import Badge from './parts/badge/b'`)
+    assert.match(checkDirection(path.join(dir, 'a.tsx'), tokens, { partsDir }).errors[0], /parts\/badge에서 가져옵니다/)
   } finally {
     rmSync(dir, { recursive: true })
   }

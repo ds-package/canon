@@ -12,7 +12,8 @@ description: 제품 요청이나 기획서를 받아 Canon 디자인 시스템�
 ```bash
 pnpm install --frozen-lockfile && pnpm --filter './packages/*' build   # 처음 한 번
 pnpm --filter @canon/drafts draft <context|new|check|build|shots> [이름]   # 부품은 parts/<이름>
-pnpm --filter @canon/drafts draft choose parts/<이름> <후보|none>
+pnpm --filter @canon/drafts draft choose <이름|parts/이름> <방향|후보|none>
+pnpm --filter @canon/drafts draft site <이름>
 ```
 
 ## 1. 요청을 정리한다
@@ -48,12 +49,13 @@ pnpm --filter @canon/drafts draft choose parts/<이름> <후보|none>
 7. `part.json`의 `recommended`에 추천 후보를 적는다. `chosen`은 사용자가 고르기 전까지 `null`이다.
 8. `draft shots parts/<이름>`으로 확인하고 밝은 테마와 어두운 테마에서 글자가 읽히는지 본다.
 
-화면 시안은 `parts/<이름>`에서 부품을 가져온다. 고르기 전에는 추천 후보로 그려지고, 비교 화면의 후보 칸으로 바꿔 볼 수 있다. 부품이 여러 개면 화면의 인상을 가장 크게 바꾸는 것부터 고르게 한다.
+화면 시안은 `parts/<이름>`에서 부품을 가져온다. 후보 파일을 직접 가져오지 않는다. 고르기 전에는 추천 후보로 그려지고, 비교 화면의 후보 칸으로 바꿔 볼 수 있다. 부품이 여러 개면 화면의 인상을 가장 크게 바꾸는 것부터 고르게 한다.
 
 ## 5. 화면을 그린다
 
 `draft.json`에 제목, 상태, 방향 id를 적고 방향마다 `<id>.tsx`를 쓴다. 예시는 `apps/drafts/drafts/team-members/`다.
 
+- 제품의 톤에 맞는 기본 테마가 있으면 `draft.json`의 `theme`에 `tint`(`gray`, `warm`)와 `shape`(`default`, `sharp`, `soft`)를 적는다.
 - `meta`의 `tradeoff`에는 이 방향의 실제 약점을 적는다.
 - 기본 상태 외에 요청에 필요한 빈 상태, 오류 상태를 함께 그린다.
 - 글자는 `text(role)`, 나머지는 토큰을 쓴다. 너비에 따라 배치가 바뀌면 `useWide()`를 쓴다.
@@ -81,7 +83,8 @@ pnpm --filter @canon/drafts draft choose parts/<이름> <후보|none>
 ## 8. 고른 뒤
 
 1. 부품을 골랐으면 `draft choose parts/<이름> <후보>`로 기록하고 그 부품을 쓰는 화면을 다시 만든다. 사용자가 고르지 않은 것을 대신 고르지 않는다.
-2. 고른 방향만 다듬는다. 남은 상태, 긴 글, 어두운 테마, 키보드 이동을 확인한다.
+2. 화면 방향을 골랐으면 `draft choose <이름> <방향>`으로 기록하고, 고른 방향만 다듬는다. 남은 상태, 긴 글, 어두운 테마, 키보드 이동을 확인한다.
 3. `choice.md`에 고른 방향, 사용자가 말한 이유, 버린 방향의 이유를 적는다. 사용자가 이유를 말하지 않았으면 비워 둔다.
 4. 같은 이유가 여러 시안에서 되풀이되면 Canon 문서에 넣을지 사용자에게 제안한다. 직접 규칙으로 올리지 않는다.
 5. 고른 부품을 두 화면 이상이 쓰면 `@canon/react`에 정식으로 추가할지 제안한다. 부품 시안은 정식 컴포넌트가 아니다.
+6. 사용자가 실제로 쓸 페이지를 원하면 `draft.json`의 `site`에 `title`과 `description`을 적고 `draft site <이름>`을 실행한다. 고른 방향과 고른 부품만 담은 페이지가 `dist/<이름>/site/`에 생긴다. 인터넷에 올리는 일은 따로 확인받는다.

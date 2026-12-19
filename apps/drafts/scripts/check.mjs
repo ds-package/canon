@@ -172,6 +172,10 @@ export function checkDirection(file, tokens, { kitFile, partsDir }, seen = new S
       errors.push(`${name}: "${from}"을 찾지 못했습니다. .ts와 .tsx 파일만 가져올 수 있습니다`)
       continue
     }
+    const part = partsDir && target.startsWith(partsDir + path.sep) ? path.join(partsDir, path.relative(partsDir, target).split(path.sep)[0]) : ''
+    if (part && !file.startsWith(part + path.sep) && target !== path.join(part, 'index.tsx')) {
+      errors.push(`${name}: "${from}" 대신 parts/${path.basename(part)}에서 가져옵니다. 후보를 직접 가져오면 고른 후보가 쓰이지 않습니다`)
+    }
     const nested = checkDirection(target, tokens, { kitFile, partsDir }, seen)
     errors.push(...nested.errors)
     gaps.push(...nested.gaps)

@@ -1,0 +1,7 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--semantic-background-default);
+  color: var(--semantic-text-default);
+  font-family: var(--font-family-sans);
+}
