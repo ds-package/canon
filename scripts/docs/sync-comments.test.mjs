@@ -193,6 +193,36 @@ test('CLI preserves original bytes after a partial write and can retry', { skip:
   await run(process.execPath, [SCRIPT, '--check'], { cwd: root })
 })
 
+test('CLI reports the original write error when temporary file cleanup also fails', async (t) => {
+  const file = 'packages/react/src/Field.tsx'
+  const root = await fixture(t, {
+    'docs/components/field.md': FIELD_DOC,
+    [file]: FIELD_SOURCE,
+    'fail-write-and-cleanup.mjs': `
+import fs from 'node:fs/promises'
+import { syncBuiltinESMExports } from 'node:module'
+
+const open = fs.open
+fs.open = async (...args) => {
+  const handle = await open(...args)
+  handle.writeFile = async () => { throw Object.assign(new Error('write failed'), { code: 'ENOSPC' }) }
+  return handle
+}
+fs.rm = async () => {
+  console.log('cleanup attempted')
+  throw Object.assign(new Error('cleanup failed'), { code: 'EACCES' })
+}
+syncBuiltinESMExports()
+`,
+  })
+
+  await assert.rejects(
+    promisify(execFile)(process.execPath, ['--import', './fail-write-and-cleanup.mjs', SCRIPT], { cwd: root }),
+    { code: 1, stdout: 'cleanup attempted\n', stderr: /Field\.tsx: cannot replace selection comments \(ENOSPC\)/ },
+  )
+  assert.equal(await read(root, file), FIELD_SOURCE)
+})
+
 test('checks and regenerates CRLF selection comments without changing line endings', async (t) => {
   const file = 'packages/react/src/Field.tsx'
   const crlf = (text) => text.replaceAll('\n', '\r\n')

@@ -126,7 +126,8 @@ async function replaceSource(file, updated) {
     }
     await rename(temporary, file)
   } catch (error) {
-    await rm(temporary, { force: true })
+    // 정리 오류가 최초 쓰기 또는 교체 오류를 가리지 않게 한다.
+    await rm(temporary, { force: true }).catch(() => {})
     throw error
   }
 }
