@@ -101,7 +101,11 @@ test('npx-style eject uses the consumer tokens and rebuilds identical Canon CSS'
   }
   const original = await readFile(path.join(consumer, 'node_modules/@canon/tokens/dist/css/variables.css'), 'utf8')
   run(process.execPath, ['canon/build.mjs'], consumer)
-  assert.equal(await readFile(path.join(consumer, 'src/styles/canon-variables.css'), 'utf8'), original)
+  const stylesheet = path.join(consumer, 'src/styles/canon-variables.css')
+  const generated = path.join(consumer, 'canon/dist/css/variables.css')
+  const stylesheetImport = '@import "../../canon/dist/css/variables.css";\n'
+  assert.equal(await readFile(stylesheet, 'utf8'), stylesheetImport)
+  assert.equal(await readFile(generated, 'utf8'), original)
   assert.deepEqual(await files(path.join(consumer, 'src/styles')), ['app.css', 'canon-variables.css'])
   assert.deepEqual(await files(path.join(consumer, 'canon/dist')), ['css/variables.css', 'tailwind/preset.js'])
   assert.equal(await readFile(path.join(consumer, 'src/styles/app.css'), 'utf8'), '/* user styles */\n')
@@ -110,7 +114,8 @@ test('npx-style eject uses the consumer tokens and rebuilds identical Canon CSS'
   color.color.white.$value = '#fefefe'
   await writeFile(custom, JSON.stringify(color))
   run(process.execPath, ['canon/build.mjs'], consumer)
-  assert.match(await readFile(path.join(consumer, 'src/styles/canon-variables.css'), 'utf8'), /--color-white: #fefefe;/)
+  assert.match(await readFile(generated, 'utf8'), /--color-white: #fefefe;/)
+  assert.equal(await readFile(stylesheet, 'utf8'), stylesheetImport)
   await writeFile(custom, '{"user":"preserve"}\n')
   await writeFile(path.join(consumer, 'canon/build.mjs'), '// user build\n')
   run(process.execPath, [cli, 'eject'], consumer)
