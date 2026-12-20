@@ -64,6 +64,7 @@
 }
 
 .canon-switch-description {
+  padding-inline-start: calc(var(--spacing-200) + var(--spacing-250) + var(--spacing-100));
   color: var(--semantic-text-helper);
   font-family: var(--typography-body-14-font-family);
   font-size: var(--typography-body-14-font-size);
