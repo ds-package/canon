@@ -121,7 +121,7 @@ Figma 변수는 다섯 컬렉션이다.
    - 상태 콜아웃의 면은 `low`가 맡는다.
    - 칠하는 대상별로 `text/status-*`, `border/status-*` 같은 토큰을 따로 만들지 않는다.
 2. **brand는 별도 축이다.**
-   - `control/accent`, `border/focus`, `text/link`가 brand를 따른다. 기본 brand는 blue다.
+   - `control/accent`, `border/focus`, `text/link`가 brand를 따릅니다.
    - 정보 의미는 `status/informative/*`가 따로 맡는다. brand를 바꿔도 정보 색은 움직이지 않는다.
 3. **hover와 pressed는 overlay를 얹어서 만든다.**
    - 채움 토큰 위에 `overlay/hover` 또는 `overlay/pressed`를 한 겹 더한다.
@@ -144,7 +144,7 @@ Figma 변수는 다섯 컬렉션이다.
 - `tint`는 중립 면의 색조를 바꾼다.
   - `cool`은 중립 회색, `warm`은 따뜻한 회색이다.
   - 영향을 받는 토큰: `background/low`, `surface/*`, `border/default`·`emphasis`·`disabled`, `control/neutral`, `control/disabled`
-- `brand`는 `brand/50`~`brand/1000` 램프다. 기본값은 blue 램프와 같다.
+- `brand`는 `brand/50`~`brand/1000` 램프입니다. 코드 기본값은 [회색 팔레트](../../packages/tokens/tokens/brand.json)입니다. 기존 gray 프리미티브를 우선 사용하고, 흰 글자와 링크의 대비를 확보하도록 일부 단계를 조정했습니다.
 - `shape`는 모서리 단계를 바꾼다. 「4. Size tokens」에 있다.
 
 ## 3. Semantic values
@@ -242,6 +242,7 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다.
 
 | 토큰 | 코드 | Figma | 이유 |
 | --- | --- | --- | --- |
+| `brand/default` | 회색 | 동기화 후 대조 | 흰 글자와 링크 대비에 맞춘 기본 팔레트 |
 | `text/low` dark | gray/300 | gray/400 | 2026-11-15 대비 계약(지원 글자 4.5:1) |
 | `border/focus` dark | brand/300 | brand/400 | focus 표시 3:1 |
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
