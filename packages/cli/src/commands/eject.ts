@@ -80,27 +80,57 @@ export async function eject(_args: string[]) {
   if (existing === undefined || existing === LEGACY_BUILD_CONTENT) {
     const temporary = path.join(path.dirname(buildFile), `.eject-${randomUUID()}`)
     const handle = await fs.open(temporary, 'wx')
+    let backup: string | undefined
+    let moved = false
+    let installed = false
+    const cleanup = (error: unknown) => console.warn(error)
     try {
       try {
         await handle.writeFile(BUILD_CONTENT)
-      } finally {
-        await handle.close()
+      } catch (error) {
+        await handle.close().catch(cleanup)
+        throw error
       }
+      await handle.close()
       if (existing === LEGACY_BUILD_CONTENT) {
-        await fs.rename(temporary, buildFile)
-        console.log(`  ${pc.green('✓')} canon/build.mjs 업데이트`)
-      } else {
+        backup = path.join(await fs.mkdtemp(path.join(path.dirname(buildFile), '.eject-backup-')), 'build.mjs')
+        await fs.rename(buildFile, backup)
+        moved = true
+        const stat = await fs.lstat(backup)
+        if (!stat.isFile() || await fs.readFile(backup, 'utf8') !== LEGACY_BUILD_CONTENT) {
+          existing = null
+        } else {
+          await fs.chmod(temporary, stat.mode & 0o777)
+        }
+      }
+      if (existing !== null) {
         try {
-          // Install the complete file without replacing a concurrent writer's file.
           await fs.link(temporary, buildFile)
-          console.log(`  ${pc.green('✓')} canon/build.mjs 생성`)
+          installed = true
+          console.log(`  ${pc.green('✓')} canon/build.mjs ${moved ? '업데이트' : '생성'}`)
         } catch (error) {
           if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
           existing = null
         }
       }
     } finally {
-      await fs.rm(temporary, { force: true })
+      if (backup) {
+        if (moved && !installed) {
+          try {
+            await fs.link(backup, buildFile)
+            moved = false
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EEXIST') cleanup(error)
+          }
+        }
+        if (moved) {
+          // An editor holding the original open can still write to this backup.
+          console.log(`  원본 빌드 스크립트 보관: ${path.relative(cwd, backup)}`)
+        } else {
+          await fs.rm(path.dirname(backup), { recursive: true, force: true }).catch(cleanup)
+        }
+      }
+      await fs.rm(temporary, { force: true }).catch(cleanup)
     }
   }
   if (existing !== undefined && existing !== BUILD_CONTENT && existing !== LEGACY_BUILD_CONTENT) {

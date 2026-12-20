@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -355,8 +355,15 @@ await mkdir(local('../src/styles/'), { recursive: true })
 await copyFile(local('./dist/css/variables.css'), local('../src/styles/canon-variables.css'))
 `
   await writeFile(buildFile, legacyBuild)
+  await chmod(buildFile, 0o751)
   run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
   assert.equal(await readFile(buildFile, 'utf8'), newBuild)
+  if (process.platform !== 'win32') assert.equal((await stat(buildFile)).mode & 0o777, 0o751)
+  const canonDir = path.dirname(buildFile)
+  const backups = async () => Promise.all((await readdir(canonDir))
+    .filter((name) => name.startsWith('.eject-backup-'))
+    .map((name) => readFile(path.join(canonDir, name, 'build.mjs'), 'utf8')))
+  assert.deepEqual(await backups(), [legacyBuild])
   run('node', ['canon/build.mjs'], consumerDir)
   assert.equal(await readFile(stylesheet, 'utf8'), userCss)
 
@@ -365,8 +372,87 @@ await copyFile(local('./dist/css/variables.css'), local('../src/styles/canon-var
   assert.match(run('npm', ['exec', '--', 'canon', 'eject'], consumerDir), /CSS를 덮어쓰는지 확인/)
   assert.equal(await readFile(buildFile, 'utf8'), customBuild)
   assert.equal(await readFile(stylesheet, 'utf8'), userCss)
-  await writeFile(buildFile, newBuild)
+
+  const fixture = path.join(workDir, 'migration.cjs')
+  const cli = path.join(consumerDir, 'node_modules/@canon/cli/dist/index.js')
+  const ejectWith = async (code) => {
+    await writeFile(fixture, `const fs = require('node:fs').promises\n${code}`)
+    return () => run(process.execPath, ['--require', fixture, cli, 'eject'], consumerDir)
+  }
+
+  await writeFile(buildFile, legacyBuild)
+  const editBeforeMove = await ejectWith(`
+    const rename = fs.rename
+    fs.rename = async (source, destination) => {
+      if (source.endsWith('build.mjs')) await fs.appendFile(source, '\\n// User edits\\n')
+      else await fs.appendFile(destination, '\\n// User edits\\n')
+      await rename(source, destination)
+    }
+  `)
+  editBeforeMove()
+  assert.equal(await readFile(buildFile, 'utf8'), customBuild)
+  assert.deepEqual(await backups(), [legacyBuild])
+
+  await writeFile(buildFile, legacyBuild)
+  const recreateBeforeInstall = await ejectWith(`
+    const link = fs.link
+    fs.link = async (source, destination) => {
+      if (!source.includes('.eject-backup-')) {
+        await fs.writeFile(destination, '// concurrent build script\\n', { flag: 'wx' })
+      }
+      await link(source, destination)
+    }
+  `)
+  assert.match(recreateBeforeInstall(), /원본 빌드 스크립트 보관/)
+  assert.equal(await readFile(buildFile, 'utf8'), '// concurrent build script\n')
+  assert.deepEqual(await backups(), [legacyBuild, legacyBuild])
   run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), '// concurrent build script\n')
+
+  await writeFile(buildFile, legacyBuild)
+  const unsupportedWithCleanupError = await ejectWith(`
+    const path = require('node:path')
+    const remove = fs.rm
+    const link = fs.link
+    fs.link = async (source, destination) => {
+      if (source.includes('.eject-backup-')) return link(source, destination)
+      throw Object.assign(new Error('simulated unsupported hardlinks'), { code: 'ENOTSUP' })
+    }
+    fs.rm = async (file, options) => {
+      await remove(file, options)
+      if (path.basename(file).startsWith('.eject-') && !options.recursive) {
+        throw Object.assign(new Error('simulated cleanup error'), { code: 'EPERM' })
+      }
+    }
+  `)
+  assert.throws(unsupportedWithCleanupError, (error) => {
+    assert.equal(error.status, 1)
+    assert.match(error.stderr, /ENOTSUP/)
+    assert.match(error.stderr, /EPERM/)
+    return true
+  })
+  assert.equal(await readFile(buildFile, 'utf8'), legacyBuild)
+  assert.deepEqual(await backups(), [legacyBuild, legacyBuild])
+  assert.ok((await readdir(canonDir)).every((name) => !name.startsWith('.eject-') || name.startsWith('.eject-backup-')))
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), newBuild)
+
+  await writeFile(buildFile, legacyBuild)
+  const unsupported = await ejectWith(`
+    fs.link = async () => {
+      throw Object.assign(new Error('simulated unsupported hardlinks'), { code: 'ENOTSUP' })
+    }
+  `)
+  assert.throws(unsupported, (error) => {
+    assert.equal(error.status, 1)
+    assert.match(error.stderr, /ENOTSUP/)
+    assert.match(error.stdout, /원본 빌드 스크립트 보관/)
+    return true
+  })
+  await assert.rejects(readFile(buildFile), { code: 'ENOENT' })
+  assert.deepEqual(await backups(), [legacyBuild, legacyBuild, legacyBuild, legacyBuild])
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), newBuild)
   run('node', ['canon/build.mjs'], consumerDir)
   assert.equal(await readFile(stylesheet, 'utf8'), userCss)
 })
