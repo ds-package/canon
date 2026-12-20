@@ -75,9 +75,11 @@ const INDEX = "export { Field, Picker, Action, IconAction, Empty, Gone, Unclosed
 async function fixture(t, files) {
   const root = await mkdtemp(path.join(tmpdir(), 'canon-sync-'))
   t.after(() => rm(root, { recursive: true, force: true }))
-  await mkdir(path.join(root, 'docs/components'), { recursive: true })
-  await mkdir(path.join(root, 'packages/react/src'), { recursive: true })
-  for (const [file, content] of Object.entries({ 'packages/react/src/index.ts': INDEX, ...files })) await writeFile(path.join(root, file), content)
+  for (const [file, content] of Object.entries({ 'packages/react/src/index.ts': INDEX, ...files })) {
+    const target = path.join(root, file)
+    await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(target, content)
+  }
   return root
 }
 
@@ -118,6 +120,51 @@ test('check mode reports stale regions without writing and exits 1', async (t) =
 
   await run([])
   assert.match(await read(root, 'packages/react/src/Field.tsx'), / \* - 한 줄 텍스트를 입력할 때 쓴다\./)
+})
+
+test('CLI checks and updates Button selection comments after a source move', async (t) => {
+  const file = 'packages/react/src/components/button/Button.tsx'
+  const current = FIELD_GENERATED.replaceAll('field.md', 'button.md').replaceAll('Field', 'Button')
+  const root = await fixture(t, {
+    'docs/components/button.md': FIELD_DOC.replace('한 줄을 입력할 때', '새 선택 기준을 적용할 때'),
+    'packages/react/src/index.ts': "export { Button, Picker } from './components/button/Button'\n",
+    [file]: current,
+    [file.replace('.tsx', '.test.tsx')]: current,
+  })
+  const run = (...args) => promisify(execFile)(process.execPath, [SCRIPT, ...args], { cwd: root })
+
+  await assert.rejects(run('--check'), {
+    code: 1,
+    stderr: /packages\/react\/src\/components\/button\/Button\.tsx: Button selection comment differs/,
+  })
+  assert.equal(await read(root, file), current)
+  await run()
+  assert.match(await read(root, file), /새 선택 기준을 적용할 때/)
+  assert.equal(await read(root, file.replace('.tsx', '.test.tsx')), current)
+  await run('--check')
+})
+
+test('CLI fails when no source comment has selection markers', async (t) => {
+  const root = await fixture(t, {
+    'packages/react/src/Field.tsx': 'export function Field() { return null }\n',
+  })
+
+  await assert.rejects(promisify(execFile)(process.execPath, [SCRIPT, '--check'], { cwd: root }), {
+    code: 1,
+    stderr: /No selection comment markers found/,
+  })
+})
+
+test('rejects a selection link to a different public component doc', async (t) => {
+  const root = await fixture(t, {
+    'docs/components/field.md': FIELD_DOC.replace('[Picker](./picker.md)', '[Picker](./field.md)'),
+    'packages/react/src/Field.tsx': FIELD_SOURCE,
+  })
+
+  assert.deepEqual((await syncComments(root)).errors, [
+    'docs/components/field.md: Field ### 쓰지 않는 경우: link [Picker](./field.md) must target ./picker.md',
+  ])
+  assert.equal(await read(root, 'packages/react/src/Field.tsx'), FIELD_SOURCE)
 })
 
 test('reads the doc of each component when one file declares two components', async (t) => {

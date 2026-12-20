@@ -46,6 +46,11 @@ function toJSDocText(text, where, exports, errors) {
       errors.push(`${where}: link label ${label} in ${link} is not a public @canon/react export`)
       return label
     }
+    const expectedTarget = `./${path.posix.basename(selectionDocPath(label))}`
+    if (target !== expectedTarget) {
+      errors.push(`${where}: link ${link} must target ${expectedTarget}`)
+      return label
+    }
     return `{@link ${label}}`
   })
 }
@@ -119,11 +124,12 @@ export async function syncComments(root, { check = false } = {}) {
   const docs = new Map()
   const writes = []
   const sourceDir = path.join(root, SOURCE_DIR)
+  let foundMarkers = false
   let entries
   try {
-    entries = await readdir(sourceDir)
-  } catch {
-    return { errors: [`${SOURCE_DIR}: missing directory`], stale }
+    entries = await readdir(sourceDir, { recursive: true, withFileTypes: true })
+  } catch (error) {
+    return { errors: [`${SOURCE_DIR}: cannot read source directory (${error.code})`], stale }
   }
   let exports = new Set()
   try {
@@ -132,10 +138,14 @@ export async function syncComments(root, { check = false } = {}) {
     errors.push(`${INDEX_FILE}: missing file, cannot check selection link labels`)
   }
 
-  for (const name of entries.filter((entry) => entry.endsWith('.tsx') && !entry.endsWith('.test.tsx')).sort()) {
-    const relativeFile = `${SOURCE_DIR}/${name}`
-    const text = await readFile(path.join(sourceDir, name), 'utf8')
-    const sourceFile = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const files = entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.tsx') && !entry.name.endsWith('.test.tsx'))
+    .map((entry) => path.join(entry.parentPath ?? entry.path, entry.name))
+    .sort()
+  for (const file of files) {
+    const relativeFile = path.relative(root, file).split(path.sep).join('/')
+    const text = await readFile(file, 'utf8')
+    const sourceFile = ts.createSourceFile(relativeFile, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
     const replacements = []
 
     for (const declaration of exportedFunctions(sourceFile)) {
@@ -147,6 +157,7 @@ export async function syncComments(root, { check = false } = {}) {
       const starts = lines.flatMap((line, index) => (START_LINE.test(line) ? [index] : []))
       const ends = lines.flatMap((line, index) => (END_LINE.test(line) ? [index] : []))
       if (!starts.length && !ends.length) continue
+      foundMarkers = true
       if (starts.length !== 1 || ends.length !== 1 || ends[0] < starts[0]) {
         errors.push(`${relativeFile}: ${component} JSDoc needs exactly one ${SELECTION_START_PREFIX}... --> and ${SELECTION_END} pair`)
         continue
@@ -186,9 +197,11 @@ export async function syncComments(root, { check = false } = {}) {
       for (const [start, end, generated] of replacements.reverse()) {
         updated = updated.slice(0, start) + generated + updated.slice(end)
       }
-      writes.push([path.join(sourceDir, name), updated])
+      writes.push([file, updated])
     }
   }
+
+  if (!foundMarkers) errors.push(`${SOURCE_DIR}: No selection comment markers found`)
 
   // 오류가 하나라도 있으면 일부만 생성된 상태를 남기지 않도록 아무 파일도 쓰지 않는다.
   if (!check && !errors.length) {

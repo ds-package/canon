@@ -12,8 +12,8 @@
 |------|-------------|
 | `validate.mjs` | `validateDocs(root)`가 오류 문자열 배열을 돌려준다. 직접 실행(`node scripts/docs/validate.mjs`, 루트에서)하면 `process.cwd()`를 root로 검사하고 오류가 있으면 종료 코드 1이다. |
 | `validate.test.mjs` | 임시 디렉터리에 fixture 저장소를 만들어 `validateDocs`를 검증하는 `node:test` 테스트 14개. |
-| `sync-comments.mjs` | `syncComments(root, { check })`가 `packages/react/src/*.tsx`(테스트 제외)의 `export function` JSDoc에서 `<!-- canon:selection source=docs/components/<kebab-case 컴포넌트 이름>.md -->`와 `<!-- /canon:selection -->` 사이를 그 문서의 `## 선택` 절로 다시 쓴다(`selectionDocPath`: IconButton → `docs/components/icon-button.md`). 직접 실행(`pnpm sync:comments`)하면 쓰고, `--check`면 쓰지 않고 다른 영역을 `<파일>: <컴포넌트> selection comment differs from <문서>`로 출력한 뒤 종료 코드 1이다. 형식 오류가 하나라도 있으면 어떤 파일도 쓰지 않는다. |
-| `sync-comments.test.mjs` | 생성, `--check` 성공·실패(CLI 종료 코드), 링크 변환과 거부, 표식 누락, 한 파일이 선언한 두 컴포넌트가 각자의 문서를 읽는 것, 다른 컴포넌트 문서를 가리키는 `source`, 다른 파일 오류가 있을 때 쓰지 않고 종료 코드 1을 내는 것을 fixture로 검증하는 `node:test` 테스트 7개. |
+| [sync-comments.mjs](sync-comments.mjs) | `packages/react/src/` 아래의 TSX를 재귀로 읽고 테스트를 제외한다. `pnpm sync:comments`는 생성 영역을 쓰고 `--check`는 쓰기 없이 검사한다. 오류가 있으면 쓰지 않는다. |
+| [sync-comments.test.mjs](sync-comments.test.mjs) | 평면·중첩 소스에서 생성, CLI 종료 코드, 링크·표식 검사, 오류 시 쓰기 방지를 검증한다. |
 
 ## For AI Agents
 
@@ -32,12 +32,11 @@
    - 함수 선언인 공개 컴포넌트는 모두 `docs/components/README.md`의 `## Implementation coverage matrix` 첫 열에 있어야 하고(링크 여부는 상관없다), 반대로 matrix에만 있는 이름은 오류다. `Public type` 열이 `-`인 행은 아직 구현하지 않은 후보라 건너뛴다.
    - 함수 선언인 공개 컴포넌트는 모두 JSDoc이 있어야 한다(checker의 `getDocumentationComment`로 읽는다). 비어 있으면 `public component <이름> has no JSDoc` 오류다. `selectionDocPath(컴포넌트)`, 즉 `docs/components/<kebab-case 이름>.md`가 실제로 존재하는 컴포넌트는 JSDoc에 생성 영역 시작 표식(`<!-- canon:selection source=`로 시작해 `-->`로 끝나는 줄)과 끝 표식(`<!-- /canon:selection -->`)이 있어야 한다. 문서가 없는 컴포넌트는 표식을 요구하지 않는다(현재 Button과 IconButton만 문서가 있고 표식도 이 둘에만 있다). 영역 안 내용은 검사하지 않는다. 내용의 최신성은 6번이 맡는다. 이 주석은 `dist/index.d.ts`로 배포되어 소비자와 에이전트가 읽는 선택 기준이다.
 6. **선택 주석 최신성** (`sync-comments.mjs --check`, `validateDocs` 밖에서 `pnpm test:docs`가 실행): 각 생성 영역이 `source` 문서의 `## 선택` 절과 같아야 한다.
-   - 문서 형식: 문서 하나가 컴포넌트 하나를 다루고, `## 선택` 아래 `### 언제 쓰나`, `### 쓰지 않는 경우` 목록을 둔다. 여러 컴포넌트를 한 문서에 나누는 `### <Name>` 모드는 없다. `## 선택`에서 이 목록 밖의 문단은 생성하지 않는다.
+   - 문서와 목록 형식은 [컴포넌트 제작 규칙](../../docs/maintainers/components/README.md#property-decisions)을 따른다.
    - 목록에는 한 줄짜리 `- ` 항목만 둔다. 다른 줄, 빈 목록, `*/`는 오류다.
-   - 링크는 `[Name](./kebab-name.md)` 형식만 허용하고 `{@link Name}`으로 바꾼다. 대상은 `./`로 시작하는 kebab-case `.md`이고(앵커 불가), label은 `packages/react/src/index.ts`가 값으로 export하는 이름이어야 한다. 다른 링크는 오류다. Canon에 없는 대안은 링크 없이 "(Canon에 아직 없습니다)"를 붙인다.
-   - `source`는 그 컴포넌트 이름에서 정해지는 문서여야 한다(Button → `docs/components/button.md`, `Button.tsx`가 선언한 IconButton → `docs/components/icon-button.md`). 다른 문서를 가리키면 오류다.
-   - 표식이 한 쌍이 아니거나, `source` 문서가 없거나, `## 선택`·컴포넌트 절·두 목록이 없으면 오류다.
-- 컴포넌트를 추가·삭제하면 `validate.mjs`의 `RUNTIME_STATUS_COMPONENTS`를 고치고 `docs/guides/README.md`, `docs/decisions/interaction-foundation.md`에 이름을 반영한다. 같은 변경에서 `validate.test.mjs`의 `requires runtime status docs to acknowledge the public React package` 테스트도 고친다. 이 테스트는 `missing <이름> runtime status` 오류를 `RUNTIME_STATUS_COMPONENTS` 순서대로 하드코딩한다. 모든 공개 컴포넌트에는 JSDoc이 필요하다. `docs/components/<component>.md`를 만들면 그 컴포넌트 JSDoc에 생성 영역 표식을 넣고 `pnpm sync:comments`를 실행한다. 문서가 없으면 표식 없이 요약과 제약만 둔다(예외 목록은 없다). 그 문서의 `## 선택`을 고친 뒤에도 `pnpm sync:comments`를 실행한다. `docs/components/README.md`의 coverage matrix 행도 함께 갱신한다. DESIGN.md 안내 행이나 대상 문서를 바꾸면 `REQUIRED_DESIGN_ROUTES`와 `validate.test.mjs`의 `REQUIRED_DESIGN`도 같이 고친다.
+   - 링크는 `[Name](./kebab-name.md)` 형식으로 쓴다. `Name`은 공개 값 export여야 하고 대상은 그 이름의 `selectionDocPath`와 일치해야 한다. 생성기는 이 링크를 `{@link Name}`으로 바꾼다.
+   - `source`는 해당 컴포넌트의 `selectionDocPath`와 일치해야 한다. 표식을 하나도 찾지 못했거나 표식 쌍, 문서 또는 선택 목록이 빠졌으면 오류다.
+- 검사 대상 경로나 필수 컴포넌트를 바꾸면 [검증기](validate.mjs)와 [fixture](validate.test.mjs)를 함께 갱신한다.
 - `docs/foundations/properties.md`의 표 형식(unindented pipe table, `이름` 열)을 바꾸면 `readContractNames`가 읽지 못한다. 형식을 바꾸려면 검증기를 함께 바꾼다.
 - 검증기의 `shortcut:` 주석은 의도된 단순화다(평면 YAML, 인라인 링크, pipe table, 한 줄 목록 항목).
 
@@ -56,7 +55,7 @@
 
 ### Internal
 - `DESIGN.md`, `docs/**`(`docs/components/README.md`, `docs/foundations/properties.md`, `docs/components/<component>.md`), `apps/docs`(Markdown 부재만 검사한다), `packages/react/src/index.ts`(읽기 전용).
-- `packages/react/src/*.tsx`: `sync-comments.mjs`가 JSDoc 생성 영역만 다시 쓴다.
+- `packages/react/src/**/*.tsx` 중 테스트를 제외한 소스의 JSDoc 생성 영역만 다시 쓴다.
 
 ### External
 - `typescript`(루트 devDependency, compiler API), Node 내장 `node:fs/promises`, `node:path`, `node:test`.
