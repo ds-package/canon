@@ -1,9 +1,10 @@
 import { constants, promises as fs } from 'fs'
+import { randomUUID } from 'node:crypto'
 import path from 'path'
 import { createRequire } from 'module'
 import pc from 'picocolors'
 
-const BUILD_CONTENT = `import { buildTokens } from '@canon/tokens/build'
+const LEGACY_BUILD_CONTENT = `import { buildTokens } from '@canon/tokens/build'
 import StyleDictionary from 'style-dictionary'
 import { copyFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -14,6 +15,27 @@ const local = (relative) => fileURLToPath(new URL(relative, import.meta.url))
 await buildTokens({ source: local('./tokens/**/*.json'), outDir: local('./dist/'), StyleDictionary })
 await mkdir(local('../src/styles/'), { recursive: true })
 await copyFile(local('./dist/css/variables.css'), local('../src/styles/canon-variables.css'))
+`
+
+const BUILD_CONTENT = `import { buildTokens } from '@canon/tokens/build'
+import StyleDictionary from 'style-dictionary'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+
+const local = (relative) => fileURLToPath(new URL(relative, import.meta.url))
+
+// Keep the generated CSS in canon/dist and create the app's stylesheet once.
+await buildTokens({ source: local('./tokens/**/*.json'), outDir: local('./dist/'), StyleDictionary })
+await mkdir(local('../src/styles/'), { recursive: true })
+try {
+  await writeFile(
+    local('../src/styles/canon-variables.css'),
+    '@import "../../canon/dist/css/variables.css";\\n',
+    { flag: 'wx' },
+  )
+} catch (error) {
+  if (error.code !== 'EEXIST') throw error
+}
 `
 
 export async function eject(_args: string[]) {
@@ -47,12 +69,73 @@ export async function eject(_args: string[]) {
     }
   }
 
+  const buildFile = path.join(cwd, 'canon/build.mjs')
+  let buildCommand = 'node canon/build.mjs'
+  let existing: string | null | undefined
   try {
-    await fs.writeFile(path.join(cwd, 'canon/build.mjs'), BUILD_CONTENT, { flag: 'wx' })
-    console.log(`  ${pc.green('✓')} canon/build.mjs 생성`)
+    existing = (await fs.lstat(buildFile)).isFile() ? await fs.readFile(buildFile, 'utf8') : null
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
-    console.log(`  ${pc.yellow('!')} canon/build.mjs 이미 존재합니다. 건너뜀.`)
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+  }
+  if (existing === undefined || existing === LEGACY_BUILD_CONTENT) {
+    const temporary = path.join(path.dirname(buildFile), `.eject-${randomUUID()}`)
+    const handle = await fs.open(temporary, 'wx')
+    let backup: string | undefined
+    let moved = false
+    let installed = false
+    const cleanup = (error: unknown) => console.warn(error)
+    try {
+      try {
+        await handle.writeFile(BUILD_CONTENT)
+      } catch (error) {
+        await handle.close().catch(cleanup)
+        throw error
+      }
+      await handle.close()
+      if (existing === LEGACY_BUILD_CONTENT) {
+        backup = path.join(await fs.mkdtemp(path.join(path.dirname(buildFile), '.eject-backup-')), 'build.mjs')
+        await fs.rename(buildFile, backup)
+        moved = true
+        const stat = await fs.lstat(backup)
+        if (!stat.isFile() || await fs.readFile(backup, 'utf8') !== LEGACY_BUILD_CONTENT) {
+          existing = null
+        } else {
+          await fs.chmod(temporary, stat.mode & 0o777)
+        }
+      }
+      if (existing !== null) {
+        try {
+          await fs.link(temporary, buildFile)
+          installed = true
+          console.log(`  ${pc.green('✓')} canon/build.mjs ${moved ? '업데이트' : '생성'}`)
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+          existing = null
+        }
+      }
+    } finally {
+      if (backup) {
+        if (moved && !installed) {
+          try {
+            await fs.link(backup, buildFile)
+            moved = false
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EEXIST') cleanup(error)
+          }
+        }
+        if (moved) {
+          // An editor holding the original open can still write to this backup.
+          console.log(`  원본 빌드 스크립트 보관: ${path.relative(cwd, backup)}`)
+        } else {
+          await fs.rm(path.dirname(backup), { recursive: true, force: true }).catch(cleanup)
+        }
+      }
+      await fs.rm(temporary, { force: true }).catch(cleanup)
+    }
+  }
+  if (existing !== undefined && existing !== BUILD_CONTENT && existing !== LEGACY_BUILD_CONTENT) {
+    buildCommand = '기존 canon/build.mjs가 CSS를 덮어쓰는지 확인한 뒤 실행하세요.'
+    console.log(`  ${pc.yellow('!')} 사용자 빌드 스크립트를 유지합니다.`)
   }
 
   console.log(`
@@ -62,11 +145,12 @@ export async function eject(_args: string[]) {
      pnpm add -D '${styleDictionary}'
 
   2. 토큰 빌드:
-     node canon/build.mjs
+     ${buildCommand}
 
   3. canon/tokens/ 안의 JSON 파일을 수정하고 다시 빌드하세요.
-     CSS: src/styles/canon-variables.css (빌드 산출물: canon/dist/)
-     이 CSS를 프로젝트 엔트리에서 임포트하세요.
+     새 프로젝트에서는 src/styles/canon-variables.css를 프로젝트 엔트리에서 임포트하세요.
+     이 파일이 이미 있다면 내용을 유지하고, 필요한 경우 기존 파일의 맨 위에
+     @import "../../canon/dist/css/variables.css"; 를 추가하세요.
      공유 빌드 도구를 사용하므로 @canon/tokens는 계속 설치해 두세요.
   `)
 }

@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: reduce) {
+  .canon-button-spinner,
+  .canon-dialog-overlay,
+  .canon-dialog-modal {
+    animation: none;
+  }
+
+  .canon-switch-control,
+  .canon-switch-thumb {
+    transition: none;
+  }
+}

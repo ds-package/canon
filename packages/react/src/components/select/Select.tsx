@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
-import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react'
+import { CaretDown as CaretDownIcon, Check as CheckIcon } from '@phosphor-icons/react'
 import {
   Button,
   FieldError,

@@ -1,0 +1,30 @@
+.canon-select-trigger[data-hovered] {
+  border-color: var(--semantic-border-emphasis);
+}
+
+.canon-select-trigger[data-focus-visible] {
+  outline: 2px solid var(--semantic-border-focus);
+  outline-offset: 2px;
+}
+
+.canon-select[data-invalid] .canon-select-trigger {
+  border-color: var(--semantic-status-negative-default);
+}
+
+.canon-select[data-disabled] .canon-select-trigger {
+  border-color: var(--semantic-border-disabled);
+  background: var(--semantic-control-disabled);
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.canon-select-value[data-placeholder] {
+  color: var(--semantic-text-placeholder);
+}
+
+.canon-select-caret {
+  flex: none;
+  width: var(--icon-size-16);
+  height: var(--icon-size-16);
+  color: var(--semantic-icon-low);
+}

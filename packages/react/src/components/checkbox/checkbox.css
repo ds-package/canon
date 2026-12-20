@@ -1,0 +1,79 @@
+.canon-checkbox-button {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-100);
+  width: fit-content;
+  color: var(--semantic-text-default);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-checkbox-control {
+  display: grid;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--spacing-250);
+  height: var(--spacing-250);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--semantic-surface-default);
+  color: var(--semantic-text-inverse);
+  place-items: center;
+}
+
+.canon-checkbox-control > svg {
+  width: var(--icon-size-14);
+  height: var(--icon-size-14);
+}
+
+.canon-checkbox-button[data-hovered] .canon-checkbox-control {
+  border-color: var(--semantic-border-emphasis);
+}
+
+.canon-checkbox-button[data-selected] .canon-checkbox-control,
+.canon-checkbox-button[data-indeterminate] .canon-checkbox-control {
+  border-color: var(--semantic-control-selected);
+  background: var(--semantic-control-selected);
+}
+
+.canon-checkbox-button[data-selected][data-hovered] .canon-checkbox-control,
+.canon-checkbox-button[data-indeterminate][data-hovered] .canon-checkbox-control {
+  border-color: var(--semantic-control-selected-hover);
+  background: var(--semantic-control-selected-hover);
+}
+
+.canon-checkbox-button[data-selected][data-pressed] .canon-checkbox-control,
+.canon-checkbox-button[data-indeterminate][data-pressed] .canon-checkbox-control {
+  border-color: var(--semantic-control-selected-pressed);
+  background: var(--semantic-control-selected-pressed);
+}
+
+.canon-checkbox-button[data-focus-visible] .canon-checkbox-control {
+  outline: 2px solid var(--semantic-border-focus);
+  outline-offset: 2px;
+}
+
+.canon-checkbox[data-invalid] .canon-checkbox-control {
+  border-color: var(--semantic-status-negative-default);
+}
+
+.canon-checkbox[data-disabled] .canon-checkbox-button {
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.canon-checkbox[data-disabled] .canon-checkbox-control {
+  border-color: var(--semantic-border-disabled);
+  background: var(--semantic-control-disabled);
+  color: var(--semantic-icon-disabled);
+}
+
+.canon-checkbox[data-readonly] .canon-checkbox-button {
+  cursor: default;
+}

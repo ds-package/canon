@@ -1,5 +1,4 @@
 ---
-"@canon/tokens": major
 "@canon/react": minor
 ---
 

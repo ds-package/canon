@@ -1,27 +1,29 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { chmod, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+const require = createRequire(import.meta.url)
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const run = (command, args, cwd) =>
   execFileSync(command, args, { cwd, encoding: 'utf8', stdio: 'pipe' })
 
 test('packed packages work from a consumer project', async (t) => {
-  const workDir = await mkdtemp(path.join(tmpdir(), 'canon-consumer-'))
+  const workDir = await realpath(await mkdtemp(path.join(tmpdir(), 'canon-consumer-')))
   t.after(() => rm(workDir, { recursive: true, force: true }))
   const packDir = path.join(workDir, 'packs')
   const consumerDir = path.join(workDir, 'consumer')
 
   await mkdir(packDir)
   await mkdir(consumerDir)
-  run('pnpm', ['--filter', '@canon/tokens', 'pack', '--pack-destination', packDir], repoRoot)
-  run('pnpm', ['--filter', '@canon/cli', 'pack', '--pack-destination', packDir], repoRoot)
-  run('pnpm', ['--filter', '@canon/react', 'pack', '--pack-destination', packDir], repoRoot)
+  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/tokens'))
+  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/cli'))
+  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/react'))
 
   const archives = await readdir(packDir)
   const tokenArchiveName = archives.find((name) => name.startsWith('canon-tokens-'))
@@ -34,6 +36,7 @@ test('packed packages work from a consumer project', async (t) => {
   const cliArchive = path.join(packDir, cliArchiveName)
   const reactArchive = path.join(packDir, reactArchiveName)
 
+  const { dependencies: { next } } = require('../apps/docs/package.json')
   await writeFile(
     path.join(consumerDir, 'package.json'),
     JSON.stringify({
@@ -43,13 +46,65 @@ test('packed packages work from a consumer project', async (t) => {
         '@canon/cli': `file:${cliArchive}`,
         '@canon/react': `file:${reactArchive}`,
         '@canon/tokens': `file:${tokenArchive}`,
+        next,
         react: '19.3.1',
         'style-dictionary': '^4.1.4',
         'react-dom': '19.3.1',
       },
     }),
   )
-  run('pnpm', ['install', '--ignore-scripts'], consumerDir)
+  for (const config of ['force', 'legacy-peer-deps']) {
+    assert.equal(run('npm', ['config', 'get', config], consumerDir).trim(), 'false')
+  }
+  run('npm', ['install'], consumerDir)
+  run('npm', ['ls', '--all'], consumerDir)
+
+  await writeFile(path.join(consumerDir, 'consumer.cts'), `
+    import ReactPackage = require('@canon/react')
+    import TokenPackage = require('@canon/tokens')
+    const variant: ReactPackage.ButtonVariant = 'primary'
+    const spacing: TokenPackage.Tokens['spacing'][200] = TokenPackage.tokens.spacing[200]
+    void [ReactPackage.Button, variant, spacing]
+  `)
+  await writeFile(path.join(consumerDir, 'consumer.mts'), `
+    import { Button, type ButtonVariant } from '@canon/react'
+    import { tokens, type Tokens } from '@canon/tokens'
+    const variant: ButtonVariant = 'primary'
+    const spacing: Tokens['spacing'][200] = tokens.spacing[200]
+    void [Button, variant, spacing]
+  `)
+  run(process.execPath, [
+    require.resolve('typescript/bin/tsc'),
+    '--noEmit', '--strict', '--skipLibCheck', '--module', 'Node16', 'consumer.cts', 'consumer.mts',
+  ], consumerDir)
+  const ts = require('typescript')
+  const compilerOptions = { moduleResolution: ts.ModuleResolutionKind.Node16 }
+  for (const name of ['react', 'tokens']) {
+    for (const [extension, mode] of [['cts', ts.ModuleKind.CommonJS], ['mts', ts.ModuleKind.ESNext]]) {
+      const { resolvedModule } = ts.resolveModuleName(
+        `@canon/${name}`, path.join(consumerDir, `consumer.${extension}`), compilerOptions, ts.sys, undefined, undefined, mode,
+      )
+      const declaration = mode === ts.ModuleKind.CommonJS ? 'index.d.cts' : 'index.d.ts'
+      assert.equal(resolvedModule?.resolvedFileName, path.join(consumerDir, 'node_modules/@canon', name, 'dist', declaration))
+    }
+  }
+
+  await mkdir(path.join(consumerDir, 'app'))
+  await writeFile(path.join(consumerDir, 'app/layout.jsx'), `
+    import '@canon/tokens/css'
+    import '@canon/react/styles.css'
+    export default function Layout({ children }) {
+      return <html><body>{children}</body></html>
+    }
+  `)
+  await writeFile(path.join(consumerDir, 'app/page.jsx'), `
+    import { Button } from '@canon/react'
+    export default function Page() {
+      return <Button>Save</Button>
+    }
+  `)
+  run('npm', ['exec', '--', 'next', 'build'], consumerDir)
+  assert.match(await readFile(path.join(consumerDir, '.next/server/app/index.html'), 'utf8'), /class="canon-button"/)
 
   const reactTypes = await readFile(path.join(consumerDir, 'node_modules/@canon/react/dist/index.d.ts'), 'utf8')
   assert.doesNotMatch(reactTypes, /type (?:Aria|Select|TextField)BehaviorProps = Omit/)
@@ -76,7 +131,11 @@ test('packed packages work from a consumer project', async (t) => {
     'Button,Checkbox,Dialog,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
   )
   assert.equal(
-    run('node', ['-e', "const { Button, Checkbox, Dialog, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)"], consumerDir),
+    run('node', [
+      // Newer Node versions can otherwise load an ES module through require().
+      ...['--no-experimental-require-module'].filter((flag) => process.allowedNodeEnvironmentFlags.has(flag)),
+      '-e', "const { Button, Checkbox, Dialog, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)",
+    ], consumerDir),
     'Button,Checkbox,Dialog,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
   )
 
@@ -218,8 +277,16 @@ test('packed packages work from a consumer project', async (t) => {
     ['--input-type=module', '-e', "import { createRequire } from 'node:module'; process.stdout.write(createRequire(import.meta.url).resolve('@canon/react/styles.css'))"],
     consumerDir,
   )
-  assert.match(await readFile(reactCssPath, 'utf8'), /--semantic-overlay-scrim/)
-  const reactCss = await readFile(reactCssPath, 'utf8')
+  const reactCssEntry = await readFile(reactCssPath, 'utf8')
+  const cssImports = [...reactCssEntry.matchAll(/^@import "(\.\/[^"\n]+\.css)";$/gm)]
+  const cssParts = await Promise.all(cssImports.map(async ([, specifier]) => {
+    const source = await readFile(path.resolve(path.dirname(reactCssPath), specifier), 'utf8')
+    assert.doesNotMatch(source, /@import\b/)
+    return source
+  }))
+  assert.equal(cssImports.length, (reactCssEntry.match(/@import\b/g) ?? []).length)
+  const reactCss = [...cssParts, reactCssEntry].join('\n')
+  assert.match(reactCss, /--semantic-overlay-scrim/)
   for (const variant of ['primary', 'secondary', 'quiet', 'destructive']) {
     assert.match(reactCss, new RegExp(`\\.canon-button\\[data-variant="${variant}"\\]`))
   }
@@ -246,7 +313,9 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-radio-option-control/)
   assert.match(reactCss, /\.canon-number-field-group/)
 
-  run('pnpm', ['exec', 'canon', 'eject'], consumerDir)
+  const stylesheet = path.join(consumerDir, 'src/styles/canon-variables.css')
+  const userCss = '/* User stylesheet */\n'
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
   const ejectedTokens = await readdir(path.join(consumerDir, 'canon/tokens'))
   assert.deepEqual(ejectedTokens.sort(), [
     'border.json',
@@ -264,5 +333,126 @@ test('packed packages work from a consumer project', async (t) => {
   ])
   assert.match(await readFile(path.join(consumerDir, 'canon/tokens/semantic.json'), 'utf8'), /"informative"/)
   run('node', ['canon/build.mjs'], consumerDir)
-  assert.equal(await readFile(path.join(consumerDir, 'src/styles/canon-variables.css'), 'utf8'), await readFile(cssPath, 'utf8'))
+  assert.equal(await readFile(stylesheet, 'utf8'), '@import "../../canon/dist/css/variables.css";\n')
+  assert.equal(await readFile(path.join(consumerDir, 'canon/dist/css/variables.css'), 'utf8'), tokenCss)
+  await writeFile(stylesheet, userCss)
+  run('node', ['canon/build.mjs'], consumerDir)
+  assert.equal(await readFile(stylesheet, 'utf8'), userCss)
+
+  const buildFile = path.join(consumerDir, 'canon/build.mjs')
+  const newBuild = await readFile(buildFile, 'utf8')
+  // Template generated by the previous CLI, before app CSS was preserved.
+  const legacyBuild = `import { buildTokens } from '@canon/tokens/build'
+import StyleDictionary from 'style-dictionary'
+import { copyFile, mkdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+
+const local = (relative) => fileURLToPath(new URL(relative, import.meta.url))
+
+// Build outputs stay in canon/dist; only the stylesheet is copied into the app source.
+await buildTokens({ source: local('./tokens/**/*.json'), outDir: local('./dist/'), StyleDictionary })
+await mkdir(local('../src/styles/'), { recursive: true })
+await copyFile(local('./dist/css/variables.css'), local('../src/styles/canon-variables.css'))
+`
+  await writeFile(buildFile, legacyBuild)
+  await chmod(buildFile, 0o751)
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), newBuild)
+  if (process.platform !== 'win32') assert.equal((await stat(buildFile)).mode & 0o777, 0o751)
+  const canonDir = path.dirname(buildFile)
+  const backups = async () => Promise.all((await readdir(canonDir))
+    .filter((name) => name.startsWith('.eject-backup-'))
+    .map((name) => readFile(path.join(canonDir, name, 'build.mjs'), 'utf8')))
+  assert.deepEqual(await backups(), [legacyBuild])
+  run('node', ['canon/build.mjs'], consumerDir)
+  assert.equal(await readFile(stylesheet, 'utf8'), userCss)
+
+  const customBuild = legacyBuild + '\n// User edits\n'
+  await writeFile(buildFile, customBuild)
+  assert.match(run('npm', ['exec', '--', 'canon', 'eject'], consumerDir), /CSS를 덮어쓰는지 확인/)
+  assert.equal(await readFile(buildFile, 'utf8'), customBuild)
+  assert.equal(await readFile(stylesheet, 'utf8'), userCss)
+
+  const fixture = path.join(workDir, 'migration.cjs')
+  const cli = path.join(consumerDir, 'node_modules/@canon/cli/dist/index.js')
+  const ejectWith = async (code) => {
+    await writeFile(fixture, `const fs = require('node:fs').promises\n${code}`)
+    return () => run(process.execPath, ['--require', fixture, cli, 'eject'], consumerDir)
+  }
+
+  await writeFile(buildFile, legacyBuild)
+  const editBeforeMove = await ejectWith(`
+    const rename = fs.rename
+    fs.rename = async (source, destination) => {
+      if (source.endsWith('build.mjs')) await fs.appendFile(source, '\\n// User edits\\n')
+      else await fs.appendFile(destination, '\\n// User edits\\n')
+      await rename(source, destination)
+    }
+  `)
+  editBeforeMove()
+  assert.equal(await readFile(buildFile, 'utf8'), customBuild)
+  assert.deepEqual(await backups(), [legacyBuild])
+
+  await writeFile(buildFile, legacyBuild)
+  const recreateBeforeInstall = await ejectWith(`
+    const link = fs.link
+    fs.link = async (source, destination) => {
+      if (!source.includes('.eject-backup-')) {
+        await fs.writeFile(destination, '// concurrent build script\\n', { flag: 'wx' })
+      }
+      await link(source, destination)
+    }
+  `)
+  assert.match(recreateBeforeInstall(), /원본 빌드 스크립트 보관/)
+  assert.equal(await readFile(buildFile, 'utf8'), '// concurrent build script\n')
+  assert.deepEqual(await backups(), [legacyBuild, legacyBuild])
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), '// concurrent build script\n')
+
+  await writeFile(buildFile, legacyBuild)
+  const unsupportedWithCleanupError = await ejectWith(`
+    const path = require('node:path')
+    const remove = fs.rm
+    const link = fs.link
+    fs.link = async (source, destination) => {
+      if (source.includes('.eject-backup-')) return link(source, destination)
+      throw Object.assign(new Error('simulated unsupported hardlinks'), { code: 'ENOTSUP' })
+    }
+    fs.rm = async (file, options) => {
+      await remove(file, options)
+      if (path.basename(file).startsWith('.eject-') && !options.recursive) {
+        throw Object.assign(new Error('simulated cleanup error'), { code: 'EPERM' })
+      }
+    }
+  `)
+  assert.throws(unsupportedWithCleanupError, (error) => {
+    assert.equal(error.status, 1)
+    assert.match(error.stderr, /ENOTSUP/)
+    assert.match(error.stderr, /EPERM/)
+    return true
+  })
+  assert.equal(await readFile(buildFile, 'utf8'), legacyBuild)
+  assert.deepEqual(await backups(), [legacyBuild, legacyBuild])
+  assert.ok((await readdir(canonDir)).every((name) => !name.startsWith('.eject-') || name.startsWith('.eject-backup-')))
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), newBuild)
+
+  await writeFile(buildFile, legacyBuild)
+  const unsupported = await ejectWith(`
+    fs.link = async () => {
+      throw Object.assign(new Error('simulated unsupported hardlinks'), { code: 'ENOTSUP' })
+    }
+  `)
+  assert.throws(unsupported, (error) => {
+    assert.equal(error.status, 1)
+    assert.match(error.stderr, /ENOTSUP/)
+    assert.match(error.stdout, /원본 빌드 스크립트 보관/)
+    return true
+  })
+  await assert.rejects(readFile(buildFile), { code: 'ENOENT' })
+  assert.deepEqual(await backups(), [legacyBuild, legacyBuild, legacyBuild, legacyBuild])
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
+  assert.equal(await readFile(buildFile, 'utf8'), newBuild)
+  run('node', ['canon/build.mjs'], consumerDir)
+  assert.equal(await readFile(stylesheet, 'utf8'), userCss)
 })

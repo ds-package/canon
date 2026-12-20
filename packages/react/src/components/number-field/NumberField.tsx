@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { MinusIcon, PlusIcon } from '@phosphor-icons/react'
+import { Minus as MinusIcon, Plus as PlusIcon } from '@phosphor-icons/react'
 import {
   Button as AriaButton,
   FieldError,

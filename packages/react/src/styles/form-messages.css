@@ -1,0 +1,28 @@
+.canon-select-description,
+.canon-select-error,
+.canon-text-field-description,
+.canon-text-field-error,
+.canon-text-area-description,
+.canon-text-area-error,
+.canon-checkbox-description,
+.canon-checkbox-error {
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
+}
+
+.canon-select-description,
+.canon-text-field-description,
+.canon-text-area-description,
+.canon-checkbox-description {
+  color: var(--semantic-text-helper);
+}
+
+.canon-select-error,
+.canon-text-field-error,
+.canon-text-area-error,
+.canon-checkbox-error {
+  color: var(--semantic-status-negative-emphasis);
+}

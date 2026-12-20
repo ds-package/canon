@@ -17,7 +17,13 @@ test('dev rebuilds CSS and Tailwind after JSON edits and JS/types after TypeScri
     await cp(path.join(packageRoot, entry), path.join(temp, entry), { recursive: true })
   }
   await symlink(path.join(packageRoot, 'node_modules'), path.join(temp, 'node_modules'))
-  const child = spawn('pnpm', ['dev'], { cwd: temp, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  const child = spawn('pnpm', ['dev'], {
+    cwd: temp,
+    // Resolve tsup from the fixture for both dev and its onSuccess command.
+    env: { ...process.env, PATH: [path.join(temp, 'node_modules/.bin'), process.env.PATH].join(path.delimiter) },
+    detached: true,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
   let output = ''
   child.stdout.on('data', (chunk) => { output += chunk })
   child.stderr.on('data', (chunk) => { output += chunk })

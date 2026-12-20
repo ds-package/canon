@@ -1,0 +1,35 @@
+.canon-select-trigger[data-size="sm"],
+.canon-text-field-input[data-size="sm"] {
+  height: var(--control-height-sm);
+  padding: 0 var(--spacing-100);
+  border-radius: var(--radius-md);
+  font-family: var(--typography-label-13-font-family);
+  font-size: var(--typography-label-13-font-size);
+  font-weight: var(--typography-label-13-font-weight);
+  letter-spacing: var(--typography-label-13-letter-spacing);
+  line-height: var(--typography-label-13-line-height);
+}
+
+.canon-select-trigger[data-size="md"],
+.canon-text-field-input[data-size="md"] {
+  height: var(--control-height-md);
+  padding: 0 var(--spacing-150);
+  border-radius: var(--radius-lg);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
+.canon-select-trigger[data-size="lg"],
+.canon-text-field-input[data-size="lg"] {
+  height: var(--control-height-lg);
+  padding: 0 var(--spacing-200);
+  border-radius: var(--radius-2xl);
+  font-family: var(--typography-label-16-font-family);
+  font-size: var(--typography-label-16-font-size);
+  font-weight: var(--typography-label-16-font-weight);
+  letter-spacing: var(--typography-label-16-letter-spacing);
+  line-height: var(--typography-label-16-line-height);
+}

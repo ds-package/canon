@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { Select, SelectItem, type SelectProps } from './index'
+import { Select, SelectItem, type SelectProps } from '../../index'
 
 afterEach(cleanup)
 

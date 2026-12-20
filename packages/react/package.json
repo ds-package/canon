@@ -7,14 +7,20 @@
   "exports": {
     "./styles.css": "./styles.css",
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
     "dist",
-    "styles.css"
+    "styles.css",
+    "src/**/*.css"
   ],
   "scripts": {
     "build": "tsup",
@@ -26,7 +32,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@phosphor-icons/react": "2.1.10",
+    "@phosphor-icons/react": "2.1.7",
     "react-aria-components": "1.22.1"
   },
   "devDependencies": {

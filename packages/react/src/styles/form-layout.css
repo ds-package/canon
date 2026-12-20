@@ -1,0 +1,20 @@
+.canon-select,
+.canon-text-field,
+.canon-text-area,
+.canon-number-field,
+.canon-checkbox {
+  display: grid;
+  gap: var(--spacing-050);
+  color: var(--semantic-text-default);
+}
+
+.canon-select-label,
+.canon-text-field-label,
+.canon-text-area-label,
+.canon-number-field-label {
+  font-family: var(--typography-label-14-strong-font-family);
+  font-size: var(--typography-label-14-strong-font-size);
+  font-weight: var(--typography-label-14-strong-font-weight);
+  letter-spacing: var(--typography-label-14-strong-letter-spacing);
+  line-height: var(--typography-label-14-strong-line-height);
+}

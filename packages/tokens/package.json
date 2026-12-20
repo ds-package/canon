@@ -1,6 +1,6 @@
 {
   "name": "@canon/tokens",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Canon Design System tokens: CSS Variables, JS, TypeScript, Tailwind preset",
   "license": "MIT",
   "type": "module",
@@ -8,9 +8,14 @@
     "./css": "./dist/css/variables.css",
     "./tailwind": "./dist/tailwind/preset.js",
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./tokens/*.json": "./tokens/*.json",
     "./build": "./scripts/build.js"
