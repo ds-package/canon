@@ -1,7 +1,7 @@
 export {
   Button,
   IconButton,
-} from './Button'
+} from './components/button/Button'
 
 export type {
   ButtonProps,
@@ -9,19 +9,19 @@ export type {
   ButtonVariant,
   IconButtonProps,
   IconButtonVariant,
-} from './Button'
+} from './components/button/Button'
 
-export { Checkbox } from './Checkbox'
+export { Checkbox } from './components/checkbox/Checkbox'
 
-export type { CheckboxProps } from './Checkbox'
+export type { CheckboxProps } from './components/checkbox/Checkbox'
 
-export { RadioGroup, RadioOption } from './RadioGroup'
+export { RadioGroup, RadioOption } from './components/radio-group/RadioGroup'
 
 export type {
   RadioGroupOrientation,
   RadioGroupProps,
   RadioOptionProps,
-} from './RadioGroup'
+} from './components/radio-group/RadioGroup'
 
 export {
   Dialog,
@@ -31,47 +31,47 @@ export {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
-} from './Dialog'
+} from './components/dialog/Dialog'
 
 export {
   Select,
   SelectItem,
-} from './Select'
+} from './components/select/Select'
 
 export type {
   SelectItemProps,
   SelectProps,
   SelectSize,
-} from './Select'
+} from './components/select/Select'
 
-export { Switch } from './Switch'
+export { Switch } from './components/switch/Switch'
 
-export type { SwitchProps } from './Switch'
+export type { SwitchProps } from './components/switch/Switch'
 
-export { TextField } from './TextField'
+export { TextField } from './components/text-field/TextField'
 
 export type {
   TextFieldProps,
   TextFieldSize,
   TextFieldType,
-} from './TextField'
+} from './components/text-field/TextField'
 
-export { TextArea } from './TextArea'
+export { TextArea } from './components/text-area/TextArea'
 
 export type {
   TextAreaProps,
   TextAreaSize,
-} from './TextArea'
+} from './components/text-area/TextArea'
 
-export { NumberField } from './NumberField'
+export { NumberField } from './components/number-field/NumberField'
 
 export type {
   NumberFieldProps,
   NumberFieldSize,
-} from './NumberField'
+} from './components/number-field/NumberField'
 
 export type {
   DialogCloseProps,
   DialogProps,
   DialogTriggerProps,
-} from './Dialog'
+} from './components/dialog/Dialog'

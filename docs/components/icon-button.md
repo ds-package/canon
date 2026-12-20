@@ -6,7 +6,7 @@ navigation: component
 
 IconButton은 아이콘만 보여 주는 동작에 사용합니다. 아이콘으로 뜻이 분명하지 않거나 보이는 label이 필요하면 [Button](./button.md)을 사용합니다. 다른 위치로 이동할 때는 Link를 사용합니다.
 
-이 문서는 현재 `@canon/react`의 공개 API를 설명합니다. prop의 공통 의미는 [Component Properties](../foundations/properties.md)에서 확인하고, 사용할 수 있는 값은 아래 표와 [Button 구현](../../packages/react/src/Button.tsx)을 따릅니다. `tone`은 현재 React API에 없습니다.
+이 문서는 현재 `@canon/react`의 공개 API를 설명합니다. prop의 공통 의미는 [Component Properties](../foundations/properties.md)에서 확인하고, 사용할 수 있는 값은 아래 표와 [Button 구현](../../packages/react/src/components/button/Button.tsx)을 따릅니다. `tone`은 현재 React API에 없습니다.
 
 Figma와 다른 값은 [Component Properties](../foundations/properties.md)의 「React differences」 표를 봅니다.
 

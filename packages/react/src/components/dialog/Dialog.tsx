@@ -20,7 +20,7 @@ import {
   Text,
 } from 'react-aria-components'
 import { XIcon } from '@phosphor-icons/react'
-import { Button as CanonButton, type ButtonProps } from './Button'
+import { Button as CanonButton, type ButtonProps } from '../button/Button'
 
 type DialogTriggerElement =
   | ReactElement<ComponentProps<'button'>, 'button'>

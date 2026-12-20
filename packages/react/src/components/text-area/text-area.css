@@ -1,0 +1,72 @@
+.canon-text-area-input {
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  background: var(--semantic-surface-default);
+  color: var(--semantic-text-default);
+  outline: none;
+  resize: vertical;
+}
+
+.canon-text-area-input[data-size="sm"] {
+  padding: var(--spacing-100);
+  border-radius: var(--radius-md);
+  font-family: var(--typography-label-13-font-family);
+  font-size: var(--typography-label-13-font-size);
+  font-weight: var(--typography-label-13-font-weight);
+  letter-spacing: var(--typography-label-13-letter-spacing);
+  line-height: var(--typography-label-13-line-height);
+}
+
+.canon-text-area-input[data-size="md"] {
+  padding: var(--spacing-100) var(--spacing-150);
+  border-radius: var(--radius-lg);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
+.canon-text-area-input[data-size="lg"] {
+  padding: var(--spacing-150) var(--spacing-200);
+  border-radius: var(--radius-2xl);
+  font-family: var(--typography-label-16-font-family);
+  font-size: var(--typography-label-16-font-size);
+  font-weight: var(--typography-label-16-font-weight);
+  letter-spacing: var(--typography-label-16-letter-spacing);
+  line-height: var(--typography-label-16-line-height);
+}
+
+.canon-text-area-input::placeholder {
+  color: var(--semantic-text-placeholder);
+}
+
+.canon-text-area-input:hover:not(:disabled) {
+  border-color: var(--semantic-border-emphasis);
+}
+
+.canon-text-area-input:focus-visible {
+  border-color: var(--semantic-border-focus);
+  outline: 2px solid var(--semantic-border-focus);
+  outline-offset: 2px;
+}
+
+.canon-text-area[data-invalid] .canon-text-area-input {
+  border-color: var(--semantic-status-negative-default);
+}
+
+.canon-text-area[data-disabled] .canon-text-area-input {
+  border-color: var(--semantic-border-disabled);
+  background: var(--semantic-control-disabled);
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.canon-text-area[data-disabled] .canon-text-area-input::placeholder {
+  color: var(--semantic-text-disabled);
+}
+
+.canon-text-area[data-readonly] .canon-text-area-input {
+  background: var(--semantic-surface-tinted);
+}

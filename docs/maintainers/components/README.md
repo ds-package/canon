@@ -1,9 +1,9 @@
 ---
-verified: 2026-11-23
+verified: 2026-12-20
 ---
 # Component authoring rules
 
-이 문서는 컴포넌트의 공통 의미를 코드와 Figma에 옮길 때 적용하는 내부 규칙입니다. 공개 사용 계약은 [컴포넌트 문서](../../foundations/properties.md)에 둡니다. 현재 React API와 목표 디자인 계약은 각자 원문을 확인하고 분리해 기록합니다.
+이 문서는 컴포넌트의 공통 의미를 코드와 Figma에 옮길 때 적용하는 내부 규칙입니다. 공통 property 계약은 [Component Properties](../../foundations/properties.md)에서 확인합니다. 현재 React 사용법은 [Components](../../components/README.md), 제품 상황별 선택은 [Component selection guide](../../guides/README.md)에서 확인합니다.
 
 ## Property decisions
 
@@ -68,9 +68,19 @@ verified: 2026-11-23
 - variant를 추가·삭제하거나 연결을 끊지 않습니다.
 - 정리 대상이 아닌 요소는 바꾸지 않습니다.
 
+## React source layout
+
+- `packages/react/src/components/<kebab-name>/`에 함께 바뀌는 컴포넌트의 PascalCase 구현과 테스트, 전용 CSS를 둡니다.
+- [React 공개 export](../../../packages/react/src/index.ts)는 공개 이름을 구현에 연결합니다.
+- [공유 CSS](../../../packages/react/src/styles/)에는 여러 컴포넌트가 쓰는 폼 배치, 컨트롤 크기, 메시지 스타일과 모션 감소 규칙을 둡니다.
+- [공개 CSS 진입점](../../../packages/react/styles.css)은 패키지에 포함된 파일을 기존 적용 순서로 읽습니다.
+- Select는 [공통 property 계약](../../foundations/properties.md)에서 시작해 [구현·테스트·CSS](../../../packages/react/src/components/select/)를 확인합니다.
+- Select의 폼 사용 예시와 설치 검증은 [패키지 소비 테스트](../../../scripts/package-consumption.test.mjs)에서 확인합니다.
+- 전체 확인 명령은 [Getting started의 Local verification](../../README.md#local-verification)에 있습니다.
+
 ## Comparing code and Figma
 
-1. 공개 계약은 [컴포넌트 문서](../../foundations/properties.md), 실제 React API는 `packages/react/src/`, 시각값은 `packages/react/styles.css`에서 확인합니다.
+1. 공통 계약은 [Component Properties](../../foundations/properties.md), 현재 React API와 시각값은 위 「React source layout」에서 확인합니다.
 2. 토큰값은 `packages/tokens/tokens/` 원문과 빌드된 CSS 변수를 대조합니다.
 3. Figma current 값과 제품 목표 계약을 구분해 기록합니다. Figma inventory를 React API의 근거로 쓰지 않습니다.
 4. Figma component set의 property, 기본값, 실제 조합과 React의 prop, 기본값, CSS 상태를 항목별로 비교합니다.

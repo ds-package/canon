@@ -1,0 +1,86 @@
+.canon-switch {
+  display: grid;
+  gap: var(--spacing-050);
+  color: var(--semantic-text-default);
+}
+
+.canon-switch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  width: fit-content;
+  color: var(--semantic-text-default);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-switch-control {
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--spacing-200) + var(--spacing-250));
+  height: var(--spacing-250);
+  padding: var(--spacing-025);
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-neutral);
+  transition: background 120ms ease-out;
+}
+
+.canon-switch-thumb {
+  width: var(--spacing-200);
+  height: var(--spacing-200);
+  border-radius: var(--radius-full);
+  background: var(--semantic-surface-default);
+  box-shadow: var(--shadow-sm);
+  transition: transform 120ms ease-out;
+}
+
+.canon-switch-button[data-selected] .canon-switch-control {
+  background: var(--semantic-control-selected);
+}
+
+.canon-switch-button[data-selected] .canon-switch-thumb {
+  background: var(--semantic-text-inverse);
+  transform: translateX(var(--spacing-200));
+}
+
+.canon-switch-button[data-selected][data-hovered] .canon-switch-control {
+  background: var(--semantic-control-selected-hover);
+}
+
+.canon-switch-button[data-selected][data-pressed] .canon-switch-control {
+  background: var(--semantic-control-selected-pressed);
+}
+
+.canon-switch-button[data-focus-visible] .canon-switch-control {
+  outline: 2px solid var(--semantic-border-focus);
+  outline-offset: 2px;
+}
+
+.canon-switch-description {
+  color: var(--semantic-text-helper);
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
+}
+
+.canon-switch[data-disabled] .canon-switch-button {
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.canon-switch[data-disabled] .canon-switch-control {
+  background: var(--semantic-control-disabled);
+}
+
+.canon-switch[data-readonly] .canon-switch-button {
+  cursor: default;
+}

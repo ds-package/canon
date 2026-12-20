@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
   type DialogTriggerProps,
-} from './index'
+} from '../../index'
 
 afterEach(cleanup)
 

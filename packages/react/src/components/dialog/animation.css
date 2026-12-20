@@ -1,0 +1,7 @@
+@keyframes canon-dialog-fade {
+  from { opacity: 0; }
+}
+
+@keyframes canon-dialog-enter {
+  from { transform: translateY(var(--spacing-100)); }
+}

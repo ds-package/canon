@@ -14,7 +14,8 @@
   },
   "files": [
     "dist",
-    "styles.css"
+    "styles.css",
+    "src/**/*.css"
   ],
   "scripts": {
     "build": "tsup",

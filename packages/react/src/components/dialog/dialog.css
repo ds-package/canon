@@ -1,0 +1,89 @@
+.canon-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-300);
+  background: var(--semantic-overlay-scrim);
+}
+
+.canon-dialog-modal {
+  width: min(448px, 100%);
+  max-height: min(80vh, var(--visual-viewport-height, 80vh));
+  border-radius: var(--radius-md);
+  background: var(--semantic-surface-default);
+  box-shadow: var(--shadow-xl);
+  color: var(--semantic-text-default);
+  overflow: auto;
+}
+
+.canon-dialog {
+  position: relative;
+  outline: none;
+}
+
+.canon-dialog-title {
+  margin: 0;
+  padding: var(--spacing-200) var(--spacing-300) 0;
+  font-family: var(--typography-label-18-strong-font-family);
+  font-size: var(--typography-label-18-strong-font-size);
+  font-weight: var(--typography-label-18-strong-font-weight);
+  letter-spacing: var(--typography-label-18-strong-letter-spacing);
+  line-height: var(--typography-label-18-strong-line-height);
+}
+
+.canon-dialog:has(> .canon-dialog-close) .canon-dialog-title {
+  padding-right: calc(var(--spacing-400) + var(--spacing-300));
+}
+
+.canon-dialog-description,
+.canon-dialog-body {
+  display: block;
+  padding: var(--spacing-100) var(--spacing-300);
+}
+
+.canon-dialog-description {
+  font-family: var(--typography-body-16-font-family);
+  font-size: var(--typography-body-16-font-size);
+  font-weight: var(--typography-body-16-font-weight);
+  letter-spacing: var(--typography-body-16-letter-spacing);
+  line-height: var(--typography-body-16-line-height);
+}
+
+.canon-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-150);
+  padding: var(--spacing-200) var(--spacing-300);
+}
+
+.canon-dialog-close {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--spacing-150);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-md);
+  background: var(--semantic-surface-default);
+  color: var(--semantic-text-default);
+  cursor: pointer;
+}
+
+.canon-dialog > .canon-dialog-close {
+  position: absolute;
+  top: var(--spacing-100);
+  right: var(--spacing-150);
+  display: grid;
+  width: var(--spacing-400);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  place-items: center;
+}
+
+.canon-dialog-overlay[data-entering] {
+  animation: canon-dialog-fade 160ms ease-out;
+}
+
+.canon-dialog-modal[data-entering] {
+  animation: canon-dialog-enter 160ms ease-out;
+}

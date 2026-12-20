@@ -218,8 +218,16 @@ test('packed packages work from a consumer project', async (t) => {
     ['--input-type=module', '-e', "import { createRequire } from 'node:module'; process.stdout.write(createRequire(import.meta.url).resolve('@canon/react/styles.css'))"],
     consumerDir,
   )
-  assert.match(await readFile(reactCssPath, 'utf8'), /--semantic-overlay-scrim/)
-  const reactCss = await readFile(reactCssPath, 'utf8')
+  const reactCssEntry = await readFile(reactCssPath, 'utf8')
+  const cssImports = [...reactCssEntry.matchAll(/^@import "(\.\/[^"\n]+\.css)";$/gm)]
+  const cssParts = await Promise.all(cssImports.map(async ([, specifier]) => {
+    const source = await readFile(path.resolve(path.dirname(reactCssPath), specifier), 'utf8')
+    assert.doesNotMatch(source, /@import\b/)
+    return source
+  }))
+  assert.equal(cssImports.length, (reactCssEntry.match(/@import\b/g) ?? []).length)
+  const reactCss = [...cssParts, reactCssEntry].join('\n')
+  assert.match(reactCss, /--semantic-overlay-scrim/)
   for (const variant of ['primary', 'secondary', 'quiet', 'destructive']) {
     assert.match(reactCss, new RegExp(`\\.canon-button\\[data-variant="${variant}"\\]`))
   }
