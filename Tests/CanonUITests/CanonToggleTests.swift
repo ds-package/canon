@@ -1,3 +1,4 @@
+import Darwin
 import SwiftUI
 import UIKit
 import XCTest
@@ -7,6 +8,16 @@ import XCTest
 @MainActor
 final class CanonToggleTests: XCTestCase {
     private let light = CanonTheme().light
+
+    /// CI simulator는 앱 접근성이 꺼진 채로 떠서 SwiftUI가 접근성 요소를 만들지 않는다.
+    /// 접근성 자동화를 켜서 VoiceOver가 읽는 트리를 시험에서도 받는다(AccessibilitySnapshot과 같은 방식).
+    override class func setUp() {
+        super.setUp()
+        guard let handle = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW),
+              let symbol = dlsym(handle, "_AXSSetAutomationEnabled") else { return }
+        typealias SetEnabled = @convention(c) (Int32) -> Void
+        unsafeBitCast(symbol, to: SetEnabled.self)(1)
+    }
 
     private func bitmap(_ view: some View, dynamicTypeSize: DynamicTypeSize = .large) -> TestBitmap {
         let renderer = ImageRenderer(content: view.environment(\.colorScheme, .light).environment(\.dynamicTypeSize, dynamicTypeSize))
