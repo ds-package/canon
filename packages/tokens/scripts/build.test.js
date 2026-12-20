@@ -64,7 +64,7 @@ test('semantic colors use Figma roles and remove obsolete target-specific tokens
 
 test('the default brand resolves to Gray in CSS and Tailwind', () => {
   const gray = ['#f5f5f5', '#efefef', '#e7e7e7', '#dcdcdc', '#d4d4d4', '#8a8a8a',
-    '#6e6e6e', '#646464', '#595959', '#4e4e4e', '#434343', '#2d2d2d']
+    '#6e6e6e', '#646464', '#595959', '#4e4e4e', '#434343', '#181818']
   const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950, 1000]
   steps.forEach((step, index) => {
     const name = `--brand-${step}`
@@ -80,9 +80,10 @@ test('custom brand shades still drive the same semantic roles', () => {
     ['--brand-400', '#be85e0'],
     ['--brand-600', '#7733a5'],
     ['--brand-950', '#321745'],
+    ['--brand-1000', '#210d31'],
   ])
   const roleShades = {
-    'control-accent': [600, 600],
+    'control-accent': [1000, 400],
     'text-link': [600, 400],
     'border-focus': [600, 300],
     'surface-accent': [50, 950],
@@ -109,7 +110,7 @@ const composite = (variables, background, overlay) => {
 test('solid labels meet WCAG AA on Figma fills with hover and pressed overlays', () => {
   for (const [theme, variables] of [['light', rootVariables], ['dark', darkVariables]]) {
     for (const intent of ['selected', 'accent', 'informative', 'positive', 'notice', 'negative']) {
-      const foreground = intent === 'selected' ? '--semantic-text-inverse'
+      const foreground = ['selected', 'accent'].includes(intent) ? '--semantic-text-inverse'
         : intent === 'notice' ? '--semantic-static-black' : '--semantic-text-on-status'
       const background = ['selected', 'accent'].includes(intent)
         ? `--semantic-control-${intent}` : `--semantic-status-${intent}-default`
@@ -122,6 +123,14 @@ test('solid labels meet WCAG AA on Figma fills with hover and pressed overlays',
           contrastRatio(values, foreground, state === 'default' ? background : '--composited-fill') >= 4.5,
           `${theme} ${intent} ${state} label contrast is below 4.5:1`,
         )
+        if (intent === 'accent') {
+          for (const canvas of ['default', 'tinted', 'overlay']) {
+            assert.ok(
+              contrastRatio(values, state === 'default' ? background : '--composited-fill', `--semantic-surface-${canvas}`) >= 3,
+              `${theme} accent ${state} fill contrast is below 3:1 on the ${canvas} surface`,
+            )
+          }
+        }
       }
     }
   }

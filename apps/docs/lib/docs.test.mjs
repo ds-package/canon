@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -8,6 +8,12 @@ import { parseDocument, readDocuments, sourceToRoute, toWebHref } from './docs.m
 import { getNavigationMode, getNavigationSections, groupNavigationDocuments } from './navigation.mjs'
 import { searchDocuments } from './search.mjs'
 import { getButtonPlaygroundModel, initialButtonPlaygroundState } from './button-playground.mjs'
+
+test('article links and the current sidebar item have non-color cues', async () => {
+  const css = await readFile(new URL('../app/globals.css', import.meta.url), 'utf8')
+  assert.match(css, /\.markdown a\s*\{[^}]*text-decoration:\s*underline\b/)
+  assert.match(css, /\.sidebar-links a\[aria-current="page"\]\s*\{[^}]*border-inline-start-color:\s*currentColor/)
+})
 
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [

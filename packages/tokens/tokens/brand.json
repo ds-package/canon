@@ -13,7 +13,7 @@
       "800": { "$value": "{color.gray.900}" },
       "900": { "$value": "#4e4e4e" },
       "950": { "$value": "{color.gray.950}" },
-      "1000": { "$value": "{color.gray.1000}" }
+      "1000": { "$value": "#181818" }
     }
   }
 }
