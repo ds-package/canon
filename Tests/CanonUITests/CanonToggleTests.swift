@@ -190,7 +190,18 @@ final class CanonToggleTests: XCTestCase {
         XCTAssertGreaterThan(full.height, 44)
     }
 
+    /// SwiftUI는 접근성 트리를 run loop가 돈 뒤에 채울 수 있다. 느린 CI runner에서도 같은 결과를 얻도록 요소가 보일 때까지 잠깐 기다린다.
     private func accessibilityElements(in root: NSObject) -> [NSObject] {
+        let deadline = Date().addingTimeInterval(2)
+        var elements = collectAccessibilityElements(in: root)
+        while elements.isEmpty && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+            elements = collectAccessibilityElements(in: root)
+        }
+        return elements
+    }
+
+    private func collectAccessibilityElements(in root: NSObject) -> [NSObject] {
         var result: [NSObject] = []
         func visit(_ object: NSObject) {
             if object.isAccessibilityElement { result.append(object); return }
