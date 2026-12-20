@@ -1,23 +1,33 @@
 #!/usr/bin/env node
-// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [시안 이름 또는 parts/부품 이름] [후보]
+// 사용: pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [시안 이름 또는 parts/부품 이름] [후보] [--root <폴더>]
+// --root(또는 CANON_DRAFTS_ROOT)를 주면 그 폴더의 drafts/에서 화면 시안을 찾고 결과를 그 폴더의 dist/에 쓴다.
+// 바깥 시안은 kit, parts, dates를 @canon/drafts/...로 가져온다. 부품은 늘 이 저장소의 parts/에 있다.
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { build } from 'esbuild'
-import { checkDirection, tokenNames, typeErrors } from './check.mjs'
+import { SELF, checkDirection, tokenNames, typeErrors } from './check.mjs'
 import { contextMarkdown } from './context.mjs'
 import { chosenParts, siteEntry, siteProblem } from './site.mjs'
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ROOT = path.resolve(APP, '../..')
-const DIST = path.join(APP, 'dist')
+const args = process.argv.slice(2)
+const rootAt = args.indexOf('--root')
+const OUTSIDE = rootAt >= 0 ? args.splice(rootAt, 2)[1] : process.env.CANON_DRAFTS_ROOT
+if (rootAt >= 0 && !OUTSIDE) fail('--root 뒤에 시안 폴더를 적습니다')
+const HOME = OUTSIDE ? path.resolve(OUTSIDE) : APP
+const DRAFTS = path.join(HOME, 'drafts')
+const DIST = path.join(HOME, 'dist')
 const TOKENS = path.join(ROOT, 'packages/tokens/dist/css/variables.css')
 const FONTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }
 const CHROME = process.env.CANON_CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const run = promisify(execFile)
 const SCOPE = { kitFile: path.join(APP, 'src/kit.tsx'), partsDir: path.join(APP, 'parts') }
+// 바깥 시안의 `@canon/drafts/...`와 react 같은 패키지를 이 앱에서 찾는다.
+const RESOLVE = { alias: { [SELF]: APP }, nodePaths: [path.join(APP, 'node_modules')] }
 
 function fail(message) {
   console.error(message)
@@ -32,14 +42,15 @@ const ID = /^[a-z0-9][a-z0-9-]*$/
 function locate(name) {
   const isPart = name?.startsWith('parts/') ?? false
   const id = isPart ? name.slice('parts/'.length) : name
+  if (isPart && OUTSIDE) fail('부품은 Canon의 parts/에서 만들고 고릅니다. --root 없이 실행합니다')
   if (!ID.test(id ?? '')) fail('이름은 영어 소문자, 숫자, -로 적습니다. 부품은 앞에 parts/를 붙입니다')
-  const dir = path.join(isPart ? PARTS : path.join(APP, 'drafts'), id)
+  const dir = path.join(isPart ? PARTS : DRAFTS, id)
   return { isPart, id, dir, configFile: path.join(dir, isPart ? 'part.json' : 'draft.json') }
 }
 
 function load(name) {
   const { isPart, dir, configFile } = locate(name)
-  if (!existsSync(configFile)) fail(`${path.relative(APP, configFile)}이 없습니다`)
+  if (!existsSync(configFile)) fail(`${path.relative(process.cwd(), configFile)}이 없습니다`)
   const config = JSON.parse(readFileSync(configFile, 'utf8'))
   if (!config.title || !config.states?.length || !config.directions?.length) fail(`${path.basename(configFile)}에는 title, states, directions가 필요합니다`)
   if (isPart) {
@@ -58,7 +69,7 @@ function load(name) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) fail(`id "${id}"는 영어 소문자, 숫자, -로 적습니다`)
   }
   const files = config.directions.map((id) => path.join(dir, `${id}.tsx`))
-  for (const file of files) if (!existsSync(file)) fail(`${path.relative(APP, file)}가 없습니다`)
+  for (const file of files) if (!existsSync(file)) fail(`${path.relative(process.cwd(), file)}가 없습니다`)
   return { name, dir, config, files, isPart }
 }
 
@@ -71,7 +82,7 @@ const entry = ({ config, files, dir, isPart }) => [
 
 const bundle = (contents, options) => build({
   stdin: { contents, resolveDir: path.join(APP, 'src'), loader: 'tsx' },
-  bundle: true, write: false, jsx: 'automatic', logLevel: 'silent', ...options,
+  bundle: true, write: false, jsx: 'automatic', logLevel: 'silent', ...RESOLVE, ...options,
 })
 
 // 방향과 상태를 서버 렌더링으로 한 번씩 그려서 Canon 컴포넌트가 던지는 오류와 빈 meta를 찾는다.
@@ -229,7 +240,7 @@ async function shots(draft) {
 function create(name) {
   const target = locate(name)
   const { dir } = target
-  if (existsSync(dir)) fail(`${path.relative(APP, dir)}이 이미 있습니다`)
+  if (existsSync(dir)) fail(`${path.relative(process.cwd(), dir)}이 이미 있습니다`)
   if (target.isPart) {
     createPartFolder(target)
     return console.log(dir)
@@ -238,7 +249,7 @@ function create(name) {
   writeFileSync(path.join(dir, 'brief.md'), `# ${name}\n\n## 요청\n\n## 사용자가 하려는 일\n\n## 화면에 있어야 하는 것\n\n## 상태\n\n## 정하지 않은 것\n`)
   writeFileSync(path.join(dir, 'draft.json'), `${JSON.stringify({ title: name, states: [{ id: 'default', label: '기본' }], directions: ['a', 'b'] }, null, 2)}\n`)
   for (const id of ['a', 'b']) {
-    writeFileSync(path.join(dir, `${id}.tsx`), `import { text, type DirectionMeta, type DirectionProps } from '../../src/kit'
+    writeFileSync(path.join(dir, `${id}.tsx`), `import { text, type DirectionMeta, type DirectionProps } from '${OUTSIDE ? `${SELF}/src` : '../../src'}/kit'
 
 export const meta: DirectionMeta = { title: '', idea: '', tradeoff: '' }
 
@@ -297,7 +308,7 @@ function choose(target, candidate) {
   console.log(`${config.name ?? config.title}: ${config.chosen ?? '고르지 않음'}`)
 }
 
-const [command, name, candidate] = process.argv.slice(2)
+const [command, name, candidate] = args
 if (command !== 'new' && !existsSync(TOKENS)) fail("먼저 pnpm --filter './packages/*' build를 실행합니다")
 if (command === 'context') {
   mkdirSync(DIST, { recursive: true })

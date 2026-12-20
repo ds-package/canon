@@ -17,7 +17,7 @@
 
 ## drafts/
 
-제품 요청을 여러 방향의 화면 시안으로 그리는 도구다. 쓰는 절차의 정본은 `.claude/skills/canon-drafts/SKILL.md`다. `pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [이름]`으로 실행하고, 먼저 `packages/*`를 빌드해야 한다.
+제품 요청을 여러 방향의 화면 시안으로 그리는 도구다. 쓰는 절차의 정본은 `.claude/skills/canon-drafts/SKILL.md`다. `pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [이름]`으로 실행하고, 먼저 `packages/*`를 빌드해야 한다. 다른 저장소의 시안은 `--root <폴더>`(또는 `CANON_DRAFTS_ROOT`)로 그 폴더의 `drafts/`에서 찾고 결과를 그 폴더의 `dist/`에 쓴다. 바깥 시안은 kit, 부품, 날짜 도구를 `@canon/drafts/...`로 가져오고 검사 규칙은 같다. 부품은 이 저장소의 `parts/`에서만 만든다.
 
 | 경로 | 설명 |
 |------|------|

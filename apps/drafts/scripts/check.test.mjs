@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { checkDirection, checkSource } from './check.mjs'
+import { checkDirection, checkSource, tokenNames, typeErrors } from './check.mjs'
 import { contextMarkdown, section } from './context.mjs'
 
 const tokens = new Set(['--semantic-text-default', '--spacing-200', '--color-blue-500', '--icon-size-16', '--border-width-default', '--semantic-border-default'])
@@ -126,4 +126,46 @@ test('context에 디자인 기준이 실리고, 정본의 절이 없어지면 �
   const context = contextMarkdown(root)
   for (const rule of ['hover와 pressed는 overlay를 얹어서 만든다', '굵기는 역할에 고정한다', 'weight는 컴포넌트가 정하고', '나타나는 요소는 조금만 움직인다', '좋은 기본 디자인']) assert.ok(context.includes(rule), rule)
   assert.throws(() => section('# A\n\n## B', '## C'), /절이 없습니다/)
+})
+
+test('바깥 폴더의 시안도 @canon/drafts로 가져온 kit과 부품에 같은 규칙이 걸린다', () => {
+  // 부품은 @canon/react로 옮기면 parts/에서 빠진다. 저장소의 부품에 기대지 않고 앱 폴더를 본뜬 fixture를 쓴다.
+  const app = mkdtempSync(path.join(os.tmpdir(), 'drafts-app-'))
+  const scope = { kitFile: path.join(app, 'src/kit.tsx'), partsDir: path.join(app, 'parts') }
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'outside-drafts-'))
+  try {
+    mkdirSync(path.join(app, 'src'))
+    mkdirSync(path.join(app, 'parts/badge'), { recursive: true })
+    writeFileSync(scope.kitFile, '')
+    writeFileSync(path.join(app, 'parts/badge/part.json'), JSON.stringify({ name: 'Badge' }))
+    writeFileSync(path.join(app, 'parts/badge/a.tsx'), `export default () => <span>후보</span>`)
+    writeFileSync(path.join(app, 'parts/badge/index.tsx'), `import * as a from './a'\nimport config from './part.json'\nexport const Badge = a.default`)
+    writeFileSync(path.join(dir, 'a.tsx'), `import { text } from '@canon/drafts/src/kit'\nimport { Badge } from '@canon/drafts/parts/badge'\nconst x = <div style={{ ...text('body-16'), padding: 3 }}><Badge>새 글</Badge></div>`)
+    const all = tokenNames(path.resolve(import.meta.dirname, '../../../packages/tokens/dist/css/variables.css'))
+    const result = checkDirection(path.join(dir, 'a.tsx'), all, scope)
+    assert.deepEqual(result.gaps, ['Badge'])
+    assert.equal(result.errors.length, 1)
+    assert.match(result.errors[0], /padding/)
+    writeFileSync(path.join(dir, 'a.tsx'), `import Badge from '@canon/drafts/parts/badge/a'`)
+    assert.match(checkDirection(path.join(dir, 'a.tsx'), all, scope).errors[0], /parts\/badge에서 가져옵니다/)
+    writeFileSync(path.join(dir, 'a.tsx'), `import { nope } from '@canon/drafts/src/nope'`)
+    assert.match(checkDirection(path.join(dir, 'a.tsx'), all, scope).errors[0], /찾지 못했습니다/)
+  } finally {
+    rmSync(dir, { recursive: true })
+    rmSync(app, { recursive: true })
+  }
+})
+
+test('바깥 폴더의 시안도 Canon 타입으로 검사한다', () => {
+  const app = path.resolve(import.meta.dirname, '..')
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'outside-drafts-'))
+  try {
+    const file = path.join(dir, 'a.tsx')
+    writeFileSync(file, `import { Button } from '@canon/react'\nimport { text } from '@canon/drafts/src/kit'\nexport default () => <Button variant="primary"><span style={text('body-16')}>저장</span></Button>`)
+    assert.deepEqual(typeErrors([file], path.join(app, 'tsconfig.json')), [])
+    writeFileSync(file, `import { Button } from '@canon/react'\nexport default () => <Button variant="loud">저장</Button>`)
+    assert.equal(typeErrors([file], path.join(app, 'tsconfig.json')).length, 1)
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
 })

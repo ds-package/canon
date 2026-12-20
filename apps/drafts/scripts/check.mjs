@@ -2,8 +2,12 @@
 // 값이 변수나 함수 호출로 만들어지면 읽지 못한다. 그 부분은 캡처를 눈으로 확인한다.
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
+/** 이 앱의 패키지 이름이다. 바깥 폴더의 시안은 `@canon/drafts/src/kit`, `@canon/drafts/parts/<이름>`처럼 가져온다. */
+export const SELF = '@canon/drafts'
+const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ALLOWED_PACKAGES = new Set(['react', '@canon/react', '@phosphor-icons/react'])
 const RAW_CONTROLS = new Set(['a', 'button', 'input', 'select', 'textarea', 'dialog', 'details', 'summary'])
 const CONTROL_ROLES = /^(button|link|checkbox|radio|switch|tab|menuitem|option|combobox|textbox|slider)$/
@@ -105,7 +109,7 @@ export function checkSource(file, source, tokens, part = false) {
   }
 
   const checkImport = (node, from) => {
-    if (from.startsWith('.')) imports.push(from)
+    if (from.startsWith('.') || from.startsWith(`${SELF}/`)) imports.push(from)
     else if (!ALLOWED_PACKAGES.has(from) && !(part && from === 'react-aria-components')) report(node, `"${from}"은 시안에서 쓸 수 없습니다`)
   }
 
@@ -172,7 +176,8 @@ export function checkDirection(file, tokens, { kitFile, partsDir }, seen = new S
   }
   for (const from of imports) {
     if (isPart && from === './part.json') continue
-    const base = path.resolve(path.dirname(file), from)
+    // `partsDir`가 있으면 그 폴더의 부모가 이 앱이다. 시험은 앱 폴더를 본뜬 fixture를 넘긴다.
+    const base = from.startsWith(`${SELF}/`) ? path.join(partsDir ? path.dirname(partsDir) : APP, from.slice(SELF.length + 1)) : path.resolve(path.dirname(file), from)
     const target = [base, `${base}.tsx`, `${base}.ts`, path.join(base, 'index.tsx')].find((candidate) => /\.tsx?$/.test(candidate) && existsSync(candidate))
     if (!target) {
       errors.push(`${name}: "${from}"을 찾지 못했습니다. .ts와 .tsx 파일만 가져올 수 있습니다`)
@@ -190,10 +195,22 @@ export function checkDirection(file, tokens, { kitFile, partsDir }, seen = new S
 }
 
 // 실제 @canon/react 타입으로 prop 이름과 값을 검사한다.
+// 바깥 폴더의 시안도 `@canon/drafts/...`와 패키지를 이 앱 안에서 가져온 것처럼 찾는다.
 export function typeErrors(files, configFile) {
   const { config } = ts.readConfigFile(configFile, ts.sys.readFile)
   const { options } = ts.parseJsonConfigFileContent(config, ts.sys, path.dirname(configFile))
-  const program = ts.createProgram(files, options)
+  const host = ts.createCompilerHost(options)
+  host.getCurrentDirectory = () => APP
+  const inside = path.join(APP, 'src', 'kit.tsx')
+  host.resolveModuleNameLiterals = (literals, containingFile, redirect, compilerOptions, sourceFile) => literals.map((literal) => {
+    const from = literal.text.startsWith(`${SELF}/`) ? path.join(APP, literal.text.slice(SELF.length + 1)) : literal.text
+    const isPackage = !from.startsWith('.') && !path.isAbsolute(from)
+    const outside = !containingFile.startsWith(APP + path.sep) && !containingFile.includes(`${path.sep}node_modules${path.sep}`)
+    const origin = isPackage && outside ? inside : containingFile
+    const mode = ts.getModeForUsageLocation(sourceFile, literal, compilerOptions)
+    return ts.resolveModuleName(from, origin, compilerOptions, host, undefined, redirect, mode)
+  })
+  const program = ts.createProgram(files, options, host)
   return ts.getPreEmitDiagnostics(program).map((diagnostic) => {
     const message = ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ')
     if (!diagnostic.file) return message
