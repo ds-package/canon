@@ -136,6 +136,61 @@ test('packed init creates a usable brand override and preserves an existing styl
   assert.equal(await readFile(stylesheet, 'utf8'), '/* user CSS */\n')
 })
 
+test('eject retries a partial write and preserves a concurrently created build script', async (t) => {
+  const { consumer, cli, temp } = await packedConsumer(t)
+  const buildFile = path.join(consumer, 'canon/build.mjs')
+  const fault = path.join(temp, 'partial-write.cjs')
+  await writeFile(fault, `
+    const fs = require('node:fs').promises
+    const path = require('node:path')
+    const open = fs.open
+    const writeFile = fs.writeFile
+    const inCanon = (file) => path.dirname(file) === path.join(process.cwd(), 'canon')
+    const fail = async (write, data) => {
+      await write(data.slice(0, 512))
+      throw Object.assign(new Error('simulated disk write failure'), { code: 'ENOSPC' })
+    }
+    fs.open = async (file, ...args) => {
+      const handle = await open(file, ...args)
+      if (inCanon(file)) {
+        const write = handle.writeFile.bind(handle)
+        handle.writeFile = (data) => fail(write, data)
+      }
+      return handle
+    }
+    fs.writeFile = (file, data, ...args) => inCanon(file)
+      ? fail((partial) => writeFile(file, partial, ...args), data)
+      : writeFile(file, data, ...args)
+  `)
+  assert.throws(() => run(process.execPath, ['--require', fault, cli, 'eject'], consumer), (error) => {
+    assert.equal(error.status, 1)
+    assert.match(error.stderr, /ENOSPC/)
+    return true
+  })
+  assert.deepEqual(await readdir(path.dirname(buildFile)), ['tokens'])
+  run(process.execPath, [cli, 'eject'], consumer)
+  run(process.execPath, ['canon/build.mjs'], consumer)
+  const generated = await readFile(buildFile, 'utf8')
+  run(process.execPath, [cli, 'eject'], consumer)
+  assert.equal(await readFile(buildFile, 'utf8'), generated)
+  await rm(buildFile)
+
+  const race = path.join(temp, 'concurrent-create.cjs')
+  await writeFile(race, `
+    const fs = require('node:fs').promises
+    const link = fs.link
+    fs.link = async (source, destination) => {
+      await fs.writeFile(destination, '// concurrent build script\\n', { flag: 'wx' })
+      await link(source, destination)
+    }
+  `)
+  run(process.execPath, ['--require', race, cli, 'eject'], consumer)
+  assert.equal(await readFile(buildFile, 'utf8'), '// concurrent build script\n')
+  run(process.execPath, [cli, 'eject'], consumer)
+  assert.equal(await readFile(buildFile, 'utf8'), '// concurrent build script\n')
+  assert.deepEqual((await readdir(path.dirname(buildFile))).sort(), ['build.mjs', 'dist', 'tokens'])
+})
+
 test('packed commands exit unsuccessfully when source resolution, copying, or token compilation fails', async (t) => {
   const { consumer, cli, temp } = await packedConsumer(t)
   const missing = path.join(temp, 'missing-consumer')

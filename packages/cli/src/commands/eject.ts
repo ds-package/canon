@@ -1,4 +1,5 @@
 import { constants, promises as fs } from 'fs'
+import { randomUUID } from 'node:crypto'
 import path from 'path'
 import { createRequire } from 'module'
 import pc from 'picocolors'
@@ -70,26 +71,41 @@ export async function eject(_args: string[]) {
 
   const buildFile = path.join(cwd, 'canon/build.mjs')
   let buildCommand = 'node canon/build.mjs'
+  let existing: string | null | undefined
   try {
-    await fs.writeFile(buildFile, BUILD_CONTENT, { flag: 'wx' })
-    console.log(`  ${pc.green('✓')} canon/build.mjs 생성`)
+    existing = (await fs.lstat(buildFile)).isFile() ? await fs.readFile(buildFile, 'utf8') : null
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
-    const existing = (await fs.lstat(buildFile)).isFile() ? await fs.readFile(buildFile, 'utf8') : null
-    if (existing === LEGACY_BUILD_CONTENT) {
-      const tempDir = await fs.mkdtemp(path.join(path.dirname(buildFile), '.eject-'))
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+  }
+  if (existing === undefined || existing === LEGACY_BUILD_CONTENT) {
+    const temporary = path.join(path.dirname(buildFile), `.eject-${randomUUID()}`)
+    const handle = await fs.open(temporary, 'wx')
+    try {
       try {
-        const replacement = path.join(tempDir, 'build.mjs')
-        await fs.writeFile(replacement, BUILD_CONTENT)
-        await fs.rename(replacement, buildFile)
+        await handle.writeFile(BUILD_CONTENT)
       } finally {
-        await fs.rm(tempDir, { recursive: true })
+        await handle.close()
       }
-      console.log(`  ${pc.green('✓')} canon/build.mjs 업데이트`)
-    } else if (existing !== BUILD_CONTENT) {
-      buildCommand = '기존 canon/build.mjs가 CSS를 덮어쓰는지 확인한 뒤 실행하세요.'
-      console.log(`  ${pc.yellow('!')} 사용자 빌드 스크립트를 유지합니다.`)
+      if (existing === LEGACY_BUILD_CONTENT) {
+        await fs.rename(temporary, buildFile)
+        console.log(`  ${pc.green('✓')} canon/build.mjs 업데이트`)
+      } else {
+        try {
+          // Install the complete file without replacing a concurrent writer's file.
+          await fs.link(temporary, buildFile)
+          console.log(`  ${pc.green('✓')} canon/build.mjs 생성`)
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+          existing = null
+        }
+      }
+    } finally {
+      await fs.rm(temporary, { force: true })
     }
+  }
+  if (existing !== undefined && existing !== BUILD_CONTENT && existing !== LEGACY_BUILD_CONTENT) {
+    buildCommand = '기존 canon/build.mjs가 CSS를 덮어쓰는지 확인한 뒤 실행하세요.'
+    console.log(`  ${pc.yellow('!')} 사용자 빌드 스크립트를 유지합니다.`)
   }
 
   console.log(`
