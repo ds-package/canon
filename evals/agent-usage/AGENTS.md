@@ -32,7 +32,7 @@ AI coding agent가 Canon을 실제로 맞게 쓰는지 재는 eval 도구와 결
 
 참조 해답은 2026-11-22 당시 `@canon/react` API(Button과 IconButton의 `variant`: `primary`, `secondary`, `quiet`, `destructive`)를 따른다. 참조 해답의 CSS 변수는 당시 토큰 이름(`--spacing-200`, `--semantic-text-default`)을 쓴다.
 
-과제, 채점기, 근거 주석은 2026-11-23 문서 재구성(#20) 이전의 문서를 기준으로 한다. `docs/components.md`, `docs/<component>.md` 같은 경로와 Checkbox, Dialog, NumberField, RadioGroup, Select, Switch, TextArea, TextField 문서는 지금 저장소에 없다. IconButton은 이제 `destructive`를 받지 않고 기본값은 `secondary`다. 결과는 당시 기록으로 보존한다. 다시 측정하기 전에 `tools/grade_build.py`(`docs/components.md`를 읽는다)와 `tools/grade_use*.py`의 근거 주석을 `docs/foundations/properties.md`, `docs/components/`에 맞추고, 참조 해답이 만점을 받는지 확인한다.
+과제, 채점기, 근거 주석은 2026-11-23 문서 재구성(#20) 이전의 문서를 기준으로 한다. `docs/components.md`, `docs/<component>.md` 같은 경로와 Checkbox, Dialog, NumberField, RadioGroup, Select, Switch, TextArea, TextField 문서는 지금 저장소에 없다. IconButton은 이제 `destructive`를 받지 않고 기본값은 `secondary`다. 결과는 당시 기록으로 보존한다. 다시 측정하기 전에 `tools/grade_build.py`(`docs/components.md`를 읽는다)와 `tools/grade_use*.py`의 근거 주석을 `docs/foundations/properties.md`, `docs/components/`에 맞추고, 참조 해답이 만점을 받는지 확인한다. #21 이후 React 컴포넌트는 `packages/react/src/components/<kebab-name>/`에 있고 CSS는 컴포넌트별 파일로 나뉘었으므로 `grade_build.py`가 읽는 `src/Badge.tsx`, `src/Badge.test.tsx`, `styles.css`의 `.canon-badge` 규칙 위치도 함께 고친다.
 
 ## For AI Agents
 

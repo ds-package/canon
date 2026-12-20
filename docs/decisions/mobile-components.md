@@ -265,7 +265,7 @@ CanonDialog(title: String, description: String, closeIconAccessibilityLabel: Str
 ```
 
 - `closeOnInteractOutside`와 `closeOnEscape`는 공통 계약이 아니라 [Component Properties](../foundations/properties.md)의 React 번역 「Native form, focus, and extra props」 표에 있는 prop이다. 모바일도 scrim 탭과 닫기 동작으로 닫을지를 같은 기본값으로 골라야 하므로 이름과 기본값을 빌린다.
-- 계약: 열리면 보조 기술 focus가 dialog 안으로 옮겨지고, 닫히면 dialog를 연 view로 돌아간다. React Dialog(`packages/react/src/Dialog.tsx`)의 focus 유지와 focus return과 같은 동작이다.
+- 계약: 열리면 보조 기술 focus가 dialog 안으로 옮겨지고, 닫히면 dialog를 연 view로 돌아간다. React Dialog(`packages/react/src/components/dialog/Dialog.tsx`)의 focus 유지와 focus return과 같은 동작이다.
 - 공통 계약은 닫는 방식을 플랫폼 번역에 맡긴다. iOS의 Escape 의미는 `AccessibilityActionKind.escape`(modal을 닫는 접근성 동작)가 이어받아 Canon 이름 `closeOnEscape`를 유지하고, Android는 system back이 대응하므로 플랫폼 메커니즘 이름 `closeOnBackPress`를 쓴다.
 - Compose의 `CanonDialogClose`는 `CanonDialogScope` 확장이고 `CanonDialogScope`는 `sealed interface`라 호출자가 구현할 수 없으므로 footer 밖에서 호출할 수 없다. SwiftUI는 environment로 닫기 동작을 전달하므로 dialog 밖의 `CanonDialogClose`는 debug assertion이다.
 - 의도적으로 없는 것: 별도 `DialogTrigger` 타입, `defaultOpen`, 호출자가 정하는 크기와 위치, detent와 drag dismiss(sheet 후보), Material3 `AlertDialog` 사용.
@@ -426,7 +426,7 @@ v1에서 v2로 바꾼 것은 세 가지다.
 - Canon 정본: [Component Properties](../foundations/properties.md)의 공통 계약과 React 번역
 - Canon 결정: [Mobile foundation](./mobile-foundation.md), [Mobile tokens](./mobile-tokens.md), [Interaction foundation](./interaction-foundation.md), [Action style](./action-style.md)
 - 컴포넌트 사용 판단: [Button](../components/button.md), [IconButton](../components/icon-button.md). 나머지 8개 컴포넌트 문서는 2026-11-23에 디자인을 다시 할 때까지 삭제되어 React 구현과 이 문서가 근거다
-- React 번역과 오용 검사의 구현 근거: `packages/react/src/*.tsx`
+- React 번역과 오용 검사의 구현 근거: `packages/react/src/components/*/*.tsx`
 - SwiftUI API surface typecheck: Xcode iOS Simulator SDK 26.2, `xcrun --sdk iphonesimulator swiftc -typecheck -target arm64-apple-ios16.0-simulator`, 2026-11-22 통과
 - Compose API surface 컴파일: Kotlin 2.2.21 `K2JVMCompiler`, Compose ui·foundation·runtime 1.10.4 class와 Android SDK 36 `android.jar`, Compose compiler plugin 없음, 2026-11-22 통과
 - Button variant 정본: [Action style](./action-style.md) 결정(2026-11-23). IconButton은 `destructive`를 두지 않고 기본값은 둘 다 `secondary`다

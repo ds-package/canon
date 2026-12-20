@@ -11,7 +11,7 @@ navigationOrder: 7
 
 [Mobile foundation](./mobile-foundation.md) 결정 5는 iOS `.alert`와 Compose Material3 `AlertDialog`를 Dialog의 모바일 번역이 아니라 별도 컴포넌트 AlertDialog에 대응시키고, AlertDialog의 공통 계약을 후속으로 남겼다. 같은 문서의 미정에는 "AlertDialog의 공통 계약과 React 번역"이, 재검토 조건 3에는 "AlertDialog 공통 계약에 플랫폼 기본 alert로 표현할 수 없는 요구가 생긴다"가 있다.
 
-`@canon/react`에는 Dialog만 있다. Dialog 문서는 2026-11-23에 디자인을 다시 할 때까지 삭제되어 React 구현(`packages/react/src/Dialog.tsx`)이 근거다. 2026-11-22에 Figma 파일 `9GZgtyTnVbm2YfJoadmIjp`를 다시 읽은 결과 AlertDialog component는 없다. Modal 페이지(`288:7040`)의 `Modal`은 Canon Dialog에 대응한다(2026-11-15 Figma inventory).
+`@canon/react`에는 Dialog만 있다. Dialog 문서는 2026-11-23에 디자인을 다시 할 때까지 삭제되어 React 구현(`packages/react/src/components/dialog/Dialog.tsx`)이 근거다. 2026-11-22에 Figma 파일 `9GZgtyTnVbm2YfJoadmIjp`를 다시 읽은 결과 AlertDialog component는 없다. Modal 페이지(`288:7040`)의 `Modal`은 Canon Dialog에 대응한다(2026-11-15 Figma inventory).
 
 이 문서는 AlertDialog의 공통 계약 제안이다. 2026-11-22 사용자 결정을 반영했지만 status는 `proposed`이고, 채택 전에는 어느 표면에도 public interface를 만들지 않는다.
 
