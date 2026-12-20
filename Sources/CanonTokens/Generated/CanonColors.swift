@@ -1,4 +1,4 @@
-// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 1.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
+// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 2.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
 import SwiftUI
 
 /// semantic 색 세트다. light와 dark가 각각 한 세트이고, 사용하는 지점에서 color scheme으로 고른다.

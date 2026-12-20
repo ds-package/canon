@@ -1,4 +1,4 @@
-// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 1.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
+// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 2.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
 import SwiftUI
 
 /// CSS box-shadow 층 하나다. 길이는 pt이고 CSS 값을 그대로 담는다. 그리는 방법은 shadow modifier가 정한다.

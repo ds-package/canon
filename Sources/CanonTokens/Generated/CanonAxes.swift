@@ -1,4 +1,4 @@
-// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 1.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
+// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 2.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
 import SwiftUI
 
 /// 배경·표면·테두리·컨트롤 중립색의 색조 축의 모드다. 기본 모드(`cool`)가 web `:root`의 값이다.
