@@ -62,7 +62,7 @@ test('authored navigation metadata covers the complete left navigation corpus', 
     })),
     [
       { key: 'getting-started', routes: ['/docs', '/docs/guides'] },
-      { key: 'foundation', routes: ['/docs/foundations/color', '/docs/foundations/typography', '/docs/foundations/icons', '/docs/foundations/properties'] },
+      { key: 'foundation', routes: ['/docs/foundations/color', '/docs/foundations/typography', '/docs/foundations/icons', '/docs/foundations/properties', '/docs/foundations/motion'] },
       {
         key: 'architecture',
         routes: [
