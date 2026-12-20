@@ -186,3 +186,7 @@
 .canon-icon-button[data-shape="round"] {
   border-radius: var(--radius-full);
 }
+
+@keyframes canon-button-spin {
+  to { transform: rotate(360deg); }
+}

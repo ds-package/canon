@@ -87,3 +87,11 @@
 .canon-dialog-modal[data-entering] {
   animation: canon-dialog-enter 160ms ease-out;
 }
+
+@keyframes canon-dialog-fade {
+  from { opacity: 0; }
+}
+
+@keyframes canon-dialog-enter {
+  from { transform: translateY(var(--spacing-100)); }
+}
