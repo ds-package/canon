@@ -1,5 +1,4 @@
 ---
-"@canon/tokens": patch
 "@canon/cli": patch
 ---
 

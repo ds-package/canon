@@ -19,9 +19,9 @@ test('packed packages work from a consumer project', async (t) => {
 
   await mkdir(packDir)
   await mkdir(consumerDir)
-  run('pnpm', ['--filter', '@canon/tokens', 'pack', '--pack-destination', packDir], repoRoot)
-  run('pnpm', ['--filter', '@canon/cli', 'pack', '--pack-destination', packDir], repoRoot)
-  run('pnpm', ['--filter', '@canon/react', 'pack', '--pack-destination', packDir], repoRoot)
+  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/tokens'))
+  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/cli'))
+  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/react'))
 
   const archives = await readdir(packDir)
   const tokenArchiveName = archives.find((name) => name.startsWith('canon-tokens-'))
@@ -49,7 +49,11 @@ test('packed packages work from a consumer project', async (t) => {
       },
     }),
   )
-  run('pnpm', ['install', '--ignore-scripts'], consumerDir)
+  for (const config of ['force', 'legacy-peer-deps']) {
+    assert.equal(run('npm', ['config', 'get', config], consumerDir).trim(), 'false')
+  }
+  run('npm', ['install'], consumerDir)
+  run('npm', ['ls', '--all'], consumerDir)
 
   const reactTypes = await readFile(path.join(consumerDir, 'node_modules/@canon/react/dist/index.d.ts'), 'utf8')
   assert.doesNotMatch(reactTypes, /type (?:Aria|Select|TextField)BehaviorProps = Omit/)
@@ -254,7 +258,7 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-radio-option-control/)
   assert.match(reactCss, /\.canon-number-field-group/)
 
-  run('pnpm', ['exec', 'canon', 'eject'], consumerDir)
+  run('npm', ['exec', '--', 'canon', 'eject'], consumerDir)
   const ejectedTokens = await readdir(path.join(consumerDir, 'canon/tokens'))
   assert.deepEqual(ejectedTokens.sort(), [
     'border.json',
