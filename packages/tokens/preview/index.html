@@ -87,7 +87,7 @@
     const primitiveScales = [
       ...['red', 'orange', 'yellow', 'green', 'teal', 'cyan', 'blue', 'indigo', 'purple', 'pink']
         .map((name) => ({ name, steps: [...chromaticSteps, ...alphaSteps] })),
-      { name: 'gray', steps: [...chromaticSteps, 1100] },
+      { name: 'gray', steps: [...chromaticSteps.slice(0, -1), 975, 1000, 1100] },
       { name: 'warm', steps: chromaticSteps },
       { name: 'white-alpha', label: 'whiteAlpha', steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] },
       { name: 'black-alpha', label: 'blackAlpha', steps: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] },
