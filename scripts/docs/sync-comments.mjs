@@ -1,4 +1,5 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
+import { open, readFile, readdir, rename, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
@@ -112,6 +113,24 @@ function exportedFunctions(sourceFile) {
   )
 }
 
+async function replaceSource(file, updated) {
+  const { mode } = await stat(file)
+  const temporary = `${file}.${randomUUID()}.tmp`
+  const handle = await open(temporary, 'wx', 0o600)
+  try {
+    try {
+      await handle.writeFile(updated)
+      await handle.chmod(mode & 0o7777)
+    } finally {
+      await handle.close()
+    }
+    await rename(temporary, file)
+  } catch (error) {
+    await rm(temporary, { force: true })
+    throw error
+  }
+}
+
 /**
  * `packages/react/src`의 공개 함수 컴포넌트 JSDoc 생성 영역을 `docs/components/<component>.md`의 `## 선택` 절로 다시 쓴다.
  * @param {string} root 저장소 루트
@@ -181,9 +200,10 @@ export async function syncComments(root, { check = false } = {}) {
       const selection = readSelection(docSource, docPath, component, exports, errors)
       if (!selection) continue
 
+      const carriageReturn = lines[starts[0]].endsWith('\r') ? '\r' : ''
       const generated = [
         ...lines.slice(0, starts[0] + 1),
-        ...renderSelection(prefix, selection),
+        ...renderSelection(prefix, selection).map((line) => line + carriageReturn),
         ...lines.slice(ends[0]),
       ].join('\n')
       if (generated !== comment) {
@@ -203,9 +223,16 @@ export async function syncComments(root, { check = false } = {}) {
 
   if (!foundMarkers) errors.push(`${SOURCE_DIR}: No selection comment markers found`)
 
-  // 오류가 하나라도 있으면 일부만 생성된 상태를 남기지 않도록 아무 파일도 쓰지 않는다.
+  // 모든 영역을 검증한 뒤 파일마다 완성된 내용으로 교체한다.
   if (!check && !errors.length) {
-    for (const [file, updated] of writes) await writeFile(file, updated)
+    for (const [file, updated] of writes) {
+      try {
+        await replaceSource(file, updated)
+      } catch (error) {
+        errors.push(`${path.relative(root, file)}: cannot replace selection comments (${error.code})`)
+        break
+      }
+    }
   }
   return { errors, stale }
 }

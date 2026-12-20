@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { chmod, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -165,6 +165,48 @@ test('rejects a selection link to a different public component doc', async (t) =
     'docs/components/field.md: Field ### 쓰지 않는 경우: link [Picker](./field.md) must target ./picker.md',
   ])
   assert.equal(await read(root, 'packages/react/src/Field.tsx'), FIELD_SOURCE)
+})
+
+test('CLI preserves original bytes after a partial write and can retry', { skip: !['darwin', 'linux'].includes(process.platform) }, async (t) => {
+  const file = 'packages/react/src/Field.tsx'
+  const padding = `// ${'x'.repeat(8192)}\n`
+  const root = await fixture(t, {
+    'docs/components/field.md': FIELD_DOC,
+    [file]: padding + FIELD_SOURCE,
+  })
+  const target = path.join(root, file)
+  await chmod(target, 0o775)
+  const original = await readFile(target)
+  const run = promisify(execFile)
+
+  await assert.rejects(run('sh', ['-c', 'trap "" XFSZ && ulimit -f 2 && exec "$@"', 'sh', process.execPath, SCRIPT], { cwd: root }), {
+    code: 1,
+    stderr: /Field\.tsx: cannot replace selection comments \(EFBIG\)/,
+  })
+  assert.ok((await readFile(target)).equals(original), 'a failed write must preserve the original bytes')
+  assert.equal((await stat(target)).mode & 0o777, 0o775)
+  assert.deepEqual((await readdir(path.dirname(target))).sort(), ['Field.tsx', 'index.ts'])
+
+  await run(process.execPath, [SCRIPT], { cwd: root })
+  assert.equal(await read(root, file), padding + FIELD_GENERATED)
+  assert.equal((await stat(target)).mode & 0o777, 0o775)
+  await run(process.execPath, [SCRIPT, '--check'], { cwd: root })
+})
+
+test('checks and regenerates CRLF selection comments without changing line endings', async (t) => {
+  const file = 'packages/react/src/Field.tsx'
+  const crlf = (text) => text.replaceAll('\n', '\r\n')
+  const root = await fixture(t, {
+    'docs/components/field.md': crlf(FIELD_DOC),
+    [file]: crlf(FIELD_GENERATED),
+  })
+  assert.deepEqual(await syncComments(root, { check: true }), { errors: [], stale: [] })
+
+  const changed = (text) => text.replace('한 줄을 입력할 때', '한 줄 텍스트를 입력할 때')
+  await writeFile(path.join(root, 'docs/components/field.md'), crlf(changed(FIELD_DOC)))
+  assert.equal((await syncComments(root)).stale.length, 1)
+  assert.equal(await read(root, file), crlf(changed(FIELD_GENERATED)))
+  assert.deepEqual(await syncComments(root, { check: true }), { errors: [], stale: [] })
 })
 
 test('reads the doc of each component when one file declares two components', async (t) => {

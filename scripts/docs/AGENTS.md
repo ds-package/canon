@@ -12,7 +12,7 @@
 |------|-------------|
 | `validate.mjs` | `validateDocs(root)`가 오류 문자열 배열을 돌려준다. 직접 실행(`node scripts/docs/validate.mjs`, 루트에서)하면 `process.cwd()`를 root로 검사하고 오류가 있으면 종료 코드 1이다. |
 | `validate.test.mjs` | 임시 디렉터리에 fixture 저장소를 만들어 `validateDocs`를 검증하는 `node:test` 테스트 14개. |
-| [sync-comments.mjs](sync-comments.mjs) | `packages/react/src/` 아래의 TSX를 재귀로 읽고 테스트를 제외한다. `pnpm sync:comments`는 생성 영역을 쓰고 `--check`는 쓰기 없이 검사한다. 오류가 있으면 쓰지 않는다. |
+| [sync-comments.mjs](sync-comments.mjs) | `packages/react/src/` 아래의 TSX를 재귀로 읽고 테스트를 제외한다. `pnpm sync:comments`는 전체를 검증한 뒤 파일마다 임시 완성본으로 교체한다. `--check`는 쓰기 없이 검사한다. |
 | [sync-comments.test.mjs](sync-comments.test.mjs) | 평면·중첩 소스에서 생성, CLI 종료 코드, 링크·표식 검사, 오류 시 쓰기 방지를 검증한다. |
 
 ## For AI Agents

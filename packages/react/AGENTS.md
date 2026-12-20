@@ -27,7 +27,7 @@
 
 ### Working In This Directory
 - 공개 prop이나 컴포넌트를 추가하거나 바꾸면 [공개 타입 및 문서 대조 규칙](../../scripts/docs/AGENTS.md#working-in-this-directory)에 따라 관련 문서를 갱신한다.
-- 의존성 버전은 `react-aria-components` `1.22.1`, `@phosphor-icons/react` `2.1.10`처럼 정확히 고정한다. 올릴 때는 `^`를 붙이지 않는다.
+- `react-aria-components`와 `@phosphor-icons/react`의 버전은 [package.json](package.json)에서 확인한다. 버전을 올릴 때는 정확한 버전으로 고정한다.
 - `react`, `react-dom`, `@canon/tokens`는 peer 의존성이다. devDependencies의 `@canon/tokens`는 `workspace:*`다.
 - `apps/docs`는 이 패키지의 빌드 산출물(`dist`)과 `styles.css`를 쓴다. watch 스크립트가 없으므로 컴포넌트 코드를 고친 뒤 `pnpm --filter @canon/react build`를 다시 실행해야 docs playground에 반영된다.
 - `src/index.ts`가 유일한 빌드 entry다. 여기서 export하지 않은 것은 발행되지 않는다.

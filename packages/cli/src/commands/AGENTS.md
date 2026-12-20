@@ -20,7 +20,7 @@
 - `eject`는 `createRequire(path.join(cwd, 'package.json'))`로 `@canon/tokens/tokens/color.json`을 해석해 원본 JSON 디렉터리를 찾는다. JSON 파일은 `COPYFILE_EXCL`로 복사하고 이미 있으면 건너뛴다. `build.mjs`도 `wx`로 쓴다.
 - `eject`의 style-dictionary 버전은 소비 프로젝트의 `@canon/tokens/package.json`의 `peerDependencies['style-dictionary']`에서 읽는다. 버전을 하드코딩하지 않는다.
 - 예상된 실패(`@canon/tokens` 미설치 또는 비호환, 원본 JSON 없음)는 `fail()`이 `✗` 메시지를 출력하고 `process.exitCode = 1`로 둔다. 예상하지 못한 오류는 스택을 그대로 던진다.
-- `eject`가 만드는 `canon/build.mjs`는 `@canon/tokens/build`의 `buildTokens`를 쓰며, 빌드 산출물은 `canon/dist/`에, CSS는 `src/styles/canon-variables.css`로 복사된다. 이 템플릿 문자열이 바뀌면 `scripts/package-smoke.test.js`의 eject 재빌드 테스트를 확인한다.
+- `eject`가 만드는 빌드 스크립트와 소비자 CSS 연결은 [eject 구현](eject.ts)에서 확인한다. 템플릿을 바꾸면 [패키지 소비 테스트](../../../../scripts/package-consumption.test.mjs)의 eject 검증을 확인한다.
 - 출력은 `picocolors`로 성공 `✓`(green), 건너뜀 `!`(yellow), 실패 `✗`(red)를 구분한다.
 
 ## Manual Notes
