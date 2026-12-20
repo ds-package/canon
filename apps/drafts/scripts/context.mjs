@@ -50,6 +50,14 @@ const FOUNDATIONS = [
   ['움직임', 'docs/foundations/motion.md', ['## 1. Measured values', '## 2. Rules', '## 3. Proposed for drafts']],
 ]
 
+// `@canon/react` 공개 CSS 진입점과 그 파일이 `@import "./…"`로 읽는 파일을 적용 순서대로 이어 붙인다.
+export function reactStyles(root, file = 'packages/react/styles.css') {
+  return readFileSync(path.join(root, file), 'utf8').split('\n').map((line) => {
+    const imported = line.match(/^\s*@import\s+["'](\.{1,2}\/[^"']+)["']\s*;\s*$/)
+    return imported ? reactStyles(root, path.posix.join(path.posix.dirname(file), imported[1])) : line
+  }).join('\n')
+}
+
 export function contextMarkdown(root) {
   const read = (file) => readFileSync(path.join(root, file), 'utf8')
   const rules = FOUNDATIONS.map(([label, file, headings]) => `### ${label}\n\n정본: \`${file}\`\n\n${headings.map((heading) => section(read(file), heading)).join('\n\n')}`)
@@ -79,7 +87,7 @@ export function contextMarkdown(root) {
     '## 동작 계약', behavior.join('\n') || '- 없음',
     '## 토큰', ...TOKEN_GROUPS.map(([label, pattern]) => `- ${label}: ${names.filter((name) => pattern.test(name)).map((name) => `\`${name}\``).join(', ')}`),
     '- 글자: `kit`의 `text(role)`을 씁니다. role 목록은 `src/kit.tsx`의 `TEXT_ROLES`입니다.',
-    '## 기존 컴포넌트의 톤', '새 부품은 비슷한 역할의 기존 컴포넌트가 쓰는 토큰을 따릅니다.', toneProfile(read('packages/react/styles.css')).join('\n'),
+    '## 기존 컴포넌트의 톤', '새 부품은 비슷한 역할의 기존 컴포넌트가 쓰는 토큰을 따릅니다.', toneProfile(reactStyles(root)).join('\n'),
     '## 컴포넌트 API와 제약', '```ts', read('packages/react/dist/index.d.ts').trim(), '```', '',
   ].join('\n\n')
 }

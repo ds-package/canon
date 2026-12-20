@@ -423,6 +423,19 @@ test('accepts CSS data selectors that match the props unions, letting defaults r
   assert.deepEqual(await validateDocs(root), [])
 })
 
+test('reads CSS data selectors from the files styles.css imports', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'packages/react/styles.css': '@import "./src/components/button/button.css";\n',
+      'packages/react/src/components/button/button.css': [
+        '.canon-button[data-variant="ghost"] {}',
+        '.canon-button[data-size="sm"] {}',
+      ].join('\n'),
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [])
+})
+
 test('rejects CSS data values outside the props unions and union values without rules', async (t) => {
   const root = await buttonFixture(t, {
     files: {

@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { build } from 'esbuild'
 import { SELF, checkDirection, tokenNames, typeErrors } from './check.mjs'
-import { contextMarkdown } from './context.mjs'
+import { contextMarkdown, reactStyles } from './context.mjs'
 import { chosenParts, siteEntry, siteProblem } from './site.mjs'
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -175,7 +175,7 @@ async function writePage(out, { contents, plugins, title, description, styles })
     return `@font-face { font-family: Pretendard; font-weight: ${weight}; font-display: swap; src: url("Pretendard-${file}.otf"); }`
   }).join('\n')
   copyFileSync(path.join(ROOT, 'Sources/CanonTokens/Resources/Pretendard-LICENSE.txt'), path.join(out, 'Pretendard-LICENSE.txt'))
-  const css = [fontCss, readFileSync(TOKENS, 'utf8'), readFileSync(path.join(ROOT, 'packages/react/styles.css'), 'utf8'), ...styles.map((file) => readFileSync(path.join(APP, file), 'utf8'))].join('\n')
+  const css = [fontCss, readFileSync(TOKENS, 'utf8'), reactStyles(ROOT), ...styles.map((file) => readFileSync(path.join(APP, file), 'utf8'))].join('\n')
   const html = path.join(out, 'index.html')
   writeFileSync(html, `<!doctype html>
 <html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title>${description ? `<meta name="description" content="${escapeHtml(description)}">` : ''}<style>${css}</style></head>

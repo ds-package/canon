@@ -279,12 +279,24 @@ function dataAttributeOwner(selector) {
   return candidate[1]
 }
 
+// styles.css와 그 파일이 `@import "./…"`로 읽는 파일을 적용 순서대로 이어 붙이고 주석을 지운다.
+// shortcut: 상대 경로 문자열 `@import`만 따라간다. `url()` 형식과 media 조건은 읽지 않는다.
+async function readReactStyles(root, file = REACT_STYLES_PATH) {
+  const source = (await readFile(path.join(root, file), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')
+  const parts = []
+  for (const line of source.split('\n')) {
+    const imported = line.match(/^\s*@import\s+["'](\.{1,2}\/[^"']+)["']\s*;\s*$/)
+    parts.push(imported ? await readReactStyles(root, path.posix.join(path.posix.dirname(file), imported[1])) : line)
+  }
+  return parts.join('\n')
+}
+
 // CSS data 선택자 값과 TS literal union이 양방향으로 같아야 한다.
 // 예외: 컴포넌트의 기본값은 기본 스타일로 그릴 수 있으므로 `[data-<prop>="<기본값>"]` 규칙이 없어도 된다(IconButton `shape="square"`).
 async function validateCssDataValues(root, checker, propTypes, componentDefaults, errors) {
   let css
   try {
-    css = (await readFile(path.join(root, REACT_STYLES_PATH), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')
+    css = await readReactStyles(root)
   } catch {
     return
   }
@@ -365,7 +377,7 @@ async function readTokenVariables(root) {
 async function validateCssTokenVariables(root, errors) {
   let css
   try {
-    css = (await readFile(path.join(root, REACT_STYLES_PATH), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')
+    css = await readReactStyles(root)
     await stat(path.join(root, TOKENS_BUILD_PATH))
   } catch {
     return
