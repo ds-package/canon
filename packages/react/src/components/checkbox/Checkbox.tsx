@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CheckIcon, MinusIcon } from '@phosphor-icons/react'
+import { Check as CheckIcon, Minus as MinusIcon } from '@phosphor-icons/react'
 import {
   CheckboxButton,
   CheckboxField,

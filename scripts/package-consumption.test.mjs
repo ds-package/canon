@@ -131,7 +131,11 @@ test('packed packages work from a consumer project', async (t) => {
     'Button,Checkbox,Dialog,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
   )
   assert.equal(
-    run('node', ['-e', "const { Button, Checkbox, Dialog, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)"], consumerDir),
+    run('node', [
+      // Newer Node versions can otherwise load an ES module through require().
+      ...['--no-experimental-require-module'].filter((flag) => process.allowedNodeEnvironmentFlags.has(flag)),
+      '-e', "const { Button, Checkbox, Dialog, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)",
+    ], consumerDir),
     'Button,Checkbox,Dialog,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
   )
 

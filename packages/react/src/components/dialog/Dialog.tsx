@@ -19,7 +19,7 @@ import {
   Pressable,
   Text,
 } from 'react-aria-components'
-import { XIcon } from '@phosphor-icons/react'
+import { X as XIcon } from '@phosphor-icons/react'
 import { Button as CanonButton, type ButtonProps } from '../button/Button'
 
 type DialogTriggerElement =
