@@ -93,13 +93,22 @@ test('solid labels meet WCAG AA on Figma fills with hover and pressed overlays',
 })
 
 test('Figma gray and black alpha primitives retain their synchronized values', () => {
-  const gray = { 50: '#f5f5f5', 100: '#efefef', 200: '#e7e7e7', 300: '#dcdcdc', 400: '#cbcbcb', 500: '#b7b7b7', 600: '#a1a1a1', 700: '#8a8a8a', 800: '#717171', 900: '#595959', 950: '#434343', 1000: '#2d2d2d', 1100: '#1a1a1a' }
+  const gray = { 50: '#f5f5f5', 100: '#efefef', 200: '#e7e7e7', 300: '#dcdcdc', 400: '#cbcbcb', 500: '#b7b7b7', 600: '#a1a1a1', 700: '#8a8a8a', 800: '#717171', 900: '#595959', 950: '#434343', 975: '#383838', 1000: '#2d2d2d', 1100: '#1a1a1a' }
   for (const [step, value] of Object.entries(gray)) {
     assert.equal(rootVariables.get(`--color-gray-${step}`), value)
   }
   for (const [step, alpha] of Object.entries({ 50: '0.03', 100: '0.05', 200: '0.06', 300: '0.14', 400: '0.20', 500: '0.32' })) {
     assert.equal(rootVariables.get(`--color-black-alpha-${step}`), `rgba(0, 0, 0, ${alpha})`)
   }
+})
+
+test('raised surface resolves to the shared tint in light mode and gray/975 in dark mode', () => {
+  const name = '--semantic-surface-raised'
+  assert.equal(resolveColor(rootVariables, name), '#ffffff')
+  assert.equal(rootVariables.get(name), 'var(--tint-surface-raised)')
+  assert.equal(warmVariables.get('--tint-surface-raised'), 'var(--color-warm-50)')
+  assert.equal(darkVariables.get(name), 'var(--color-gray-975)')
+  assert.equal(resolveColor(darkVariables, name), '#383838')
 })
 
 test('intentional contrast overrides stay pinned while Figma values are synchronized', () => {

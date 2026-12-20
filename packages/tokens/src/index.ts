@@ -92,6 +92,7 @@ export const tokens = {
       800: cssVar('color-gray-800'),
       900: cssVar('color-gray-900'),
       950: cssVar('color-gray-950'),
+      975: cssVar('color-gray-975'),
       1000: cssVar('color-gray-1000'),
       1100: cssVar('color-gray-1100'),
     },

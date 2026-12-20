@@ -12,8 +12,7 @@
   width: min(448px, 100%);
   max-height: min(80vh, var(--visual-viewport-height, 80vh));
   border-radius: var(--radius-md);
-  background: var(--semantic-surface-default);
-  box-shadow: var(--shadow-xl);
+  background: var(--semantic-surface-raised);
   color: var(--semantic-text-default);
   overflow: auto;
 }
