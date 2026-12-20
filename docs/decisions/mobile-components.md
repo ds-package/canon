@@ -198,6 +198,7 @@ CanonTextArea(_ label: String, text: Binding<String>, rows: Int = 4, placeholder
 - `rows`는 처음 보이는 줄 수이며 입력 줄 수를 제한하지 않는다. iOS는 `TextField(_:text:axis: .vertical)`과 `lineLimit(rows, reservesSpace: true)`, Compose는 `TextFieldState` overload의 `lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = rows)`로 구현한다. `minLines` 인자는 deprecated되고 있는 `String` overload에만 있으므로 쓰지 않는다(이 문서의 결과와 제약 절).
 - debug assertion: `rows < 1`.
 - 의도적으로 없는 것: 최대 줄 수, 자동 높이 옵션, 글자 수 표시, rich text.
+- React 먼저(2026-12-20): `labelHidden`(label을 화면에서 숨기고 접근 가능한 이름으로 남김)과 `resize`(`vertical`, `none`)를 React에 더했다. 두 플랫폼의 기본 여러 줄 입력에는 끌어서 늘이는 손잡이가 없어 `resize`는 번역하지 않는다. `labelHidden`의 SwiftUI·Compose 번역은 정하지 않았다.
 
 ### NumberField
 

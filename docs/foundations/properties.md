@@ -56,6 +56,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | --- | --- | --- | --- |
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
+| `labelHidden` | boolean, 기본 `false` | TextArea의 `label`을 화면에서 숨기고 접근 가능한 이름으로만 남깁니다. 마이크·보내기 버튼이 붙은 입력 막대처럼 둘레가 칸의 뜻을 보여 줄 때 씁니다. | `label`을 빼거나 `placeholder`로 이름을 대신하는 데 쓰지 않습니다. 칸이 여러 개인 form에서는 숨기지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
 | `description` | rich content, 기본 없음 | field와 choice control의 설명에 씁니다. | label이나 오류 메시지를 반복하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |
@@ -74,6 +75,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | `minValue`, `maxValue`, `step` | 숫자, 기본 없음 | NumberField의 입력 범위를 정합니다. | 식별자에 쓰지 않습니다. |
 | `formatOptions` | locale에 맞는 숫자 표시 규칙, 기본 없음 | NumberField의 숫자 표시를 정합니다. | 통화나 단위 문자열을 직접 붙이지 않습니다. |
 | `rows` | 처음 표시할 줄 수, 기본 `4` | TextArea의 높이를 정합니다. | 입력 가능한 줄 수 제한으로 쓰지 않습니다. |
+| `resize` | `'vertical' \| 'none'`, 기본 `vertical` | TextArea를 사용자가 끌어서 높이를 바꿀지 정합니다. 화면이 `rows`로 높이를 정하는 입력 막대나 시트에서는 `none`을 씁니다. | 입력 길이나 줄 수 제한으로 쓰지 않습니다. |
 
 - hover, pressed, focus, filled는 runtime이 계산합니다. public `state`나 상태별 boolean prop을 만들지 않습니다.
 - `disabled`와 `pending` 상태에서는 action이 실행되지 않습니다.

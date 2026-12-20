@@ -117,3 +117,34 @@ test('rejects inaccessible or ambiguous runtime input', () => {
     />,
   )).toThrow('TextArea cannot use value and defaultValue together')
 })
+
+test('keeps a hidden label as the accessible name', () => {
+  const { container } = render(<TextArea label="Message" labelHidden />)
+
+  const input = screen.getByRole('textbox', { name: 'Message' })
+  expect(input).toBeTruthy()
+  expect(container.querySelector('.canon-text-area')?.hasAttribute('data-label-hidden')).toBe(true)
+  expect(screen.getByText('Message').closest('label')).toBeTruthy()
+})
+
+test('shows the label by default', () => {
+  const { container } = render(<TextArea label="Message" />)
+
+  expect(container.querySelector('.canon-text-area')?.hasAttribute('data-label-hidden')).toBe(false)
+})
+
+test('still requires a label when it is hidden', () => {
+  expect(() => render(<TextArea label="" labelHidden />)).toThrow('TextArea requires a visible label')
+})
+
+test('turns the resize handle off only when asked', () => {
+  render(
+    <>
+      <TextArea label="Default" />
+      <TextArea label="Fixed" resize="none" />
+    </>,
+  )
+
+  expect(screen.getByRole('textbox', { name: 'Default' }).getAttribute('data-resize')).toBe('vertical')
+  expect(screen.getByRole('textbox', { name: 'Fixed' }).getAttribute('data-resize')).toBe('none')
+})

@@ -8,14 +8,17 @@ import {
 } from 'react-aria-components'
 
 export type TextAreaSize = 'sm' | 'md' | 'lg'
+export type TextAreaResize = 'vertical' | 'none'
 
 interface TextAreaBaseProps {
   label: ReactNode
+  labelHidden?: boolean
   description?: ReactNode
   errorMessage?: ReactNode
   placeholder?: string
   rows?: number
   size?: TextAreaSize
+  resize?: TextAreaResize
   disabled?: boolean
   required?: boolean
   invalid?: boolean
@@ -55,7 +58,8 @@ function isEmptyContent(content: ReactNode) {
  *
  * ### 제약
  * - `rows`는 처음 보이는 줄 수만 정하고 입력 길이를 제한하지 않는다. 양의 정수여야 하며(throw) 기본값은 `4`다.
- * - `label`은 보이며 필수다(throw). `placeholder`로 대신하지 않는다.
+ * - `label`은 필수다(throw). `placeholder`로 대신하지 않는다. `labelHidden`이면 화면에서만 숨기고 접근 가능한 이름으로 남긴다. 둘레의 아이콘이나 버튼이 칸의 뜻을 보여 줄 때만 숨긴다.
+ * - `resize`는 사용자가 끌어서 높이를 바꾸는 손잡이다. 기본값은 `vertical`이고, 칸의 높이를 화면이 정하면 `none`을 쓴다.
  * - `invalid`에는 비어 있지 않은 `errorMessage`가 필요하다(throw).
  * - `value`와 `defaultValue`는 함께 쓸 수 없다(throw). `readOnly`가 아닌 controlled `value`에는 `onValueChange`가 필요하다(throw).
  * - `disabled`는 입력과 form 제출을 막고, `readOnly`는 focus와 form 제출을 유지한다.
@@ -73,6 +77,8 @@ export function TextArea({
   placeholder,
   rows = 4,
   size = 'md',
+  labelHidden = false,
+  resize = 'vertical',
   value,
   defaultValue,
   onValueChange,
@@ -103,6 +109,7 @@ export function TextArea({
       {...props}
       className="canon-text-area"
       data-size={size}
+      data-label-hidden={labelHidden || undefined}
       value={value}
       defaultValue={defaultValue}
       onChange={onValueChange}
@@ -115,6 +122,7 @@ export function TextArea({
       <AriaTextArea
         className="canon-text-area-input"
         data-size={size}
+        data-resize={resize}
         placeholder={placeholder}
         rows={rows}
       />
