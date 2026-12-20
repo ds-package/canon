@@ -3,6 +3,19 @@ import path from 'path'
 import { createRequire } from 'module'
 import pc from 'picocolors'
 
+const LEGACY_BUILD_CONTENT = `import { buildTokens } from '@canon/tokens/build'
+import StyleDictionary from 'style-dictionary'
+import { copyFile, mkdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+
+const local = (relative) => fileURLToPath(new URL(relative, import.meta.url))
+
+// Build outputs stay in canon/dist; only the stylesheet is copied into the app source.
+await buildTokens({ source: local('./tokens/**/*.json'), outDir: local('./dist/'), StyleDictionary })
+await mkdir(local('../src/styles/'), { recursive: true })
+await copyFile(local('./dist/css/variables.css'), local('../src/styles/canon-variables.css'))
+`
+
 const BUILD_CONTENT = `import { buildTokens } from '@canon/tokens/build'
 import StyleDictionary from 'style-dictionary'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -55,13 +68,28 @@ export async function eject(_args: string[]) {
     }
   }
 
+  const buildFile = path.join(cwd, 'canon/build.mjs')
+  let buildCommand = 'node canon/build.mjs'
   try {
-    await fs.writeFile(path.join(cwd, 'canon/build.mjs'), BUILD_CONTENT, { flag: 'wx' })
+    await fs.writeFile(buildFile, BUILD_CONTENT, { flag: 'wx' })
     console.log(`  ${pc.green('✓')} canon/build.mjs 생성`)
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
-    console.log(`  ${pc.yellow('!')} canon/build.mjs 이미 존재합니다. 건너뜀.`)
-    console.log('  이전 빌드 스크립트가 CSS를 덮어쓰는지 실행 전에 확인하세요.')
+    const existing = (await fs.lstat(buildFile)).isFile() ? await fs.readFile(buildFile, 'utf8') : null
+    if (existing === LEGACY_BUILD_CONTENT) {
+      const tempDir = await fs.mkdtemp(path.join(path.dirname(buildFile), '.eject-'))
+      try {
+        const replacement = path.join(tempDir, 'build.mjs')
+        await fs.writeFile(replacement, BUILD_CONTENT)
+        await fs.rename(replacement, buildFile)
+      } finally {
+        await fs.rm(tempDir, { recursive: true })
+      }
+      console.log(`  ${pc.green('✓')} canon/build.mjs 업데이트`)
+    } else if (existing !== BUILD_CONTENT) {
+      buildCommand = '기존 canon/build.mjs가 CSS를 덮어쓰는지 확인한 뒤 실행하세요.'
+      console.log(`  ${pc.yellow('!')} 사용자 빌드 스크립트를 유지합니다.`)
+    }
   }
 
   console.log(`
@@ -71,7 +99,7 @@ export async function eject(_args: string[]) {
      pnpm add -D '${styleDictionary}'
 
   2. 토큰 빌드:
-     node canon/build.mjs
+     ${buildCommand}
 
   3. canon/tokens/ 안의 JSON 파일을 수정하고 다시 빌드하세요.
      새 프로젝트에서는 src/styles/canon-variables.css를 프로젝트 엔트리에서 임포트하세요.

@@ -19,6 +19,8 @@
 
   Rebuild token and TypeScript outputs during development, validate public token references, and verify packed consumers before publishing. Theme attributes are supported on the document root.
 
+- Resolve token declarations for both CommonJS and ESM consumers.
+
 ## 1.0.0
 
 ### Major Changes
