@@ -28,7 +28,7 @@
 | `drafts/src/kit.tsx` | 시안이 쓰는 `text`, `useWide`, `Gap`, `createPart`, `appear`. Canon 컴포넌트가 아니다. |
 | `drafts/src/viewer.tsx`, `drafts/src/viewer.css` | 방향 비교 화면. |
 | `drafts/src/site.tsx`, `drafts/src/base.css` | `draft site`가 고른 방향만 담아 만드는 페이지의 시작점과 두 화면이 함께 쓰는 바탕 CSS. |
-| `drafts/parts/<이름>/` | Canon에 없는 부품의 후보. `part.json`의 `chosen`은 사용자가 고른 후보이며 `draft choose`로만 바꾼다. 정식 컴포넌트가 아니다. |
+| `drafts/parts/<이름>/` | Canon에 없는 부품의 후보. `part.json`의 `chosen`은 사용자가 고른 후보이며 `draft choose`로만 바꾼다. 정식 컴포넌트가 아니다. `@canon/react`로 옮긴 부품은 폴더를 지우고 화면이 `@canon/react`에서 가져오게 한다. 지금은 남은 부품 시안이 없어 폴더가 없다. |
 | `drafts/drafts/<이름>/` | 시안 하나. `brief.md`, `draft.json`, 방향마다 `<id>.tsx`. |
 
 ## Subdirectories

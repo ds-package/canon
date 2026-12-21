@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogTitle, DialogTrigger, RadioGroup, RadioOption } from '@canon/react'
-import { Gap, text } from '../../src/kit'
+import { Badge, Button, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogTitle, DialogTrigger, RadioGroup, RadioOption } from '@canon/react'
+import { text } from '../../src/kit'
 
 export type Role = 'admin' | 'editor' | 'viewer'
 
@@ -57,27 +57,12 @@ export function useInvite(state: string, onInvite: (email: string, role: Role) =
   }
 }
 
-export function PendingMark() {
-  return (
-    <Gap name="Badge" inline>
-      <span style={{
-        ...text('label-12'),
-        padding: 'var(--spacing-025) var(--spacing-075)',
-        borderRadius: 'var(--radius-sm)',
-        background: 'var(--semantic-surface-tinted)',
-        color: 'var(--semantic-text-low)',
-        whiteSpace: 'nowrap',
-      }}>수락 대기</span>
-    </Gap>
-  )
-}
-
 export function Identity({ member }: { member: Member }) {
   return (
     <div style={{ display: 'grid', gap: 'var(--spacing-025)', minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-100)' }}>
         <span style={text('label-16-strong')}>{member.name}</span>
-        {member.pending && <PendingMark />}
+        {member.pending && <Badge>수락 대기</Badge>}
       </div>
       <span style={{ ...text('body-14'), color: 'var(--semantic-text-low)', overflowWrap: 'anywhere' }}>{member.email}</span>
     </div>

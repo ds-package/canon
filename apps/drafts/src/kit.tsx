@@ -98,7 +98,7 @@ export function createPart<Props extends object>(id: string, config: PartConfig,
   }
 }
 
-/** 움직임의 길이(ms)다. 정본은 `docs/foundations/motion.md`이고, `surface`만 시안에서 제안한 값이다. */
+/** 움직임의 길이(ms)다. 정본은 `docs/foundations/motion.md`다. */
 const DURATION = { state: 120, enter: 160, surface: 240, wait: 640 } as const
 /** 새로 나타나는 요소가 움직이는 거리다. Dialog와 같은 8px이다. */
 const RISE = 'var(--spacing-100)'
