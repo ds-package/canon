@@ -13,8 +13,12 @@ navigationOrder: 5
 
 | 쓰임 | 길이 | 곡선 | 움직이는 것 | 근거 |
 | --- | --- | --- | --- | --- |
-| 상태가 바뀜 | 120ms | ease-out | 배경색, 위치 | Switch. React, SwiftUI, Compose가 같습니다 |
-| 새로 나타남 | 160ms | ease-out | 뒤 막의 투명도, 8px(`spacing/100`) 위로 이동 | React Dialog |
+| 상태가 바뀜 | 120ms | ease-out | 배경색, 위치 | Switch. React, SwiftUI, Compose가 같습니다. React Band, SegmentedControl, TabBar도 같은 값을 씁니다 |
+| 새로 나타남 | 160ms | ease-out | 뒤 막의 투명도, 8px(`spacing/100`) 위로 이동 | React Dialog. React BottomSheet의 뒤 막도 같은 값으로 나타납니다 |
+| 아래 시트가 올라옴 | 240ms | ease-out | 시트 높이만큼 위로 이동 | React BottomSheet. 화면 높이만큼 움직여서 160ms로는 튀어 보입니다 |
+| 시트가 내려감 | 160ms | ease-out | 아래로 이동, 뒤 막의 투명도 | React BottomSheet. 닫을 때는 하던 일로 빨리 돌아갑니다 |
+| 시트 높이 단계가 바뀜(medium, large) | 240ms | ease-out | 높이는 바로 바꾸고 위 가장자리만 `transform`으로 이동 | React BottomSheet. 크기를 움직이지 않습니다(규칙 4) |
+| 끌던 시트가 제자리로 돌아감 | 120ms | ease-out | 위치 | React BottomSheet |
 | 기다림 | 640ms | linear, 반복 | 한 바퀴 회전 | Button의 대기 표시. React, SwiftUI, Compose가 같습니다 |
 | hover, pressed | 없음 | 없음 | 바로 바뀝니다 | React Button, Select 항목 |
 
@@ -36,8 +40,6 @@ Canon 컴포넌트에는 없고 앱 시안을 그리며 정한 값입니다. 확
 
 | 쓰임 | 제안 | 이유 |
 | --- | --- | --- |
-| 아래 시트가 올라옴 | 240ms, ease-out | 화면 높이만큼 움직여서 160ms로는 튀어 보인다 |
-| 시트가 내려감 | 160ms, ease-out | 닫을 때는 하던 일로 빨리 돌아간다 |
 | 화면과 단계 넘김 | 160ms, ease-out, 24px(`spacing/300`) 옆으로 이동 | 앞뒤 방향만 알리면 된다 |
 | 사라지는 알림 | 120ms, ease-out, 투명도 | 나타날 때보다 조용하게 끝낸다 |
 | 파형 | 640ms, ease-in-out, 반복 | 기다림과 같은 박자를 쓴다 |

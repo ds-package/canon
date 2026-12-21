@@ -97,6 +97,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | IconButton `variant` | `primary`, `secondary`, `quiet`. 기본 `secondary` | 계약과 같음 | 계약과 같음. 기본 `primary` | Figma 기본값만 다름 |
 | Button과 IconButton 기본 `size` | `lg` | 계약과 같음 | `xl` | Figma 기본값만 다름 |
 | Button 아이콘 | `leadingIcon`, `trailingIcon` 콘텐츠로 표현 | 계약과 같음 | `showLeadingIcon`, `showTrailingIcon` boolean | Figma authoring 전용 |
+| Badge `variant` | 상태 표시 컴포넌트는 `variant`와 `tone`을 함께 씀 | `tone`만 있음. 면 처리는 옅은 면 하나 | 확인하지 않음 | React에 `variant` 없음 |
 
 Button과 IconButton 외 컴포넌트의 Figma는 Chakra UI에서 가져온 초안이며 디자인 정리 전입니다. 이 컴포넌트들의 Figma 값은 아직 비교 기준으로 쓰지 않습니다.
 
@@ -135,6 +136,38 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.
+
+#### Components moved from drafts
+
+시안 도구(`apps/drafts`)에서 고른 부품 후보를 옮긴 Badge, Band, BottomSheet, ListRow, Message, Month, Note, SegmentedControl, TabBar의 prop입니다. 아래 이름은 공통 계약에 아직 없고 Figma와 모바일 번역도 없습니다. 공통 계약으로 올릴지는 정하지 않았습니다.
+
+| 이름 | 타입과 기본값 | 지원 범위와 조건 |
+| --- | --- | --- |
+| `tone` | `'neutral' \| 'informative' \| 'positive' \| 'notice' \| 'negative'`, 기본 `neutral` | Badge의 의미색입니다. `neutral`은 [Color](./color.md)의 status 어휘에 없는 값이며 뜻이 없는 보조 정보에 씁니다. |
+| `title` | `string`, 필수 | BottomSheet, ListRow, Note의 제목입니다. BottomSheet에서는 접근 가능한 이름이 됩니다. |
+| `label` | `string`, 필수 | Band 위에 보이는 이름입니다. |
+| `aria-label` | `string`, 필수 | Band와 SegmentedControl의 접근 가능한 이름입니다. 화면에는 보이지 않습니다. |
+| `description` | `string \| undefined` | ListRow의 제목 아래에 한 줄로 보이는 설명입니다. |
+| `leading`, `trailing` | `ReactNode \| undefined`, `string \| undefined` | ListRow의 왼쪽에 두는 아이콘이나 날짜, 오른쪽에 두는 짧은 값입니다. |
+| `onPress` | `() => void`, 필수 | Band와 ListRow를 눌렀을 때의 동작입니다. |
+| `from` | `'me' \| 'other'`, 필수 | Message를 말한 쪽입니다. |
+| `lines` | `string[]`, 필수 | Note의 줄입니다. 항목 하나가 한 줄입니다. |
+| `span`, `past` | `number`, 필수 | Band가 차지하는 칸의 수와 그중 지나온 칸의 수입니다. 밀도를 고르는 `size`와 다릅니다. |
+| `opens`, `closes` | `boolean`, 필수 | Band가 이 줄에서 시작하는지, 끝나는지입니다. 이어지는 쪽 끝은 둥글게 하지 않습니다. |
+| `selected` | `boolean`, 필수 | 고른 Band입니다. interaction 상태가 아니라 제품이 정하는 선택입니다. |
+| `items` | SegmentedControl은 `{ id, label }[]`, TabBar는 `{ id, label, icon }[]`, 필수 | 선택지입니다. 둘 이상이고 `id`가 서로 달라야 합니다. |
+| `value`, `onValueChange` | `string`과 변경 알림. Month의 `value`는 생략할 수 있습니다. | SegmentedControl과 TabBar는 고른 항목의 `id`, Month는 고른 날(`YYYY-MM-DD`)입니다. |
+| `action` | `{ label, icon, onPress }`, 필수 | TabBar 옆에 두는 주 동작 하나입니다. `label`은 접근 가능한 이름입니다. |
+| `month`, `today`, `week` | `month`는 `YYYY-MM`, `today`와 `week`는 `YYYY-MM-DD`. `week`는 기본 없음 | Month가 보여 줄 달, 오늘, 한 주만 보여 줄 때 그 주에 든 날입니다. |
+| `minValue` | `YYYY-MM-DD`, 기본 없음 | Month에서 고를 수 있는 가장 이른 날입니다. |
+| `mark` | `(day: string) => { written?: boolean; plans?: number }`, 기본 없음 | Month의 날마다 표시할 기록과 할 일의 수입니다. |
+| `under` | `(week: string[]) => ReactNode`, 기본 없음 | Month의 주마다 날짜 아래에 덧붙일 내용입니다. |
+| `open`, `onOpenChange` | `boolean`과 변경 알림, 필수 | BottomSheet의 열림 여부입니다. `defaultOpen`은 없습니다. |
+| `done` | `{ label, disabled?, onPress, stay? }`, 기본 없음 | BottomSheet 오른쪽 위의 확인 동작입니다. `stay`가 아니면 누른 뒤 시트를 닫습니다. |
+| `detents`, `defaultDetent`, `onDetentChange` | `('medium' \| 'large')[]`과 처음 높이, 변경 알림. 기본 없음 | BottomSheet가 멈추는 높이입니다. 두 개 이상일 때만 높이를 바꿀 수 있습니다. |
+| `footer` | `ReactNode \| undefined` | BottomSheet 맨 아래에 붙어 스크롤되지 않는 영역입니다. |
+
+Month의 요일 이름과 읽어 주는 문구, BottomSheet의 닫기와 손잡이 이름, TabBar의 이동 영역 이름은 한국어로 고정되어 있습니다. 지역화 방식은 정하지 않았습니다.
 
 #### Dialog composition
 

@@ -1,0 +1,33 @@
+.canon-badge {
+  margin: 0;
+  padding: var(--spacing-025) var(--spacing-075);
+  border-radius: var(--radius-sm);
+  background: var(--semantic-control-neutral);
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-12-font-family);
+  font-size: var(--typography-label-12-font-size);
+  font-weight: var(--typography-label-12-font-weight);
+  letter-spacing: var(--typography-label-12-letter-spacing);
+  line-height: var(--typography-label-12-line-height);
+  white-space: nowrap;
+}
+
+.canon-badge[data-tone="informative"] {
+  background: var(--semantic-status-informative-low);
+  color: var(--semantic-status-informative-emphasis);
+}
+
+.canon-badge[data-tone="positive"] {
+  background: var(--semantic-status-positive-low);
+  color: var(--semantic-status-positive-emphasis);
+}
+
+.canon-badge[data-tone="notice"] {
+  background: var(--semantic-status-notice-low);
+  color: var(--semantic-status-notice-emphasis);
+}
+
+.canon-badge[data-tone="negative"] {
+  background: var(--semantic-status-negative-low);
+  color: var(--semantic-status-negative-emphasis);
+}

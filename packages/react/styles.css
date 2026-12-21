@@ -12,4 +12,13 @@
 @import "./src/components/switch/switch.css";
 @import "./src/components/radio-group/radio-group.css";
 @import "./src/components/dialog/dialog.css";
+@import "./src/components/badge/badge.css";
+@import "./src/components/band/band.css";
+@import "./src/components/bottom-sheet/bottom-sheet.css";
+@import "./src/components/list-row/list-row.css";
+@import "./src/components/message/message.css";
+@import "./src/components/month/month.css";
+@import "./src/components/note/note.css";
+@import "./src/components/segmented-control/segmented-control.css";
+@import "./src/components/tab-bar/tab-bar.css";
 @import "./src/styles/reduced-motion.css";

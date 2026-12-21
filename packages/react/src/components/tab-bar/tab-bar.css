@@ -1,0 +1,80 @@
+/* 바깥 줄은 누름을 받지 않는다. 탭과 주 동작 사이의 빈 곳으로 본문을 누를 수 있다. */
+.canon-tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-150);
+  padding: 0 var(--spacing-250) var(--spacing-250);
+  pointer-events: none;
+}
+
+.canon-tab-bar-nav {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  padding: var(--spacing-050);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  pointer-events: auto;
+}
+
+.canon-tab-bar-surface {
+  position: absolute;
+  inset: 0;
+  background: var(--semantic-background-default);
+  opacity: 0.72;
+}
+
+.canon-tab-bar-thumb {
+  position: absolute;
+  top: var(--spacing-050);
+  bottom: var(--spacing-050);
+  left: var(--spacing-050);
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-neutral);
+  transition: transform 120ms ease-out;
+}
+
+.canon-tab-bar-item {
+  position: relative;
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: var(--spacing-025);
+  min-width: 84px;
+  margin: 0;
+  padding: var(--spacing-075) var(--spacing-200);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--semantic-text-lowest);
+  font-family: var(--typography-label-11-font-family);
+  font-size: var(--typography-label-11-font-size);
+  font-weight: var(--typography-label-11-font-weight);
+  letter-spacing: var(--typography-label-11-letter-spacing);
+  line-height: var(--typography-label-11-line-height);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-tab-bar-item[aria-current="page"] {
+  color: var(--semantic-text-default);
+}
+
+.canon-tab-bar-item[data-pressed] {
+  background: var(--semantic-overlay-pressed);
+}
+
+.canon-tab-bar-item[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+}
+
+.canon-tab-bar-action {
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}

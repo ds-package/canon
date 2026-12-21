@@ -1,0 +1,108 @@
+.canon-bottom-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100dvh;
+}
+
+.canon-bottom-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--semantic-overlay-scrim);
+  pointer-events: none;
+}
+
+.canon-bottom-sheet-modal {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  max-width: 480px;
+  max-height: 92%;
+  border-radius: var(--radius-4xl) var(--radius-4xl) 0 0;
+  background: var(--semantic-background-low);
+  color: var(--semantic-text-default);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.canon-bottom-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  outline: none;
+}
+
+/* 머리 부분 전체가 끄는 손잡이다. 끌 때 화면이 함께 스크롤되지 않게 한다. */
+.canon-bottom-sheet-header {
+  flex: none;
+  padding: var(--spacing-100) var(--spacing-200) var(--spacing-150);
+  touch-action: none;
+}
+
+.canon-bottom-sheet-pill {
+  display: block;
+  width: 36px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: var(--radius-full);
+  background: var(--semantic-border-emphasis);
+}
+
+.canon-bottom-sheet-header > .canon-bottom-sheet-pill {
+  margin-bottom: var(--spacing-100);
+}
+
+.canon-bottom-sheet-grabber {
+  display: block;
+  margin: calc(var(--spacing-050) * -1) auto var(--spacing-050);
+  padding: var(--spacing-050) var(--spacing-200);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: grab;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-bottom-sheet-grabber[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+}
+
+.canon-bottom-sheet-bar {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+}
+
+.canon-bottom-sheet-title {
+  margin: 0;
+  font-family: var(--typography-label-16-strong-font-family);
+  font-size: var(--typography-label-16-strong-font-size);
+  font-weight: var(--typography-label-16-strong-font-weight);
+  letter-spacing: var(--typography-label-16-strong-letter-spacing);
+  line-height: var(--typography-label-16-strong-line-height);
+  text-align: center;
+}
+
+.canon-bottom-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-100) var(--spacing-250) var(--spacing-400);
+}
+
+.canon-bottom-sheet-body[data-with-footer] {
+  padding-bottom: var(--spacing-200);
+}
+
+.canon-bottom-sheet-footer {
+  display: grid;
+  flex: none;
+  padding: var(--spacing-150) var(--spacing-200) calc(var(--spacing-200) + env(safe-area-inset-bottom));
+  border-top: var(--border-width-default) solid var(--semantic-border-default);
+}

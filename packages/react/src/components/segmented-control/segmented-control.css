@@ -1,0 +1,50 @@
+.canon-segmented-control {
+  position: relative;
+  display: flex;
+  padding: var(--spacing-025);
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-neutral);
+}
+
+.canon-segmented-control-thumb {
+  position: absolute;
+  top: var(--spacing-025);
+  bottom: var(--spacing-025);
+  left: var(--spacing-025);
+  border-radius: var(--radius-full);
+  background: var(--semantic-background-default);
+  box-shadow: var(--shadow-sm);
+  transition: transform 120ms ease-out;
+}
+
+.canon-segmented-control-item {
+  position: relative;
+  flex: 1;
+  height: var(--control-height-md);
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-segmented-control-item[data-selected] {
+  color: var(--semantic-text-default);
+  font-family: var(--typography-label-14-strong-font-family);
+  font-size: var(--typography-label-14-strong-font-size);
+  font-weight: var(--typography-label-14-strong-font-weight);
+  letter-spacing: var(--typography-label-14-strong-letter-spacing);
+  line-height: var(--typography-label-14-strong-line-height);
+}
+
+.canon-segmented-control-item[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+}

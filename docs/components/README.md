@@ -15,6 +15,8 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 - 디자인 정리 필요: React 구현은 있지만 문서와 Figma가 없습니다.
 - 예정: 기본은 먼저 만들 기본 컴포넌트, 화면·AI는 화면 단위와 AI 제품용 컴포넌트입니다.
 
+Badge, Band, BottomSheet, ListRow, Message, Month, Note, SegmentedControl, TabBar는 시안 도구(`apps/drafts`)에서 고른 부품 후보를 React로 옮긴 것입니다. 앱 시안 하나에서 나온 모양과 prop이며, 다른 제품 화면에서 쓰이는지는 아직 확인하지 않았습니다.
+
 | Component | Public type | Public props | 쓰임 | 상태 |
 | --- | --- | --- | --- | --- |
 | [Button](./button.md) | `ButtonProps` | `children`, `variant`, `size`, `leadingIcon`, `trailingIcon`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-label`, `aria-labelledby`, `aria-describedby` | 현재 화면에서 동작을 실행합니다. | 디자인 정리 필요 |
@@ -32,16 +34,23 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | Dialog | `DialogProps` | `children`, `closeOnInteractOutside`, `closeOnEscape` | 화면 위에 열어 집중이 필요한 작업을 처리합니다. | 디자인 정리 필요 |
 | DialogTrigger | `DialogTriggerProps` | `children`, `open`, `defaultOpen`, `onOpenChange` | 버튼과 Dialog를 연결합니다. | 디자인 정리 필요 |
 | DialogTitle, DialogDescription, DialogBody, DialogFooter | 내부 공통 타입 | `children` | Dialog의 제목, 설명, 본문, 하단 action 영역을 구성합니다. | 디자인 정리 필요 |
+| Badge | `BadgeProps` | `children`, `tone` | 상태와 개수를 표시합니다. | 디자인 정리 필요 |
+| Band | `BandProps` | `label`, `aria-label`, `span`, `past`, `opens`, `closes`, `selected`, `onPress` | 여러 날에 걸친 일정을 달력의 한 주 위에 띠로 표시합니다. | 디자인 정리 필요 |
+| BottomSheet | `BottomSheetProps` | `open`, `onOpenChange`, `title`, `done`, `detents`, `defaultDetent`, `onDetentChange`, `footer`, `children` | 화면 아래에서 패널을 엽니다. | 디자인 정리 필요 |
+| ListRow | `ListRowProps` | `title`, `leading`, `description`, `trailing`, `onPress` | 목록의 한 줄을 눌러 그 항목으로 들어갑니다. | 디자인 정리 필요 |
+| Message | `MessageProps` | `from`, `children` | 주고받은 대화의 말 하나를 표시합니다. | 디자인 정리 필요 |
+| Month | `MonthProps` | `month`, `today`, `value`, `onValueChange`, `mark`, `minValue`, `week`, `under` | 한 달의 날짜를 보여 주고 날 하나를 고릅니다. | 디자인 정리 필요 |
+| Note | `NoteProps` | `title`, `lines`, `children` | 짧은 문장을 한 줄씩 적은 기록을 표시합니다. | 디자인 정리 필요 |
+| SegmentedControl | `SegmentedControlProps` | `aria-label`, `items`, `value`, `onValueChange` | 적은 수의 보기나 값을 바로 고릅니다. | 디자인 정리 필요 |
+| TabBar | `TabBarProps` | `items`, `value`, `onValueChange`, `action` | 앱의 주요 화면 사이를 옮깁니다. | 디자인 정리 필요 |
 | Link | - | - | 다른 위치로 이동합니다. | 예정: 기본 |
 | Field | - | - | label, description, 오류 메시지를 form control에 공통으로 붙입니다. | 예정: 기본 |
 | Menu | - | - | 더보기와 action 목록을 엽니다. | 예정: 기본 |
 | Tabs | - | - | 같은 화면 안의 보기를 전환합니다. | 예정: 기본 |
-| SegmentedControl | - | - | 적은 수의 보기나 값을 바로 고릅니다. | 예정: 기본 |
 | Tooltip | - | - | IconButton처럼 짧은 이름을 보충합니다. | 예정: 기본 |
 | Popover | - | - | 버튼에 연결된 작은 패널을 엽니다. | 예정: 기본 |
 | Toast | - | - | 동작의 결과를 잠깐 알립니다. | 예정: 기본 |
 | Banner | - | - | 페이지나 영역 단위의 상태를 알립니다. | 예정: 기본 |
-| Badge | - | - | 상태와 개수를 표시합니다. | 예정: 기본 |
 | Avatar | - | - | 사람이나 조직을 표시합니다. | 예정: 기본 |
 | Spinner, ProgressBar | - | - | 진행 상태를 표시합니다. | 예정: 기본 |
 | Skeleton | - | - | 콘텐츠 자리를 먼저 보여 줍니다. | 예정: 기본 |
@@ -52,7 +61,7 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | Table, Pagination | - | - | 여러 행의 데이터를 보고 넘깁니다. | 예정: 화면·AI |
 | SideNav, AppShell | - | - | 앱의 기본 화면 구조와 이동을 만듭니다. | 예정: 화면·AI |
 | Breadcrumbs | - | - | 현재 위치의 상위 경로를 보여 줍니다. | 예정: 화면·AI |
-| Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
+| Drawer | - | - | 화면 옆에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |
 | PromptInput, ChatMessage | - | - | AI에게 요청을 입력하고 응답을 표시합니다. | 예정: 화면·AI |

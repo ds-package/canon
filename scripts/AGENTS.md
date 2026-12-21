@@ -27,7 +27,7 @@
 - `package-smoke.test.js`는 네트워크를 쓰지 않는다. 설치된 `picocolors`와 `style-dictionary`를 `packages/cli/node_modules`, `packages/tokens/node_modules`에서 symlink하므로 먼저 `pnpm install`이 되어 있어야 한다.
 - `package-consumption.test.mjs`는 consumer에서 `pnpm install`을 실행해 `react`, `react-dom`, `style-dictionary` 같은 외부 의존성을 registry에서 받는다. 네트워크가 없거나 registry 접근이 제한된 환경에서는 실패할 수 있다.
 - 두 파일 모두 임시 디렉터리를 만들고 `t.after`에서 지운다. 저장소 안에 산출물을 남기지 않는다.
-- 새 public 컴포넌트를 추가하면 `package-consumption.test.mjs`의 export 이름 검증과 렌더 검증에 포함할지 확인한다. 현재 목록은 Button, Checkbox, Dialog, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField다.
+- 새 public 컴포넌트를 추가하면 `package-consumption.test.mjs`의 export 이름 검증과 렌더 검증에 포함할지 확인한다. 현재 목록은 Button, Checkbox, Dialog, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField, Badge, Band, BottomSheet, ListRow, Message, Month, Note, SegmentedControl, TabBar다.
 - tokens 배포 파일 목록(`dist/...`, `tokens/*`, `scripts/build.js`, `package.json`)은 `package-smoke.test.js`에 정확히 박혀 있다. 배포 파일을 바꾸면 이 기대값도 바꾼다.
 
 ### Testing Requirements

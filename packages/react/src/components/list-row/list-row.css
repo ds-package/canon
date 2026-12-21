@@ -1,0 +1,78 @@
+.canon-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  width: 100%;
+  padding: var(--spacing-200) 0;
+  border: none;
+  border-bottom: var(--border-width-default) solid var(--semantic-border-default);
+  background: transparent;
+  color: var(--semantic-text-default);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-list-row[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+}
+
+/* 눌림 면은 줄의 안쪽 여백만큼 양옆으로 넓다. 쓰는 쪽은 줄의 양옆에 `spacing-200`을 둔다. */
+.canon-list-row-overlay {
+  position: absolute;
+  inset: 0 calc(var(--spacing-200) * -1);
+  background: transparent;
+}
+
+.canon-list-row[data-hovered] .canon-list-row-overlay {
+  background: var(--semantic-overlay-hover);
+}
+
+.canon-list-row[data-pressed] .canon-list-row-overlay {
+  background: var(--semantic-overlay-pressed);
+}
+
+.canon-list-row-text {
+  display: grid;
+  flex: 1;
+  gap: var(--spacing-025);
+  min-width: 0;
+}
+
+.canon-list-row-title {
+  font-family: var(--typography-label-16-strong-font-family);
+  font-size: var(--typography-label-16-strong-font-size);
+  font-weight: var(--typography-label-16-strong-font-weight);
+  letter-spacing: var(--typography-label-16-strong-letter-spacing);
+  line-height: var(--typography-label-16-strong-line-height);
+}
+
+.canon-list-row-description {
+  overflow: hidden;
+  color: var(--semantic-text-low);
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.canon-list-row-trailing {
+  color: var(--semantic-text-lowest);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
+.canon-list-row-caret {
+  flex: none;
+  width: var(--icon-size-16);
+  height: var(--icon-size-16);
+  color: var(--semantic-icon-low);
+}

@@ -1,0 +1,104 @@
+.canon-month {
+  display: grid;
+  gap: var(--spacing-025);
+}
+
+.canon-month-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--spacing-025);
+}
+
+.canon-month-weekday {
+  padding-bottom: var(--spacing-050);
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-12-font-family);
+  font-size: var(--typography-label-12-font-size);
+  font-weight: var(--typography-label-12-font-weight);
+  letter-spacing: var(--typography-label-12-letter-spacing);
+  line-height: var(--typography-label-12-line-height);
+  text-align: center;
+}
+
+.canon-month-cell {
+  display: grid;
+}
+
+.canon-month-day {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--spacing-025);
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-2xl);
+  background: transparent;
+  color: var(--semantic-text-default);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-month-day[data-disabled] {
+  color: var(--semantic-text-disabled);
+  cursor: default;
+}
+
+.canon-month-day[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+}
+
+.canon-month-date {
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
+.canon-month-date:is([data-today], [data-selected]) {
+  font-family: var(--typography-label-14-strong-font-family);
+  font-size: var(--typography-label-14-strong-font-size);
+  font-weight: var(--typography-label-14-strong-font-weight);
+  letter-spacing: var(--typography-label-14-strong-letter-spacing);
+  line-height: var(--typography-label-14-strong-line-height);
+}
+
+.canon-month-date[data-today] {
+  background: var(--semantic-control-neutral);
+}
+
+.canon-month-date[data-selected] {
+  background: var(--semantic-control-selected);
+  color: var(--semantic-text-inverse);
+}
+
+.canon-month-marks {
+  display: flex;
+  gap: var(--spacing-025);
+  height: 6px;
+}
+
+.canon-month-mark {
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+}
+
+.canon-month-mark[data-kind="written"] {
+  background: var(--semantic-control-accent);
+}
+
+.canon-month-mark[data-kind="plan"] {
+  border: var(--border-width-default) solid var(--semantic-icon-default);
+}

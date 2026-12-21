@@ -1,0 +1,21 @@
+.canon-message {
+  justify-self: start;
+  width: fit-content;
+  max-width: 88%;
+  margin: 0;
+  padding: var(--spacing-050) 0;
+  border-radius: var(--radius-2xl);
+  background: transparent;
+  font-family: var(--typography-body-16-font-family);
+  font-size: var(--typography-body-16-font-size);
+  font-weight: var(--typography-body-16-font-weight);
+  letter-spacing: var(--typography-body-16-letter-spacing);
+  line-height: var(--typography-body-16-line-height);
+}
+
+.canon-message[data-from="me"] {
+  justify-self: end;
+  margin-left: auto;
+  padding: var(--spacing-150) var(--spacing-200);
+  background: var(--semantic-control-neutral);
+}

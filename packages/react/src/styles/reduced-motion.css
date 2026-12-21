@@ -6,7 +6,10 @@
   }
 
   .canon-switch-control,
-  .canon-switch-thumb {
+  .canon-switch-thumb,
+  .canon-band-fill,
+  .canon-segmented-control-thumb,
+  .canon-tab-bar-thumb {
     transition: none;
   }
 }

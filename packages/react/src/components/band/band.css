@@ -1,0 +1,62 @@
+.canon-band {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--spacing-100);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: 0;
+  background: var(--semantic-background-default);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canon-band[data-opens] {
+  border-top-left-radius: var(--radius-full);
+  border-bottom-left-radius: var(--radius-full);
+}
+
+.canon-band[data-closes] {
+  border-top-right-radius: var(--radius-full);
+  border-bottom-right-radius: var(--radius-full);
+}
+
+.canon-band[aria-current="true"] {
+  border-color: var(--semantic-control-accent);
+}
+
+.canon-band[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+}
+
+.canon-band-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--semantic-control-neutral);
+  transition: background 120ms ease-out;
+}
+
+.canon-band[aria-current="true"] .canon-band-fill {
+  background: var(--semantic-control-accent);
+}
+
+.canon-band-label {
+  position: relative;
+  color: var(--semantic-text-default);
+  font-family: var(--typography-label-12-font-family);
+  font-size: var(--typography-label-12-font-size);
+  font-weight: var(--typography-label-12-font-weight);
+  letter-spacing: var(--typography-label-12-letter-spacing);
+  line-height: var(--typography-label-12-line-height);
+  white-space: nowrap;
+}
+
+.canon-band[aria-current="true"][data-past] .canon-band-label {
+  color: var(--semantic-static-white);
+}

@@ -1,0 +1,37 @@
+.canon-note {
+  padding: var(--spacing-250) var(--spacing-300);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--semantic-surface-raised);
+}
+
+.canon-note-title {
+  margin: 0;
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-14-strong-font-family);
+  font-size: var(--typography-label-14-strong-font-size);
+  font-weight: var(--typography-label-14-strong-font-weight);
+  letter-spacing: var(--typography-label-14-strong-letter-spacing);
+  line-height: var(--typography-label-14-strong-line-height);
+}
+
+.canon-note-lines {
+  margin: var(--spacing-100) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canon-note-line {
+  margin: 0;
+  padding: var(--spacing-150) 0;
+  border-bottom: var(--border-width-default) solid var(--semantic-border-default);
+  font-family: var(--typography-body-16-font-family);
+  font-size: var(--typography-body-16-font-size);
+  font-weight: var(--typography-body-16-font-weight);
+  letter-spacing: var(--typography-body-16-letter-spacing);
+  line-height: var(--typography-body-16-line-height);
+}
+
+.canon-note-footer {
+  margin-top: var(--spacing-200);
+}
