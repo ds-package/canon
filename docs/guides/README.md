@@ -23,6 +23,12 @@ navigationOrder: 2
 
 Button, Checkbox, Dialog, NumberField, RadioGroup, Select, Switch, TextArea, TextField의 실제 사용 근거가 생기면 컴포넌트 이름 하나보다 선택 질문 단위로 가이드를 추가한다. 예를 들면 `overlays`, `selection`, `fields`처럼 여러 컴포넌트의 경계를 비교하는 문서다.
 
+## Guides
+
+| 가이드 | 답하는 질문 | 근거 수준 |
+| --- | --- | --- |
+| [Overlay selection guide](./overlays.md) | Menu, 패널, Select, Tooltip, Dialog 중 무엇으로 여는가 | 공개 예제와 각색한 흐름. Canon 제품 사용 사례는 미확인 |
+
 ## Sources
 
 가이드는 다음 근거를 함께 확인할 수 있을 때만 추가한다.

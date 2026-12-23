@@ -61,7 +61,7 @@ test('authored navigation metadata covers the complete left navigation corpus', 
       routes: section.documents.map((document) => document.route),
     })),
     [
-      { key: 'getting-started', routes: ['/docs', '/docs/guides'] },
+      { key: 'getting-started', routes: ['/docs', '/docs/guides', '/docs/guides/overlays'] },
       { key: 'foundation', routes: ['/docs/foundations/color', '/docs/foundations/typography', '/docs/foundations/icons', '/docs/foundations/properties'] },
       {
         key: 'architecture',

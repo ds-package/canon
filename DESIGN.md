@@ -45,6 +45,6 @@ verified: 2026-11-23
 
 ## When the docs do not answer
 
-- 컴포넌트 선택 가이드는 아직 없다. 가이드에 없는 선택은 Canon 규칙으로 추정하지 않고 미확인으로 남긴다.
+- 확정된 컴포넌트 선택 가이드는 아직 없다. 가이드에 없는 선택은 Canon 규칙으로 추정하지 않고 미확인으로 남긴다.
 - 현재 React가 공통 계약과 다르면 [Component Properties](./docs/foundations/properties.md)의 「React differences」 표에 기록한다.
 - 구현과 Figma가 다르면 어느 한쪽을 임의로 정답으로 삼지 말고 [Component authoring rules](./docs/maintainers/components/README.md)의 「Comparing code and Figma」 절차로 차이를 기록한다.
