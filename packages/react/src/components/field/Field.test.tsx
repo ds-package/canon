@@ -5,6 +5,17 @@ import { Field } from '../../index'
 
 afterEach(cleanup)
 
+test('requires a visible label', () => {
+  expect(() => render(<Field label=" ">{(props) => <input {...props} />}</Field>))
+    .toThrow('Field requires a visible label')
+})
+
+test.each([undefined, ' ', false])('requires an error message when invalid (received %s)', (errorMessage) => {
+  expect(() => render(
+    <Field label="Email" invalid errorMessage={errorMessage}>{(props) => <input {...props} />}</Field>,
+  )).toThrow('Field requires errorMessage when invalid is true')
+})
+
 test('labels the control and focuses it when the label is clicked', async () => {
   const user = userEvent.setup()
   render(<Field label="Email">{(props) => <input {...props} />}</Field>)

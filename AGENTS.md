@@ -59,7 +59,7 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 - `pnpm test:docs`: 문서 검증기와 선택 주석 생성기의 테스트, 문서 검증(`node scripts/docs/validate.mjs`), 선택 주석 최신성 검사(`node scripts/docs/sync-comments.mjs --check`), docs 앱 테스트, docs 정적 빌드를 차례로 실행한다. `docs/`, `DESIGN.md`, `apps/docs`, `packages/react/src`의 public interface를 바꿨다면 실행한다.
 - `pnpm sync:comments`: `docs/components/<component>.md`의 `## 선택` 절로 `packages/react/src`의 JSDoc 생성 영역을 다시 쓴다.
 - `pnpm typecheck`: 모든 workspace에서 `tsc --noEmit`을 실행한다.
-- 로컬에서 컴포넌트를 볼 때는 `pnpm install`, `pnpm build` 뒤 `pnpm dev`로 `http://localhost:3000/docs/components/<컴포넌트>/`를 연다(playground는 `button`, `icon-button`에만 있다). `@canon/react`에는 watch가 없으므로 컴포넌트를 고친 뒤 `pnpm --filter @canon/react build`를 다시 실행한다.
+- 로컬에서 컴포넌트를 볼 때는 `pnpm install`, `pnpm build` 뒤 `pnpm dev`로 `http://localhost:3000/docs/components/<컴포넌트>/`를 연다(Playground 등록은 `apps/docs/app/docs/[...slug]/page.jsx`에서 확인한다). `@canon/react`에는 watch가 없으므로 컴포넌트를 고친 뒤 `pnpm --filter @canon/react build`를 다시 실행한다.
 
 ### docs/
 

@@ -34,7 +34,7 @@ function hasContent(content: ReactNode) {
  *
  * ### 제약
  * - `children`이 받은 속성은 네이티브 레이블을 연결할 수 있는 컨트롤 하나에 전달한다.
- * - 오류 메시지는 `invalid`일 때만 표시한다.
+ * - `invalid`에는 비어 있지 않은 `errorMessage`가 필요하다(throw).
  *
  * ### 예시
  * ```tsx
@@ -47,13 +47,16 @@ export function Field({ label, description, errorMessage, invalid = false, disab
   if (!hasContent(label)) {
     throw new Error('Field requires a visible label')
   }
+  if (invalid && !hasContent(errorMessage)) {
+    throw new Error('Field requires errorMessage when invalid is true')
+  }
 
   const descriptionId = hasContent(description) ? `${id}-description` : undefined
-  const errorId = invalid && hasContent(errorMessage) ? `${id}-error` : undefined
+  const errorId = invalid ? `${id}-error` : undefined
   const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined
 
   return (
-    <div className="canon-field" data-invalid={invalid || undefined} data-disabled={disabled || undefined}>
+    <div className="canon-field">
       <label className="canon-field-label" htmlFor={id}>{label}</label>
       {children({ id, disabled, 'aria-describedby': describedBy, 'aria-invalid': invalid || undefined })}
       {descriptionId && <div className="canon-field-description" id={descriptionId}>{description}</div>}

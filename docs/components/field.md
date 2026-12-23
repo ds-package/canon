@@ -1,4 +1,5 @@
 ---
+verified: 2026-12-24
 navigation: component
 ---
 # Field
@@ -33,7 +34,7 @@ import { Field } from '@canon/react'
 | `label` | `ReactNode` | 화면에 표시하는 필수 레이블입니다. |
 | `children` | `(controlProps) => ReactNode` | 연결 속성을 받아 컨트롤을 렌더링합니다. |
 | `description` | `ReactNode` | 입력 조건을 설명합니다. |
-| `errorMessage` | `ReactNode` | `invalid`일 때 설명 아래에 표시합니다. |
+| `errorMessage` | `ReactNode` | `invalid`일 때 필수이며 설명 아래에 표시합니다. |
 | `invalid` | `boolean` | 기본값은 `false`입니다. 검증 실패를 컨트롤에 전달합니다. |
 | `disabled` | `boolean` | 기본값은 `false`입니다. 컨트롤에 비활성 상태를 전달합니다. |
 
@@ -43,3 +44,4 @@ import { Field } from '@canon/react'
 ## Playground
 
 상태를 바꾸면 레이블, 설명, 오류 메시지, 비활성 입력을 확인할 수 있습니다.
+Reset은 기본 상태와 입력값으로 돌아가고, Copy JSX는 현재 예시의 JSX를 복사합니다.
