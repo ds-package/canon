@@ -29,12 +29,14 @@ import { Button, Tooltip } from '@canon/react'
 
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
-| `trigger` | button element | 필수입니다. native button, Canon Button, IconButton을 받습니다. |
+| `trigger` | button element | 필수입니다. native button, Canon Button, IconButton 원본만 받습니다. |
 | `children` | `string` | 비어 있지 않은 설명입니다. |
 
 ## Usage guidelines
 
 - 포인터를 올리거나 키보드로 포커스하면 설명이 열립니다.
+- 비활성 버튼에서는 열리지 않습니다.
+- 위치와 지연 시간은 지정할 수 없습니다.
 - Escape로 닫을 수 있고, 설명을 보는 동안 포커스는 트리거에 남습니다.
 - 설명은 보조 기술에 `aria-describedby`로 연결합니다. 중요한 안내는 화면에 보이는 텍스트로 둡니다.
 

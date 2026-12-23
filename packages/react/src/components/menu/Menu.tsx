@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactElement } from 'react'
-import { Menu as AriaMenu, MenuItem as AriaMenuItem, MenuTrigger, Popover } from 'react-aria-components'
+import { Menu as AriaMenu, MenuItem as AriaMenuItem, MenuTrigger, Popover as AriaPopover } from 'react-aria-components'
 import { renderOverlayTrigger, validateOverlayOpenState, type OverlayOpenState, type OverlayTriggerElement } from '../overlay-trigger'
 
 type MenuChild = ReactElement<MenuItemProps, typeof MenuItem> | null | false
@@ -18,6 +18,7 @@ export type MenuProps = OverlayOpenState & {
  *
  * ### 쓰지 않는 경우
  * - 검색 입력과 보조 버튼이 있으면 {@link Popover}를 씁니다.
+ * - 정해진 선택지 중 하나를 골라 값으로 저장할 때는 Select를 씁니다.
  * <!-- /canon:selection -->
  *
  * ### 제약
@@ -40,9 +41,9 @@ export function Menu({ trigger, children, ...state }: MenuProps) {
   return (
     <MenuTrigger isOpen={state.open} defaultOpen={state.defaultOpen} onOpenChange={state.onOpenChange}>
       {renderOverlayTrigger(trigger)}
-      <Popover className="canon-menu-popover" placement="bottom start">
+      <AriaPopover className="canon-menu-popover" placement="bottom start">
         <AriaMenu className="canon-menu" shouldFocusWrap>{items}</AriaMenu>
-      </Popover>
+      </AriaPopover>
     </MenuTrigger>
   )
 }

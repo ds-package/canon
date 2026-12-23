@@ -4,6 +4,7 @@
 @import "./src/styles/form-control-sizes.css";
 @import "./src/components/select/trigger-states.css";
 @import "./src/styles/form-messages.css";
+@import "./src/styles/overlay.css";
 @import "./src/components/select/popover.css";
 @import "./src/components/text-field/text-field.css";
 @import "./src/components/text-area/text-area.css";

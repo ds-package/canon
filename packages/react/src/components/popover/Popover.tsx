@@ -9,6 +9,7 @@ export type PopoverProps = OverlayOpenState & {
 }
 
 function PopoverPanel({ children, 'aria-label': ariaLabel }: Pick<PopoverProps, 'children' | 'aria-label'>) {
+  // shortcut: React Aria context의 triggerRef에 의존한다. 열린 상태로 시작한 팝오버도 포커스를 복원하면 제거한다.
   const popoverContext = useContext(PopoverContext)
   const triggerRef = popoverContext && 'triggerRef' in popoverContext ? popoverContext.triggerRef : undefined
   const isOpen = useContext(OverlayTriggerStateContext)?.isOpen
@@ -43,7 +44,7 @@ function PopoverPanel({ children, 'aria-label': ariaLabel }: Pick<PopoverProps, 
  *
  * <!-- canon:selection source=docs/components/popover.md -->
  * ### 언제 쓰나
- * - 현재 흐름을 이어가면서 버튼 옆에서 짧은 설정을 바꾸거나 보충 정보를 확인할 때 씁니다.
+ * - 버튼 옆에서 짧은 설정을 바꾸거나 보충 정보를 확인할 때 씁니다.
  *
  * ### 쓰지 않는 경우
  * - 실행할 명령만 모으면 {@link Menu}를 씁니다.

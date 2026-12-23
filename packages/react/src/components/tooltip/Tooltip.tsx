@@ -1,9 +1,23 @@
-import { Tooltip as AriaTooltip, TooltipTrigger } from 'react-aria-components'
+import { cloneElement, useContext } from 'react'
+import { Tooltip as AriaTooltip, TooltipContext, TooltipTrigger, TooltipTriggerStateContext } from 'react-aria-components'
 import { renderOverlayTrigger, type OverlayTriggerElement } from '../overlay-trigger'
 
 export interface TooltipProps {
   trigger: OverlayTriggerElement
   children: string
+}
+
+function DescribedTrigger({ trigger }: Pick<TooltipProps, 'trigger'>) {
+  const tooltip = useContext(TooltipContext)
+  const state = useContext(TooltipTriggerStateContext)
+  const description = trigger?.props?.['aria-describedby']
+
+  if (description && state?.isOpen && tooltip && 'id' in tooltip && tooltip.id) {
+    return renderOverlayTrigger(cloneElement(trigger, {
+      'aria-describedby': `${description} ${tooltip.id}`,
+    }) as OverlayTriggerElement)
+  }
+  return renderOverlayTrigger(trigger)
 }
 
 /**
@@ -30,10 +44,10 @@ export function Tooltip({ trigger, children }: TooltipProps) {
   if (typeof children !== 'string' || !children.trim()) {
     throw new Error('Tooltip requires non-empty text children')
   }
+  // shortcut: React Aria의 내부 top-layer 속성에 의존한다. 모달 안에서 Tooltip이 기본으로 노출되면 제거한다.
   return (
     <TooltipTrigger>
-      {renderOverlayTrigger(trigger)}
-      {/* 모달 안의 트리거가 참조하는 설명을 React Aria의 숨김 처리에서 제외한다. */}
+      <DescribedTrigger trigger={trigger} />
       <AriaTooltip className="canon-tooltip" data-react-aria-top-layer>
         {({ state }) => (
           <span

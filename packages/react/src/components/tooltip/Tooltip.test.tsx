@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test } from 'vitest'
-import { Button, Popover, Tooltip, type TooltipProps } from '../../index'
+import { Button, Dialog, DialogDescription, DialogTitle, DialogTrigger, Popover, Tooltip, type TooltipProps } from '../../index'
 
 afterEach(cleanup)
 
@@ -35,6 +35,50 @@ test('stays open when moving from trigger to tooltip, then closes on leave', asy
 
   await user.unhover(tooltip)
   await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
+})
+
+test.each([
+  <Button aria-describedby="existing second">Copy</Button>,
+  <button aria-describedby="existing second">Copy</button>,
+])('keeps existing description IDs as the tooltip opens and closes', async (button) => {
+  const user = userEvent.setup()
+  render(
+    <>
+      <p id="existing">Existing help.</p>
+      <p id="second">More help.</p>
+      <Tooltip trigger={button}>Copies the link.</Tooltip>
+    </>,
+  )
+  const trigger = screen.getByRole('button', { name: 'Copy' })
+  expect(trigger.getAttribute('aria-describedby')).toBe('existing second')
+
+  await user.tab()
+  expect(trigger.getAttribute('aria-describedby')).toBe(`existing second ${screen.getByRole('tooltip').id}`)
+
+  await user.keyboard('{Escape}')
+  expect(trigger.getAttribute('aria-describedby')).toBe('existing second')
+})
+
+test('exposes the tooltip inside a Dialog and handles Escape first', async () => {
+  const user = userEvent.setup()
+  render(
+    <DialogTrigger>
+      <Button>Settings</Button>
+      <Dialog>
+        <DialogTitle>Sharing settings</DialogTitle>
+        <DialogDescription>Manage the shared link.</DialogDescription>
+        <Tooltip trigger={<Button>Copy</Button>}>Copies the link.</Tooltip>
+      </Dialog>
+    </DialogTrigger>,
+  )
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  await user.tab()
+  const trigger = screen.getByRole('button', { name: 'Copy' })
+  expect(trigger.getAttribute('aria-describedby')).toBe(screen.getByRole('tooltip').id)
+
+  await user.keyboard('{Escape}')
+  expect(screen.queryByRole('tooltip')).toBeNull()
+  expect(screen.getByRole('dialog', { name: 'Sharing settings' })).toBeTruthy()
 })
 
 test('Escape dismisses a tooltip before its containing popover', async () => {

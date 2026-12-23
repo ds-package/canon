@@ -88,3 +88,36 @@ test('rejects standalone inputs as menu children', () => {
     'Menu only accepts direct MenuItem children',
   )
 })
+
+test('skips disabled items and does not run their commands', async () => {
+  const user = userEvent.setup()
+  const onPress = vi.fn()
+  render(
+    <Menu trigger={<Button>Actions</Button>}>
+      <MenuItem id="rename">Rename</MenuItem>
+      <MenuItem id="archive" disabled onPress={onPress}>Archive</MenuItem>
+      <MenuItem id="duplicate">Duplicate</MenuItem>
+    </Menu>,
+  )
+  await user.tab()
+  await user.keyboard('{Enter}{ArrowDown}')
+  expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'Duplicate' }))
+
+  const disabled = screen.getByRole('menuitem', { name: 'Archive' })
+  expect(disabled.getAttribute('aria-disabled')).toBe('true')
+  await user.click(disabled)
+  expect(onPress).not.toHaveBeenCalled()
+  expect(screen.getByRole('menu')).toBeTruthy()
+})
+
+test.each([
+  [{ open: false, defaultOpen: true, onOpenChange: vi.fn() }, 'Menu cannot use open and defaultOpen together'],
+  [{ open: false }, 'Controlled Menu requires onOpenChange'],
+] as const)('rejects invalid open state %j', (state, error) => {
+  const props = {
+    ...state,
+    trigger: <Button>Actions</Button>,
+    children: <MenuItem id="rename">Rename</MenuItem>,
+  } as unknown as MenuProps
+  expect(() => render(<Menu {...props} />)).toThrow(error)
+})

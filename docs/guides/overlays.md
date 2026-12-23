@@ -10,6 +10,7 @@ navigationOrder: 3
 Canon 제품에서 관측한 사용 사례가 아니므로 Canon이 채택한 규칙으로 읽지 않는다.
 
 Menu, Tooltip, Popover는 `@canon/react`에서 제공한다.
+이 가이드는 그 컴포넌트의 API나 일정을 약속하지 않는다.
 현재 쓸 수 있는 컴포넌트는 [Components](../components/README.md)에서 확인한다.
 만들 때 지킬 것은 [Component authoring rules](../maintainers/components/README.md)의 「Overlay」에 있다.
 

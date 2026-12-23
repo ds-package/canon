@@ -14,6 +14,7 @@ Menu는 버튼에서 열리는 명령 목록입니다. MenuItem은 목록에서 
 ### 쓰지 않는 경우
 
 - 검색 입력과 보조 버튼이 있으면 [Popover](./popover.md)를 씁니다.
+- 정해진 선택지 중 하나를 골라 값으로 저장할 때는 Select를 씁니다.
 
 ## Basic usage
 
@@ -30,7 +31,7 @@ import { Button, Menu, MenuItem } from '@canon/react'
 
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
-| `trigger` | button element | 필수입니다. native button, Canon Button, IconButton을 받습니다. |
+| `trigger` | button element | 필수입니다. native button, Canon Button, IconButton 원본만 받습니다. |
 | `children` | MenuItem 또는 MenuItem 배열 | 명령 목록입니다. |
 | `open`, `onOpenChange` | `boolean`, `(open: boolean) => void` | 부모가 열림을 관리하면 함께 전달합니다. |
 | `defaultOpen` | `boolean` | 초기 열림 상태입니다. 기본값은 `false`이며 `open`과 함께 쓰지 않습니다. |
@@ -48,7 +49,6 @@ import { Button, Menu, MenuItem } from '@canon/react'
 
 - 위·아래 방향키와 Home·End로 이동합니다. Enter 또는 Space로 명령을 실행합니다.
 - Escape 또는 목록 바깥 클릭으로 닫을 수 있습니다. Escape로 닫으면 포커스가 트리거로 돌아갑니다.
-- 정해진 선택지 중 하나를 골라 값으로 저장할 때는 Select를 씁니다.
 
 ## Playground
 

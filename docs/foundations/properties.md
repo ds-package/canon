@@ -22,7 +22,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | `vertical` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
-| `id` | 비어 있지 않고 목록에서 고유한 선택 key | 필수 | SelectItem의 항목을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
+| `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
 
@@ -47,7 +47,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `indeterminate` | boolean, `false` | 일부 하위 항목만 선택된 Checkbox에 씁니다. | 별도 form value나 일반 mixed style로 쓰지 않습니다. |
 | `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup, SegmentedControl, Tabs의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
-| `open`, `onOpenChange` | boolean과 변경 알림 | Dialog의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
+| `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
 NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 SelectItem의 `id`와 RadioOption의 `value`로 정합니다.
 
@@ -72,7 +72,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 
 | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- |
-| `onPress` | action, 기본 없음 | Button과 IconButton의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
+| `onPress` | action, 기본 없음 | Button, IconButton, MenuItem의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
 | `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. | Banner가 닫힐 때만 호출합니다. |
 | `duration` | 밀리초, 기본 5,000 | Toast의 자동 닫힘 시간을 정합니다. | 보조 동작이 있는 Toast에는 적용하지 않습니다. |
 | `action` | `{ label: string; onPress: () => void }`, 기본 없음 | Toast의 보조 동작을 연결합니다. | 닫기 버튼을 대신하지 않습니다. |
@@ -130,7 +130,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `id` | `string \| undefined` | Button과 IconButton의 DOM id입니다. |
 | `autoFocus` | `boolean \| undefined`, 기본 `false` | Button, IconButton, Select, TextField에서 지원합니다. |
 | `onFocus`, `onBlur` | React Aria focus handler | Select와 TextField에서 지원합니다. |
-| `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. |
+| `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. Popover는 트리거와 다른 패널 이름을 `aria-label`로 지정합니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
 | `aria-hidden` | boolean | 장식용 Spinner의 보조 기술 노출을 막습니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
