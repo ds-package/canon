@@ -12,7 +12,7 @@ verified: 2026-11-23
 | Astryx, [typography](https://astryx.atmeta.com/docs/typography), [color](https://astryx.atmeta.com/docs/color)                | 쓰임새 중심 토큰인 background, text, icon, border를 참고했다. hover 5%, pressed 10% 반투명 오버레이, 역할에 고정한 굵기인 Body 400, Label 500, 제목 600, 14개 역할 스타일, 크기 구간별 행간 규칙인 20px 미만 1.5, 20\~31px 1.4, 32px 이상 1.25와 4px 단위, 토큰마다 light와 dark 쌍을 두는 방식을 가져왔다.                                                                                                          | Astryx 전체를 통째로 따르지 않았다.                                                                                                                                                                                                              |
 | Polaris, `@shopify/polaris-tokens`                                                                                            | 비교 대상으로만 참고했다.                                                                                                                                                                                                                                                                                                                                 | 굵기를 prop으로 덮어쓰는 방식은 Figma에 해당 기능이 없어 가져오지 않았다. 11\~14px에 variant 7개가 몰려 크기로 구분되지 않는 크기 tier도 가져오지 않았다.                                                                                                                               |
 
-앞으로도 근거가 표준이나 코드에 있는 규칙만 선별해 가져온다. 무엇을 가져왔고 무엇을 버렸는지는 이 문서에 남긴다. 공개 자료가 아닌 출처는 이 문서에 적지 않는다.
+앞으로도 근거가 표준이나 코드에 있는 규칙만 선별해 가져온다. 무엇을 가져왔고 무엇을 버렸는지는 이 문서에 남긴다.
 
 ## Component roadmap sources
 

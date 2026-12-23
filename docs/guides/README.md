@@ -27,7 +27,7 @@ Button, Checkbox, Dialog, NumberField, RadioGroup, Select, Switch, TextArea, Tex
 
 | 가이드 | 답하는 질문 | 근거 수준 |
 | --- | --- | --- |
-| [Overlay selection guide](./overlays.md) | Menu, 패널, Select, Tooltip, Dialog 중 무엇으로 여는가 | 공개 예제와 각색한 흐름. Canon 제품 사용 사례는 미확인 |
+| [Overlay selection guide](./overlays.md) | Menu, 패널, Select, Tooltip, Dialog 중 무엇으로 여는가 | 확정 전. 공개 예제와 각색한 흐름으로 썼고 아래 「Sources」의 2번과 3번은 미확인 |
 
 ## Sources
 
