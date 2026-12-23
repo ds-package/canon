@@ -12,6 +12,10 @@ import { getFieldPlaygroundModel } from './field-playground.mjs'
 import { getChoicePlaygroundModel } from './choice-playground.mjs'
 import { feedbackExamples, spinnerSizes } from './feedback-playground.mjs'
 
+import { menuPlaygroundJsx } from './menu-playground.mjs'
+import { popoverPlaygroundJsx } from './popover-playground.mjs'
+import { tooltipPlaygroundJsx } from './tooltip-playground.mjs'
+
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
     { route: '/', title: 'Canon' },
@@ -54,12 +58,15 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/button',
     '/docs/components/field',
     '/docs/components/icon-button',
+    '/docs/components/menu',
+    '/docs/components/popover',
     '/docs/components',
     '/docs/components/segmented-control',
     '/docs/components/spinner',
     '/docs/components/tabs',
     '/docs/components/toast-provider',
     '/docs/components/toggle-button',
+    '/docs/components/tooltip',
   ])
 })
 
@@ -210,4 +217,10 @@ test('excludes maintainer Markdown from routes, navigation, and search', async (
   assert.deepEqual(documents.map((document) => document.route), ['/', '/docs'])
   assert.deepEqual(groupNavigationDocuments(documents).components, [])
   assert.deepEqual(searchDocuments(documents, '세트 정렬 내부 우선순위'), [])
+})
+
+test('overlay playgrounds show examples of the public JSX API', () => {
+  assert.match(menuPlaygroundJsx, /<Menu trigger=.+[\s\S]+<MenuItem id=/)
+  assert.match(popoverPlaygroundJsx, /<Popover trigger=.+[\s\S]+<Checkbox>/)
+  assert.match(tooltipPlaygroundJsx, /<Tooltip trigger=.+[\s\S]+<\/Tooltip>/)
 })

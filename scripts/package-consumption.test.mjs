@@ -135,17 +135,24 @@ test('packed packages work from a consumer project', async (t) => {
     'var(--semantic-status-informative-default)',
   )
 
+  const componentExports = [
+    'Button', 'Checkbox', 'Dialog', 'Field', 'Menu', 'MenuItem', 'NumberField', 'Popover', 'RadioGroup',
+    'RadioOption', 'Select', 'Switch', 'TextArea', 'TextField', 'Tooltip',
+  ]
+  const listComponents = `process.stdout.write(
+    ${JSON.stringify(componentExports)}.filter(name => typeof canon[name] === 'function').join(',')
+  )`
   assert.equal(
-    run('node', ['--input-type=module', '-e', "import { Button, Checkbox, Dialog, Field, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } from '@canon/react'; process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${Field.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)"], consumerDir),
-    'Button,Checkbox,Dialog,Field,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
+    run('node', ['--input-type=module', '-e', `import * as canon from '@canon/react'; ${listComponents}`], consumerDir),
+    componentExports.join(','),
   )
   assert.equal(
     run('node', [
-      // Newer Node versions can otherwise load an ES module through require().
+      // 최신 Node는 require()로도 ES module을 읽을 수 있다.
       ...['--no-experimental-require-module'].filter((flag) => process.allowedNodeEnvironmentFlags.has(flag)),
-      '-e', "const { Button, Checkbox, Dialog, Field, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${Field.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)",
+      '-e', `const canon = require('@canon/react'); ${listComponents}`,
     ], consumerDir),
-    'Button,Checkbox,Dialog,Field,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
+    componentExports.join(','),
   )
 
   const feedbackExports = ['Badge', 'Banner', 'Spinner', 'ToastProvider', 'useToast']

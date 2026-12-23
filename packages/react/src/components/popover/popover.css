@@ -1,0 +1,11 @@
+.canon-popover {
+  overflow: auto;
+}
+
+.canon-popover-content {
+  padding: var(--spacing-200);
+  outline: none;
+  color: var(--semantic-text-default);
+  font: var(--typography-body-14-font-weight) var(--typography-body-14-font-size) / var(--typography-body-14-line-height) var(--typography-body-14-font-family);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+}

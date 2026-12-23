@@ -1,0 +1,8 @@
+.canon-menu {
+  max-height: 50vh;
+  padding: var(--spacing-050);
+  overflow-y: auto;
+  outline: none;
+  font: var(--typography-label-14-font-weight) var(--typography-label-14-font-size) / var(--typography-label-14-line-height) var(--typography-label-14-font-family);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+}

@@ -23,3 +23,6 @@
 @import "./src/components/toast/toast.css";
 @import "./src/styles/motion.css";
 @import "./src/styles/reduced-motion.css";
+@import "./src/components/popover/popover.css";
+@import "./src/components/tooltip/tooltip.css";
+@import "./src/components/menu/menu.css";

@@ -136,6 +136,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
+| `trigger` | React button element | Popover, Tooltip, Menu에 native button, Button 또는 IconButton을 연결합니다. |
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.

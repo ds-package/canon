@@ -114,3 +114,15 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   padding: var(--spacing-300);
   background: var(--semantic-surface-raised);
 }
+
+.playground-popover-stage,
+.playground-menu-stage,
+.playground-tooltip-stage {
+  min-height: calc(var(--spacing-400) * 9);
+  align-content: center;
+  gap: var(--spacing-100);
+}
+
+.playground-menu-stage {
+  min-height: calc(var(--spacing-400) * 11);
+}
