@@ -8,6 +8,7 @@ import { parseDocument, readDocuments, sourceToRoute, toWebHref } from './docs.m
 import { getNavigationMode, getNavigationSections, groupNavigationDocuments } from './navigation.mjs'
 import { searchDocuments } from './search.mjs'
 import { getButtonPlaygroundModel, initialButtonPlaygroundState } from './button-playground.mjs'
+import { getFieldPlaygroundModel } from './field-playground.mjs'
 
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
@@ -47,9 +48,20 @@ test('component navigation metadata covers the complete authored component corpu
 
   assert.deepEqual(componentRoutes, [
     '/docs/components/button',
+    '/docs/components/field',
     '/docs/components/icon-button',
     '/docs/components',
   ])
+})
+
+test('Field playground configures each preview state', () => {
+  assert.deepEqual(getFieldPlaygroundModel('basic'), { fieldProps: {}, defaultValue: '' })
+  assert.equal(getFieldPlaygroundModel('description').fieldProps.description, '회사 이메일을 입력해 주세요.')
+  assert.deepEqual(getFieldPlaygroundModel('error'), {
+    fieldProps: { invalid: true, errorMessage: '이메일 주소의 형식을 확인해 주세요.' },
+    defaultValue: 'lou@',
+  })
+  assert.deepEqual(getFieldPlaygroundModel('disabled'), { fieldProps: { disabled: true }, defaultValue: '' })
 })
 
 test('authored navigation metadata covers the complete left navigation corpus', async () => {

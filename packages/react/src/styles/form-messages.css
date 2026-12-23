@@ -1,3 +1,5 @@
+.canon-field-description,
+.canon-field-error,
 .canon-select-description,
 .canon-select-error,
 .canon-text-field-description,
@@ -13,6 +15,7 @@
   line-height: var(--typography-body-14-line-height);
 }
 
+.canon-field-description,
 .canon-select-description,
 .canon-text-field-description,
 .canon-text-area-description,
@@ -20,6 +23,7 @@
   color: var(--semantic-text-helper);
 }
 
+.canon-field-error,
 .canon-select-error,
 .canon-text-field-error,
 .canon-text-area-error,

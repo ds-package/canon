@@ -33,7 +33,7 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | DialogTrigger | `DialogTriggerProps` | `children`, `open`, `defaultOpen`, `onOpenChange` | 버튼과 Dialog를 연결합니다. | 디자인 정리 필요 |
 | DialogTitle, DialogDescription, DialogBody, DialogFooter | 내부 공통 타입 | `children` | Dialog의 제목, 설명, 본문, 하단 action 영역을 구성합니다. | 디자인 정리 필요 |
 | Link | - | - | 다른 위치로 이동합니다. | 예정: 기본 |
-| Field | - | - | label, description, 오류 메시지를 form control에 공통으로 붙입니다. | 예정: 기본 |
+| [Field](./field.md) | `FieldProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `children` | 레이블과 설명, 오류 메시지를 폼 컨트롤에 연결합니다. | 문서 있음 |
 | Menu | - | - | 더보기와 action 목록을 엽니다. | 예정: 기본 |
 | Tabs | - | - | 같은 화면 안의 보기를 전환합니다. | 예정: 기본 |
 | SegmentedControl | - | - | 적은 수의 보기나 값을 바로 고릅니다. | 예정: 기본 |

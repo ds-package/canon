@@ -1,11 +1,13 @@
 import { notFound } from 'next/navigation'
 
 import { ButtonPlayground, IconButtonPlayground } from '../../../components/ButtonPlayground.jsx'
+import { FieldPlayground } from '../../../components/FieldPlayground.jsx'
 import { MarkdownPage } from '../../../components/MarkdownPage.jsx'
 import { getDocument, getDocuments } from '../../../lib/docs.mjs'
 
 const playgrounds = {
   '/docs/components/button': ButtonPlayground,
+  '/docs/components/field': FieldPlayground,
   '/docs/components/icon-button': IconButtonPlayground,
 }
 
