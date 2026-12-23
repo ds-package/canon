@@ -79,6 +79,20 @@ verified: 2026-12-20
 - Select의 폼 사용 예시와 설치 검증은 [패키지 소비 테스트](../../../scripts/package-consumption.test.mjs)에서 확인합니다.
 - 전체 확인 명령은 [Getting started의 Local verification](../../README.md#local-verification)에 있습니다.
 
+## Overlay
+
+Menu, Popover, Dialog처럼 화면 위에 여는 컴포넌트를 만들 때 적용합니다.
+무엇을 고를지는 [Overlay selection guide](../../guides/overlays.md)에서 확인합니다.
+이 절은 새 컴포넌트나 API를 약속하지 않습니다.
+
+- 검색 입력과 보조 버튼은 `menu` role 밖에 둡니다.
+- Tab과 방향키의 책임은 실제 패턴에 맞게 정합니다. 예를 들어 영역 사이는 Tab, 메뉴 항목 사이는 방향키가 맡습니다.
+- modal 여부도 실제 패턴에 맞게 정합니다. 모든 오버레이를 modal로 만들거나 모두 non-modal로 만들지 않습니다.
+- 오버레이가 겹쳐 있으면 Escape는 가장 위의 것이 먼저 받고 그것만 닫습니다.
+- modal을 취소하면 포커스를 다시 쓸 원래 트리거로 돌립니다. 행의 더보기 메뉴에서 연 Dialog라면 그 행의 더보기 버튼입니다.
+- 삭제처럼 동작의 결과로 트리거가 없어지면 포커스를 다음 행처럼 작업 흐름이 이어지는 위치로 옮깁니다.
+- 근거는 [WAI-ARIA APG Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)과 [Astryx v0.7.0: Menus and overlays](https://astryx.atmeta.com/blog/astryx-v0-7-0#menus-and-overlays)입니다.
+
 ## Comparing code and Figma
 
 1. 공통 계약은 [Component Properties](../../foundations/properties.md), 현재 React API와 시각값은 위 「React source layout」에서 확인합니다.
