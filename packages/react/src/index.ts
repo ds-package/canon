@@ -100,3 +100,6 @@ export { Popover, type PopoverProps } from './components/popover/Popover'
 export { Tooltip, type TooltipProps } from './components/tooltip/Tooltip'
 
 export { Menu, MenuItem, type MenuProps, type MenuItemProps } from './components/menu/Menu'
+export { Text, type TextProps } from './components/text/Text'
+export { Heading, type HeadingProps } from './components/heading/Heading'
+export { Stack, type StackProps } from './components/stack/Stack'

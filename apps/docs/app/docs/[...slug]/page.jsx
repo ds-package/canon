@@ -9,12 +9,16 @@ import { getDocument, getDocuments } from '../../../lib/docs.mjs'
 
 import { MenuPlayground } from '../../../components/MenuPlayground.jsx'
 import { PopoverPlayground } from '../../../components/PopoverPlayground.jsx'
+import { HeadingPlayground, StackPlayground, TextPlayground } from '../../../components/PrimitivesPlayground.jsx'
 import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
 
 const playgrounds = {
   '/docs/components/segmented-control': SegmentedControlPlayground,
   '/docs/components/tabs': TabsPlayground,
   '/docs/components/toggle-button': ToggleButtonPlayground,
+  '/docs/components/heading': HeadingPlayground,
+  '/docs/components/stack': StackPlayground,
+  '/docs/components/text': TextPlayground,
   '/docs/components/badge': BadgePlayground,
   '/docs/components/banner': BannerPlayground,
   '/docs/components/spinner': SpinnerPlayground,

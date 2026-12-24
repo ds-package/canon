@@ -25,6 +25,9 @@ Button, Checkbox, Dialog, Field, NumberField, RadioGroup, SegmentedControl, Sele
 
 Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../components/README.md)의 각 문서에 있다.
 
+[Text](../components/text.md)는 본문, [Heading](../components/heading.md)은 문서 계층을 가진 제목에 쓴다.
+[Stack](../components/stack.md)은 요소를 한 방향으로 쌓고 일정한 간격을 둘 때 쓴다.
+
 ## Guides
 
 | 가이드 | 답하는 질문 | 근거 수준 |

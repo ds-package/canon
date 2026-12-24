@@ -1,0 +1,72 @@
+.canon-text {
+  margin: var(--spacing-0);
+  color: var(--semantic-text-default);
+}
+
+.canon-text[data-color="low"] {
+  color: var(--semantic-text-low);
+}
+
+.canon-text[data-size="13"] {
+  font-family: var(--typography-body-13-font-family);
+  font-size: var(--typography-body-13-font-size);
+  font-weight: var(--typography-body-13-font-weight);
+  letter-spacing: var(--typography-body-13-letter-spacing);
+  line-height: var(--typography-body-13-line-height);
+}
+
+.canon-text[data-size="13"][data-strong] {
+  font-family: var(--typography-body-13-strong-font-family);
+  font-size: var(--typography-body-13-strong-font-size);
+  font-weight: var(--typography-body-13-strong-font-weight);
+  letter-spacing: var(--typography-body-13-strong-letter-spacing);
+  line-height: var(--typography-body-13-strong-line-height);
+}
+
+.canon-text[data-size="14"] {
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
+}
+
+.canon-text[data-size="14"][data-strong] {
+  font-family: var(--typography-body-14-strong-font-family);
+  font-size: var(--typography-body-14-strong-font-size);
+  font-weight: var(--typography-body-14-strong-font-weight);
+  letter-spacing: var(--typography-body-14-strong-letter-spacing);
+  line-height: var(--typography-body-14-strong-line-height);
+}
+
+.canon-text[data-size="16"] {
+  font-family: var(--typography-body-16-font-family);
+  font-size: var(--typography-body-16-font-size);
+  font-weight: var(--typography-body-16-font-weight);
+  letter-spacing: var(--typography-body-16-letter-spacing);
+  line-height: var(--typography-body-16-line-height);
+}
+
+.canon-text[data-size="16"][data-strong] {
+  font-family: var(--typography-body-16-strong-font-family);
+  font-size: var(--typography-body-16-strong-font-size);
+  font-weight: var(--typography-body-16-strong-font-weight);
+  letter-spacing: var(--typography-body-16-strong-letter-spacing);
+  line-height: var(--typography-body-16-strong-line-height);
+}
+
+.canon-text[data-size="18"] {
+  font-family: var(--typography-body-18-font-family);
+  font-size: var(--typography-body-18-font-size);
+  font-weight: var(--typography-body-18-font-weight);
+  letter-spacing: var(--typography-body-18-letter-spacing);
+  line-height: var(--typography-body-18-line-height);
+}
+
+.canon-text[data-size="18"][data-strong] {
+  font-family: var(--typography-body-18-strong-font-family);
+  font-size: var(--typography-body-18-strong-font-size);
+  font-weight: var(--typography-body-18-strong-font-weight);
+  letter-spacing: var(--typography-body-18-strong-letter-spacing);
+  line-height: var(--typography-body-18-strong-line-height);
+}

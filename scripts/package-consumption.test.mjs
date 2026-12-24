@@ -159,6 +159,15 @@ test('packed packages work from a consumer project', async (t) => {
     ], consumerDir), feedbackExports.map(() => 'function').join(','))
   }
 
+  for (const [flags, source] of [
+    [['--input-type=module'], "import { Text, Heading, Stack } from '@canon/react'"],
+    [[], "const { Text, Heading, Stack } = require('@canon/react')"],
+  ]) {
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write([Text, Heading, Stack].map(component => typeof component).join(','))`,
+    ], consumerDir), 'function,function,function')
+  }
+
   const renderedButton = run(
     'node',
     [
@@ -309,6 +318,15 @@ test('packed packages work from a consumer project', async (t) => {
   for (const component of ['badge', 'banner', 'spinner', 'toast']) {
     assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
   }
+  for (const component of ['text', 'heading', 'stack']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
+  assert.match(reactCss, /\.canon-text\s*\{[^}]*color: var\(--semantic-text-default\)/)
+  assert.match(reactCss, /\.canon-text\[data-color="low"\]\s*\{[^}]*color: var\(--semantic-text-low\)/)
+  assert.match(reactCss, /\.canon-heading\[data-size="36"\]\s*\{[^}]*font-size: var\(--typography-heading-36-font-size\)/)
+  assert.match(reactCss, /\.canon-text\[data-size="13"\]\[data-strong\]\s*\{[^}]*font-weight: var\(--typography-body-13-strong-font-weight\)/)
+  assert.match(reactCss, /\.canon-stack\[data-gap="025"\]\s*\{\s*gap: var\(--spacing-025\)/)
+  assert.match(reactCss, /\.canon-stack\[data-align="center"\]\s*\{\s*align-items: center/)
   const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]
   const dialogPanel = reactCss.match(/\.canon-dialog-modal\s*\{([^}]+)\}/)?.[1]
   assert.match(dialogOverlay, /background:\s*var\(--semantic-overlay-scrim\);/)
