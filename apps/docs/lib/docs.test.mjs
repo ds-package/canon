@@ -10,6 +10,7 @@ import { searchDocuments } from './search.mjs'
 import { getButtonPlaygroundModel, initialButtonPlaygroundState } from './button-playground.mjs'
 import { getFieldPlaygroundModel } from './field-playground.mjs'
 import { getChoicePlaygroundModel } from './choice-playground.mjs'
+import { feedbackExamples, spinnerSizes } from './feedback-playground.mjs'
 
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
@@ -48,12 +49,16 @@ test('component navigation metadata covers the complete authored component corpu
     .map((document) => document.route)
 
   assert.deepEqual(componentRoutes, [
+    '/docs/components/badge',
+    '/docs/components/banner',
     '/docs/components/button',
     '/docs/components/field',
     '/docs/components/icon-button',
     '/docs/components',
     '/docs/components/segmented-control',
+    '/docs/components/spinner',
     '/docs/components/tabs',
+    '/docs/components/toast-provider',
     '/docs/components/toggle-button',
   ])
 })
@@ -71,6 +76,11 @@ test('choice playgrounds copy the same size and initial states shown in the prev
   assert.match(toggle.jsx, /size="lg" defaultChecked>Show grid/)
   assert.match(toggle.jsx, /size="lg" disabled>Show guides/)
   assert.match(toggle.jsx, /size="lg" defaultChecked disabled>Show rulers/)
+})
+
+test('feedback playgrounds cover every tone and spinner size', () => {
+  assert.deepEqual(feedbackExamples.map(({ tone }) => tone), ['neutral', 'informative', 'positive', 'notice', 'negative'])
+  assert.deepEqual(spinnerSizes, ['sm', 'md', 'lg'])
 })
 
 test('Field playground configures each preview state', () => {

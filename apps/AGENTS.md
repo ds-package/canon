@@ -29,6 +29,7 @@
 - `docs/page.jsx`: `/docs` 라우트로 `docs/README.md`를 그린다.
 - `docs/[...slug]/page.jsx`: 나머지 모든 `/docs/*`. `dynamicParams = false`이고 `generateStaticParams()`가 `route`가 `/docs/`로 시작하는 문서마다 한 페이지를 만든다. 색인에 없는 경로는 `notFound()`다.
 - `docs/[...slug]/page.jsx`의 `playgrounds` 객체가 route → Playground 컴포넌트 매핑이다. 일치하는 route의 문서는 `MarkdownPage` 아래에 Playground가 붙는다. `/docs/components`와 `/docs/decisions/*`처럼 키가 없는 문서는 본문만 나온다.
+- `FeedbackPlayground.jsx`의 Badge, Banner, Spinner, Toast 예제는 테마와 상태 예제를 공유한다. 예제 값은 `lib/feedback-playground.mjs`에 둔다.
 - `globals.css`: `@canon/tokens/css`와 `@canon/react/styles.css`를 import하고 shell, markdown, search, `.playground-*` 스타일을 모두 담는다. 색은 `--semantic-*`, 반경은 `--radius-*` 토큰만 쓴다. 새 playground는 `.playground-<name>-stage` 클래스를 여기에 추가한다.
 
 ### components/

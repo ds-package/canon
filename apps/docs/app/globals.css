@@ -106,3 +106,27 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   .playground-preview-toolbar { align-items: flex-start; flex-direction: column; }
   .playground-preview-stage { min-height: 320px; padding: 24px; }
 }
+
+.feedback-playground,
+.feedback-playground-stage {
+  display: grid;
+  gap: var(--spacing-150);
+}
+
+.feedback-playground {
+  margin-block: var(--spacing-300);
+}
+
+.feedback-playground-stage {
+  padding: var(--spacing-300);
+  background: var(--semantic-surface-raised);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-md);
+}
+
+.feedback-playground-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}

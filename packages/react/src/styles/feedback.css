@@ -1,0 +1,37 @@
+.canon-feedback {
+  --canon-feedback-background: var(--semantic-surface-tinted);
+  --canon-feedback-text: var(--semantic-text-default);
+  --canon-feedback-border: var(--semantic-border-default);
+  background: var(--canon-feedback-background);
+  color: var(--canon-feedback-text);
+}
+
+.canon-feedback[data-tone="informative"] {
+  --canon-feedback-background: var(--semantic-status-informative-low);
+  --canon-feedback-text: var(--semantic-status-informative-emphasis);
+  --canon-feedback-border: var(--semantic-status-informative-default);
+}
+
+.canon-feedback[data-tone="positive"] {
+  --canon-feedback-background: var(--semantic-status-positive-low);
+  --canon-feedback-text: var(--semantic-status-positive-emphasis);
+  --canon-feedback-border: var(--semantic-status-positive-default);
+}
+
+.canon-feedback[data-tone="notice"] {
+  --canon-feedback-background: var(--semantic-status-notice-low);
+  --canon-feedback-text: var(--semantic-status-notice-emphasis);
+  --canon-feedback-border: var(--semantic-status-notice-default);
+}
+
+.canon-feedback[data-tone="negative"] {
+  --canon-feedback-background: var(--semantic-status-negative-low);
+  --canon-feedback-text: var(--semantic-status-negative-emphasis);
+  --canon-feedback-border: var(--semantic-status-negative-default);
+}
+
+.canon-feedback-content {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,19 @@
+.canon-spinner {
+  --canon-spinner-size: var(--size-20);
+  box-sizing: border-box;
+  display: inline-block;
+  inline-size: var(--canon-spinner-size);
+  block-size: var(--canon-spinner-size);
+  flex: none;
+  border: var(--border-width-strong) solid var(--semantic-border-emphasis);
+  border-block-start-color: var(--semantic-text-default);
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+}
+
+.canon-spinner[data-size="sm"] { --canon-spinner-size: var(--size-16); }
+.canon-spinner[data-size="lg"] { --canon-spinner-size: var(--size-24); }
+
+@media (prefers-reduced-motion: reduce) {
+  .canon-spinner { animation: none; }
+}

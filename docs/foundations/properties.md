@@ -127,6 +127,10 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `onFocus`, `onBlur` | React Aria focus handler | Select와 TextField에서 지원합니다. |
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
+| `aria-hidden` | boolean | 장식용 Spinner의 보조 기술 노출을 막습니다. |
+| `urgent` | boolean, 기본 `false` | 즉시 알려야 하는 Banner와 Toast를 `alert`로 읽습니다. |
+| `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. |
+| `dismissLabel` | string | Banner와 Toast의 닫기 버튼 이름입니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |

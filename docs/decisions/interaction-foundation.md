@@ -11,6 +11,8 @@ navigationOrder: 2
 
 Canon은 현재 `@canon/react`에서 Button, IconButton, Checkbox, Dialog, Field, NumberField, RadioGroup, SegmentedControl, Select, Switch, Tabs, TextArea, TextField, ToggleButton을 제공한다. 사용 문서와 Playground 제공 범위는 [Components](../components/README.md)에서 확인한다. Figma variant와 component property는 설계 상태를 표현하지만, 브라우저의 focus, keyboard, dismissal, collection behavior를 실행하지 않는다.
 
+Badge와 Spinner는 HTML 시맨틱을 사용한다. Banner와 Toast의 닫기와 보조 동작에는 Canon의 Button과 IconButton을 사용한다.
+
 Dialog, Select, ComboBox처럼 상호작용이 복잡한 컴포넌트의 행동 계층을 처음부터 직접 구현하면 focus 복귀, 중첩 overlay, typeahead, form 연동, 국제화와 보조 기술 동작을 Canon이 계속 유지해야 한다.
 
 ## Decision

@@ -139,6 +139,17 @@ test('packed packages work from a consumer project', async (t) => {
     'Button,Checkbox,Dialog,Field,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
   )
 
+  const feedbackExports = ['Badge', 'Banner', 'Spinner', 'ToastProvider', 'useToast']
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = JSON.stringify(feedbackExports)
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${names}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), feedbackExports.map(() => 'function').join(','))
+  }
+
   const renderedButton = run(
     'node',
     [
@@ -286,6 +297,10 @@ test('packed packages work from a consumer project', async (t) => {
   }))
   assert.equal(cssImports.length, (reactCssEntry.match(/@import\b/g) ?? []).length)
   const reactCss = [...cssParts, reactCssEntry].join('\n')
+  for (const component of ['badge', 'banner', 'spinner', 'toast']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
+  assert.match(reactCss, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.canon-spinner\s*\{\s*animation: none;/)
   const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]
   const dialogPanel = reactCss.match(/\.canon-dialog-modal\s*\{([^}]+)\}/)?.[1]
   assert.match(dialogOverlay, /background:\s*var\(--semantic-overlay-scrim\);/)
