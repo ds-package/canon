@@ -33,6 +33,7 @@ Figma 변수는 다섯 컬렉션이다.
   - `gray`는 색조가 없는 중립 회색이다.
   - 명도는 단계마다 `warm`과 0.02 안쪽으로 맞춘다. tint를 바꿔도 대비가 거의 그대로다.
   - 글자 대비를 맞추려고 램프 값을 끌어내리지 않는다. 대비가 모자라면 시멘틱 토큰이 더 진한 단계를 고른다(2026-11-16, `gray/700` `#767676`→`#8a8a8a`).
+  - 다크 `surface/raised`용으로 `gray/975`(`#383838`)을 둔다.
   - 다크 배경용으로 `gray/1100`(`#1a1a1a`)을 하나 더 둔다.
 - 각 색에 알파 토큰 `alpha-100`, `alpha-200`, `alpha-300`이 있다.
   - 값은 해당 색 `600`에 불투명도 8%, 16%, 24%를 준 것이다.
@@ -157,7 +158,7 @@ light 값은 `tint=cool` 기준이다. `*` 표시는 「5. Values that differ fr
 | `background/low` | gray/50 | gray/1100 |
 | `background/inverse` | gray/1100 | white |
 | `surface/default` | white | gray/1000 |
-| `surface/raised` | white | gray/950 |
+| `surface/raised` | white | gray/975 |
 | `surface/overlay` | white | gray/900 |
 | `surface/tinted` | gray/50 | gray/950 |
 | `control/neutral` | gray/50 | gray/950 |

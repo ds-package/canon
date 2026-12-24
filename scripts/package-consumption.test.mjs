@@ -286,7 +286,11 @@ test('packed packages work from a consumer project', async (t) => {
   }))
   assert.equal(cssImports.length, (reactCssEntry.match(/@import\b/g) ?? []).length)
   const reactCss = [...cssParts, reactCssEntry].join('\n')
-  assert.match(reactCss, /--semantic-overlay-scrim/)
+  const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]
+  const dialogPanel = reactCss.match(/\.canon-dialog-modal\s*\{([^}]+)\}/)?.[1]
+  assert.match(dialogOverlay, /background:\s*var\(--semantic-overlay-scrim\);/)
+  assert.match(dialogPanel, /background:\s*var\(--semantic-surface-raised\);/)
+  assert.doesNotMatch(dialogPanel, /(?:box-shadow|border)\s*:/)
   for (const variant of ['primary', 'secondary', 'quiet', 'destructive']) {
     assert.match(reactCss, new RegExp(`\\.canon-button\\[data-variant="${variant}"\\]`))
   }
