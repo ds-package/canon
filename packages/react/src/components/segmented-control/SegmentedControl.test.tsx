@@ -64,3 +64,19 @@ test('requires a group name and unique option values', () => {
     </SegmentedControl>,
   )).toThrow('SegmentedControl option values must be unique')
 })
+
+test('disables all options while retaining the selected value', async () => {
+  const user = userEvent.setup()
+  const onValueChange = vi.fn()
+  render(<SegmentedControl aria-label="View" disabled defaultValue="grid" onValueChange={onValueChange}>{options}</SegmentedControl>)
+  const radios = screen.getAllByRole<HTMLInputElement>('radio')
+  expect(radios.every((radio) => radio.disabled)).toBe(true)
+  await user.click(radios[2])
+  expect(onValueChange).not.toHaveBeenCalled()
+  expect(radios[0].checked).toBe(true)
+})
+
+test.each(['sm', 'md', 'lg'] as const)('sets the %s size on the radio group', (size) => {
+  render(<SegmentedControl aria-label="View" size={size}>{options}</SegmentedControl>)
+  expect(screen.getByRole('radiogroup').getAttribute('data-size')).toBe(size)
+})

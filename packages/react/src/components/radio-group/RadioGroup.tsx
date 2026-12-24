@@ -1,4 +1,4 @@
-import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import {
   FieldError,
   Label,
@@ -7,6 +7,7 @@ import {
   RadioGroup as AriaRadioGroup,
   Text,
 } from 'react-aria-components'
+import { getOptionValues } from '../selection-children'
 
 export type RadioGroupOrientation = 'horizontal' | 'vertical'
 
@@ -48,19 +49,6 @@ export type RadioGroupProps = RadioGroupBaseProps & (RadioGroupControlledProps |
 
 function isEmptyContent(content: ReactNode) {
   return content == null || content === false || (typeof content === 'string' && !content.trim())
-}
-
-function getOptionValues(children: ReactNode): string[] {
-  return Children.toArray(children).flatMap((child) => {
-    if (!isValidElement<{ children?: ReactNode; value?: unknown }>(child)) {
-      throw new Error('RadioGroup children must be RadioOption elements')
-    }
-    if (child.type === Fragment) return getOptionValues(child.props.children)
-    if (child.type !== RadioOption) {
-      throw new Error('RadioGroup children must be RadioOption elements')
-    }
-    return typeof child.props.value === 'string' ? [child.props.value] : []
-  })
 }
 
 /**
@@ -110,7 +98,7 @@ export function RadioGroup({
   if (value !== undefined && !readOnly && typeof onValueChange !== 'function') {
     throw new Error('Controlled RadioGroup requires onValueChange')
   }
-  const optionValues = getOptionValues(children)
+  const optionValues = getOptionValues(children, RadioOption, 'RadioGroup children must be RadioOption elements')
   if (optionValues.length === 0) {
     throw new Error('RadioGroup requires at least one RadioOption')
   }

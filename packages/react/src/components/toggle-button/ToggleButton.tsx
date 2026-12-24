@@ -24,6 +24,15 @@ export type ToggleButtonProps = ToggleButtonBaseProps & (
  * - 같은 위치에서 내용 패널을 전환하면 {@link Tabs}를 씁니다.
  * - 환경 설정에서 상태를 켜고 끄면 Switch를 씁니다.
  * <!-- /canon:selection -->
+ *
+ * ### 제약
+ * - `children`은 비어 있지 않은 보이는 이름이다(throw). 켜짐과 꺼짐에서 같은 이름을 쓴다.
+ * - `checked`와 `defaultChecked`는 함께 쓸 수 없다(throw). 제어 방식의 `checked`에는 `onCheckedChange`가 필요하다(throw).
+ *
+ * ### 예시
+ * ```tsx
+ * <ToggleButton defaultChecked>격자 표시</ToggleButton>
+ * ```
  */
 export function ToggleButton({
   children,

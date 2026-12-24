@@ -44,6 +44,7 @@
 - `navigation.mjs`: 사이드바 섹션 키는 `getting-started`, `foundation`, `architecture`, 컴포넌트는 `navigation: component`다. `navigationOrder`가 없으면 맨 뒤에서 title 순이다. `/docs/components`는 컴포넌트 목록 맨 앞으로 옮긴다.
 - `search.mjs`: 모든 검색어가 title·headings·body 중 하나에 있어야 하고 점수는 title 3, headings 2, body 1이다. 기본 8건이다.
 - `button-playground.mjs`: `initialButtonPlaygroundState`(동결 객체, 기본 `variant: 'secondary'`, `size: 'lg'`)와 `getButtonPlaygroundModel(state)`. 모델은 미리보기 props, theme, 복사용 `jsx` 문자열을 돌려주는 순수 함수다. `component`가 `'icon'`이면 IconButton 모델이고 `destructive` variant는 `secondary`로 바꾼다.
+- `choice-playground.mjs`: `getChoicePlaygroundModel(component, size, dark)`가 Tabs, SegmentedControl, ToggleButton의 미리보기 항목과 테마, 복사용 JSX를 만든다.
 - `docs.test.mjs`: 아래 Testing Requirements 참고.
 
 ## For AI Agents

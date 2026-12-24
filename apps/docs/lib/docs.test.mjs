@@ -70,6 +70,7 @@ test('choice playgrounds copy the same size and initial states shown in the prev
   const toggle = getChoicePlaygroundModel('toggle-button', 'lg')
   assert.match(toggle.jsx, /size="lg" defaultChecked>Show grid/)
   assert.match(toggle.jsx, /size="lg" disabled>Show guides/)
+  assert.match(toggle.jsx, /size="lg" defaultChecked disabled>Show rulers/)
 })
 
 test('Field playground configures each preview state', () => {

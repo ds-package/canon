@@ -47,6 +47,7 @@ import { SegmentedControl, SegmentedControlOption } from '@canon/react'
 - 항목 이름은 짧게 씁니다.
 - 방향키로 다음 또는 이전 값을 선택합니다. 끝에 도달하면 반대쪽으로 순환하고 비활성 항목은 건너뜁니다.
 - 이미 선택된 항목을 다시 눌러도 미선택 상태로 돌아가지 않습니다.
+- 폼에 값을 제출해야 하는 선택에는 RadioGroup을 씁니다.
 
 ## Playground
 

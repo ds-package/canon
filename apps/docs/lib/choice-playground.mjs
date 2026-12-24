@@ -28,6 +28,7 @@ export const choiceExamples = {
       { id: 'grid', label: 'Show grid', defaultChecked: true },
       { id: 'snap', label: 'Snap to grid' },
       { id: 'guides', label: 'Show guides', disabled: true },
+      { id: 'rulers', label: 'Show rulers', disabled: true, defaultChecked: true },
     ],
   },
 }

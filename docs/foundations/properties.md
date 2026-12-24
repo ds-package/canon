@@ -22,9 +22,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | `vertical` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
-| `id` | 비어 있지 않고 목록에서 고유한 선택 key | 필수 | SelectItem의 항목을 식별합니다. | 표시 순서나 label로 대신하지 않습니다. |
-
-Tab과 TabPanel은 같은 `id`로 연결합니다.
+| `id` | 비어 있지 않고 목록에서 고유한 선택 key | 필수 | SelectItem의 항목을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
 
@@ -127,15 +125,12 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `id` | `string \| undefined` | Button과 IconButton의 DOM id입니다. |
 | `autoFocus` | `boolean \| undefined`, 기본 `false` | Button, IconButton, Select, TextField에서 지원합니다. |
 | `onFocus`, `onBlur` | React Aria focus handler | Select와 TextField에서 지원합니다. |
-| `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button 계열에서 지원합니다. IconButton은 `aria-label`이 필수입니다. |
+| `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
-
-TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정합니다.
-SegmentedControl에는 둘 중 하나가 필수입니다.
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.
 

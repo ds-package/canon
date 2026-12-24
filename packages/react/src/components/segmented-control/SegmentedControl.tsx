@@ -1,5 +1,6 @@
-import { Children, Fragment, isValidElement, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { RadioButton, RadioField, RadioGroup as AriaRadioGroup } from 'react-aria-components'
+import { getOptionValues } from '../selection-children'
 
 type GroupLabel =
   | { 'aria-label': string; 'aria-labelledby'?: string }
@@ -20,18 +21,6 @@ export interface SegmentedControlOptionProps {
   disabled?: boolean
 }
 
-function optionValues(children: ReactNode): string[] {
-  return Children.toArray(children).flatMap((child) => {
-    if (isValidElement<{ children: ReactNode }>(child) && child.type === Fragment) {
-      return optionValues(child.props.children)
-    }
-    if (!isValidElement<SegmentedControlOptionProps>(child) || child.type !== SegmentedControlOption) {
-      throw new Error('SegmentedControl children must be SegmentedControlOption elements')
-    }
-    return [child.props.value]
-  })
-}
-
 /**
  * 한 줄의 선택지에서 값 하나를 고른다.
  *
@@ -44,6 +33,19 @@ function optionValues(children: ReactNode): string[] {
  * - 한 기능을 독립적으로 켜고 끄면 {@link ToggleButton}을 씁니다.
  * - 선택지마다 설명이 길면 RadioGroup을 씁니다.
  * <!-- /canon:selection -->
+ *
+ * ### 제약
+ * - 자식은 {@link SegmentedControlOption} 하나 이상이며 `value`가 겹치면 안 된다(throw).
+ * - 그룹 이름으로 비어 있지 않은 `aria-label` 또는 `aria-labelledby`를 지정한다(throw).
+ * - `value`와 `defaultValue`는 함께 쓸 수 없다(throw). 제어 방식의 `value`에는 `onValueChange`가 필요하다(throw).
+ *
+ * ### 예시
+ * ```tsx
+ * <SegmentedControl aria-label="보기 방식" defaultValue="grid">
+ *   <SegmentedControlOption value="grid">격자</SegmentedControlOption>
+ *   <SegmentedControlOption value="list">목록</SegmentedControlOption>
+ * </SegmentedControl>
+ * ```
  */
 export function SegmentedControl({
   children,
@@ -64,7 +66,11 @@ export function SegmentedControl({
   if (value !== undefined && typeof onValueChange !== 'function') {
     throw new Error('Controlled SegmentedControl requires onValueChange')
   }
-  const values = optionValues(children)
+  const values = getOptionValues(
+    children,
+    SegmentedControlOption,
+    'SegmentedControl children must be SegmentedControlOption elements',
+  )
   if (values.length === 0) {
     throw new Error('SegmentedControl requires at least one SegmentedControlOption')
   }
@@ -89,7 +95,12 @@ export function SegmentedControl({
   )
 }
 
-/** SegmentedControl에서 선택할 수 있는 값 하나다. */
+/**
+ * SegmentedControl에서 선택할 수 있는 값 하나다.
+ *
+ * ### 제약
+ * - `value`는 그룹에서 고유한 문자열이고 `children`은 보이는 이름이다. 둘 다 비어 있으면 안 된다(throw).
+ */
 export function SegmentedControlOption({ value, children, disabled }: SegmentedControlOptionProps) {
   if (typeof value !== 'string' || !value.trim()) {
     throw new Error('SegmentedControlOption requires a non-empty string value')

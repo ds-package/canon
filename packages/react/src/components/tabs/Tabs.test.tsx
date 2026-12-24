@@ -47,10 +47,26 @@ test('links every tab to its panel and automatically selects during keyboard nav
   expect(document.activeElement).toBe(summary)
   await user.keyboard('{End}')
   expect(document.activeElement).toBe(history)
+  expect(screen.getByRole('tab', { selected: true })).toBe(history)
   await user.keyboard('{Home}')
   expect(document.activeElement).toBe(summary)
+  expect(screen.getByRole('tab', { selected: true })).toBe(summary)
   await user.tab()
   expect(document.activeElement).toBe(screen.getByRole('tabpanel', { name: 'Summary' }))
+})
+
+test.each([
+  [<TabList><Tab id="summary">Summary</Tab></TabList>, 'Tab "summary" requires a matching TabPanel'],
+  [<><TabList><Tab id="summary">Summary</Tab></TabList><TabPanel id="summary">Summary</TabPanel><TabPanel id="history">History</TabPanel></>, 'TabPanel "history" requires a matching Tab'],
+  [<><TabList><Tab id="summary">Summary</Tab><Tab id="summary">Duplicate</Tab></TabList><TabPanel id="summary">Summary</TabPanel></>, 'Tab ids must be unique'],
+  [<><TabList><Tab id="summary">Summary</Tab></TabList><TabPanel id="summary">Summary</TabPanel><TabPanel id="summary">Duplicate</TabPanel></>, 'TabPanel ids must be unique'],
+])('rejects mismatched compositions with %s', (children, message) => {
+  expect(() => render(<Tabs>{children}</Tabs>)).toThrow(message)
+})
+
+test.each(['sm', 'md', 'lg'] as const)('sets the %s size on the tabs group', (size) => {
+  render(<Tabs size={size}>{panels}</Tabs>)
+  expect(screen.getByRole('tablist').closest('.canon-tabs')?.getAttribute('data-size')).toBe(size)
 })
 
 test('reports a controlled value and leaves the active panel to the caller', async () => {

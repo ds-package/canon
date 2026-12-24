@@ -11,9 +11,10 @@
   background: var(--semantic-control-selected-pressed);
 }
 
-.canon-toggle-button[data-focus-visible] {
-  outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--border-width-focus);
+.canon-toggle-button[data-selected][data-disabled] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-selected);
+  text-underline-offset: var(--spacing-025);
 }
 
 @media (forced-colors: active) {

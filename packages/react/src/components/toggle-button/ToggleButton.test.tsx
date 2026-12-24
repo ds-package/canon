@@ -28,10 +28,15 @@ test('reports controlled changes and ignores input when disabled', async () => {
   expect(screen.getByRole('button', { name: 'Pin', pressed: true })).toBeTruthy()
 
   rerender(<ToggleButton checked disabled onCheckedChange={onCheckedChange}>Pin</ToggleButton>)
-  const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Pin' })
+  const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Pin', pressed: true })
   expect(button.disabled).toBe(true)
   await user.click(button)
   expect(onCheckedChange).toHaveBeenCalledTimes(1)
+})
+
+test.each(['sm', 'md', 'lg'] as const)('sets the %s size on the button', (size) => {
+  render(<ToggleButton size={size}>Pin</ToggleButton>)
+  expect(screen.getByRole('button').getAttribute('data-size')).toBe(size)
 })
 
 test('defaults to the supplied pressed state without submitting a form', async () => {
