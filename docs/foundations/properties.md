@@ -142,7 +142,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
 | `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
-| `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 보이는 안내를 덧붙입니다. |
+| `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 작성한 안내를 접근 가능한 이름에 덧붙입니다. |
 | `aria-hidden` | boolean | 장식용 Spinner와 Divider의 보조 기술 노출을 막습니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |

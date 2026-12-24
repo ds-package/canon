@@ -44,7 +44,8 @@ export function Link({ href, children, target, newWindowLabel }: LinkProps) {
 
   return (
     <AriaLink className="canon-link" href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined}>
-      {target === '_blank' ? `${children} (${newWindowLabel})` : children}
+      {children}
+      {target === '_blank' && <span className="canon-link-new-window-label"> ({newWindowLabel})</span>}
     </AriaLink>
   )
 }

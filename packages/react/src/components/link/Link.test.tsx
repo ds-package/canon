@@ -20,12 +20,13 @@ test('renders a named anchor and shows keyboard focus', async () => {
   expect(link.hasAttribute('data-focus-visible')).toBe(true)
 })
 
-test('isolates a new tab and includes the visible notice in the accessible name', () => {
+test('isolates a new tab and includes a visually hidden notice in the accessible name', () => {
   render(<Link href="https://example.com" target="_blank" newWindowLabel="새 탭에서 열림">자료 보기</Link>)
 
-  const link = screen.getByRole('link', { name: '자료 보기 (새 탭에서 열림)' })
+  const link = screen.getByRole('link', { name: /^자료 보기\s*\(새 탭에서 열림\)$/ })
   expect(link.getAttribute('target')).toBe('_blank')
   expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+  expect(screen.getByText('(새 탭에서 열림)').classList.contains('canon-link-new-window-label')).toBe(true)
 })
 
 test.each([
