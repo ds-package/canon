@@ -33,6 +33,7 @@
 
 ### components/
 - `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
+- `ContentNavigationPlayground.jsx`: Accordion, Avatar, Breadcrumb, Skeleton 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `PrimitivesPlayground.jsx`: Text, Heading, Stack 예제가 테마 전환과 미리보기 틀을 공유한다.
 - `FeedbackPlayground.jsx`: Badge, Banner, Spinner, Toast 예제가 테마 전환과 미리보기 틀을 공유한다.
 - `DocsShell.jsx`: 서버 컴포넌트. `groupNavigationDocuments`로 내비게이션을 한 번 만들어 상단바(`DocsAreaNavigation`, `Search`, GitHub 링크), `SidebarNavigation`, `<main>`을 배치한다.
@@ -45,6 +46,7 @@
 
 ### lib/
 - `feedback-playground.mjs`: 상태 색 예제와 Spinner 크기 목록을 제공한다.
+- `content-navigation-playground.mjs`: Avatar 크기와 Skeleton 모양 예제를 제공한다.
 - `docs.mjs`: `readDocuments()`가 `DESIGN.md`와 repo `docs/` 아래 모든 `.md`를 재귀로 읽되 `PRIVATE_DOCS_DIRECTORY`(`docs/maintainers`)는 건너뛴다. `sourceToRoute`는 `DESIGN.md` → `/`, `docs/README.md` → `/docs`처럼 매핑한다(`README`는 디렉터리 route). `toWebHref`는 상대 `.md` 링크를 web route로(`docs/maintainers/` 문서는 제외), 그 밖의 repo 경로와 `docs/maintainers/` 문서 링크를 `https://github.com/ds-package/canon/(blob|tree)/main/...`으로 바꾼다. `parseDocument`는 frontmatter의 `navigation`, `navigationOrder`, 첫 heading(title), headings, 검색용 body를 뽑는다. `getDocumentIndex()`는 `markdown` 본문을 뺀 색인이다.
 - `navigation.mjs`: 사이드바 섹션 키는 `getting-started`, `foundation`, `architecture`, 컴포넌트는 `navigation: component`다. `navigationOrder`가 없으면 맨 뒤에서 title 순이다. `/docs/components`는 컴포넌트 목록 맨 앞으로 옮긴다.
 - `search.mjs`: 모든 검색어가 title·headings·body 중 하나에 있어야 하고 점수는 title 3, headings 2, body 1이다. 기본 8건이다.

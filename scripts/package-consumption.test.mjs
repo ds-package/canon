@@ -177,6 +177,16 @@ test('packed packages work from a consumer project', async (t) => {
     ], consumerDir), 'function,function,function,function,function')
   }
 
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = ['Avatar', 'Skeleton', 'Breadcrumb', 'Accordion', 'AccordionItem']
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), 'function,function,function,function,function')
+  }
+
   const renderedButton = run(
     'node',
     [
@@ -337,6 +347,9 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-stack\[data-gap="025"\]\s*\{\s*gap: var\(--spacing-025\)/)
   assert.match(reactCss, /\.canon-stack\[data-align="center"\]\s*\{\s*align-items: center/)
   for (const component of ['link', 'divider', 'card', 'list', 'list-item']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
+  for (const component of ['avatar', 'skeleton', 'breadcrumb', 'accordion']) {
     assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
   }
   const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]
