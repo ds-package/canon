@@ -36,4 +36,6 @@ import { Spinner } from '@canon/react'
 
 ## Playground
 
-Playground에서 세 크기를 확인할 수 있습니다. Canon에 모션 시간 토큰이 없어 현재 링은 정적으로 표시합니다.
+Playground에서 세 크기를 확인할 수 있습니다.
+Spinner는 Button의 로딩 표시와 같은 속도로 회전합니다.
+기기에서 모션 감소를 선택하면 정적인 링으로 진행 중 상태를 표시합니다.

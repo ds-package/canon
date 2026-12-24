@@ -12,7 +12,7 @@ navigationOrder: 5
 | --- | --- | --- | --- |
 | `fast` | `--duration-fast` | 120ms | Switch의 배경색과 손잡이 전환 |
 | `normal` | `--duration-normal` | 160ms | Dialog의 배경과 패널 등장 |
-| `slow` | `--duration-slow` | 640ms | Button 로딩 표시의 한 바퀴 |
+| `slow` | `--duration-slow` | 640ms | Button 로딩 표시와 Spinner의 한 바퀴 |
 
 타이밍 함수는 각 컴포넌트의 CSS에서 정합니다.
 콘텐츠를 화면에 유지하는 시간은 모션 시간과 별개로 정합니다.
