@@ -19,7 +19,7 @@
 
 | Directory | Purpose |
 |-----------|---------|
-| `tokens/` | 토큰 원본 JSON 12개. 이 파일의 "tokens/ 레이어 구조" 절을 본다. 이 디렉터리에는 `AGENTS.md`를 두지 않는다. |
+| `tokens/` | 토큰 원본 JSON 13개. 이 파일의 "tokens/ 레이어 구조" 절을 본다. 이 디렉터리에는 `AGENTS.md`를 두지 않는다. |
 | `scripts/` | Style Dictionary 빌드와 회귀 테스트 (see `scripts/AGENTS.md`) |
 | `preview/` | 정적 토큰 프리뷰 페이지와 테스트 (see `preview/AGENTS.md`) |
 | `src/` | TypeScript 토큰 참조 객체 (see `src/AGENTS.md`) |
@@ -41,12 +41,13 @@
 | `icon.json` | `icon.size.*`. `size.*`를 가리킨다. |
 | `border.json` | `border.width.default`·`strong`·`selected`·`focus`. 색 `semantic.*.border`와 CSS 이름이 겹치지 않는다(`--border-width-*`와 `--semantic-border-*`). |
 | `shadow.json` | `shadow.none`~`2xl`. Figma 변수에 없는 코드 전용 토큰이다. |
+| `motion.json` | `duration.*`와 `easing.*` 프리미티브, 이를 참조하는 `motion.*` 쓰임 토큰. 코드 전용이다. |
 | `typography.json` | `font.family/size/weight`, `line-height`, `letter-spacing` 프리미티브와 `typography.display/heading/body/label/caption` 합성 스타일. |
 
 - 계층: 프리미티브(`color`, `size`) → 축(`tint`, `brand`, `shape`) → `semantic`. 컴포넌트의 색은 `semantic`만 소비하고, 크기는 `spacing`, `control.height`, `icon.size`, `border.width`, `radius`를 쓴다.
 - 축 이름과 기본 모드는 `scripts/build.js`의 `AXES`(`tint: cool`, `brand: default`, `shape: default`)가 정한다. 기본 모드는 `:root`에, 나머지는 `[data-<axis>="<mode>"]`에 출력된다. 새 축은 `AXES`와 `src/index.ts`를 함께 고친다.
 - 소비처: `scripts/build.js`(CSS·Tailwind 생성), `packages/cli/src/commands/eject.ts`(소비 프로젝트의 `canon/tokens/`로 `*.json` 복사), `./tokens/*.json` export(원본 직접 import), 패키지 테스트.
-- **`tokens/`에는 `AGENTS.md`나 토큰이 아닌 파일을 추가하지 않는다.** `package.json`의 `files`가 `tokens` 디렉터리 전체를 npm에 배포하고, 빌드 소스 glob이 `tokens/**/*.json`이며, `eject`가 `.json` 파일을 전부 복사한다. `scripts/package-smoke.test.js`는 `readdir`로 이 디렉터리를 나열해 `npm pack` 파일 목록과 비교하고, `scripts/package-consumption.test.mjs`는 eject 결과가 정확히 이 12개 JSON인지 단언한다.
+- **`tokens/`에는 `AGENTS.md`나 토큰이 아닌 파일을 추가하지 않는다.** `package.json`의 `files`가 `tokens` 디렉터리 전체를 npm에 배포하고, 빌드 소스 glob이 `tokens/**/*.json`이며, `eject`가 `.json` 파일을 전부 복사한다. `scripts/package-smoke.test.js`는 `readdir`로 이 디렉터리를 나열해 `npm pack` 파일 목록과 비교하고, `scripts/package-consumption.test.mjs`는 eject 결과가 정확히 이 13개 JSON인지 단언한다.
 
 ## For AI Agents
 

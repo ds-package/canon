@@ -27,6 +27,7 @@ verified: 2026-11-23
 | 플랫폼 공통 property 의미와 React props, runtime 상태, Figma property의 책임과 이름을 정한다 | [Component Properties](./docs/foundations/properties.md) |
 | 컬러 토큰의 이름, 값, 계층, 바인딩을 정한다 | [Color](./docs/foundations/color.md) |
 | 타이포 역할과 Figma 텍스트 스타일을 정한다 | [Typography](./docs/foundations/typography.md) |
+| 애니메이션과 전환에 쓸 시간을 고른다 | [Motion](./docs/foundations/motion.md) |
 | 아이콘 규격과 Phosphor 사용 방식을 정한다 | [Icons](./docs/foundations/icons.md) |
 
 ## Building Canon

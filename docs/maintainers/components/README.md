@@ -73,7 +73,7 @@ verified: 2026-12-20
 
 - `packages/react/src/components/<kebab-name>/`에 함께 바뀌는 컴포넌트의 PascalCase 구현과 테스트, 전용 CSS를 둡니다.
 - [React 공개 export](../../../packages/react/src/index.ts)는 공개 이름을 구현에 연결합니다.
-- [공유 CSS](../../../packages/react/src/styles/)에는 여러 컴포넌트가 쓰는 폼 배치, 컨트롤 크기, 메시지 스타일과 모션 감소 규칙을 둡니다.
+- [공유 CSS](../../../packages/react/src/styles/)에는 여러 컴포넌트가 쓰는 폼 배치, 컨트롤 크기, 메시지 스타일, 상태색(`feedback.css`), 공통 모션(`motion.css`)과 모션 감소 규칙을 둡니다.
 - [공개 CSS 진입점](../../../packages/react/styles.css)은 패키지에 포함된 파일을 기존 적용 순서로 읽습니다.
 - Select는 [공통 property 계약](../../foundations/properties.md)에서 시작해 [구현·테스트·CSS](../../../packages/react/src/components/select/)를 확인합니다.
 - Select의 폼 사용 예시와 설치 검증은 [패키지 소비 테스트](../../../scripts/package-consumption.test.mjs)에서 확인합니다.

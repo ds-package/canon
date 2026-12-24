@@ -20,6 +20,28 @@ const rootVariables = declarationsFor(':root')
 const darkVariables = new Map([...rootVariables, ...declarationsFor('[data-theme="dark"]')])
 const warmVariables = new Map([...rootVariables, ...declarationsFor('[data-tint="warm"]')])
 
+test('exports motion uses as aliases for durations and easing curves', () => {
+  for (const duration of [50, 100, 150, 200, 250, 300, 400, 500, 600]) {
+    assert.equal(rootVariables.get(`--duration-${duration}`), `${duration}ms`)
+  }
+  for (const [use, [duration, easing]] of Object.entries({
+    enter: [200, 'decelerate'],
+    exit: [150, 'accelerate'],
+    move: [250, 'balanced'],
+    expand: [300, 'decelerate'],
+    collapse: [200, 'accelerate'],
+    transition: [400, 'balanced'],
+    press: [100, 'balanced'],
+    hover: [100, 'balanced'],
+  })) {
+    assert.equal(rootVariables.get(`--motion-${use}-duration`), `var(--duration-${duration})`)
+    assert.equal(rootVariables.get(`--motion-${use}-easing`), `var(--easing-${easing})`)
+  }
+  assert.equal(rootVariables.get('--motion-continuous-easing'), 'var(--easing-linear)')
+  assert.equal(rootVariables.get('--easing-linear'), 'linear')
+  assert.equal(rootVariables.has('--motion-continuous-duration'), false)
+})
+
 const resolveColor = (variables, name, seen = new Set()) => {
   assert.ok(!seen.has(name), `Circular CSS variable reference at ${name}`)
   seen.add(name)

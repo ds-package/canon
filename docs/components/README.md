@@ -44,11 +44,12 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [ToggleButton](./toggle-button.md) | `ToggleButtonProps` | `children`, `size`, `disabled`, `checked`, `defaultChecked`, `onCheckedChange` | 버튼으로 한 기능을 켜고 끕니다. | 문서 있음 |
 | Tooltip | - | - | IconButton처럼 짧은 이름을 보충합니다. | 예정: 기본 |
 | Popover | - | - | 버튼에 연결된 작은 패널을 엽니다. | 예정: 기본 |
-| Toast | - | - | 동작의 결과를 잠깐 알립니다. | 예정: 기본 |
-| Banner | - | - | 페이지나 영역 단위의 상태를 알립니다. | 예정: 기본 |
-| Badge | - | - | 상태와 개수를 표시합니다. | 예정: 기본 |
+| [ToastProvider](./toast-provider.md) | `ToastProviderProps` | `children` | 동작 결과를 짧게 알립니다. | 문서 있음 |
+| [Banner](./banner.md) | `BannerProps` | `children`, `tone`, `urgent`, `onDismiss`, `dismissLabel` | 페이지나 영역에 안내를 유지합니다. | 문서 있음 |
+| [Badge](./badge.md) | `BadgeProps` | `children`, `tone`, `variant`, `aria-label` | 대상 옆에 상태나 개수를 표시합니다. | 문서 있음 |
 | Avatar | - | - | 사람이나 조직을 표시합니다. | 예정: 기본 |
-| Spinner, ProgressBar | - | - | 진행 상태를 표시합니다. | 예정: 기본 |
+| [Spinner](./spinner.md) | `SpinnerProps` | `size`, `aria-label`, `aria-hidden` | 완료 시점을 알 수 없는 진행 상태를 표시합니다. | 문서 있음 |
+| ProgressBar | - | - | 진행량을 표시합니다. | 예정: 기본 |
 | Skeleton | - | - | 콘텐츠 자리를 먼저 보여 줍니다. | 예정: 기본 |
 | Card | - | - | 관련 콘텐츠를 한 단위로 묶습니다. | 예정: 기본 |
 | Divider | - | - | 영역을 나눕니다. | 예정: 기본 |

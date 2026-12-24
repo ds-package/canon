@@ -365,6 +365,60 @@ export const tokens = {
     '4xl': cssVar('radius-4xl'),
     full: cssVar('radius-full'),
   },
+  duration: {
+    '50': cssVar('duration-50'),
+    '100': cssVar('duration-100'),
+    '150': cssVar('duration-150'),
+    '200': cssVar('duration-200'),
+    '250': cssVar('duration-250'),
+    '300': cssVar('duration-300'),
+    '400': cssVar('duration-400'),
+    '500': cssVar('duration-500'),
+    '600': cssVar('duration-600'),
+  },
+  easing: {
+    decelerate: cssVar('easing-decelerate'),
+    accelerate: cssVar('easing-accelerate'),
+    balanced: cssVar('easing-balanced'),
+    linear: cssVar('easing-linear'),
+  },
+  motion: {
+    enter: {
+      duration: cssVar('motion-enter-duration'),
+      easing: cssVar('motion-enter-easing'),
+    },
+    exit: {
+      duration: cssVar('motion-exit-duration'),
+      easing: cssVar('motion-exit-easing'),
+    },
+    move: {
+      duration: cssVar('motion-move-duration'),
+      easing: cssVar('motion-move-easing'),
+    },
+    expand: {
+      duration: cssVar('motion-expand-duration'),
+      easing: cssVar('motion-expand-easing'),
+    },
+    collapse: {
+      duration: cssVar('motion-collapse-duration'),
+      easing: cssVar('motion-collapse-easing'),
+    },
+    transition: {
+      duration: cssVar('motion-transition-duration'),
+      easing: cssVar('motion-transition-easing'),
+    },
+    press: {
+      duration: cssVar('motion-press-duration'),
+      easing: cssVar('motion-press-easing'),
+    },
+    hover: {
+      duration: cssVar('motion-hover-duration'),
+      easing: cssVar('motion-hover-easing'),
+    },
+    continuous: {
+      easing: cssVar('motion-continuous-easing'),
+    },
+  },
   shadow: {
     none: cssVar('shadow-none'),
     sm: cssVar('shadow-sm'),

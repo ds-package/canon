@@ -1,0 +1,17 @@
+.canon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-025) var(--spacing-100);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--typography-label-12-strong-font-family);
+  font-size: var(--typography-label-12-strong-font-size);
+  font-weight: var(--typography-label-12-strong-font-weight);
+  letter-spacing: var(--typography-label-12-strong-letter-spacing);
+  line-height: var(--typography-label-12-strong-line-height);
+}
+
+.canon-badge[data-variant="outline"] {
+  background: transparent;
+  border-color: var(--canon-feedback-border-emphasis);
+}

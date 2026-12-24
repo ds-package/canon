@@ -106,3 +106,11 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   .playground-preview-toolbar { align-items: flex-start; flex-direction: column; }
   .playground-preview-stage { min-height: 320px; padding: 24px; }
 }
+
+.playground-feedback-stage {
+  gap: var(--spacing-150);
+  min-height: 0;
+  place-items: stretch;
+  padding: var(--spacing-300);
+  background: var(--semantic-surface-raised);
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { chmod, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
+import { chmod, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -21,7 +21,16 @@ test('packed packages work from a consumer project', async (t) => {
 
   await mkdir(packDir)
   await mkdir(consumerDir)
-  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/tokens'))
+  // 배포 직전의 모션 토큰을 새 peer 범위의 최소 버전으로 패키징한다.
+  const tokensDir = path.join(repoRoot, 'packages/tokens')
+  const stagedTokens = path.join(workDir, 'tokens')
+  const tokenManifest = require('../packages/tokens/package.json')
+  await mkdir(stagedTokens)
+  for (const file of tokenManifest.files) {
+    await cp(path.join(tokensDir, file), path.join(stagedTokens, file), { recursive: true })
+  }
+  await writeFile(path.join(stagedTokens, 'package.json'), JSON.stringify({ ...tokenManifest, version: '2.1.0' }))
+  run('npm', ['pack', '--pack-destination', packDir], stagedTokens)
   run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/cli'))
   run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/react'))
 
@@ -138,6 +147,17 @@ test('packed packages work from a consumer project', async (t) => {
     ], consumerDir),
     'Button,Checkbox,Dialog,Field,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
   )
+
+  const feedbackExports = ['Badge', 'Banner', 'Spinner', 'ToastProvider', 'useToast']
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = JSON.stringify(feedbackExports)
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${names}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), feedbackExports.map(() => 'function').join(','))
+  }
 
   const renderedButton = run(
     'node',
@@ -286,6 +306,9 @@ test('packed packages work from a consumer project', async (t) => {
   }))
   assert.equal(cssImports.length, (reactCssEntry.match(/@import\b/g) ?? []).length)
   const reactCss = [...cssParts, reactCssEntry].join('\n')
+  for (const component of ['badge', 'banner', 'spinner', 'toast']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
   const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]
   const dialogPanel = reactCss.match(/\.canon-dialog-modal\s*\{([^}]+)\}/)?.[1]
   assert.match(dialogOverlay, /background:\s*var\(--semantic-overlay-scrim\);/)
@@ -343,6 +366,7 @@ test('packed packages work from a consumer project', async (t) => {
     'color.json',
     'control.json',
     'icon.json',
+    'motion.json',
     'semantic.json',
     'shadow.json',
     'shape.json',

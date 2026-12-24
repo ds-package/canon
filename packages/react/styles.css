@@ -16,4 +16,10 @@
 @import "./src/components/tabs/tabs.css";
 @import "./src/components/radio-group/radio-group.css";
 @import "./src/components/dialog/dialog.css";
+@import "./src/styles/feedback.css";
+@import "./src/components/badge/badge.css";
+@import "./src/components/spinner/spinner.css";
+@import "./src/components/banner/banner.css";
+@import "./src/components/toast/toast.css";
+@import "./src/styles/motion.css";
 @import "./src/styles/reduced-motion.css";
