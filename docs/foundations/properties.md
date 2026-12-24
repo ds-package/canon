@@ -55,7 +55,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- |
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
-| `label` | 필수 텍스트 또는 rich content | Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
+| `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
 | `description` | rich content, 기본 없음 | field와 choice control의 설명에 씁니다. | label이나 오류 메시지를 반복하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |

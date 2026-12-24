@@ -1,3 +1,4 @@
+.canon-field,
 .canon-select,
 .canon-text-field,
 .canon-text-area,
@@ -8,6 +9,7 @@
   color: var(--semantic-text-default);
 }
 
+.canon-field-label,
 .canon-select-label,
 .canon-text-field-label,
 .canon-text-area-label,

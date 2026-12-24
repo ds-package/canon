@@ -8,6 +8,7 @@ import { parseDocument, readDocuments, sourceToRoute, toWebHref } from './docs.m
 import { getNavigationMode, getNavigationSections, groupNavigationDocuments } from './navigation.mjs'
 import { searchDocuments } from './search.mjs'
 import { getButtonPlaygroundModel, initialButtonPlaygroundState } from './button-playground.mjs'
+import { getFieldPlaygroundModel } from './field-playground.mjs'
 
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
@@ -47,9 +48,28 @@ test('component navigation metadata covers the complete authored component corpu
 
   assert.deepEqual(componentRoutes, [
     '/docs/components/button',
+    '/docs/components/field',
     '/docs/components/icon-button',
     '/docs/components',
   ])
+})
+
+test('Field playground configures each preview state', () => {
+  const basic = getFieldPlaygroundModel('basic')
+  assert.deepEqual(basic.fieldProps, { label: '이메일' })
+  assert.equal(basic.defaultValue, '')
+  assert.equal(basic.theme, 'light')
+  assert.equal(getFieldPlaygroundModel('description').fieldProps.description, '회사 이메일을 입력해 주세요.')
+  const error = getFieldPlaygroundModel('error', true)
+  assert.deepEqual(error.fieldProps, { label: '이메일', invalid: true, errorMessage: '이메일 주소의 형식을 확인해 주세요.' })
+  assert.equal(error.defaultValue, 'lou@')
+  assert.equal(error.theme, 'dark')
+  assert.equal(error.jsx, [
+    '<Field label="이메일" invalid errorMessage="이메일 주소의 형식을 확인해 주세요.">',
+    '  {(controlProps) => <input {...controlProps} type="email" placeholder="lou@example.com" defaultValue="lou@" />}',
+    '</Field>',
+  ].join('\n'))
+  assert.deepEqual(getFieldPlaygroundModel('disabled').fieldProps, { label: '이메일', disabled: true })
 })
 
 test('authored navigation metadata covers the complete left navigation corpus', async () => {

@@ -75,3 +75,6 @@ export type {
   DialogProps,
   DialogTriggerProps,
 } from './components/dialog/Dialog'
+
+export { Field } from './components/field/Field'
+export type { FieldProps } from './components/field/Field'
