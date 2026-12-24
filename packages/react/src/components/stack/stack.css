@@ -1,0 +1,8 @@
+.canon-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.canon-stack[data-direction="horizontal"] {
+  flex-direction: row;
+}

@@ -27,3 +27,6 @@
 @import "./src/components/popover/popover.css";
 @import "./src/components/tooltip/tooltip.css";
 @import "./src/components/menu/menu.css";
+@import "./src/components/text/text.css";
+@import "./src/components/heading/heading.css";
+@import "./src/components/stack/stack.css";
