@@ -25,9 +25,6 @@
   border-color: var(--semantic-border-default);
   background: var(--semantic-background-default);
   box-shadow: var(--shadow-sm);
-  text-decoration: underline;
-  text-decoration-thickness: var(--border-width-selected);
-  text-underline-offset: var(--spacing-025);
 }
 
 @media (forced-colors: active) {
