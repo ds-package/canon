@@ -30,6 +30,7 @@ import { Divider, Stack } from '@canon/react'
 ```
 
 의미 있는 경계는 `separator` 역할과 방향을 전달합니다. 제목이나 문서 구조에서 이미 경계가 드러나면 장식으로 숨깁니다.
+세로 Divider는 가로로 배열한 flex 또는 grid 컨테이너 안에서 높이를 채웁니다. 일반 블록 배치에서는 높이가 없어 보이지 않습니다.
 
 ## Props
 

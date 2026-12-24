@@ -1,4 +1,4 @@
-import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 
 import { Text } from '../text/Text'
 
@@ -12,17 +12,13 @@ export interface ListProps {
  * 표시용 목록에서 ListItem을 묶는다.
  *
  * ### 제약
- * - 직접 자식으로 ListItem만 받는다.
+ * - 각 ListItem은 DOM에서 목록 바로 아래에 렌더한다.
  */
 export function List({ children }: ListProps) {
-  const items = Children.toArray(children)
-  if (items.some((item) => !isValidElement(item) || item.type !== ListItem)) {
-    throw new Error('List requires direct ListItem children')
-  }
-
+  // Safari에서 list-style: none을 적용해도 목록 의미를 유지한다.
   return (
     <ul className="canon-list" role="list">
-      <ListContext.Provider value>{items}</ListContext.Provider>
+      <ListContext.Provider value>{children}</ListContext.Provider>
     </ul>
   )
 }
@@ -46,7 +42,7 @@ export interface ListItemProps {
  * <!-- /canon:selection -->
  *
  * ### 제약
- * - List의 직접 자식으로 쓰고 슬롯에는 표시용 콘텐츠만 넣는다.
+ * - List 안에서 쓰고 슬롯에는 표시용 콘텐츠만 넣는다.
  *
  * ### 예시
  * `<List><ListItem description="PDF">주간 보고서</ListItem></List>`

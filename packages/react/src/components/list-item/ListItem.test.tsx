@@ -29,9 +29,27 @@ test('rejects a standalone item even inside a native ul', () => {
     .toThrow('ListItem requires a List parent')
 })
 
-test('rejects wrapped children that would break native list structure', () => {
-  expect(() => render(<List><div><ListItem>보고서</ListItem></div></List>))
-    .toThrow('List requires direct ListItem children')
+test('accepts fragments, components, arrays, and conditional items', () => {
+  function ReportRow() {
+    return <ListItem>컴포넌트</ListItem>
+  }
+
+  const showReport = true
+  const hideReport = false
+  render(
+    <List>
+      <><ListItem>Fragment</ListItem></>
+      <ReportRow />
+      {['배열 1', '배열 2'].map((name) => <ListItem key={name}>{name}</ListItem>)}
+      {showReport && <ListItem>조건부</ListItem>}
+      {hideReport && <ListItem>숨김</ListItem>}
+    </List>,
+  )
+
+  const list = screen.getByRole('list')
+  const items = within(list).getAllByRole('listitem')
+  expect(items.map((item) => item.textContent)).toEqual(['Fragment', '컴포넌트', '배열 1', '배열 2', '조건부'])
+  expect(items.every((item) => item.parentElement === list)).toBe(true)
 })
 
 test('rejects a nested item without an enclosing List', () => {

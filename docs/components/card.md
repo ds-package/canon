@@ -30,6 +30,7 @@ import { Card, Heading, Stack, Text } from '@canon/react'
 ```
 
 Card는 기본 의미 없는 `div`입니다. 내부 콘텐츠와 경계 사이 여백을 일정하게 유지하도록 `spacing/200`을 적용합니다. 콘텐츠 사이의 간격은 Stack으로 조절합니다.
+옅은 Card에는 Link를 두지 않습니다. 기본 blue 브랜드에서 글자 대비가 light 4.46:1, dark 3.75:1로 4.5:1에 미치지 않습니다.
 
 ## Props
 

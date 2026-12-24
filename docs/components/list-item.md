@@ -29,7 +29,9 @@ import { Badge, List, ListItem } from '@canon/react'
 </List>
 ```
 
-`List`는 `children`으로 `ListItem`을 직접 받아 `ul`로 렌더합니다. 배열이나 조건부 항목을 전달할 수 있습니다. `ListItem`은 `li`로 렌더하고 `List` 밖에서 사용하면 오류를 냅니다. 슬롯에는 배지나 아이콘 같은 표시 요소를 넣습니다. 장식 아이콘은 `aria-hidden`으로 숨깁니다.
+`List`는 `ul`로 렌더하며 ListItem에 목록 문맥을 제공해 목록 밖에서 쓰는 오류를 막습니다.
+Fragment, 컴포넌트, 배열, 조건부 항목을 전달할 수 있습니다. 각 ListItem이 만드는 `li`는 최종 DOM에서 `ul`의 바로 아래에 놓습니다.
+슬롯에는 배지나 아이콘 같은 표시 요소를 넣습니다. 장식 아이콘은 `aria-hidden`으로 숨깁니다.
 
 ## Props
 

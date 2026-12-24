@@ -17,7 +17,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 
 | 이름 | 뜻과 값 | 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- | --- |
-| `variant` | 컴포넌트의 스타일. Button 계열은 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'` | 컴포넌트별로 정합니다. | 동작 컴포넌트는 쓰임에 맞는 스타일 하나를 고릅니다. 상태 표시 컴포넌트는 면 처리를 고릅니다. | 외곽 형태와 interaction 상태를 값에 섞지 않습니다. |
+| `variant` | 컴포넌트의 스타일. Button 계열은 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'`, Card는 `'default' \| 'tinted'` | 컴포넌트별로 정합니다. | 동작 컴포넌트는 쓰임에 맞는 스타일 하나를 고릅니다. 상태 표시 컴포넌트는 면 처리를 고릅니다. Card는 표면을 고릅니다. | 외곽 형태와 interaction 상태를 값에 섞지 않습니다. |
 | `tone` | 상태 표시 컴포넌트의 의미색. 값은 해당 컴포넌트를 만들 때 정합니다. | 컴포넌트별로 정합니다. | Badge, Tag, Alert처럼 면 처리와 의미색을 따로 고르는 컴포넌트에 씁니다. | Button과 IconButton에는 두지 않습니다. |
 | `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `as` | Text를 렌더할 요소. `'span' \| 'p'` | `span` | 문단에서 `p`를 씁니다. | 제목 계층을 표현하는 데 쓰지 않습니다. |
@@ -27,7 +27,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `direction` | Stack의 배치 방향. `'vertical' \| 'horizontal'` | `vertical` | 자식을 한 방향으로 쌓습니다. | 키보드 이동 방향을 지정하는 데 쓰지 않습니다. |
 | `gap` | Stack 자식 사이 간격 토큰 단계 | `100` | 같은 Stack 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
-| `orientation` | `'horizontal' \| 'vertical'` | `vertical` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
+| `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider는 `horizontal` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
@@ -65,7 +65,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
-| `description` | rich content, 기본 없음 | field와 choice control의 설명에 씁니다. | label이나 오류 메시지를 반복하지 않습니다. |
+| `description` | rich content, ListItem은 `string`, 기본 없음 | field와 choice control의 설명, ListItem의 보조 설명에 씁니다. | 주 글자, label, 오류 메시지를 반복하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |
 | `leading`, `trailing` | 표시용 콘텐츠, 기본 없음 | ListItem 글자의 앞이나 뒤에 배치합니다. | 줄에 동작을 연결하는 데 쓰지 않습니다. |
 | `leadingIcon`, `trailingIcon` | 아이콘, 기본 없음 | Button label의 앞이나 뒤에 배치합니다. | 별도의 `show*` boolean으로 보임을 제어하지 않습니다. |
@@ -143,7 +143,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
 | `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 보이는 안내를 덧붙입니다. |
-| `aria-hidden` | boolean | 장식용 Spinner의 보조 기술 노출을 막습니다. |
+| `aria-hidden` | boolean | 장식용 Spinner와 Divider의 보조 기술 노출을 막습니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |

@@ -58,7 +58,7 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Card](./card.md) | `CardProps` | `children`, `variant` | 관련 콘텐츠를 한 단위로 묶습니다. | 문서 있음 |
 | [Divider](./divider.md) | `DividerProps` | `orientation`, `aria-hidden` | 영역을 나눕니다. | 문서 있음 |
 | [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |
-| List | `ListProps` | `children` | 표시용 ListItem을 목록으로 묶습니다. | 문서 있음 |
+| [List](./list-item.md) | `ListProps` | `children` | 표시용 ListItem을 목록으로 묶습니다. | 문서 있음 |
 | EmptyState | - | - | 데이터가 없을 때 다음 행동을 안내합니다. | 예정: 화면·AI |
 | ComboBox | - | - | 목록을 검색해 고릅니다. | 예정: 화면·AI |
 | Table, Pagination | - | - | 여러 행의 데이터를 보고 넘깁니다. | 예정: 화면·AI |
