@@ -327,6 +327,7 @@ test('packed packages work from a consumer project', async (t) => {
   for (const selector of ['canon-select-trigger', 'canon-select-popover', 'canon-select-item']) {
     assert.match(reactCss, new RegExp(`\\.${selector}`))
   }
+  assert.match(reactCss, /\.canon-select-popover,\s*\.canon-tooltip\s*\{[^}]*z-index:\s*100\s*!important;/)
   for (const size of ['sm', 'md', 'lg']) {
     assert.match(reactCss, new RegExp(`\\.canon-text-field-input\\[data-size="${size}"\\]`))
   }
