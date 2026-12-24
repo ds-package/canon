@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, it, test } from 'vitest'
 
 import { Accordion, AccordionItem, Link } from '../../index'
 
@@ -22,6 +22,7 @@ test('connects headings, buttons and panels and skips collapsed content in the t
   expect(historyPanel?.getAttribute('aria-labelledby')).toBe(history.id)
   expect(summary.getAttribute('aria-expanded')).toBe('true')
   expect(history.getAttribute('aria-expanded')).toBe('false')
+  expect(historyPanel?.getAttribute('hidden')).toBe('until-found')
   expect(historyPanel?.querySelector('[inert]')).not.toBeNull()
   expect(screen.queryByRole('link', { name: '이전 기록' })).toBeNull()
 
@@ -41,7 +42,11 @@ test('connects headings, buttons and panels and skips collapsed content in the t
   expect(screen.queryByRole('link', { name: '이전 기록' })).toBeNull()
 })
 
-test('requires a valid heading level', () => {
-  expect(() => render(<AccordionItem id="faq" title="질문" level={0 as 1}>답변</AccordionItem>))
-    .toThrow('AccordionItem requires a level from 1 to 6')
+it.each([
+  [<Accordion defaultValue=" ">답변</Accordion>, 'Accordion requires defaultValue to be a non-empty id without whitespace'],
+  [<AccordionItem id="invalid id" title="질문" level={3}>답변</AccordionItem>, 'AccordionItem requires a non-empty id without whitespace'],
+  [<AccordionItem id="faq" title=" " level={3}>답변</AccordionItem>, 'AccordionItem requires a visible title'],
+  [<AccordionItem id="faq" title="질문" level={0 as 1}>답변</AccordionItem>, 'AccordionItem requires a level from 1 to 6'],
+] as const)('rejects invalid props %#', (element, message) => {
+  expect(() => render(element)).toThrow(message)
 })

@@ -21,6 +21,6 @@
   padding: 0;
 }
 
-.canon-breadcrumb-item > [aria-hidden] {
+.canon-breadcrumb-separator {
   color: var(--semantic-text-low);
 }

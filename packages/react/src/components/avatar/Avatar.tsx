@@ -53,7 +53,11 @@ export function Avatar({ name, src, size = 'md', 'aria-hidden': hidden }: Avatar
     throw new Error('Avatar requires an sm, md, or lg size')
   }
 
-  const initials = name.trim().split(/\s+/).slice(0, 2).map((word) => [...word][0]).join('')
+  const initials = name.split(/\s+/)
+    .flatMap((word) => word.match(/[\p{L}\p{N}]/u)?.[0] ?? [])
+    .slice(0, 2)
+    .join('')
+    .replace(/[a-z]/g, (letter) => letter.toUpperCase())
 
   return (
     <span className="canon-avatar" data-size={size} role={hidden ? undefined : 'img'}

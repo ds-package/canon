@@ -129,7 +129,7 @@ React는 2026-11-23에 기본값을 반영했습니다. Figma도 같은 날 `ton
 | 이름 | 대응하는 현재 값과 변경 알림 | 생략 기본값 |
 | --- | --- | --- |
 | `defaultValue` | `value`, `onValueChange` | 빈 값 또는 미선택. Tabs는 첫 사용 가능한 탭입니다. |
-| `defaultValue` | Accordion에서 처음 펼칠 AccordionItem의 `id` | 모든 구역을 접은 채로 시작합니다. |
+| `defaultValue` (Accordion) | 없음 | 모든 구역을 접은 채로 시작합니다. |
 | `defaultChecked` | `checked`, `onCheckedChange` | `false` |
 | `defaultOpen` | `open`, `onOpenChange` | `false` |
 

@@ -40,8 +40,10 @@ navigationOrder: 5
 Button의 로딩 표시와 Spinner는 컴포넌트 스타일에서 `duration.600`을 공통 주기로 사용합니다.
 500ms와 600ms는 쓰임 시간으로 배정하지 않습니다.
 콘텐츠를 화면에 유지하는 시간은 모션 시간과 별개로 정합니다.
+Skeleton은 `duration.600`과 `transition`의 곡선으로 배경색을 번갈아 표시하고, Accordion은 `expand`와 `collapse` 토큰으로 패널 높이를 전환합니다.
 
 ## 모션 감소
 
 기기에서 모션 감소를 켜면 Dialog의 등장 모션과 Switch의 전환을 끕니다.
 Button의 로딩 표시와 Spinner는 정적인 링으로 진행 중 상태를 표시합니다.
+모션 감소를 켜면 Skeleton의 배경색 움직임과 Accordion의 패널 높이 전환을 끕니다.

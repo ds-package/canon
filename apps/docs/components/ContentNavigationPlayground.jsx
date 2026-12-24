@@ -9,13 +9,15 @@ export function AvatarPlayground() {
       <div className="playground-avatar-stage">
         <span />
         <Text size={13}>이미지</Text>
-        <Text size={13}>머리글자</Text>
+        <Text size={13}>영문 머리글자</Text>
+        <Text size={13}>한글 머리글자</Text>
         <Text size={13}>로드 실패</Text>
         {avatarSizes.map((size) => (
           <div className="playground-avatar-row" key={size}>
             <Text size={13}>{size}</Text>
             <Avatar name="Studio North" src="../../../avatar-preview.png" size={size} />
             <Avatar name="Mina Park" size={size} />
+            <Avatar name="김 민아" size={size} />
             <Avatar name="Studio East" src="data:image/png;base64,broken" size={size} />
           </div>
         ))}

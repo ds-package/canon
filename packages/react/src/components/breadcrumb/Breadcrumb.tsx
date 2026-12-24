@@ -43,10 +43,10 @@ export function Breadcrumb({ items, current, 'aria-label': label }: BreadcrumbPr
         {items.map((item, index) => (
           <li className="canon-breadcrumb-item" key={index}>
             <Link href={item.href}>{item.label}</Link>
-            <span aria-hidden="true">/</span>
+            <span className="canon-breadcrumb-separator" aria-hidden="true">/</span>
           </li>
         ))}
-        <li className="canon-breadcrumb-item" aria-current="page">{current}</li>
+        <li className="canon-breadcrumb-item"><span aria-current="page">{current}</span></li>
       </ol>
     </nav>
   )
