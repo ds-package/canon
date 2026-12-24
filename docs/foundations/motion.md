@@ -26,11 +26,11 @@ navigationOrder: 5
 
 | 쓰임 | 시간 | 곡선 | 적용 대상 |
 | --- | --- | --- | --- |
-| `enter` | 200ms | `decelerate` | 모달, 툴팁, 팝오버와 드롭다운의 등장 |
-| `exit` | 150ms | `accelerate` | 위 요소들의 퇴장 |
+| `enter` | 200ms | `decelerate` | 화면 위에 나타나는 표면의 등장 |
+| `exit` | 150ms | `accelerate` | 화면 위에 나타났던 표면의 퇴장 |
 | `move` | 250ms | `balanced` | 위치와 크기 전환, 레이아웃 이동 |
-| `expand` | 300ms | `decelerate` | 아코디언, 섹션과 바텀 시트 펼침 |
-| `collapse` | 200ms | `accelerate` | 위 요소들의 접힘 |
+| `expand` | 300ms | `decelerate` | 접혀 있던 영역의 펼침 |
+| `collapse` | 200ms | `accelerate` | 펼쳐진 영역의 접힘 |
 | `transition` | 400ms | `balanced` | 화면과 페이지 전환 |
 | `press` | 100ms | `balanced` | 눌렀을 때의 즉각적인 피드백 |
 | `hover` | 100ms | `balanced` | 포인터 상태 변화 |

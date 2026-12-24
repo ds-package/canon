@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { chmod, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
+import { chmod, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -21,7 +21,16 @@ test('packed packages work from a consumer project', async (t) => {
 
   await mkdir(packDir)
   await mkdir(consumerDir)
-  run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/tokens'))
+  // 배포 직전의 모션 토큰을 새 peer 범위의 최소 버전으로 패키징한다.
+  const tokensDir = path.join(repoRoot, 'packages/tokens')
+  const stagedTokens = path.join(workDir, 'tokens')
+  const tokenManifest = require('../packages/tokens/package.json')
+  await mkdir(stagedTokens)
+  for (const file of tokenManifest.files) {
+    await cp(path.join(tokensDir, file), path.join(stagedTokens, file), { recursive: true })
+  }
+  await writeFile(path.join(stagedTokens, 'package.json'), JSON.stringify({ ...tokenManifest, version: '2.1.0' }))
+  run('npm', ['pack', '--pack-destination', packDir], stagedTokens)
   run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/cli'))
   run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/react'))
 

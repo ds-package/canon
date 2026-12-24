@@ -36,7 +36,27 @@ test('appends messages in order and announces only urgent messages as alerts wit
   expect(entries.map((entry) => entry.textContent)).toEqual(['Saved', 'Connection lost'])
   await user.click(within(entries[0]).getByRole('button', { name: saved.dismissLabel }))
   expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(1)
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Dismiss error' }))
+  expect(document.activeElement).not.toBe(screen.getByRole('button', { name: 'Dismiss error' }))
+})
+
+test.each([
+  ['keyboard', 'Dismiss first', 'Dismiss second'],
+  ['keyboard', 'Dismiss second', 'Dismiss first'],
+  ['virtual', 'Dismiss first', 'Dismiss second'],
+] as const)('moves %s focus from %s to %s', async (input, dismissLabel, neighborLabel) => {
+  const user = userEvent.setup()
+  const options = [
+    { ...saved, children: 'First', dismissLabel: 'Dismiss first' },
+    { ...saved, children: 'Second', dismissLabel: 'Dismiss second' },
+  ]
+  render(<ToastProvider><Trigger options={options} /></ToastProvider>)
+  await user.click(screen.getByRole('button', { name: 'Show notifications' }))
+  const dismiss = screen.getByRole('button', { name: dismissLabel })
+  act(() => dismiss.focus())
+  if (input === 'keyboard') await user.keyboard('{Enter}')
+  else fireEvent.click(dismiss)
+  expect(screen.queryByRole('button', { name: dismissLabel })).toBeNull()
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: neighborLabel }))
 })
 
 test('announces and dismisses a toast while Dialog is open', async () => {
@@ -58,7 +78,10 @@ test('announces and dismisses a toast while Dialog is open', async () => {
   const status = screen.getByRole('status')
   expect(status.textContent).toBe('Saved')
   expect(status.closest('[data-react-aria-top-layer="true"]')).toBeTruthy()
-  expect(screen.getByRole('list').getAttribute('data-react-aria-top-layer')).toBe('true')
+  const list = screen.getByRole('list')
+  expect(list.getAttribute('data-react-aria-top-layer')).toBe('true')
+  expect(list.closest('[inert]')).toBeNull()
+  expect(status.closest('[inert]')).toBeNull()
   await user.click(screen.getByRole('button', { name: saved.dismissLabel }))
   expect(status.textContent).toBe('')
   expect(screen.getByRole('dialog')).toBeTruthy()

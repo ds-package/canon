@@ -49,8 +49,11 @@ function ToastItem({ entry, dismiss }: { entry: ToastEntry; dismiss: (id: number
       <span className="canon-feedback-content">{children}</span>
       {action && <Button variant="quiet" size="sm" onPress={action.onPress}>{action.label}</Button>}
       <IconButton className="canon-toast-dismiss" variant="quiet" size="sm" icon={<XIcon aria-hidden />}
-        aria-label={dismissLabel} onPress={() => {
-          item.current?.nextElementSibling?.querySelector<HTMLButtonElement>('.canon-toast-dismiss')?.focus()
+        aria-label={dismissLabel} onPress={({ pointerType }) => {
+          if (pointerType === 'keyboard' || pointerType === 'virtual') {
+            const neighbor = item.current?.nextElementSibling ?? item.current?.previousElementSibling
+            neighbor?.querySelector<HTMLButtonElement>('.canon-toast-dismiss')?.focus()
+          }
           dismiss(id)
         }} />
     </li>

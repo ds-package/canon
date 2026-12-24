@@ -16,7 +16,7 @@
     "decelerate": {"$value": "cubic-bezier(0.08, 0.82, 0.17, 1)"},
     "accelerate": {"$value": "cubic-bezier(0.3, 0, 1, 1)"},
     "balanced": {"$value": "cubic-bezier(0.36, 0, 0.12, 1)"},
-    "linear": {"$value": "linear"}
+    "linear": {"$value": "linear", "$type": "string"}
   },
   "motion": {
     "enter": {"duration": {"$value": "{duration.200}", "$type": "duration"}, "easing": {"$value": "{easing.decelerate}", "$type": "cubicBezier"}},
@@ -27,6 +27,6 @@
     "transition": {"duration": {"$value": "{duration.400}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
     "press": {"duration": {"$value": "{duration.100}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
     "hover": {"duration": {"$value": "{duration.100}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
-    "continuous": {"easing": {"$value": "{easing.linear}", "$type": "cubicBezier"}}
+    "continuous": {"easing": {"$value": "{easing.linear}", "$type": "string"}}
   }
 }
