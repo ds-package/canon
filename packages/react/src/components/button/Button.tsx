@@ -44,7 +44,7 @@ export interface ButtonProps {
  *
  * ### 쓰지 않는 경우
  * - 아이콘만 보이면 {@link IconButton}을 씁니다.
- * - 다른 위치로 이동하면 Link를 씁니다(Canon에 아직 없습니다).
+ * - 다른 위치로 이동하면 {@link Link}를 씁니다.
  * - 선택 가능한 toggle을 Button으로 만들지 않습니다.
  * - 색이나 정보·성공·주의 상태를 표현하면 해당 feedback 컴포넌트를 씁니다(Canon에 아직 없습니다).
  * <!-- /canon:selection -->
@@ -112,7 +112,7 @@ export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'leading
  * ### 쓰지 않는 경우
  * - 동작 이름이 화면에 보여야 하면 {@link Button}을 씁니다.
  * - 삭제처럼 되돌리기 어려운 동작이면 label이 있는 {@link Button}의 `variant="destructive"`를 씁니다.
- * - 다른 위치로 이동하면 Link를 씁니다(Canon에 아직 없습니다).
+ * - 다른 위치로 이동하면 {@link Link}를 씁니다.
  * <!-- /canon:selection -->
  *
  * ### 제약

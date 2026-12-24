@@ -1,0 +1,9 @@
+.canon-link {
+  color: var(--semantic-text-link);
+  text-decoration: underline;
+}
+
+.canon-link[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-025);
+}

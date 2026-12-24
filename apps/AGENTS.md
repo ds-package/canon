@@ -32,6 +32,7 @@
 - `globals.css`: `@canon/tokens/css`와 `@canon/react/styles.css`를 import하고 shell, markdown, search, `.playground-*` 스타일을 모두 담는다. 색은 `--semantic-*`, 반경은 `--radius-*` 토큰만 쓴다. 새 playground는 `.playground-<name>-stage` 클래스를 여기에 추가한다.
 
 ### components/
+- `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `PrimitivesPlayground.jsx`: Text, Heading, Stack 예제가 테마 전환과 미리보기 틀을 공유한다.
 - `FeedbackPlayground.jsx`: Badge, Banner, Spinner, Toast 예제가 테마 전환과 미리보기 틀을 공유한다.
 - `DocsShell.jsx`: 서버 컴포넌트. `groupNavigationDocuments`로 내비게이션을 한 번 만들어 상단바(`DocsAreaNavigation`, `Search`, GitHub 링크), `SidebarNavigation`, `<main>`을 배치한다.

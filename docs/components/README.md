@@ -32,7 +32,7 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | Dialog | `DialogProps` | `children`, `closeOnInteractOutside`, `closeOnEscape` | 화면 위에 열어 집중이 필요한 작업을 처리합니다. | 디자인 정리 필요 |
 | DialogTrigger | `DialogTriggerProps` | `children`, `open`, `defaultOpen`, `onOpenChange` | 버튼과 Dialog를 연결합니다. | 디자인 정리 필요 |
 | DialogTitle, DialogDescription, DialogBody, DialogFooter | 내부 공통 타입 | `children` | Dialog의 제목, 설명, 본문, 하단 action 영역을 구성합니다. | 디자인 정리 필요 |
-| Link | - | - | 다른 위치로 이동합니다. | 예정: 기본 |
+| [Link](./link.md) | `LinkProps` | `children`, `href`, `target`, `newWindowLabel` | 다른 위치로 이동합니다. | 문서 있음 |
 | [Field](./field.md) | `FieldProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `children` | 레이블과 설명, 오류 메시지를 폼 컨트롤에 연결합니다. | 문서 있음 |
 | [Menu](./menu.md) | `MenuProps` | `trigger`, `children`, `open`, `defaultOpen`, `onOpenChange` | 명령 목록을 엽니다. | 문서 있음 |
 | MenuItem | `MenuItemProps` | `id`, `children`, `disabled`, `onPress` | Menu 안에서 명령을 실행합니다. | 문서 있음 |
@@ -55,8 +55,10 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Spinner](./spinner.md) | `SpinnerProps` | `size`, `aria-label`, `aria-hidden` | 완료 시점을 알 수 없는 진행 상태를 표시합니다. | 문서 있음 |
 | ProgressBar | - | - | 진행량을 표시합니다. | 예정: 기본 |
 | Skeleton | - | - | 콘텐츠 자리를 먼저 보여 줍니다. | 예정: 기본 |
-| Card | - | - | 관련 콘텐츠를 한 단위로 묶습니다. | 예정: 기본 |
-| Divider | - | - | 영역을 나눕니다. | 예정: 기본 |
+| [Card](./card.md) | `CardProps` | `children`, `variant` | 관련 콘텐츠를 한 단위로 묶습니다. | 문서 있음 |
+| [Divider](./divider.md) | `DividerProps` | `orientation`, `aria-hidden` | 영역을 나눕니다. | 문서 있음 |
+| [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |
+| List | `ListProps` | `children` | 표시용 ListItem을 목록으로 묶습니다. | 문서 있음 |
 | EmptyState | - | - | 데이터가 없을 때 다음 행동을 안내합니다. | 예정: 화면·AI |
 | ComboBox | - | - | 목록을 검색해 고릅니다. | 예정: 화면·AI |
 | Table, Pagination | - | - | 여러 행의 데이터를 보고 넘깁니다. | 예정: 화면·AI |

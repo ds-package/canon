@@ -67,6 +67,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
 | `description` | rich content, 기본 없음 | field와 choice control의 설명에 씁니다. | label이나 오류 메시지를 반복하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |
+| `leading`, `trailing` | 표시용 콘텐츠, 기본 없음 | ListItem 글자의 앞이나 뒤에 배치합니다. | 줄에 동작을 연결하는 데 쓰지 않습니다. |
 | `leadingIcon`, `trailingIcon` | 아이콘, 기본 없음 | Button label의 앞이나 뒤에 배치합니다. | 별도의 `show*` boolean으로 보임을 제어하지 않습니다. |
 | `icon` | 필수 아이콘 | IconButton에 씁니다. | 접근 가능한 이름 없이 쓰지 않습니다. |
 | `pendingLabel` | 비어 있지 않은 텍스트, 기본 `Loading` | Button 진행 상태의 이름으로 씁니다. | 보이는 Button label을 대체하지 않습니다. |
@@ -139,6 +140,9 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `onFocus`, `onBlur` | React Aria focus handler | Select와 TextField에서 지원합니다. |
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. Popover는 트리거와 다른 패널 이름을 `aria-label`로 지정합니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
+| `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
+| `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
+| `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 보이는 안내를 덧붙입니다. |
 | `aria-hidden` | boolean | 장식용 Spinner의 보조 기술 노출을 막습니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |

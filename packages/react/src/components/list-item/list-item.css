@@ -1,0 +1,19 @@
+.canon-list {
+  margin: var(--spacing-0);
+  padding: var(--spacing-0);
+  list-style: none;
+}
+
+.canon-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  padding: var(--spacing-100) var(--spacing-150);
+}
+
+.canon-list-item-text {
+  display: grid;
+  flex: auto;
+  gap: var(--spacing-025);
+  overflow-wrap: anywhere;
+}
