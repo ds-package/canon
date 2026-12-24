@@ -10,7 +10,7 @@ verified: 2026-11-23
 | 위치 | 현재 책임 | 관찰 |
 | --- | --- | --- |
 | `DESIGN.md`, `docs/` | 공개 원고와 결정 문서 | `docs/maintainers/`를 뺀 `docs/**/*.md`가 웹 route, navigation, search source가 됩니다. `docs/` 루트에는 `README.md`, `decisions/`, `guides/`, `tools/`만 남습니다. |
-| `docs/components/` | 컴포넌트 문서와 coverage Overview(`README.md`) | route는 `/docs/components/<name>`입니다. Button, IconButton, Menu, Popover, Tooltip 문서에 Playground가 있습니다. |
+| `docs/components/` | 컴포넌트 문서와 coverage Overview(`README.md`) | route는 `/docs/components/<name>`입니다. Playground 제공 범위는 [Components](../components/README.md)에서 확인합니다. |
 | `docs/foundations/` | 컬러, 타이포, 아이콘, Component Properties | 모든 컴포넌트에 걸리는 공통 규칙입니다. |
 | `docs/decisions/`, `docs/guides/` | 공개 결정과 사용 안내 | `docs/` 안에서 역할이 구분되어 있습니다. |
 | `docs/tools/` | token 생성 스크립트와 Figma plugin 코드·테스트 | `docs/`의 공개 원고 트리 안에 실행 도구가 함께 있어 이름과 책임이 섞입니다. |

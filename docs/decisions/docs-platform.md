@@ -26,7 +26,7 @@ Canon은 Next.js App Router로 docs web의 shell, navigation, renderer를 직접
 | Runtime package | component public API와 behavior |
 | Component playground | runtime public API를 조절하는 control, preview, reset, copied JSX |
 
-`apps/docs`에는 page 원고를 두지 않는다. Playground는 Dialog와 함께 추가했으며 첫 버전에는 arbitrary code execution, Monaco, iframe sandbox, multi-file editor를 넣지 않는다. 2026-11-23 Button과 IconButton 외 컴포넌트의 문서와 Playground를 삭제했다. 현재 Playground는 Button, IconButton, Menu, Popover, Tooltip에 있다. Search는 외부 서비스나 semantic ranking 없이 title, headings, body text만 찾는다.
+`apps/docs`에는 page 원고를 두지 않는다. Playground는 Dialog와 함께 추가했으며 첫 버전에는 arbitrary code execution, Monaco, iframe sandbox, multi-file editor를 넣지 않는다. 2026-11-23 Button과 IconButton 외 컴포넌트의 문서와 Playground를 삭제했다. 현재 Playground 제공 범위는 [Components](../components/README.md)에서 확인한다. Search는 외부 서비스나 semantic ranking 없이 title, headings, body text만 찾는다.
 
 ## Rationale
 
