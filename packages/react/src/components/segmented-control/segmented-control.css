@@ -1,0 +1,34 @@
+.canon-segmented-control {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: var(--spacing-050);
+  padding: var(--spacing-050);
+  background: var(--semantic-control-neutral);
+  border-radius: var(--radius-xl);
+}
+
+.canon-segmented-control-option {
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.canon-segmented-control-option[data-hovered] {
+  background: var(--semantic-overlay-hover);
+}
+
+.canon-segmented-control-option[data-pressed] {
+  background: var(--semantic-overlay-pressed);
+}
+
+.canon-segmented-control-option[data-selected] {
+  border-color: var(--semantic-border-default);
+  background: var(--semantic-background-default);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (forced-colors: active) {
+  .canon-segmented-control-option[data-selected] {
+    border-color: currentColor;
+  }
+}

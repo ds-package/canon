@@ -9,6 +9,7 @@ import { getNavigationMode, getNavigationSections, groupNavigationDocuments } fr
 import { searchDocuments } from './search.mjs'
 import { getButtonPlaygroundModel, initialButtonPlaygroundState } from './button-playground.mjs'
 import { getFieldPlaygroundModel } from './field-playground.mjs'
+import { getChoicePlaygroundModel } from './choice-playground.mjs'
 
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
@@ -51,7 +52,24 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/field',
     '/docs/components/icon-button',
     '/docs/components',
+    '/docs/components/segmented-control',
+    '/docs/components/tabs',
+    '/docs/components/toggle-button',
   ])
+})
+
+test('choice playgrounds copy the same size and initial states shown in the preview', () => {
+  const tabs = getChoicePlaygroundModel('tabs', 'sm', true)
+  assert.equal(tabs.theme, 'dark')
+  assert.match(tabs.jsx, /<Tabs size="sm" defaultValue="overview">/)
+  assert.match(tabs.jsx, /<Tab id="reports" disabled>/)
+  assert.match(tabs.jsx, /<TabPanel id="reports">/)
+  const segments = getChoicePlaygroundModel('segmented-control')
+  assert.match(segments.jsx, /aria-label="View" defaultValue="grid"/)
+  assert.match(segments.jsx, /value="map" disabled/)
+  const toggle = getChoicePlaygroundModel('toggle-button', 'lg')
+  assert.match(toggle.jsx, /size="lg" defaultChecked>Show grid/)
+  assert.match(toggle.jsx, /size="lg" disabled>Show guides/)
 })
 
 test('Field playground configures each preview state', () => {

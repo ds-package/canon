@@ -40,6 +40,8 @@ React Aria의 slot, collection, render prop을 Canon의 공개 interface에 자�
 
 ## Consequences and constraints
 
+- Tabs, SegmentedControl, ToggleButton도 React Aria Components의 키보드 탐색과 선택 동작을 사용한다. Tabs는 React Aria의 자동 활성화를 따르고 모든 탭의 패널 연결을 유지한다.
+
 - Canon은 상호작용 동작을 복제하지 않고 공개 interface와 시각 계약에 집중할 수 있다.
 - React Aria Components의 접근성·collection 모델을 사용하지만 Canon 문서와 props가 해당 라이브러리의 복사본이 되지 않게 유지해야 한다.
 - 첫 runtime 검증 대상으로 press와 form 기본값을 확인하는 Button, overlay와 focus를 확인하는 Dialog, collection과 form behavior를 확인하는 Select를 구현했다.

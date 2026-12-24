@@ -1,0 +1,45 @@
+.canon-segmented-control-option,
+.canon-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--control-height-md);
+  padding-inline: var(--spacing-150);
+  color: var(--semantic-text-default);
+  font: var(--typography-label-14-font-weight) var(--typography-label-14-font-size) / var(--typography-label-14-line-height) var(--typography-label-14-font-family);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  cursor: pointer;
+  user-select: none;
+}
+
+.canon-segmented-control[data-size="sm"] .canon-segmented-control-option,
+.canon-tabs[data-size="sm"] .canon-tab {
+  min-height: var(--control-height-sm);
+  padding-inline: var(--spacing-100);
+  font: var(--typography-label-13-font-weight) var(--typography-label-13-font-size) / var(--typography-label-13-line-height) var(--typography-label-13-font-family);
+  letter-spacing: var(--typography-label-13-letter-spacing);
+}
+
+.canon-segmented-control[data-size="lg"] .canon-segmented-control-option,
+.canon-tabs[data-size="lg"] .canon-tab {
+  min-height: var(--control-height-lg);
+  padding-inline: var(--spacing-200);
+  font: var(--typography-label-16-font-weight) var(--typography-label-16-font-size) / var(--typography-label-16-line-height) var(--typography-label-16-font-family);
+  letter-spacing: var(--typography-label-16-letter-spacing);
+}
+
+.canon-segmented-control-option[data-focus-visible],
+.canon-tab[data-focus-visible],
+.canon-tab-panel[data-focus-visible] {
+  position: relative;
+  z-index: 1;
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--border-width-focus);
+}
+
+.canon-segmented-control-option[data-disabled],
+.canon-tab[data-disabled] {
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}

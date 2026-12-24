@@ -1,0 +1,23 @@
+.canon-toggle-button[data-variant="secondary"][data-selected]:not([data-disabled]) {
+  background: var(--semantic-control-selected);
+  color: var(--semantic-text-inverse);
+}
+
+.canon-toggle-button[data-variant="secondary"][data-selected][data-hovered]:not([data-disabled]) {
+  background: var(--semantic-control-selected-hover);
+}
+
+.canon-toggle-button[data-variant="secondary"][data-selected][data-pressed]:not([data-disabled]) {
+  background: var(--semantic-control-selected-pressed);
+}
+
+.canon-toggle-button[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--border-width-focus);
+}
+
+@media (forced-colors: active) {
+  .canon-toggle-button[data-selected] {
+    border-color: currentColor;
+  }
+}

@@ -19,10 +19,12 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | --- | --- | --- | --- | --- |
 | `variant` | 컴포넌트의 스타일. Button 계열은 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'` | 컴포넌트별로 정합니다. | 동작 컴포넌트는 쓰임에 맞는 스타일 하나를 고릅니다. 상태 표시 컴포넌트는 면 처리를 고릅니다. | 외곽 형태와 interaction 상태를 값에 섞지 않습니다. |
 | `tone` | 상태 표시 컴포넌트의 의미색. 값은 해당 컴포넌트를 만들 때 정합니다. | 컴포넌트별로 정합니다. | Badge, Tag, Alert처럼 면 처리와 의미색을 따로 고르는 컴포넌트에 씁니다. | Button과 IconButton에는 두지 않습니다. |
-| `size` | 크기. Button 계열은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field는 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
+| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | `vertical` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 선택 key | 필수 | SelectItem의 항목을 식별합니다. | 표시 순서나 label로 대신하지 않습니다. |
+
+Tab과 TabPanel은 같은 `id`로 연결합니다.
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
 
@@ -44,8 +46,8 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `invalid` | boolean, `false` | 검증에 실패한 form control에 씁니다. | 시각적 강조나 warning status를 대신하지 않습니다. `errorMessage`와 함께 씁니다. |
 | `pending` | boolean, `false` | 비동기 action 중인 Button과 IconButton에 씁니다. | 모든 loading 표현이나 field validation에 일반화하지 않습니다. |
 | `indeterminate` | boolean, `false` | 일부 하위 항목만 선택된 Checkbox에 씁니다. | 별도 form value나 일반 mixed style로 쓰지 않습니다. |
-| `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
-| `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox와 Switch의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
+| `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup, SegmentedControl, Tabs의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
+| `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
 NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 SelectItem의 `id`와 RadioOption의 `value`로 정합니다.
@@ -109,7 +111,7 @@ React는 2026-11-23에 기본값을 반영했습니다. Figma도 같은 날 `ton
 
 | 이름 | 대응하는 현재 값과 변경 알림 | 생략 기본값 |
 | --- | --- | --- |
-| `defaultValue` | `value`, `onValueChange` | 빈 값 또는 미선택 |
+| `defaultValue` | `value`, `onValueChange` | 빈 값 또는 미선택. Tabs는 첫 사용 가능한 탭입니다. |
 | `defaultChecked` | `checked`, `onCheckedChange` | `false` |
 | `defaultOpen` | `open`, `onOpenChange` | `false` |
 
@@ -131,6 +133,9 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
+
+TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정합니다.
+SegmentedControl에는 둘 중 하나가 필수입니다.
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.
 

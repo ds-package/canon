@@ -28,6 +28,7 @@ Button, Checkbox, Dialog, Field, NumberField, RadioGroup, Select, Switch, TextAr
 | 가이드 | 답하는 질문 | 근거 수준 |
 | --- | --- | --- |
 | [Overlay selection guide](./overlays.md) | Menu, 패널, Select, Tooltip, Dialog 중 무엇으로 여는가 | 확정 전. 공개 예제와 각색한 흐름으로 썼고 아래 「Sources」의 2번과 3번은 미확인 |
+| [Tabs](../components/tabs.md), [SegmentedControl](../components/segmented-control.md), [ToggleButton](../components/toggle-button.md) | 내용 패널, 단일 선택 값, 독립적인 켜짐 상태를 어떻게 구분하는가 | React 사용 규칙. Figma와 실제 제품 사용 사례는 미확인 |
 
 ## Sources
 

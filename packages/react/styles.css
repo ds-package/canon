@@ -10,6 +10,10 @@
 @import "./src/components/number-field/number-field.css";
 @import "./src/components/checkbox/checkbox.css";
 @import "./src/components/switch/switch.css";
+@import "./src/components/toggle-button/toggle-button.css";
+@import "./src/styles/choice-controls.css";
+@import "./src/components/segmented-control/segmented-control.css";
+@import "./src/components/tabs/tabs.css";
 @import "./src/components/radio-group/radio-group.css";
 @import "./src/components/dialog/dialog.css";
 @import "./src/styles/reduced-motion.css";
