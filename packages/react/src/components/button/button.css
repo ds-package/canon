@@ -103,7 +103,7 @@
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-full);
-  animation: canon-button-spin 640ms linear infinite;
+  animation: canon-button-spin var(--duration-slow) linear infinite;
 }
 
 .canon-button[data-size="xl"],

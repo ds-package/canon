@@ -20,6 +20,13 @@ const rootVariables = declarationsFor(':root')
 const darkVariables = new Map([...rootVariables, ...declarationsFor('[data-theme="dark"]')])
 const warmVariables = new Map([...rootVariables, ...declarationsFor('[data-tint="warm"]')])
 
+test('exposes existing motion durations as CSS values and TypeScript references', () => {
+  for (const [step, value] of Object.entries({ fast: '120ms', normal: '160ms', slow: '640ms' })) {
+    assert.equal(rootVariables.get(`--duration-${step}`), value)
+    assert.equal(tokens.duration[step], `var(--duration-${step})`)
+  }
+})
+
 const resolveColor = (variables, name, seen = new Set()) => {
   assert.ok(!seen.has(name), `Circular CSS variable reference at ${name}`)
   seen.add(name)

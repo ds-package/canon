@@ -80,11 +80,11 @@
 }
 
 .canon-dialog-overlay[data-entering] {
-  animation: canon-dialog-fade 160ms ease-out;
+  animation: canon-dialog-fade var(--duration-normal) ease-out;
 }
 
 .canon-dialog-modal[data-entering] {
-  animation: canon-dialog-enter 160ms ease-out;
+  animation: canon-dialog-enter var(--duration-normal) ease-out;
 }
 
 @keyframes canon-dialog-fade {

@@ -357,6 +357,7 @@ test('packed packages work from a consumer project', async (t) => {
     'brand.json',
     'color.json',
     'control.json',
+    'duration.json',
     'icon.json',
     'semantic.json',
     'shadow.json',

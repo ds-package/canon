@@ -365,6 +365,11 @@ export const tokens = {
     '4xl': cssVar('radius-4xl'),
     full: cssVar('radius-full'),
   },
+  duration: {
+    fast: cssVar('duration-fast'),
+    normal: cssVar('duration-normal'),
+    slow: cssVar('duration-slow'),
+  },
   shadow: {
     none: cssVar('shadow-none'),
     sm: cssVar('shadow-sm'),
