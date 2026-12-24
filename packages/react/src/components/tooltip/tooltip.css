@@ -1,0 +1,23 @@
+.canon-tooltip {
+  max-inline-size: min(100%, calc(var(--spacing-400) * 8));
+  border-radius: var(--radius-md);
+  background: var(--semantic-background-inverse);
+  color: var(--semantic-text-inverse);
+  box-shadow: var(--shadow-lg);
+  overflow-wrap: anywhere;
+  font: var(--typography-body-14-font-weight) var(--typography-body-14-font-size) / var(--typography-body-14-line-height) var(--typography-body-14-font-family);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+}
+
+.canon-tooltip-content {
+  display: block;
+  padding: var(--spacing-075) var(--spacing-100);
+}
+
+.canon-tooltip[data-placement="top"] {
+  margin-block-end: var(--spacing-050);
+}
+
+.canon-tooltip[data-placement="bottom"] {
+  margin-block-start: var(--spacing-050);
+}

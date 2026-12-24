@@ -94,3 +94,9 @@ export type { BannerProps } from './components/banner/Banner'
 export { ToastProvider, useToast } from './components/toast/Toast'
 export type { ToastOptions, ToastProviderProps } from './components/toast/Toast'
 export type { StatusTone } from './components/status-tone'
+
+export { Popover, type PopoverProps } from './components/popover/Popover'
+
+export { Tooltip, type TooltipProps } from './components/tooltip/Tooltip'
+
+export { Menu, MenuItem, type MenuProps, type MenuItemProps } from './components/menu/Menu'

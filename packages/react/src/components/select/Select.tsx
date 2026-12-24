@@ -6,7 +6,7 @@ import {
   Label,
   ListBox,
   ListBoxItem,
-  Popover,
+  Popover as AriaPopover,
   Select as AriaSelect,
   type SelectProps as AriaSelectProps,
   SelectValue,
@@ -121,9 +121,9 @@ export function Select({
       </Button>
       {description && <Text className="canon-select-description" slot="description">{description}</Text>}
       <FieldError className="canon-select-error">{errorMessage}</FieldError>
-      <Popover className="canon-select-popover">
+      <AriaPopover className="canon-select-popover">
         <ListBox className="canon-select-listbox">{children}</ListBox>
-      </Popover>
+      </AriaPopover>
     </AriaSelect>
   )
 }

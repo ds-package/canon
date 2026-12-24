@@ -1,9 +1,5 @@
 .canon-select-popover {
   width: var(--trigger-width);
-  border: var(--border-width-default) solid var(--semantic-border-default);
-  border-radius: var(--radius-lg);
-  background: var(--semantic-surface-overlay);
-  box-shadow: var(--shadow-lg);
 }
 
 .canon-select-listbox {
@@ -13,39 +9,8 @@
   outline: none;
 }
 
-.canon-select-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-100);
-  min-height: var(--control-height-sm);
-  padding: var(--spacing-075) var(--spacing-100);
-  border-radius: var(--radius-md);
-  color: var(--semantic-text-default);
-  cursor: pointer;
-  outline: none;
-}
-
-.canon-select-item[data-hovered],
-.canon-select-item[data-focused] {
-  background: var(--semantic-overlay-hover);
-}
-
-.canon-select-item[data-pressed] {
-  background: var(--semantic-overlay-pressed);
-}
-
 .canon-select-item[data-selected] {
   background: var(--semantic-surface-accent);
-}
-
-.canon-select-item[data-focus-visible] {
-  box-shadow: inset 0 0 0 2px var(--semantic-border-focus);
-}
-
-.canon-select-item[data-disabled] {
-  color: var(--semantic-text-disabled);
-  cursor: not-allowed;
 }
 
 .canon-select-item-check {

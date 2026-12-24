@@ -7,6 +7,10 @@ import { MarkdownPage } from '../../../components/MarkdownPage.jsx'
 import { SegmentedControlPlayground, TabsPlayground, ToggleButtonPlayground } from '../../../components/ChoicePlayground.jsx'
 import { getDocument, getDocuments } from '../../../lib/docs.mjs'
 
+import { MenuPlayground } from '../../../components/MenuPlayground.jsx'
+import { PopoverPlayground } from '../../../components/PopoverPlayground.jsx'
+import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
+
 const playgrounds = {
   '/docs/components/segmented-control': SegmentedControlPlayground,
   '/docs/components/tabs': TabsPlayground,
@@ -18,6 +22,9 @@ const playgrounds = {
   '/docs/components/button': ButtonPlayground,
   '/docs/components/field': FieldPlayground,
   '/docs/components/icon-button': IconButtonPlayground,
+  '/docs/components/menu': MenuPlayground,
+  '/docs/components/popover': PopoverPlayground,
+  '/docs/components/tooltip': TooltipPlayground,
 }
 
 export const dynamicParams = false

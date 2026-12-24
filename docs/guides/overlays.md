@@ -9,7 +9,7 @@ navigationOrder: 3
 근거는 공개 예제 하나와 가이드용으로 각색한 흐름 하나다.
 Canon 제품에서 관측한 사용 사례가 아니므로 Canon이 채택한 규칙으로 읽지 않는다.
 
-Menu, Tooltip, Popover는 Canon에 아직 없다.
+Menu, Tooltip, Popover는 `@canon/react`에서 제공한다.
 이 가이드는 그 컴포넌트의 API나 일정을 약속하지 않는다.
 현재 쓸 수 있는 컴포넌트는 [Components](../components/README.md)에서 확인한다.
 만들 때 지킬 것은 [Component authoring rules](../maintainers/components/README.md)의 「Overlay」에 있다.
@@ -20,10 +20,10 @@ Menu, Tooltip, Popover는 Canon에 아직 없다.
 
 | 표면 안에 있는 것 | 고려할 것 | Canon 현재 |
 | --- | --- | --- |
-| 실행할 명령만 있다 | Menu | 예정 |
-| 명령 외에 검색 입력이나 별도 버튼이 있다 | 인터랙티브 패널 안에 의미에 맞는 목록 | Popover 예정 |
+| 실행할 명령만 있다 | Menu | Menu |
+| 명령 외에 검색 입력이나 별도 버튼이 있다 | 인터랙티브 패널 안에 의미에 맞는 목록 | Popover |
 | 정해진 목록에서 값 하나를 고른다 | Select 등 목록 시맨틱 | Select |
-| 컨트롤의 이름이나 짧은 보충 설명이다 | Tooltip | 예정 |
+| 컨트롤의 이름이나 짧은 보충 설명이다 | Tooltip | Tooltip |
 | 진행하기 전에 별도 확인이 필요하다 | Dialog | Dialog |
 
 - 명령 목록에 검색 입력이나 별도 버튼이 들어가면 더는 명령만 있는 Menu가 아니다.

@@ -34,7 +34,8 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | DialogTitle, DialogDescription, DialogBody, DialogFooter | 내부 공통 타입 | `children` | Dialog의 제목, 설명, 본문, 하단 action 영역을 구성합니다. | 디자인 정리 필요 |
 | Link | - | - | 다른 위치로 이동합니다. | 예정: 기본 |
 | [Field](./field.md) | `FieldProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `children` | 레이블과 설명, 오류 메시지를 폼 컨트롤에 연결합니다. | 문서 있음 |
-| Menu | - | - | 더보기와 action 목록을 엽니다. | 예정: 기본 |
+| [Menu](./menu.md) | `MenuProps` | `trigger`, `children`, `open`, `defaultOpen`, `onOpenChange` | 명령 목록을 엽니다. | 문서 있음 |
+| MenuItem | `MenuItemProps` | `id`, `children`, `disabled`, `onPress` | Menu 안에서 명령을 실행합니다. | 문서 있음 |
 | [Tabs](./tabs.md) | `TabsProps` | `children`, `size`, `value`, `defaultValue`, `onValueChange` | 같은 자리의 내용 패널을 바꿉니다. | 문서 있음 |
 | TabList | `TabListProps` | `children`, `aria-label`, `aria-labelledby` | Tabs 안의 Tab을 묶습니다. | 문서 있음 |
 | Tab | `TabProps` | `id`, `children`, `disabled` | 연결된 TabPanel을 엽니다. | 문서 있음 |
@@ -42,8 +43,8 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [SegmentedControl](./segmented-control.md) | `SegmentedControlProps` | `children`, `size`, `disabled`, `value`, `defaultValue`, `onValueChange`, `aria-label`, `aria-labelledby` | 패널 없이 보기나 값 하나를 고릅니다. | 문서 있음 |
 | SegmentedControlOption | `SegmentedControlOptionProps` | `value`, `children`, `disabled` | SegmentedControl의 선택지 하나입니다. | 문서 있음 |
 | [ToggleButton](./toggle-button.md) | `ToggleButtonProps` | `children`, `size`, `disabled`, `checked`, `defaultChecked`, `onCheckedChange` | 버튼으로 한 기능을 켜고 끕니다. | 문서 있음 |
-| Tooltip | - | - | IconButton처럼 짧은 이름을 보충합니다. | 예정: 기본 |
-| Popover | - | - | 버튼에 연결된 작은 패널을 엽니다. | 예정: 기본 |
+| [Tooltip](./tooltip.md) | `TooltipProps` | `trigger`, `children` | 버튼에 짧은 설명을 보탭니다. | 문서 있음 |
+| [Popover](./popover.md) | `PopoverProps` | `trigger`, `children`, `aria-label`, `open`, `defaultOpen`, `onOpenChange` | 버튼에 연결된 작은 패널을 엽니다. | 문서 있음 |
 | [ToastProvider](./toast-provider.md) | `ToastProviderProps` | `children` | 동작 결과를 짧게 알립니다. | 문서 있음 |
 | [Banner](./banner.md) | `BannerProps` | `children`, `tone`, `urgent`, `onDismiss`, `dismissLabel` | 페이지나 영역에 안내를 유지합니다. | 문서 있음 |
 | [Badge](./badge.md) | `BadgeProps` | `children`, `tone`, `variant`, `aria-label` | 대상 옆에 상태나 개수를 표시합니다. | 문서 있음 |

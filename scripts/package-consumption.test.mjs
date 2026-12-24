@@ -136,16 +136,16 @@ test('packed packages work from a consumer project', async (t) => {
   )
 
   assert.equal(
-    run('node', ['--input-type=module', '-e', "import { Button, Checkbox, Dialog, Field, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } from '@canon/react'; process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${Field.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)"], consumerDir),
-    'Button,Checkbox,Dialog,Field,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
+    run('node', ['--input-type=module', '-e', "import { Button, Checkbox, Dialog, Field, Menu, MenuItem, NumberField, Popover, RadioGroup, RadioOption, Select, Switch, TextArea, TextField, Tooltip } from '@canon/react'; process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${Field.name},${Menu.name},${MenuItem.name},${NumberField.name},${Popover.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name},${Tooltip.name}`)"], consumerDir),
+    'Button,Checkbox,Dialog,Field,Menu,MenuItem,NumberField,Popover,RadioGroup,RadioOption,Select,Switch,TextArea,TextField,Tooltip',
   )
   assert.equal(
     run('node', [
       // Newer Node versions can otherwise load an ES module through require().
       ...['--no-experimental-require-module'].filter((flag) => process.allowedNodeEnvironmentFlags.has(flag)),
-      '-e', "const { Button, Checkbox, Dialog, Field, NumberField, RadioGroup, RadioOption, Select, Switch, TextArea, TextField } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${Field.name},${NumberField.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name}`)",
+      '-e', "const { Button, Checkbox, Dialog, Field, Menu, MenuItem, NumberField, Popover, RadioGroup, RadioOption, Select, Switch, TextArea, TextField, Tooltip } = require('@canon/react'); process.stdout.write(`${Button.name},${Checkbox.name},${Dialog.name},${Field.name},${Menu.name},${MenuItem.name},${NumberField.name},${Popover.name},${RadioGroup.name},${RadioOption.name},${Select.name},${Switch.name},${TextArea.name},${TextField.name},${Tooltip.name}`)",
     ], consumerDir),
-    'Button,Checkbox,Dialog,Field,NumberField,RadioGroup,RadioOption,Select,Switch,TextArea,TextField',
+    'Button,Checkbox,Dialog,Field,Menu,MenuItem,NumberField,Popover,RadioGroup,RadioOption,Select,Switch,TextArea,TextField,Tooltip',
   )
 
   const feedbackExports = ['Badge', 'Banner', 'Spinner', 'ToastProvider', 'useToast']
