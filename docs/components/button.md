@@ -25,7 +25,7 @@ Figma와 다른 값은 [Component Properties](../foundations/properties.md)의 �
 ### 쓰지 않는 경우
 
 - 아이콘만 보이면 [IconButton](./icon-button.md)을 씁니다.
-- 다른 위치로 이동하면 Link를 씁니다(Canon에 아직 없습니다).
+- 다른 위치로 이동하면 [Link](./link.md)를 씁니다.
 - 선택 가능한 toggle을 Button으로 만들지 않습니다.
 - 색이나 정보·성공·주의 상태를 표현하면 해당 feedback 컴포넌트를 씁니다(Canon에 아직 없습니다).
 

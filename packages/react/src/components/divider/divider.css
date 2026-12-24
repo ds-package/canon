@@ -1,0 +1,10 @@
+.canon-divider {
+  align-self: stretch;
+  flex: none;
+  border-block-start: var(--border-width-default) solid var(--semantic-border-emphasis);
+}
+
+.canon-divider[data-orientation="vertical"] {
+  border-block-start: none;
+  border-inline-start: var(--border-width-default) solid var(--semantic-border-emphasis);
+}

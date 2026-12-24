@@ -22,7 +22,7 @@ Figma와 다른 값은 [Component Properties](../foundations/properties.md)의 �
 
 - 동작 이름이 화면에 보여야 하면 [Button](./button.md)을 씁니다.
 - 삭제처럼 되돌리기 어려운 동작이면 label이 있는 [Button](./button.md)의 `variant="destructive"`를 씁니다.
-- 다른 위치로 이동하면 Link를 씁니다(Canon에 아직 없습니다).
+- 다른 위치로 이동하면 [Link](./link.md)를 씁니다.
 
 ## Basic usage
 

@@ -12,7 +12,13 @@ import { PopoverPlayground } from '../../../components/PopoverPlayground.jsx'
 import { HeadingPlayground, StackPlayground, TextPlayground } from '../../../components/PrimitivesPlayground.jsx'
 import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
 
+import { CardPlayground, DividerPlayground, LinkPlayground, ListItemPlayground } from '../../../components/ContentPlayground.jsx'
+
 const playgrounds = {
+  '/docs/components/link': LinkPlayground,
+  '/docs/components/divider': DividerPlayground,
+  '/docs/components/card': CardPlayground,
+  '/docs/components/list-item': ListItemPlayground,
   '/docs/components/segmented-control': SegmentedControlPlayground,
   '/docs/components/tabs': TabsPlayground,
   '/docs/components/toggle-button': ToggleButtonPlayground,

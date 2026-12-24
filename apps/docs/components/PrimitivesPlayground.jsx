@@ -101,3 +101,5 @@ export function StackPlayground() {
     </PrimitivesPlayground>
   )
 }
+
+export { PrimitivesPlayground }

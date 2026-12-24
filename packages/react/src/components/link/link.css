@@ -1,0 +1,18 @@
+.canon-link {
+  color: var(--semantic-text-link);
+  text-decoration: underline;
+}
+
+.canon-link[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-025);
+}
+
+.canon-link-new-window-label {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: var(--border-width-default);
+  block-size: var(--border-width-default);
+  white-space: nowrap;
+  overflow: hidden;
+}

@@ -168,6 +168,15 @@ test('packed packages work from a consumer project', async (t) => {
     ], consumerDir), 'function,function,function')
   }
 
+  for (const [flags, source] of [
+    [['--input-type=module'], "import { Link, Divider, Card, List, ListItem } from '@canon/react'"],
+    [[], "const { Link, Divider, Card, List, ListItem } = require('@canon/react')"],
+  ]) {
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write([Link, Divider, Card, List, ListItem].map(component => typeof component).join(','))`,
+    ], consumerDir), 'function,function,function,function,function')
+  }
+
   const renderedButton = run(
     'node',
     [
@@ -327,6 +336,9 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-text\[data-size="13"\]\[data-strong\]\s*\{[^}]*font-weight: var\(--typography-body-13-strong-font-weight\)/)
   assert.match(reactCss, /\.canon-stack\[data-gap="025"\]\s*\{\s*gap: var\(--spacing-025\)/)
   assert.match(reactCss, /\.canon-stack\[data-align="center"\]\s*\{\s*align-items: center/)
+  for (const component of ['link', 'divider', 'card', 'list', 'list-item']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
   const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]
   const dialogPanel = reactCss.match(/\.canon-dialog-modal\s*\{([^}]+)\}/)?.[1]
   assert.match(dialogOverlay, /background:\s*var\(--semantic-overlay-scrim\);/)
