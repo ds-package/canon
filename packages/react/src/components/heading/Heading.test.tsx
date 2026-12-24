@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
-import { Heading } from '../../index'
+import { Heading, type HeadingProps } from '../../index'
 
 afterEach(cleanup)
 
@@ -9,9 +9,14 @@ test.each([1, 2, 3, 4, 5, 6] as const)('keeps native heading level %i when visua
   const { rerender } = render(<Heading level={level} size={36}>제목</Heading>)
   const heading = screen.getByRole('heading', { name: '제목', level })
   expect(heading.tagName).toBe(`H${level}`)
-  expect(heading.style.fontSize).toBe('var(--typography-heading-36-font-size)')
+  expect(heading.getAttribute('data-size')).toBe('36')
 
   rerender(<Heading level={level} size={20}>제목</Heading>)
   expect(screen.getByRole('heading', { name: '제목', level })).toBe(heading)
-  expect(heading.style.fontSize).toBe('var(--typography-heading-20-font-size)')
+  expect(heading.getAttribute('data-size')).toBe('20')
+})
+
+test.each([undefined, 0, 7, 2.5, '2', NaN])('rejects invalid heading level %s at render time', (level) => {
+  expect(() => render(<Heading level={level as HeadingProps['level']}>제목</Heading>))
+    .toThrow('Heading requires a level from 1 to 6')
 })

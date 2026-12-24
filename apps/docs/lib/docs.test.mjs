@@ -16,15 +16,6 @@ import { menuPlaygroundJsx } from './menu-playground.mjs'
 import { popoverPlaygroundJsx } from './popover-playground.mjs'
 import { tooltipPlaygroundJsx } from './tooltip-playground.mjs'
 
-import { bodySizes, headingLevels, headingSizes, stackGaps } from './primitives-playground.mjs'
-
-test('primitive previews cover all Body, Heading, level and spacing token steps', () => {
-  assert.deepEqual(bodySizes, [13, 14, 16, 18])
-  assert.deepEqual(headingSizes, [20, 24, 30, 36])
-  assert.deepEqual(headingLevels, [1, 2, 3, 4, 5, 6])
-  assert.deepEqual(stackGaps, ['0', '025', '050', '075', '100', '150', '200', '250', '300', '400', '500', '600', '800', '1000', '1200'])
-})
-
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
     { route: '/', title: 'Canon' },

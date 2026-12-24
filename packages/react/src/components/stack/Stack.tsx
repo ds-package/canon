@@ -19,14 +19,14 @@ export interface StackProps {
  * <!-- /canon:selection -->
  *
  * ### 제약
- * - 목록 의미가 필요하면 ul 또는 ol과 li를 사용한다.
+ * - 간격은 직접 자식 사이에 적용한다.
  *
  * ### 예시
  * `<Stack gap="200"><div>요약</div><div>상세 내용</div></Stack>`
  */
 export function Stack({ children, direction = 'vertical', gap = '100', align = 'stretch' }: StackProps) {
   return (
-    <div className="canon-stack" data-direction={direction} style={{ gap: `var(--spacing-${gap})`, alignItems: align }}>
+    <div className="canon-stack" data-direction={direction} data-gap={gap} data-align={align}>
       {children}
     </div>
   )

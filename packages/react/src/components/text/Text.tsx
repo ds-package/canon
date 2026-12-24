@@ -26,15 +26,8 @@ export interface TextProps {
  * `<Text as="p" size={16}>새 보고서를 확인하세요.</Text>`
  */
 export function Text({ children, as: Element = 'span', size = 16, color = 'default', strong = false }: TextProps) {
-  const token = `--typography-body-${size}${strong ? '-strong' : ''}`
   return (
-    <Element className="canon-text" data-color={color} style={{
-      fontFamily: `var(${token}-font-family)`,
-      fontSize: `var(${token}-font-size)`,
-      fontWeight: `var(${token}-font-weight)`,
-      letterSpacing: `var(${token}-letter-spacing)`,
-      lineHeight: `var(${token}-line-height)`,
-    }}>
+    <Element className="canon-text" data-color={color} data-size={size} data-strong={strong || undefined}>
       {children}
     </Element>
   )

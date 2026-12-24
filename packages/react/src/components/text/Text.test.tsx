@@ -15,4 +15,7 @@ test('renders a neutral span by default and a paragraph with the low text role o
   const paragraph = screen.getByRole('paragraph')
   expect(paragraph.textContent).toBe('보조 설명')
   expect(paragraph.getAttribute('data-color')).toBe('low')
+  expect(paragraph.getAttribute('data-size')).toBe('13')
+  expect(paragraph.getAttribute('data-strong')).toBe('true')
+  expect(body.hasAttribute('data-strong')).toBe(false)
 })

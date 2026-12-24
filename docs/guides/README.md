@@ -25,6 +25,9 @@ Button, Checkbox, Dialog, Field, NumberField, RadioGroup, SegmentedControl, Sele
 
 Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../components/README.md)의 각 문서에 있다.
 
+[Text](../components/text.md)는 본문, [Heading](../components/heading.md)은 문서 계층을 가진 제목에 쓴다.
+[Stack](../components/stack.md)은 요소를 한 방향으로 쌓고 일정한 간격을 둘 때 쓴다.
+
 ## Guides
 
 | 가이드 | 답하는 질문 | 근거 수준 |
@@ -42,6 +45,3 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 5. 일반화하지 못한 예외와 미확인 범위
 
 Props, 기본값, 토큰 값은 guide에 복제하지 않고 각 정본을 연결한다. 외부 디자인 시스템의 사례는 근거로 기록할 수 있지만 Canon의 규칙으로 자동 승격하지 않는다.
-
-[Text](../components/text.md)는 본문, [Heading](../components/heading.md)은 문서 계층을 가진 제목에 씁니다.
-[Stack](../components/stack.md)은 요소를 한 방향으로 쌓고 일정한 간격을 둘 때 씁니다.

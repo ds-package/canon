@@ -24,16 +24,13 @@ export interface HeadingProps {
  * `<Heading level={2} size={30}>최근 보고서</Heading>`
  */
 export function Heading({ children, level, size = 24 }: HeadingProps) {
+  if (!Number.isInteger(level) || level < 1 || level > 6) {
+    throw new Error('Heading requires a level from 1 to 6')
+  }
+
   const Element = `h${level}` as const
-  const token = `--typography-heading-${size}`
   return (
-    <Element className="canon-heading" style={{
-      fontFamily: `var(${token}-font-family)`,
-      fontSize: `var(${token}-font-size)`,
-      fontWeight: `var(${token}-font-weight)`,
-      letterSpacing: `var(${token}-letter-spacing)`,
-      lineHeight: `var(${token}-line-height)`,
-    }}>
+    <Element className="canon-heading" data-size={size}>
       {children}
     </Element>
   )
