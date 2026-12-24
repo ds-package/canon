@@ -43,6 +43,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `required` | boolean, `false` | 제출 전에 값이 필요한 form control에 씁니다. | 즉시 적용되는 Switch, Button, Dialog에는 쓰지 않습니다. |
 | `invalid` | boolean, `false` | 검증에 실패한 form control에 씁니다. | 시각적 강조나 warning status를 대신하지 않습니다. `errorMessage`와 함께 씁니다. |
 | `pending` | boolean, `false` | 비동기 action 중인 Button과 IconButton에 씁니다. | 모든 loading 표현이나 field validation에 일반화하지 않습니다. |
+| `urgent` | boolean, 기본 `false` | 즉시 알려야 하는 Banner와 Toast를 `alert`로 읽습니다. | 일반 안내에는 기본값을 유지합니다. |
 | `indeterminate` | boolean, `false` | 일부 하위 항목만 선택된 Checkbox에 씁니다. | 별도 form value나 일반 mixed style로 쓰지 않습니다. |
 | `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup, SegmentedControl, Tabs의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
@@ -62,6 +63,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `leadingIcon`, `trailingIcon` | 아이콘, 기본 없음 | Button label의 앞이나 뒤에 배치합니다. | 별도의 `show*` boolean으로 보임을 제어하지 않습니다. |
 | `icon` | 필수 아이콘 | IconButton에 씁니다. | 접근 가능한 이름 없이 쓰지 않습니다. |
 | `pendingLabel` | 비어 있지 않은 텍스트, 기본 `Loading` | Button 진행 상태의 이름으로 씁니다. | 보이는 Button label을 대체하지 않습니다. |
+| `dismissLabel` | string | Banner와 Toast의 닫기 버튼 이름입니다. | 닫기 버튼이 없는 Banner에는 지정하지 않습니다. |
 | 접근 가능한 이름 | 텍스트. IconButton은 필수 | Button 계열의 이름을 제공합니다. | 보이는 label이 있으면 이름을 중복하지 않습니다. |
 
 Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 텍스트를 씁니다. SelectItem의 rich content가 텍스트가 아니면 검색과 보조 기술용 `textValue`를 지정합니다.
@@ -71,6 +73,9 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- |
 | `onPress` | action, 기본 없음 | Button과 IconButton의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
+| `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. | Banner가 닫힐 때만 호출합니다. |
+| `duration` | 밀리초, 기본 5,000 | Toast의 자동 닫힘 시간을 정합니다. | 보조 동작이 있는 Toast에는 적용하지 않습니다. |
+| `action` | `{ label: string; onPress: () => void }`, 기본 없음 | Toast의 보조 동작을 연결합니다. | 닫기 버튼을 대신하지 않습니다. |
 | `minValue`, `maxValue`, `step` | 숫자, 기본 없음 | NumberField의 입력 범위를 정합니다. | 식별자에 쓰지 않습니다. |
 | `formatOptions` | locale에 맞는 숫자 표시 규칙, 기본 없음 | NumberField의 숫자 표시를 정합니다. | 통화나 단위 문자열을 직접 붙이지 않습니다. |
 | `rows` | 처음 표시할 줄 수, 기본 `4` | TextArea의 높이를 정합니다. | 입력 가능한 줄 수 제한으로 쓰지 않습니다. |
@@ -128,9 +133,6 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
 | `aria-hidden` | boolean | 장식용 Spinner의 보조 기술 노출을 막습니다. |
-| `urgent` | boolean, 기본 `false` | 즉시 알려야 하는 Banner와 Toast를 `alert`로 읽습니다. |
-| `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. |
-| `dismissLabel` | string | Banner와 Toast의 닫기 버튼 이름입니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |

@@ -3,12 +3,12 @@
 import type { ReactNode } from 'react'
 import { X as XIcon } from '@phosphor-icons/react'
 
-import type { BadgeTone } from '../badge/Badge'
+import type { StatusTone } from '../status-tone'
 import { IconButton } from '../button/Button'
 
 export type BannerProps = {
   children: ReactNode
-  tone?: BadgeTone
+  tone?: StatusTone
   urgent?: boolean
 } & (
   | { onDismiss?: never; dismissLabel?: never }

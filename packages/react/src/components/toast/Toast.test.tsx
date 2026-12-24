@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { StrictMode } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { ToastProvider, useToast, type ToastOptions } from '../../index'
+import { Button, Dialog, DialogBody, DialogDescription, DialogTitle, DialogTrigger, ToastProvider, useToast, type ToastOptions } from '../../index'
 
 afterEach(() => {
   cleanup()
@@ -35,6 +36,54 @@ test('appends messages in order and announces only urgent messages as alerts wit
   expect(entries.map((entry) => entry.textContent)).toEqual(['Saved', 'Connection lost'])
   await user.click(within(entries[0]).getByRole('button', { name: saved.dismissLabel }))
   expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(1)
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Dismiss error' }))
+})
+
+test('announces and dismisses a toast while Dialog is open', async () => {
+  const user = userEvent.setup()
+  render(
+    <ToastProvider>
+      <DialogTrigger>
+        <Button>Open settings</Button>
+        <Dialog>
+          <DialogTitle>Settings</DialogTitle>
+          <DialogDescription>Review your settings.</DialogDescription>
+          <DialogBody><Trigger options={[saved]} /></DialogBody>
+        </Dialog>
+      </DialogTrigger>
+    </ToastProvider>,
+  )
+  await user.click(screen.getByRole('button', { name: 'Open settings' }))
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Show notifications' }))
+  const status = screen.getByRole('status')
+  expect(status.textContent).toBe('Saved')
+  expect(status.closest('[data-react-aria-top-layer="true"]')).toBeTruthy()
+  expect(screen.getByRole('list').getAttribute('data-react-aria-top-layer')).toBe('true')
+  await user.click(screen.getByRole('button', { name: saved.dismissLabel }))
+  expect(status.textContent).toBe('')
+  expect(screen.getByRole('dialog')).toBeTruthy()
+})
+
+test('keeps only the latest five toasts in the queue and announcements', () => {
+  const options = Array.from({ length: 7 }, (_, id) => ({ ...saved, children: String(id) }))
+  render(<ToastProvider><Trigger options={options} /></ToastProvider>)
+  fireEvent.click(screen.getByRole('button', { name: 'Show notifications' }))
+  expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['2', '3', '4', '5', '6'])
+  expect(screen.getByRole('status').textContent).toBe('23456')
+})
+
+test('requires a provider', () => {
+  expect(() => render(<Trigger options={[saved]} />)).toThrow('useToast requires ToastProvider')
+})
+
+test('dismisses after the configured duration in StrictMode', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] })
+  render(<StrictMode><ToastProvider><Trigger options={[saved]} /></ToastProvider></StrictMode>)
+  fireEvent.click(screen.getByRole('button', { name: 'Show notifications' }))
+  act(() => vi.advanceTimersByTime(saved.duration - 1))
+  expect(screen.getByRole('listitem')).toBeTruthy()
+  act(() => vi.advanceTimersByTime(1))
+  expect(screen.queryByRole('listitem')).toBeNull()
 })
 
 test('pauses on hover and focus independently and resumes the remaining duration', () => {

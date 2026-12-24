@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Badge, Banner, Button, Spinner, ToastProvider, useToast } from '@canon/react'
+import { Badge, Banner, Button, Dialog, DialogBody, DialogClose, DialogDescription, DialogTitle, DialogTrigger, Spinner, ToastProvider, useToast } from '@canon/react'
 
 import { feedbackExamples, spinnerSizes } from '../lib/feedback-playground.mjs'
 
@@ -19,9 +19,13 @@ function FeedbackPlayground({ children }) {
   }, [dark])
 
   return (
-    <section className="feedback-playground" aria-label="Playground">
-      <label><input type="checkbox" checked={dark} onChange={(event) => setDark(event.target.checked)} /> 다크 모드</label>
-      <div className="feedback-playground-stage">{children}</div>
+    <section className="playground" aria-label="Playground">
+      <div className="playground-preview">
+        <div className="playground-preview-toolbar">
+          <label><input type="checkbox" checked={dark} onChange={(event) => setDark(event.target.checked)} /> 다크 모드</label>
+        </div>
+        <div className="playground-preview-stage playground-feedback-stage">{children}</div>
+      </div>
     </section>
   )
 }
@@ -30,7 +34,7 @@ export function BadgePlayground() {
   return (
     <FeedbackPlayground>
       {['subtle', 'outline'].map((variant) => (
-        <div className="feedback-playground-row" key={variant}>
+        <div className="playground-controls" key={variant}>
           {feedbackExamples.map(({ tone, label }) => <Badge key={tone} tone={tone} variant={variant}>{label}</Badge>)}
           <Badge variant={variant} aria-label="읽지 않은 메시지 3개">3</Badge>
         </div>
@@ -42,7 +46,7 @@ export function BadgePlayground() {
 export function SpinnerPlayground() {
   return (
     <FeedbackPlayground>
-      <div className="feedback-playground-row">
+      <div className="playground-controls">
         {spinnerSizes.map((size) => <span key={size}><Spinner size={size} aria-hidden /> {size}</span>)}
       </div>
       <div><Spinner aria-label="진행 중" /> 파일을 불러오는 중</div>
@@ -67,7 +71,7 @@ export function BannerPlayground() {
 function ToastButtons() {
   const showToast = useToast()
   return (
-    <div className="feedback-playground-row">
+    <div className="playground-controls">
       {feedbackExamples.map(({ tone, label, toast }) => (
         <Button key={tone} size="sm" onPress={() => showToast({
           children: toast,
@@ -80,6 +84,21 @@ function ToastButtons() {
           }) } : undefined,
         })}>{label} 알림</Button>
       ))}
+      <DialogTrigger>
+        <Button size="sm">Dialog 안에서 알림 띄우기</Button>
+        <Dialog>
+          <DialogTitle>공유 설정</DialogTitle>
+          <DialogDescription>변경사항을 저장하면 알림이 표시돼요.</DialogDescription>
+          <DialogClose aria-label="공유 설정 닫기" />
+          <DialogBody>
+            <Button onPress={() => showToast({
+              children: '공유 설정을 저장했어요.',
+              tone: 'positive',
+              dismissLabel: '공유 설정 알림 닫기',
+            })}>공유 설정 저장</Button>
+          </DialogBody>
+        </Dialog>
+      </DialogTrigger>
     </div>
   )
 }

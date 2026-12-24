@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 
-export type BadgeTone = 'neutral' | 'informative' | 'positive' | 'notice' | 'negative'
+import type { StatusTone } from '../status-tone'
 
 export interface BadgeProps {
   children: ReactNode
-  tone?: BadgeTone
+  tone?: StatusTone
   variant?: 'subtle' | 'outline'
   'aria-label'?: string
 }

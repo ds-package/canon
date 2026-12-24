@@ -268,7 +268,7 @@ test('requires every public component export in the coverage matrix', async (t) 
   await writeFile(path.join(root, 'DESIGN.md'), REQUIRED_DESIGN)
   await writeFile(path.join(root, 'docs/README.md'), '# Docs\n')
   await mkdir(path.join(root, 'packages/react/src'), { recursive: true })
-  await writeFile(path.join(root, 'packages/react/src/index.ts'), "export { Field } from './Field'\nexport type { FieldProps } from './Field'\n")
+  await writeFile(path.join(root, 'packages/react/src/index.ts'), "export { Field } from './Field'\nexport type { FieldProps } from './Field'\nexport function useField() {}\n")
   await writeFile(
     path.join(root, 'packages/react/src/Field.tsx'),
     'export interface FieldProps { label: string }\n' + FIELD_JSDOC + 'export function Field(_props: FieldProps) { return null }\n',

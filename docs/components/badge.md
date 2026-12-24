@@ -1,4 +1,5 @@
 ---
+verified: 2026-12-24
 navigation: component
 ---
 # Badge
@@ -29,7 +30,7 @@ import { Badge } from '@canon/react'
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 화면에 표시할 상태나 개수입니다. 상태는 색과 함께 텍스트로 전달합니다. |
-| `tone` | `BadgeTone` | 기본값은 `neutral`입니다. informative, positive, notice, negative를 고를 수 있습니다. |
+| `tone` | `StatusTone` | 기본값은 `neutral`입니다. informative, positive, notice, negative를 고를 수 있습니다. |
 | `variant` | `'subtle' \| 'outline'` | 기본값은 subtle입니다. outline은 배경 없이 테두리로 표시합니다. |
 | `aria-label` | `string` | 숫자만 표시할 때 무엇을 센 숫자인지 포함한 이름을 지정합니다. |
 

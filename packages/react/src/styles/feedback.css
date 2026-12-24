@@ -2,8 +2,13 @@
   --canon-feedback-background: var(--semantic-surface-tinted);
   --canon-feedback-text: var(--semantic-text-default);
   --canon-feedback-border: var(--semantic-border-default);
+  --canon-feedback-border-emphasis: var(--canon-feedback-text);
   background: var(--canon-feedback-background);
   color: var(--canon-feedback-text);
+}
+
+.canon-feedback[data-tone="neutral"] {
+  --canon-feedback-border-emphasis: var(--semantic-border-emphasis);
 }
 
 .canon-feedback[data-tone="informative"] {

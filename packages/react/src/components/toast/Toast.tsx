@@ -3,12 +3,12 @@
 import { X as XIcon } from '@phosphor-icons/react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
-import type { BadgeTone } from '../badge/Badge'
+import type { StatusTone } from '../status-tone'
 import { Button, IconButton } from '../button/Button'
 
 export interface ToastOptions {
   children: string
-  tone?: BadgeTone
+  tone?: StatusTone
   urgent?: boolean
   duration?: number
   dismissLabel: string
@@ -26,6 +26,7 @@ function ToastItem({ entry, dismiss }: { entry: ToastEntry; dismiss: (id: number
   const { id, children, tone = 'neutral', duration = 5000, dismissLabel, action } = entry
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const item = useRef<HTMLLIElement>(null)
   const remaining = useRef(duration)
   const paused = hovered || focused
 
@@ -40,14 +41,18 @@ function ToastItem({ entry, dismiss }: { entry: ToastEntry; dismiss: (id: number
   }, [action, dismiss, id, paused])
 
   return (
-    <li className="canon-toast canon-feedback" data-tone={tone}
+    <li ref={item} className="canon-toast canon-feedback" data-tone={tone}
       onPointerEnter={(event) => { if (event.pointerType !== 'touch') setHovered(true) }}
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
       <span className="canon-feedback-content">{children}</span>
       {action && <Button variant="quiet" size="sm" onPress={action.onPress}>{action.label}</Button>}
-      <IconButton variant="quiet" size="sm" icon={<XIcon aria-hidden />} aria-label={dismissLabel} onPress={() => dismiss(id)} />
+      <IconButton className="canon-toast-dismiss" variant="quiet" size="sm" icon={<XIcon aria-hidden />}
+        aria-label={dismissLabel} onPress={() => {
+          item.current?.nextElementSibling?.querySelector<HTMLButtonElement>('.canon-toast-dismiss')?.focus()
+          dismiss(id)
+        }} />
     </li>
   )
 }
@@ -80,34 +85,32 @@ export function ToastProvider({ children }: ToastProviderProps) {
       throw new Error('Toast duration must be between 0 (exclusive) and 2147483647 milliseconds')
     }
     const entry = { ...options, id: nextId.current++ }
-    setEntries((current) => [...current, entry])
+    setEntries((current) => [...current, entry].slice(-5))
   }, [])
   const dismiss = useCallback((id: number) => {
     setEntries((current) => current.filter((entry) => entry.id !== id))
   }, [])
+  const announcements = { status: [] as ReactNode[], alert: [] as ReactNode[] }
+  for (const { id, children, urgent } of entries) {
+    announcements[urgent ? 'alert' : 'status'].push(<div key={id}>{children}</div>)
+  }
 
   return (
     <ToastContext value={showToast}>
       {children}
-      <div className="canon-toast-announcements">
-        <div role="status" aria-atomic="false">
-          {entries.filter(({ urgent }) => !urgent).map(({ id, children }) => <div key={id}>{children}</div>)}
-        </div>
-        <div role="alert" aria-atomic="false">
-          {entries.filter(({ urgent }) => urgent).map(({ id, children }) => <div key={id}>{children}</div>)}
-        </div>
+      <div className="canon-toast-announcements" data-react-aria-top-layer="true">
+        <div role="status" aria-atomic="false">{announcements.status}</div>
+        <div role="alert" aria-atomic="false">{announcements.alert}</div>
       </div>
-      {entries.length > 0 && (
-        <ol className="canon-toast-stack" role="list">
-          {entries.map((entry) => <ToastItem key={entry.id} entry={entry} dismiss={dismiss} />)}
-        </ol>
-      )}
+      <ol className="canon-toast-stack" role="list" hidden={entries.length === 0} data-react-aria-top-layer="true">
+        {entries.map((entry) => <ToastItem key={entry.id} entry={entry} dismiss={dismiss} />)}
+      </ol>
     </ToastContext>
   )
 }
 
 /** 현재 ToastProvider에 알림을 추가하는 함수를 반환한다. */
-export const useToast = () => {
+export function useToast() {
   const showToast = useContext(ToastContext)
   if (!showToast) throw new Error('useToast requires ToastProvider')
   return showToast

@@ -1,4 +1,5 @@
 ---
+verified: 2026-12-24
 navigation: component
 ---
 # Banner
@@ -28,10 +29,12 @@ import { Banner } from '@canon/react'
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
 | `children` | `ReactNode` | 안내 내용입니다. 상태는 텍스트로 설명합니다. |
-| `tone` | `BadgeTone` | 기본값은 informative입니다. `neutral`, positive, notice, negative도 고를 수 있습니다. |
+| `tone` | `StatusTone` | 기본값은 informative입니다. `neutral`, positive, notice, negative도 고를 수 있습니다. |
 | `urgent` | `boolean` | 기본값은 false입니다. 즉시 읽어야 하는 메시지만 true로 설정합니다. |
 | `onDismiss` | `() => void` | 지정하면 닫기 버튼을 렌더링합니다. 호출받은 쪽에서 Banner를 제거합니다. |
 | `dismissLabel` | `string` | onDismiss와 함께 비어 있지 않은 닫기 버튼 이름을 지정합니다. |
+
+닫은 뒤 포커스를 옮길 곳은 호출하는 쪽에서 정합니다.
 
 ## Playground
 

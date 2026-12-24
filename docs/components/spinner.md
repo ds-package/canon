@@ -1,4 +1,5 @@
 ---
+verified: 2026-12-24
 navigation: component
 ---
 # Spinner

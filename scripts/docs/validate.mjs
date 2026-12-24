@@ -294,7 +294,8 @@ async function validatePropertyCoverage(root, errors) {
   const componentSymbols = checker
     .getExportsOfModule(module)
     .map((symbol) => [symbol.name, symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol])
-    .filter(([, target]) => target.declarations?.some((declaration) => ts.isFunctionDeclaration(declaration)))
+    .filter(([name, target]) => /^[A-Z]/.test(name) &&
+      target.declarations?.some((declaration) => ts.isFunctionDeclaration(declaration)))
   const publicComponents = componentSymbols.map(([name]) => name)
 
   for (const [component, target] of componentSymbols) {

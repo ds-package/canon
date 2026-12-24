@@ -13,5 +13,5 @@
 
 .canon-badge[data-variant="outline"] {
   background: transparent;
-  border-color: var(--canon-feedback-border);
+  border-color: var(--canon-feedback-border-emphasis);
 }
