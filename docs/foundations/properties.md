@@ -19,7 +19,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | --- | --- | --- | --- | --- |
 | `variant` | 컴포넌트의 스타일. Button 계열은 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'` | 컴포넌트별로 정합니다. | 동작 컴포넌트는 쓰임에 맞는 스타일 하나를 고릅니다. 상태 표시 컴포넌트는 면 처리를 고릅니다. | 외곽 형태와 interaction 상태를 값에 섞지 않습니다. |
 | `tone` | 상태 표시 컴포넌트의 의미색. 값은 해당 컴포넌트를 만들 때 정합니다. | 컴포넌트별로 정합니다. | Badge, Tag, Alert처럼 면 처리와 의미색을 따로 고르는 컴포넌트에 씁니다. | Button과 IconButton에는 두지 않습니다. |
-| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
+| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `as` | Text를 렌더할 요소. `'span' \| 'p'` | `span` | 문단에서 `p`를 씁니다. | 제목 계층을 표현하는 데 쓰지 않습니다. |
 | `color` | Text의 글자 색 역할. `'default' \| 'low'` | `default` | 일반 표면 위 본문과 보조 설명을 구분합니다. | 상태나 상호작용을 표현하는 데 쓰지 않습니다. |
 | `strong` | Body Strong 스타일 적용 여부 | `false` | Text의 굵기를 높입니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
@@ -134,7 +134,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `type`, `form`, `name`, `value` | Button type은 `'button' \| 'submit' \| 'reset'`, 기본 `button`; 나머지는 `string \| undefined` | Button의 native form 연결입니다. submit일 때만 type을 바꿉니다. |
 | `form`, `name` | `string \| undefined` | 검증된 form field와 choice control에서 지원합니다. |
 | 제출용 `value` | `string \| undefined`, 생략하면 native 기본값 `on` | Checkbox와 Switch에 사용합니다. `checked`와 구분합니다. |
-| `id` | `string \| undefined` | Button과 IconButton의 DOM id입니다. |
+| `id` | `string \| undefined` | Button, IconButton, Heading의 DOM id입니다. |
 | `autoFocus` | `boolean \| undefined`, 기본 `false` | Button, IconButton, Select, TextField에서 지원합니다. |
 | `onFocus`, `onBlur` | React Aria focus handler | Select와 TextField에서 지원합니다. |
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. Popover는 트리거와 다른 패널 이름을 `aria-label`로 지정합니다. |

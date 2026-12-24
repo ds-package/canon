@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 export interface HeadingProps {
   children: ReactNode
   level: 1 | 2 | 3 | 4 | 5 | 6
-  size?: 20 | 24 | 30 | 36
+  size: 20 | 24 | 30 | 36
+  id?: string
 }
 
 /**
@@ -23,14 +24,18 @@ export interface HeadingProps {
  * ### 예시
  * `<Heading level={2} size={30}>최근 보고서</Heading>`
  */
-export function Heading({ children, level, size = 24 }: HeadingProps) {
+export function Heading({ children, level, size, id }: HeadingProps) {
   if (!Number.isInteger(level) || level < 1 || level > 6) {
     throw new Error('Heading requires a level from 1 to 6')
   }
 
+  if (size !== 20 && size !== 24 && size !== 30 && size !== 36) {
+    throw new Error('Heading requires a size of 20, 24, 30, or 36')
+  }
+
   const Element = `h${level}` as const
   return (
-    <Element className="canon-heading" data-size={size}>
+    <Element className="canon-heading" id={id} data-size={size}>
       {children}
     </Element>
   )

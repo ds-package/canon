@@ -17,6 +17,23 @@ test.each([1, 2, 3, 4, 5, 6] as const)('keeps native heading level %i when visua
 })
 
 test.each([undefined, 0, 7, 2.5, '2', NaN])('rejects invalid heading level %s at render time', (level) => {
-  expect(() => render(<Heading level={level as HeadingProps['level']}>제목</Heading>))
+  expect(() => render(<Heading level={level as HeadingProps['level']} size={24}>제목</Heading>))
     .toThrow('Heading requires a level from 1 to 6')
+})
+
+test.each([undefined, 13, 22, '24'])('rejects invalid heading size %s at render time', (size) => {
+  expect(() => render(<Heading level={2} size={size as HeadingProps['size']}>제목</Heading>))
+    .toThrow('Heading requires a size of 20, 24, 30, or 36')
+})
+
+test('labels a region through the native heading id', () => {
+  render(
+    <section aria-labelledby="recent-reports">
+      <Heading id="recent-reports" level={2} size={30}>최근 보고서</Heading>
+    </section>,
+  )
+
+  const region = screen.getByRole('region', { name: '최근 보고서' })
+  const heading = screen.getByRole('heading', { name: '최근 보고서', level: 2 })
+  expect(region.contains(heading)).toBe(true)
 })
