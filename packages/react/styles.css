@@ -21,4 +21,5 @@
 @import "./src/components/spinner/spinner.css";
 @import "./src/components/banner/banner.css";
 @import "./src/components/toast/toast.css";
+@import "./src/styles/motion.css";
 @import "./src/styles/reduced-motion.css";

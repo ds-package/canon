@@ -103,7 +103,6 @@
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-full);
-  animation: canon-button-spin var(--duration-slow) linear infinite;
 }
 
 .canon-button[data-size="xl"],
@@ -185,8 +184,4 @@
 
 .canon-icon-button[data-shape="round"] {
   border-radius: var(--radius-full);
-}
-
-@keyframes canon-button-spin {
-  to { transform: rotate(360deg); }
 }

@@ -9,7 +9,6 @@
   border-block-start-color: var(--semantic-text-default);
   border-radius: var(--radius-full);
   vertical-align: middle;
-  animation: canon-button-spin var(--duration-slow) linear infinite;
 }
 
 .canon-spinner[data-size="sm"] { --canon-spinner-size: var(--size-16); }

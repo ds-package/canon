@@ -1,0 +1,9 @@
+.canon-button-spinner,
+.canon-spinner {
+  --canon-spin-duration: var(--duration-600);
+  animation: canon-spin var(--canon-spin-duration) var(--motion-continuous-easing) infinite;
+}
+
+@keyframes canon-spin {
+  to { transform: rotate(360deg); }
+}
