@@ -1,3 +1,20 @@
+.canon-popover,
+.canon-menu-popover,
+.canon-tooltip {
+  /* React Aria의 인라인 z-index를 덮어 Dialog와 열린 오버레이 위에 Toast가 보이게 한다. */
+  z-index: 100 !important;
+}
+
+.canon-popover[data-entering],
+.canon-menu-popover[data-entering],
+.canon-tooltip[data-entering] {
+  animation: canon-overlay-fade var(--motion-enter-duration) var(--motion-enter-easing);
+}
+
+@keyframes canon-overlay-fade {
+  from { opacity: 0; }
+}
+
 .canon-select-popover,
 .canon-popover,
 .canon-menu-popover {

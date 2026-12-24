@@ -2,7 +2,10 @@
   .canon-button-spinner,
   .canon-spinner,
   .canon-dialog-overlay,
-  .canon-dialog-modal {
+  .canon-dialog-modal,
+  .canon-popover[data-entering],
+  .canon-menu-popover[data-entering],
+  .canon-tooltip[data-entering] {
     animation: none;
   }
 
