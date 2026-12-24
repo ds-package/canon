@@ -11,6 +11,12 @@ export type {
   IconButtonVariant,
 } from './components/button/Button'
 
+export { ToggleButton, type ToggleButtonProps } from './components/toggle-button/ToggleButton'
+
+export { SegmentedControl, SegmentedControlOption, type SegmentedControlProps, type SegmentedControlOptionProps } from './components/segmented-control/SegmentedControl'
+
+export { Tabs, TabList, Tab, TabPanel, type TabsProps, type TabListProps, type TabProps, type TabPanelProps } from './components/tabs/Tabs'
+
 export { Checkbox } from './components/checkbox/Checkbox'
 
 export type { CheckboxProps } from './components/checkbox/Checkbox'

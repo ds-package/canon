@@ -316,6 +316,22 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-switch-control/)
   assert.match(reactCss, /\.canon-radio-option-control/)
   assert.match(reactCss, /\.canon-number-field-group/)
+  for (const selector of ['canon-tab-list', 'canon-tab-panel', 'canon-segmented-control-option', 'canon-toggle-button']) {
+    assert.match(reactCss, new RegExp(`\\.${selector}\\b`))
+  }
+
+  for (const exports of [
+    "await import('@canon/react')",
+    "createRequire(import.meta.url)('@canon/react')",
+  ]) {
+    assert.equal(
+      run('node', ['--input-type=module', '-e',
+        `import { createRequire } from 'node:module'; const canon = ${exports};
+        process.stdout.write([canon.Tabs, canon.TabList, canon.Tab, canon.TabPanel, canon.SegmentedControl, canon.SegmentedControlOption, canon.ToggleButton].map(component => component.name).join(','))`,
+      ], consumerDir),
+      'Tabs,TabList,Tab,TabPanel,SegmentedControl,SegmentedControlOption,ToggleButton',
+    )
+  }
 
   const stylesheet = path.join(consumerDir, 'src/styles/canon-variables.css')
   const userCss = '/* User stylesheet */\n'

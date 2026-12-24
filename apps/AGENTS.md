@@ -36,6 +36,7 @@
 - `DocsAreaNavigation.jsx`, `SidebarNavigation.jsx`: `'use client'`. `usePathname()`으로 모드(`home`/`docs`/`components`)를 구해 상단 Docs·Components 활성 표시와 사이드바 섹션을 바꾼다. component 모드에서는 일반 문서 섹션을 숨기고 `/docs/components`(`docs/components/README.md`)를 `Overview`로 표시한다. 모바일은 `<details>` disclosure다.
 - `Search.jsx`: `'use client'`. 문서 색인을 props로 받아 `searchDocuments`로 걸러 상위 결과 링크를 보여 준다.
 - `MarkdownPage.jsx`: `react-markdown` + `remark-gfm`. 링크는 `toWebHref(href, document.sourcePath)`로 바꿔 `/`로 시작하면 `next/link`, 아니면 `<a>`다.
+- `ChoicePlayground.jsx`: `TabsPlayground`, `SegmentedControlPlayground`, `ToggleButtonPlayground`가 크기, 테마, Reset, Copy JSX를 공유한다. 미리보기와 JSX는 `lib/choice-playground.mjs`의 같은 예시를 쓴다.
 - `ButtonPlayground.jsx`: `'use client'`. `ButtonPlayground`와 `IconButtonPlayground`(`initialComponent: 'icon'`) 두 export가 한 파일에 있다. `@canon/react`를 직접 import해 미리보기를 그리고, 상태 계산은 `lib/button-playground.mjs`에 위임한다. 화면에는 control, Reset, `Copy JSX`, 미리보기, 복사용 JSX 코드가 나온다.
 
 ### lib/
@@ -43,6 +44,7 @@
 - `navigation.mjs`: 사이드바 섹션 키는 `getting-started`, `foundation`, `architecture`, 컴포넌트는 `navigation: component`다. `navigationOrder`가 없으면 맨 뒤에서 title 순이다. `/docs/components`는 컴포넌트 목록 맨 앞으로 옮긴다.
 - `search.mjs`: 모든 검색어가 title·headings·body 중 하나에 있어야 하고 점수는 title 3, headings 2, body 1이다. 기본 8건이다.
 - `button-playground.mjs`: `initialButtonPlaygroundState`(동결 객체, 기본 `variant: 'secondary'`, `size: 'lg'`)와 `getButtonPlaygroundModel(state)`. 모델은 미리보기 props, theme, 복사용 `jsx` 문자열을 돌려주는 순수 함수다. `component`가 `'icon'`이면 IconButton 모델이고 `destructive` variant는 `secondary`로 바꾼다.
+- `choice-playground.mjs`: `getChoicePlaygroundModel(component, size, dark)`가 Tabs, SegmentedControl, ToggleButton의 미리보기 항목과 테마, 복사용 JSX를 만든다.
 - `docs.test.mjs`: 아래 Testing Requirements 참고.
 
 ## For AI Agents

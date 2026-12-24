@@ -3,9 +3,13 @@ import { notFound } from 'next/navigation'
 import { ButtonPlayground, IconButtonPlayground } from '../../../components/ButtonPlayground.jsx'
 import { FieldPlayground } from '../../../components/FieldPlayground.jsx'
 import { MarkdownPage } from '../../../components/MarkdownPage.jsx'
+import { SegmentedControlPlayground, TabsPlayground, ToggleButtonPlayground } from '../../../components/ChoicePlayground.jsx'
 import { getDocument, getDocuments } from '../../../lib/docs.mjs'
 
 const playgrounds = {
+  '/docs/components/segmented-control': SegmentedControlPlayground,
+  '/docs/components/tabs': TabsPlayground,
+  '/docs/components/toggle-button': ToggleButtonPlayground,
   '/docs/components/button': ButtonPlayground,
   '/docs/components/field': FieldPlayground,
   '/docs/components/icon-button': IconButtonPlayground,

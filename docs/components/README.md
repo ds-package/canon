@@ -35,8 +35,13 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | Link | - | - | 다른 위치로 이동합니다. | 예정: 기본 |
 | [Field](./field.md) | `FieldProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `children` | 레이블과 설명, 오류 메시지를 폼 컨트롤에 연결합니다. | 문서 있음 |
 | Menu | - | - | 더보기와 action 목록을 엽니다. | 예정: 기본 |
-| Tabs | - | - | 같은 화면 안의 보기를 전환합니다. | 예정: 기본 |
-| SegmentedControl | - | - | 적은 수의 보기나 값을 바로 고릅니다. | 예정: 기본 |
+| [Tabs](./tabs.md) | `TabsProps` | `children`, `size`, `value`, `defaultValue`, `onValueChange` | 같은 자리의 내용 패널을 바꿉니다. | 문서 있음 |
+| TabList | `TabListProps` | `children`, `aria-label`, `aria-labelledby` | Tabs 안의 Tab을 묶습니다. | 문서 있음 |
+| Tab | `TabProps` | `id`, `children`, `disabled` | 연결된 TabPanel을 엽니다. | 문서 있음 |
+| TabPanel | `TabPanelProps` | `id`, `children` | 연결된 탭의 내용을 표시합니다. | 문서 있음 |
+| [SegmentedControl](./segmented-control.md) | `SegmentedControlProps` | `children`, `size`, `disabled`, `value`, `defaultValue`, `onValueChange`, `aria-label`, `aria-labelledby` | 패널 없이 보기나 값 하나를 고릅니다. | 문서 있음 |
+| SegmentedControlOption | `SegmentedControlOptionProps` | `value`, `children`, `disabled` | SegmentedControl의 선택지 하나입니다. | 문서 있음 |
+| [ToggleButton](./toggle-button.md) | `ToggleButtonProps` | `children`, `size`, `disabled`, `checked`, `defaultChecked`, `onCheckedChange` | 버튼으로 한 기능을 켜고 끕니다. | 문서 있음 |
 | Tooltip | - | - | IconButton처럼 짧은 이름을 보충합니다. | 예정: 기본 |
 | Popover | - | - | 버튼에 연결된 작은 패널을 엽니다. | 예정: 기본 |
 | Toast | - | - | 동작의 결과를 잠깐 알립니다. | 예정: 기본 |
