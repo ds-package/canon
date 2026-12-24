@@ -29,7 +29,7 @@
   padding: var(--spacing-025);
   border-radius: var(--radius-full);
   background: var(--semantic-control-neutral);
-  transition: background var(--duration-fast) ease-out;
+  transition: background var(--motion-move-duration) var(--motion-move-easing);
 }
 
 .canon-switch-thumb {
@@ -38,7 +38,7 @@
   border-radius: var(--radius-full);
   background: var(--semantic-surface-default);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--duration-fast) ease-out;
+  transition: transform var(--motion-move-duration) var(--motion-move-easing);
 }
 
 .canon-switch-button[data-selected] .canon-switch-control {

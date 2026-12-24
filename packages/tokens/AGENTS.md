@@ -41,7 +41,7 @@
 | `icon.json` | `icon.size.*`. `size.*`를 가리킨다. |
 | `border.json` | `border.width.default`·`strong`·`selected`·`focus`. 색 `semantic.*.border`와 CSS 이름이 겹치지 않는다(`--border-width-*`와 `--semantic-border-*`). |
 | `shadow.json` | `shadow.none`~`2xl`. Figma 변수에 없는 코드 전용 토큰이다. |
-| `duration.json` | `duration.fast`·`normal`·`slow`. 코드 전용 모션 시간 프리미티브다. |
+| `motion.json` | `duration.*`와 `easing.*` 프리미티브, 이를 참조하는 `motion.*` 쓰임 토큰. 코드 전용이다. |
 | `typography.json` | `font.family/size/weight`, `line-height`, `letter-spacing` 프리미티브와 `typography.display/heading/body/label/caption` 합성 스타일. |
 
 - 계층: 프리미티브(`color`, `size`) → 축(`tint`, `brand`, `shape`) → `semantic`. 컴포넌트의 색은 `semantic`만 소비하고, 크기는 `spacing`, `control.height`, `icon.size`, `border.width`, `radius`를 쓴다.

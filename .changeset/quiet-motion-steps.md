@@ -3,4 +3,4 @@
 "@canon/react": patch
 ---
 
-Add fast, normal, and slow motion duration tokens. Use them for existing Switch, Dialog, and Button motion without changing timings.
+Add primitive durations, easing curves, and semantic motion tokens. Use semantic motion for Switch and Dialog, and share a continuous rotation for Button loading and Spinner.

@@ -5,14 +5,43 @@ navigationOrder: 5
 ---
 # Motion
 
-모션 시간은 코드 전용 프리미티브 토큰입니다.
-값의 원천은 [duration.json](../../packages/tokens/tokens/duration.json)입니다.
+모션 토큰은 시간과 속도 곡선을 정의합니다.
+값의 원천은 [motion.json](../../packages/tokens/tokens/motion.json)입니다.
 
-| 단계 | CSS 변수 | 값 | 현재 사용처 |
+## 원시 토큰
+
+시간 토큰의 이름은 밀리초 값입니다.
+`duration.50`부터 `duration.600`까지 50, 100, 150, 200, 250, 300, 400, 500, 600ms를 제공합니다.
+
+| 곡선 | 값 |
+| --- | --- |
+| `easing.decelerate` | `cubic-bezier(0.08, 0.82, 0.17, 1)` |
+| `easing.accelerate` | `cubic-bezier(0.3, 0, 1, 1)` |
+| `easing.balanced` | `cubic-bezier(0.36, 0, 0.12, 1)` |
+| `easing.linear` | `linear` |
+
+## 쓰임 토큰
+
+컴포넌트는 목적에 맞는 `--motion-<use>-duration`과 `--motion-<use>-easing`을 함께 씁니다.
+
+| 쓰임 | 시간 | 곡선 | 적용 대상 |
 | --- | --- | --- | --- |
-| `fast` | `--duration-fast` | 120ms | Switch의 배경색과 손잡이 전환 |
-| `normal` | `--duration-normal` | 160ms | Dialog의 배경과 패널 등장 |
-| `slow` | `--duration-slow` | 640ms | Button 로딩 표시와 Spinner의 한 바퀴 |
+| `enter` | 200ms | `decelerate` | 모달, 툴팁, 팝오버와 드롭다운의 등장 |
+| `exit` | 150ms | `accelerate` | 위 요소들의 퇴장 |
+| `move` | 250ms | `balanced` | 위치와 크기 전환, 레이아웃 이동 |
+| `expand` | 300ms | `decelerate` | 아코디언, 섹션과 바텀 시트 펼침 |
+| `collapse` | 200ms | `accelerate` | 위 요소들의 접힘 |
+| `transition` | 400ms | `balanced` | 화면과 페이지 전환 |
+| `press` | 100ms | `balanced` | 눌렀을 때의 즉각적인 피드백 |
+| `hover` | 100ms | `balanced` | 포인터 상태 변화 |
+| `continuous` | 없음 | `linear` | Spinner와 진행 바의 연속 움직임 |
 
-타이밍 함수는 각 컴포넌트의 CSS에서 정합니다.
+`continuous`의 반복 주기는 컴포넌트가 정합니다.
+Button의 로딩 표시와 Spinner는 컴포넌트 스타일에서 `duration.600`을 공통 주기로 사용합니다.
+500ms와 600ms는 쓰임 시간으로 배정하지 않습니다.
 콘텐츠를 화면에 유지하는 시간은 모션 시간과 별개로 정합니다.
+
+## 모션 감소
+
+기기에서 모션 감소를 켜면 Dialog의 등장 모션과 Switch의 전환을 끕니다.
+Button의 로딩 표시와 Spinner는 정적인 링으로 진행 중 상태를 표시합니다.

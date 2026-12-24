@@ -1,0 +1,32 @@
+{
+  "duration": {
+    "$type": "duration",
+    "50": {"$value": "50ms"},
+    "100": {"$value": "100ms"},
+    "150": {"$value": "150ms"},
+    "200": {"$value": "200ms"},
+    "250": {"$value": "250ms"},
+    "300": {"$value": "300ms"},
+    "400": {"$value": "400ms"},
+    "500": {"$value": "500ms"},
+    "600": {"$value": "600ms"}
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "decelerate": {"$value": "cubic-bezier(0.08, 0.82, 0.17, 1)"},
+    "accelerate": {"$value": "cubic-bezier(0.3, 0, 1, 1)"},
+    "balanced": {"$value": "cubic-bezier(0.36, 0, 0.12, 1)"},
+    "linear": {"$value": "linear"}
+  },
+  "motion": {
+    "enter": {"duration": {"$value": "{duration.200}", "$type": "duration"}, "easing": {"$value": "{easing.decelerate}", "$type": "cubicBezier"}},
+    "exit": {"duration": {"$value": "{duration.150}", "$type": "duration"}, "easing": {"$value": "{easing.accelerate}", "$type": "cubicBezier"}},
+    "move": {"duration": {"$value": "{duration.250}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
+    "expand": {"duration": {"$value": "{duration.300}", "$type": "duration"}, "easing": {"$value": "{easing.decelerate}", "$type": "cubicBezier"}},
+    "collapse": {"duration": {"$value": "{duration.200}", "$type": "duration"}, "easing": {"$value": "{easing.accelerate}", "$type": "cubicBezier"}},
+    "transition": {"duration": {"$value": "{duration.400}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
+    "press": {"duration": {"$value": "{duration.100}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
+    "hover": {"duration": {"$value": "{duration.100}", "$type": "duration"}, "easing": {"$value": "{easing.balanced}", "$type": "cubicBezier"}},
+    "continuous": {"easing": {"$value": "{easing.linear}", "$type": "cubicBezier"}}
+  }
+}

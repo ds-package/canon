@@ -1,8 +1,0 @@
-{
-  "duration": {
-    "$type": "duration",
-    "fast": { "$value": "120ms" },
-    "normal": { "$value": "160ms" },
-    "slow": { "$value": "640ms" }
-  }
-}
