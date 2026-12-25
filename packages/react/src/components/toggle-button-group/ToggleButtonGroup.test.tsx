@@ -59,7 +59,7 @@ test.each([
   [{ value: [] }, 'Controlled ToggleButtonGroup requires onValueChange'],
 ])('rejects invalid controlled props %j', (props, message) => {
   const groupProps = { ...props, 'aria-label': '표시 옵션', children: <ToggleButton value="grid">격자</ToggleButton> }
-  expect(() => render(<ToggleButtonGroup {...groupProps as ToggleButtonGroupProps} />)).toThrow(message)
+  expect(() => render(<ToggleButtonGroup {...groupProps as unknown as ToggleButtonGroupProps} />)).toThrow(message)
 })
 
 test('keeps the selected value when the children are reordered', () => {
