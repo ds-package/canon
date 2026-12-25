@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import tailwindPreset from '../dist/tailwind/preset.js'
 
 const css = await readFile(new URL('../dist/css/variables.css', import.meta.url), 'utf8')
 const previewHtml = await readFile(new URL('../preview/index.html', import.meta.url), 'utf8')
@@ -68,11 +69,12 @@ const contrastRatio = (variables, foreground, background) => {
 }
 
 test('semantic colors use Figma roles and remove obsolete target-specific tokens', () => {
-  for (const intent of ['informative', 'positive', 'notice', 'negative']) {
+  const statusColors = { informative: 'blue', positive: 'green', notice: 'yellow', negative: 'red' }
+  for (const [intent, color] of Object.entries(statusColors)) {
     for (const level of ['low', 'default', 'emphasis']) {
       const name = `--semantic-status-${intent}-${level}`
-      assert.ok(rootVariables.has(name))
-      assert.ok(darkVariables.has(name))
+      assert.match(rootVariables.get(name), new RegExp(`^var\\(--color-${color}-\\d+\\)$`))
+      assert.match(darkVariables.get(name), new RegExp(`^var\\(--color-${color}-\\d+\\)$`))
       assert.equal(tokens.semantic.status[intent][level], `var(${name})`)
     }
   }
@@ -80,6 +82,40 @@ test('semantic colors use Figma roles and remove obsolete target-specific tokens
   assert.doesNotMatch(css, /--semantic-control-[\w-]+-(?:solid|on-solid)(?:-|:)/)
   assert.doesNotMatch(css, /--semantic-border-(?:status|selected|accent)/)
   assert.doesNotMatch(css, /--semantic-(?:text-accent|text-primary|background-base|surface-muted):/)
+})
+
+test('the default brand resolves to Gray in CSS and Tailwind', () => {
+  const gray = ['#f5f5f5', '#efefef', '#e7e7e7', '#dcdcdc', '#d4d4d4', '#8a8a8a',
+    '#6e6e6e', '#646464', '#595959', '#4e4e4e', '#434343', '#181818']
+  const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950, 1000]
+  steps.forEach((step, index) => {
+    const name = `--brand-${step}`
+    assert.equal(resolveColor(rootVariables, name), gray[index])
+    assert.equal(tailwindPreset.theme.extend.colors.brand[step], `var(${name})`)
+  })
+})
+
+test('custom brand shades still drive the same semantic roles', () => {
+  const overrides = new Map([
+    ['--brand-50', '#f7f0fc'],
+    ['--brand-300', '#d5a8f0'],
+    ['--brand-400', '#be85e0'],
+    ['--brand-600', '#7733a5'],
+    ['--brand-950', '#321745'],
+    ['--brand-1000', '#210d31'],
+  ])
+  const roleShades = {
+    'control-accent': [1000, 400],
+    'text-link': [600, 400],
+    'border-focus': [600, 300],
+    'surface-accent': [50, 950],
+  }
+  for (const [index, variables] of [rootVariables, darkVariables].entries()) {
+    const custom = new Map([...variables, ...overrides])
+    for (const [role, shades] of Object.entries(roleShades)) {
+      assert.equal(resolveColor(custom, `--semantic-${role}`), overrides.get(`--brand-${shades[index]}`))
+    }
+  }
 })
 
 const composite = (variables, background, overlay) => {
@@ -96,7 +132,7 @@ const composite = (variables, background, overlay) => {
 test('solid labels meet WCAG AA on Figma fills with hover and pressed overlays', () => {
   for (const [theme, variables] of [['light', rootVariables], ['dark', darkVariables]]) {
     for (const intent of ['selected', 'accent', 'informative', 'positive', 'notice', 'negative']) {
-      const foreground = intent === 'selected' ? '--semantic-text-inverse'
+      const foreground = ['selected', 'accent'].includes(intent) ? '--semantic-text-inverse'
         : intent === 'notice' ? '--semantic-static-black' : '--semantic-text-on-status'
       const background = ['selected', 'accent'].includes(intent)
         ? `--semantic-control-${intent}` : `--semantic-status-${intent}-default`
@@ -109,6 +145,14 @@ test('solid labels meet WCAG AA on Figma fills with hover and pressed overlays',
           contrastRatio(values, foreground, state === 'default' ? background : '--composited-fill') >= 4.5,
           `${theme} ${intent} ${state} label contrast is below 4.5:1`,
         )
+        if (intent === 'accent') {
+          for (const canvas of ['default', 'tinted', 'overlay']) {
+            assert.ok(
+              contrastRatio(values, state === 'default' ? background : '--composited-fill', `--semantic-surface-${canvas}`) >= 3,
+              `${theme} accent ${state} fill contrast is below 3:1 on the ${canvas} surface`,
+            )
+          }
+        }
       }
     }
   }
@@ -169,10 +213,10 @@ test('Figma dimensions use unprefixed paths and preserve every shape mode', () =
 })
 
 test('readable text meets WCAG AA on its supported surfaces', () => {
-  const defaultSurfaceText = ['default', 'low', 'lowest', 'placeholder', 'helper']
+  const defaultSurfaceText = ['default', 'low', 'lowest', 'placeholder', 'helper', 'link']
   const cases = [
     ['light cool', rootVariables, defaultSurfaceText],
-    ['light warm', warmVariables, ['default', 'low']],
+    ['light warm', warmVariables, ['default', 'low', 'link']],
     ['dark', darkVariables, defaultSurfaceText],
   ]
 
@@ -189,6 +233,10 @@ test('readable text meets WCAG AA on its supported surfaces', () => {
     assert.ok(
       contrastRatio(darkVariables, '--semantic-text-low', `--semantic-surface-${surface}`) >= 4.5,
       `dark low text contrast is below 4.5:1 on the ${surface} surface`,
+    )
+    assert.ok(
+      contrastRatio(darkVariables, '--semantic-text-link', `--semantic-surface-${surface}`) >= 4.5,
+      `dark link text contrast is below 4.5:1 on the ${surface} surface`,
     )
   }
 })

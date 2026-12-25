@@ -42,7 +42,7 @@
       },
       "control": {
         "neutral": { "$value": "{tint.cool.control.neutral}" },
-        "accent": { "$value": "{brand.default.600}" },
+        "accent": { "$value": "{brand.default.1000}" },
         "disabled": { "$value": "{tint.cool.control.disabled}" },
         "selected": { "$value": "{color.gray.1000}" },
         "selected-hover": { "$value": "{color.gray.950}" },
@@ -124,7 +124,7 @@
       },
       "control": {
         "neutral": { "$value": "{color.gray.950}" },
-        "accent": { "$value": "{brand.default.600}" },
+        "accent": { "$value": "{brand.default.400}" },
         "disabled": { "$value": "{color.gray.1000}" },
         "selected": { "$value": "{color.gray.50}" },
         "selected-hover": { "$value": "{color.gray.100}" },
