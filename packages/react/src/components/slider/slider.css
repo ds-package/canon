@@ -1,5 +1,23 @@
+.canon-slider-field > .canon-field {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+.canon-slider-field > .canon-field > :not(label, output) {
+  grid-column: 1 / -1;
+}
+
+.canon-slider-value {
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
 .canon-slider {
-  --canon-slider-track: var(--semantic-border-emphasis);
+  --canon-slider-track: var(--semantic-text-low);
   --canon-slider-thumb: var(--semantic-control-selected);
   appearance: none;
   display: block;

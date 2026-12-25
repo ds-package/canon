@@ -22,8 +22,3 @@
 .canon-tag:has(.canon-icon-button) {
   padding-inline-end: var(--spacing-050);
 }
-
-.canon-tag .canon-icon-button[data-focus-visible] {
-  outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--spacing-025);
-}

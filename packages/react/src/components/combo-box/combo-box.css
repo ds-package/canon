@@ -2,7 +2,27 @@
   min-inline-size: 0;
 }
 
-.canon-combo-box .canon-text-field-input:focus-visible {
-  outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--spacing-025);
+.canon-combo-box-control {
+  position: relative;
+}
+
+.canon-combo-box-control > .canon-text-field-input[data-size="md"] {
+  padding-inline-end: var(--spacing-500);
+}
+
+.canon-combo-box-trigger {
+  position: absolute;
+  inset-inline-end: var(--spacing-100);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.canon-combo-box-empty {
+  padding: var(--spacing-075) var(--spacing-100);
+  color: var(--semantic-text-helper);
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
 }

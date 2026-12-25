@@ -54,6 +54,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `urgent` | boolean, 기본 `false` | 즉시 알려야 하는 Banner와 Toast를 `alert`로 읽습니다. | 일반 안내에는 기본값을 유지합니다. |
 | `indeterminate` | boolean, `false` | 일부 하위 항목만 선택된 Checkbox에 씁니다. | 별도 form value나 일반 mixed style로 쓰지 않습니다. |
 | `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup, SegmentedControl, Tabs의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
+| `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
@@ -66,6 +67,10 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
+| `label` | Slider는 필수 텍스트 또는 rich content, ComboBox는 비어 있지 않은 텍스트 | 값 입력에 보이는 이름을 연결합니다. | placeholder로 대신하지 않습니다. |
+| `placeholder` | ComboBox 검색 입력 예시, 기본 없음 | 입력 전에 예시를 보여 줍니다. | 필수 레이블로 쓰지 않습니다. |
+| `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
+| `completeLabel` | 비어 있지 않은 필수 텍스트 | Stepper에서 완료한 단계의 이름 뒤에 보조 기술이 읽습니다. | 현재나 남은 단계에는 붙이지 않습니다. |
 | `description` | rich content, ListItem은 `string`, 기본 없음 | field와 choice control의 설명, ListItem의 보조 설명에 씁니다. | 주 글자, label, 오류 메시지를 반복하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |
 | `leading`, `trailing` | 표시용 콘텐츠, 기본 없음 | ListItem 글자의 앞이나 뒤에 배치합니다. | 줄에 동작을 연결하는 데 쓰지 않습니다. |
@@ -93,6 +98,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | `duration` | 밀리초, 기본 5,000 | Toast의 자동 닫힘 시간을 정합니다. | 보조 동작이 있는 Toast에는 적용하지 않습니다. |
 | `action` | `{ label: string; onPress: () => void }`, 기본 없음 | Toast의 보조 동작을 연결합니다. | 닫기 버튼을 대신하지 않습니다. |
 | `minValue`, `maxValue`, `step` | 숫자, 기본 없음 | NumberField의 입력 범위를 정합니다. | 식별자에 쓰지 않습니다. |
+| `minValue`, `maxValue`, `step` | 숫자, Slider 기본값은 각각 `0`, `100`, `1` | Slider의 입력 범위와 값 간격을 정합니다. | 여러 값의 범위를 선택하는 데 쓰지 않습니다. |
 | `formatOptions` | locale에 맞는 숫자 표시 규칙, 기본 없음 | NumberField의 숫자 표시를 정합니다. | 통화나 단위 문자열을 직접 붙이지 않습니다. |
 | `rows` | 처음 표시할 줄 수, 기본 `4` | TextArea의 높이를 정합니다. | 입력 가능한 줄 수 제한으로 쓰지 않습니다. |
 

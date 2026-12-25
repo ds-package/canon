@@ -60,20 +60,20 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |
 | [List](./list-item.md) | `ListProps` | `children` | 표시용 ListItem을 목록으로 묶습니다. | 문서 있음 |
 | EmptyState | - | - | 데이터가 없을 때 다음 행동을 안내합니다. | 예정: 화면·AI |
-| [ComboBox](./combo-box.md) | `ComboBoxProps` | `children`, `label`, `description`, `errorMessage`, `disabled`, `required`, `invalid`, `name`, `placeholder`, `value`, `defaultValue`, `onValueChange` | 검색어를 입력해 목록에서 항목 하나를 고릅니다. | 문서 있음 |
+| [ComboBox](./combo-box.md) | `ComboBoxProps` | `children`, `label`, `description`, `errorMessage`, `disabled`, `required`, `invalid`, `name`, `placeholder`, `emptyMessage`, `value`, `defaultValue`, `onValueChange` | 검색어를 입력해 목록에서 항목 하나를 고릅니다. | 문서 있음 |
 | Table, Pagination | - | - | 여러 행의 데이터를 보고 넘깁니다. | 예정: 화면·AI |
 | SideNav, AppShell | - | - | 앱의 기본 화면 구조와 이동을 만듭니다. | 예정: 화면·AI |
 | [Breadcrumb](./breadcrumb.md) | `BreadcrumbProps` | `items`, `current`, `aria-label` | 현재 위치의 상위 경로를 보여 줍니다. | 문서 있음 |
 | [Accordion](./accordion.md) | `AccordionProps` | `children`, `defaultValue` | 제목으로 구역을 접거나 펼칩니다. | 문서 있음 |
 | [AccordionItem](./accordion.md) | `AccordionItemProps` | `id`, `title`, `level`, `children` | Accordion에서 한 구역을 구성합니다. | 문서 있음 |
+| [Tag](./tag.md) | `TagProps` | `children`, `tone`, `variant`, `onDismiss`, `dismissLabel` | 분류나 선택한 값을 표시합니다. | 문서 있음 |
+| [Slider](./slider.md) | `SliderProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `minValue`, `maxValue`, `step`, `name`, `value`, `defaultValue`, `onValueChange` | 범위 안에서 숫자 하나를 고릅니다. | 문서 있음 |
+| [Stepper](./stepper.md) | `StepperProps` | `label`, `items`, `current`, `completeLabel` | 순서가 있는 절차에서 현재 단계를 표시합니다. | 문서 있음 |
 | Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |
 | PromptInput, ChatMessage | - | - | AI에게 요청을 입력하고 응답을 표시합니다. | 예정: 화면·AI |
 | CodeBlock, Markdown | - | - | AI 응답의 코드와 서식 텍스트를 표시합니다. | 예정: 화면·AI |
-| [Tag](./tag.md) | `TagProps` | `children`, `tone`, `variant`, `onDismiss`, `dismissLabel` | 분류나 선택한 값을 표시합니다. | 문서 있음 |
-| [Slider](./slider.md) | `SliderProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `minValue`, `maxValue`, `step`, `name`, `value`, `defaultValue`, `onValueChange` | 범위 안에서 숫자 하나를 고릅니다. | 문서 있음 |
-| [Stepper](./stepper.md) | `StepperProps` | `label`, `items`, `current` | 순서가 있는 절차에서 현재 단계를 표시합니다. | 문서 있음 |
 
 ## Pattern roadmap
 

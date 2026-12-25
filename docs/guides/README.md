@@ -19,9 +19,6 @@ navigationOrder: 2
 
 ## Current status
 
-[Tag](../components/tag.md)는 분류나 선택한 값을 표시하고, [Slider](../components/slider.md)는 범위 안의 값 하나를 고른다.
-[ComboBox](../components/combo-box.md)는 검색으로 목록을 좁혀 하나를 선택하고, [Stepper](../components/stepper.md)는 절차의 현재 위치를 표시한다.
-
 `@canon/react`는 Button, IconButton, Checkbox, Dialog, Field, Menu, NumberField, Popover, RadioGroup, SegmentedControl, Select, Switch, Tabs, TextArea, TextField, ToggleButton, Tooltip을 제공하지만, 컴포넌트 사이의 선택을 일반화할 만큼 확인된 제품 사용 사례는 아직 없다. 따라서 현재 확정된 컴포넌트 선택 가이드는 없다. 가이드가 없는 질문은 일반적인 관행이나 외부 디자인 시스템을 Canon 규칙으로 추정하지 않고 미확인으로 남긴다.
 
 Button, Checkbox, Dialog, Field, NumberField, RadioGroup, SegmentedControl, Select, Switch, Tabs, TextArea, TextField, ToggleButton의 실제 사용 근거가 생기면 컴포넌트 이름 하나보다 선택 질문 단위로 가이드를 추가한다. 예를 들면 `overlays`, `selection`, `fields`처럼 여러 컴포넌트의 경계를 비교하는 문서다.
@@ -40,6 +37,11 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Skeleton](../components/skeleton.md)은 불러올 콘텐츠의 모양을 미리 알 때 자리를 표시하는 데 쓴다.
 [Breadcrumb](../components/breadcrumb.md)은 계층형 사이트에서 현재 페이지와 상위 경로를 표시할 때 쓴다.
 [Accordion](../components/accordion.md)은 같은 페이지의 구역을 제목으로 접거나 펼칠 때 쓴다.
+
+[Tag](../components/tag.md)는 분류나 선택한 값을 표시한다.
+[Slider](../components/slider.md)는 범위 안의 값 하나를 고를 때 쓴다.
+[ComboBox](../components/combo-box.md)는 검색으로 목록을 좁혀 하나를 선택할 때 쓴다.
+[Stepper](../components/stepper.md)는 절차의 현재 위치를 표시한다.
 
 ## Guides
 

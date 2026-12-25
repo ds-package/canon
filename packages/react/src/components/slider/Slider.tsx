@@ -1,5 +1,7 @@
 'use client'
 
+import { useLayoutEffect, useRef, useState } from 'react'
+
 import { Field, type FieldProps } from '../field/Field'
 
 export type SliderProps = Pick<FieldProps, 'label' | 'description' | 'errorMessage' | 'invalid' | 'disabled'> & {
@@ -33,6 +35,22 @@ export function Slider({
   label, description, errorMessage, invalid, disabled,
   minValue = 0, maxValue = 100, step = 1, name, value, defaultValue, onValueChange,
 }: SliderProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [displayValue, setDisplayValue] = useState(value ?? defaultValue ?? minValue / 2 + maxValue / 2)
+
+  useLayoutEffect(() => {
+    const input = inputRef.current!
+    const form = input.form
+    const syncValue = () => setDisplayValue(input.valueAsNumber)
+    const onReset = () => queueMicrotask(syncValue)
+    syncValue()
+    form?.addEventListener('reset', onReset)
+    return () => form?.removeEventListener('reset', onReset)
+  })
+
+  if (label == null || typeof label === "boolean" || (typeof label === "string" && !label.trim())) {
+    throw new Error('Slider requires a visible label')
+  }
   if (![minValue, maxValue, step].every(Number.isFinite) || minValue >= maxValue || step <= 0) {
     throw new Error('Slider requires finite bounds with minValue below maxValue and a positive step')
   }
@@ -48,23 +66,33 @@ export function Slider({
   }
 
   return (
-    <Field label={label} description={description} errorMessage={errorMessage} invalid={invalid} disabled={disabled}>
-      {(props) => (
-        <input
-          {...props}
-          className="canon-slider"
-          data-disabled={disabled || undefined}
-          data-invalid={invalid || undefined}
-          type="range"
-          min={minValue}
-          max={maxValue}
-          step={step}
-          name={name}
-          value={value}
-          defaultValue={defaultValue}
-          onChange={(event) => onValueChange?.(event.currentTarget.valueAsNumber)}
-        />
-      )}
-    </Field>
+    <div className="canon-slider-field">
+      <Field label={label} description={description} errorMessage={errorMessage} invalid={invalid} disabled={disabled}>
+        {(props) => (
+          <>
+            <output className="canon-slider-value" htmlFor={props.id}>{displayValue}</output>
+            <input
+              ref={inputRef}
+              {...props}
+              className="canon-slider"
+              data-disabled={disabled || undefined}
+              data-invalid={invalid || undefined}
+              type="range"
+              min={minValue}
+              max={maxValue}
+              step={step}
+              name={name}
+              value={value}
+              defaultValue={defaultValue}
+              onChange={(event) => {
+                const nextValue = event.currentTarget.valueAsNumber
+                if (value === undefined) setDisplayValue(nextValue)
+                onValueChange?.(nextValue)
+              }}
+            />
+          </>
+        )}
+      </Field>
+    </div>
   )
 }

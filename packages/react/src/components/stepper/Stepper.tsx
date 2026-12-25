@@ -7,6 +7,7 @@ export interface StepperProps {
   label: string
   items: readonly string[]
   current: string
+  completeLabel: string
 }
 
 /**
@@ -24,12 +25,15 @@ export interface StepperProps {
  * - 단계 이름은 목록 안에서 고유하며 현재 단계와 일치하는 항목이 있어야 한다.
  *
  * ### 예시
- * `<Stepper label="주문 단계" items={['장바구니', '배송', '결제']} current="배송" />`
+ * `<Stepper label="주문 단계" items={['장바구니', '배송', '결제']} current="배송" completeLabel="완료" />`
  */
-export function Stepper({ label, items, current }: StepperProps) {
+export function Stepper({ label, items, current, completeLabel }: StepperProps) {
   const id = useId()
   if (typeof label !== 'string' || !label.trim()) {
     throw new Error('Stepper requires a visible label')
+  }
+  if (typeof completeLabel !== "string" || !completeLabel.trim()) {
+    throw new Error('Stepper requires a non-empty completeLabel')
   }
   if (!Array.isArray(items) || items.some((item) => typeof item !== 'string' || !item.trim()) || new Set(items).size !== items.length) {
     throw new Error('Stepper requires unique non-empty step names')
@@ -46,13 +50,17 @@ export function Stepper({ label, items, current }: StepperProps) {
         {items.map((item, index) => (
           <li key={item}
             className="canon-stepper-item"
+            aria-labelledby={index < currentIndex ? `${id}-step-${index} ${id}-status-${index}` : undefined}
             aria-current={index === currentIndex ? 'step' : undefined}
             data-state={index < currentIndex ? 'complete' : index === currentIndex ? 'current' : 'upcoming'}
           >
             <span className="canon-stepper-marker" aria-hidden>
-              {index < currentIndex ? <CheckIcon /> : index + 1}
+              {index < currentIndex ? <CheckIcon aria-hidden /> : index + 1}
             </span>
-            {item}
+            <span id={`${id}-step-${index}`}>{item}</span>
+            {index < currentIndex && (
+              <span className="canon-stepper-complete-label" id={`${id}-status-${index}`}>{completeLabel}</span>
+            )}
           </li>
         ))}
       </ol>

@@ -21,7 +21,7 @@ navigation: component
 ```tsx
 import { Stepper } from '@canon/react'
 
-<Stepper label="주문 단계" items={['장바구니', '배송', '결제']} current="배송" />
+<Stepper completeLabel="완료" label="주문 단계" items={['장바구니', '배송', '결제']} current="배송" />
 ```
 
 ## Props
@@ -30,6 +30,7 @@ import { Stepper } from '@canon/react'
 | --- | --- | --- |
 | `label` | `string` | 화면에 보이는 단계 목록의 이름입니다. |
 | `items` | `readonly string[]` | 빈 문자열이나 중복 이름 없이 순서대로 지정합니다. |
+| `completeLabel` | `string` | 완료한 단계의 이름 뒤에 보조 기술이 읽는 비어 있지 않은 문구입니다. |
 | `current` | `string` | 현재 단계의 이름입니다. `items`의 항목 하나와 일치해야 합니다. |
 
 ## Playground

@@ -204,8 +204,8 @@ test('packed packages work from a consumer project', async (t) => {
     process.stdout.write(renderToString(h('div', null,
       h(Tag, null, 'Design'),
       h(Slider, { label: 'Volume' }),
-      h(ComboBox, { label: 'Fruit' }, h(SelectItem, { id: 'apple' }, 'Apple')),
-      h(Stepper, { label: 'Checkout', items: ['Cart'], current: 'Cart' })
+      h(ComboBox, { emptyMessage: "No results", label: 'Fruit' }, h(SelectItem, { id: 'apple' }, 'Apple')),
+      h(Stepper, { completeLabel: "Complete", label: 'Checkout', items: ['Cart'], current: 'Cart' })
     )));
   `], consumerDir)
   assert.match(renderedSelectionSteps, /class="canon-tag /)

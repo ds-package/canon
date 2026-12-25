@@ -158,7 +158,7 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   border: 1px solid var(--semantic-border-default);
   background: var(--semantic-surface-tinted);
 }
-.playground-selection-tags {
+.playground-tag-stage {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-100);

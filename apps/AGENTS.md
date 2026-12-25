@@ -47,6 +47,7 @@
 - Menu, Popover, Tooltip의 Playground는 `OverlayPlayground.jsx`에서 테마와 예제 JSX를 보여 준다.
 
 ### lib/
+- `selection-steps-playground.mjs`: Tag의 의미색과 Stepper의 주문 단계 예제를 제공한다.
 - `feedback-playground.mjs`: 상태 색 예제와 Spinner 크기 목록을 제공한다.
 - `content-navigation-playground.mjs`: Avatar 크기와 Skeleton 모양 예제를 제공한다.
 - `docs.mjs`: `readDocuments()`가 `DESIGN.md`와 repo `docs/` 아래 모든 `.md`를 재귀로 읽되 `PRIVATE_DOCS_DIRECTORY`(`docs/maintainers`)는 건너뛴다. `sourceToRoute`는 `DESIGN.md` → `/`, `docs/README.md` → `/docs`처럼 매핑한다(`README`는 디렉터리 route). `toWebHref`는 상대 `.md` 링크를 web route로(`docs/maintainers/` 문서는 제외), 그 밖의 repo 경로와 `docs/maintainers/` 문서 링크를 `https://github.com/ds-package/canon/(blob|tree)/main/...`으로 바꾼다. `parseDocument`는 frontmatter의 `navigation`, `navigationOrder`, 첫 heading(title), headings, 검색용 body를 뽑는다. `getDocumentIndex()`는 `markdown` 본문을 뺀 색인이다.
