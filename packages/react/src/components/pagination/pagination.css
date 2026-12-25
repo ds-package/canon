@@ -1,0 +1,19 @@
+.canon-pagination,
+.canon-pagination-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-050);
+}
+
+.canon-pagination {
+  flex-wrap: wrap;
+}
+
+.canon-pagination-item {
+  color: var(--semantic-text-low);
+}
+
+.canon-pagination-page {
+  min-inline-size: var(--control-height-md);
+  font-variant-numeric: tabular-nums;
+}

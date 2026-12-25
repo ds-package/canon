@@ -112,3 +112,7 @@ export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps 
 export { Avatar, type AvatarProps } from './components/avatar/Avatar'
 export { Breadcrumb, type BreadcrumbProps } from './components/breadcrumb/Breadcrumb'
 export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton'
+export { EmptyState, type EmptyStateProps } from './components/empty-state/EmptyState'
+export { ProgressBar, type ProgressBarProps } from './components/progress-bar/ProgressBar'
+export { Pagination, type PaginationProps } from './components/pagination/Pagination'
+export { Table, type TableProps } from './components/table/Table'

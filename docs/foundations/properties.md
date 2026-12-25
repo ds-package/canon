@@ -124,6 +124,13 @@ React는 2026-11-23에 기본값을 반영했습니다. Figma도 같은 날 `ton
 - 텍스트는 `string`, rich content는 `ReactNode`, 아이콘은 `ReactElement`를 사용합니다.
 - React Aria의 선택·열림 상태 이름은 Canon prop으로 번역하며 원래 이름을 public interface로 노출하지 않습니다.
 
+| 이름 | 현재 React |
+| --- | --- |
+| `caption`, `columns` | Table의 이름과 열 정의입니다. |
+| `page`, `pageCount`, `onPageChange` | Pagination의 현재 페이지, 전체 페이지 수와 변경 알림입니다. |
+| `previousLabel`, `nextLabel`, `getPageLabel` | Pagination의 이전, 다음, 페이지 번호 버튼 이름입니다. |
+| `title` | EmptyState의 제목입니다. |
+
 #### Initial values and state flow
 
 | 이름 | 대응하는 현재 값과 변경 알림 | 생략 기본값 |
