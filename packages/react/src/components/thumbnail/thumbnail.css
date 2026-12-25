@@ -5,18 +5,19 @@
   inline-size: var(--size-40);
   overflow: hidden;
   vertical-align: middle;
-  border-radius: var(--radius-lg);
+  --canon-corner-radius: var(--radius-lg);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-surface-tinted);
 }
 
 .canon-thumbnail[data-size="sm"] {
   inline-size: var(--size-32);
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
 }
 
 .canon-thumbnail[data-size="lg"] {
   inline-size: var(--size-56);
-  border-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
 }
 
 .canon-thumbnail-fallback {
