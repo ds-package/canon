@@ -34,7 +34,6 @@
 }
 
 .canon-dialog:has(> .canon-dialog-close) .canon-dialog-title {
-  display: grid;
   align-content: center;
   box-sizing: border-box;
   min-height: calc(var(--spacing-200) + var(--control-height-md));
@@ -98,7 +97,7 @@
 
 .canon-dialog > .canon-dialog-close[data-focus-visible] {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--spacing-025);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-dialog-overlay[data-entering] {

@@ -56,8 +56,8 @@
 }
 
 .canon-checkbox-button[data-focus-visible] .canon-checkbox-control {
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-checkbox[data-invalid] .canon-checkbox-control {

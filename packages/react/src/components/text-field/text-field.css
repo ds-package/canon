@@ -11,17 +11,16 @@
   color: var(--semantic-text-placeholder);
 }
 
-.canon-text-field-input:hover:not(:disabled) {
+.canon-text-field-input:hover:not(:disabled, :focus) {
   border-color: var(--semantic-border-emphasis);
 }
 
-.canon-text-field-input:focus-visible {
-  border-color: var(--semantic-border-focus);
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+.canon-text-field-input:focus {
+  border-color: var(--semantic-border-selected);
+  border-width: var(--border-width-selected);
 }
 
-.canon-text-field[data-invalid] .canon-text-field-input {
+.canon-text-field[data-invalid] .canon-text-field-input:not(:focus) {
   border-color: var(--semantic-status-negative-default);
 }
 

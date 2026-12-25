@@ -122,7 +122,7 @@ Figma 변수는 다섯 컬렉션이다.
    - 상태 콜아웃의 면은 `low`가 맡는다.
    - 칠하는 대상별로 `text/status-*`, `border/status-*` 같은 토큰을 따로 만들지 않는다.
 2. **brand는 별도 축이다.**
-   - `control/accent`, `border/focus`, `text/link`가 brand를 따릅니다.
+   - `control/accent`, `border/selected`, `text/link`가 brand를 따릅니다.
    - 정보 의미는 `status/informative/*`가 따로 맡는다. brand를 바꿔도 정보 색은 움직이지 않는다.
 3. **hover와 pressed는 overlay를 얹어서 만든다.**
    - 채움 토큰 위에 `overlay/hover` 또는 `overlay/pressed`를 한 겹 더한다.
@@ -191,7 +191,7 @@ light 값은 `tint=cool` 기준이다. `*` 표시는 「5. Values that differ fr
 | --- | --- | --- |
 | `border/default` | gray/200 | gray/950 |
 | `border/emphasis` | gray/400 | gray/800 |
-| `border/focus` | brand/600 | brand/300 * |
+| `border/focus` | blue/600 | blue/500 |
 | `border/selected` | brand/950 | brand/50 |
 | `border/disabled` | gray/100 | gray/1000 |
 | `overlay/hover` | blackAlpha/50 | whiteAlpha/50 |
@@ -255,7 +255,6 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 | `brand/default` | 회색 | 동기화 후 대조 | 강조 버튼과 링크 대비에 맞춘 기본 팔레트 |
 | `control/accent`와 primary 전경 | brand/1000, brand/400과 text/inverse | 동기화 후 대조 | 라이트에서는 어두운 버튼, 다크에서는 밝은 버튼을 씁니다. |
 | `text/low` dark | gray/300 | gray/400 | 2026-11-15 대비 계약(지원 글자 4.5:1) |
-| `border/focus` dark | brand/300 | brand/400 | focus 표시 3:1 |
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
 | notice 채움 위 글자 | `static/black` | `text/on-status`(흰색) | 노란 바탕 흰 글자 대비 부족 |
 | 기본 모드 모서리 곡선 | 크기 범주에 따른 CSS 근사 | Corner smoothing 100% | Figma는 양쪽 변의 여유에 따라 곡선을 조정합니다. |

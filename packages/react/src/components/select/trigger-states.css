@@ -2,12 +2,17 @@
   border-color: var(--semantic-border-emphasis);
 }
 
-.canon-select-trigger[data-focus-visible] {
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+.canon-select-trigger[aria-expanded="true"] {
+  border-color: var(--semantic-border-selected);
+  border-width: var(--border-width-selected);
 }
 
-.canon-select[data-invalid] .canon-select-trigger {
+.canon-select-trigger[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
+}
+
+.canon-select[data-invalid] .canon-select-trigger:not([aria-expanded="true"]) {
   border-color: var(--semantic-status-negative-default);
 }
 

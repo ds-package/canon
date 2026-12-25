@@ -59,8 +59,8 @@
 }
 
 .canon-switch-button[data-focus-visible] .canon-switch-control {
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-switch-description {

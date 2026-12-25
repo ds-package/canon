@@ -56,10 +56,9 @@
   border-color: var(--semantic-border-emphasis);
 }
 
-.canon-number-field-group[data-focus-within] {
-  border-color: var(--semantic-border-focus);
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+.canon-number-field-group:has(.canon-number-field-input:focus) {
+  border-color: var(--semantic-border-selected);
+  border-width: var(--border-width-selected);
 }
 
 .canon-number-field-input {
@@ -98,9 +97,9 @@
   background: var(--semantic-overlay-pressed);
 }
 
-.canon-number-field-stepper[data-focus-visible] {
-  box-shadow: inset 0 0 0 2px var(--semantic-border-focus);
-  outline: none;
+.canon-number-field-stepper:is([data-focus-visible], :focus-visible) {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 .canon-number-field-stepper[data-disabled] {
@@ -125,7 +124,7 @@
   color: var(--semantic-status-negative-emphasis);
 }
 
-.canon-number-field[data-invalid] .canon-number-field-group {
+.canon-number-field[data-invalid] .canon-number-field-group:not(:has(.canon-number-field-input:focus)) {
   border-color: var(--semantic-status-negative-default);
 }
 
