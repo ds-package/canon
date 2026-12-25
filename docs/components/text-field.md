@@ -9,10 +9,6 @@ navigation: component
 
 - 한 줄 텍스트를 입력할 때 씁니다.
 
-### 쓰지 않는 경우
-
-- 여러 줄을 입력할 때는 [TextArea](./text-area.md)를 씁니다.
-
 ## Basic usage
 
 ```tsx

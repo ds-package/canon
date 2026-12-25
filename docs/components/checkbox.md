@@ -9,10 +9,6 @@ navigation: component
 
 - 항목을 하나씩 선택하거나 해제할 때 씁니다.
 
-### 쓰지 않는 경우
-
-- 설정을 즉시 켜고 끌 때는 [Switch](./switch.md)를 씁니다.
-
 ## Basic usage
 
 ```tsx

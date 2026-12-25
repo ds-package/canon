@@ -9,10 +9,6 @@ navigation: component
 
 - 여러 선택지 중 하나를 고를 때 씁니다.
 
-### 쓰지 않는 경우
-
-- 여러 항목을 각각 선택할 때는 [Checkbox](./checkbox.md)를 씁니다.
-
 ## Basic usage
 
 ```tsx

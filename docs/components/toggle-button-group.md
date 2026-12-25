@@ -60,4 +60,4 @@ export function DisplayOptions() {
 
 ## Playground
 
-Playground에서 라이트·다크 테마로 확인할 수 있습니다.
+사이트 상단에서 테마를 바꿔 예제를 확인할 수 있습니다.

@@ -64,4 +64,4 @@ import { IconButton } from '@canon/react'
 
 ## Playground
 
-아래 playground는 IconButton으로 시작합니다. component 선택에서 Button으로 바꿀 수 있으며, 설정에 맞는 현재 React JSX를 복사합니다. Dark theme은 미리보기만 바꿉니다.
+아래 playground는 IconButton으로 시작합니다. component 선택에서 Button으로 바꿀 수 있으며, 설정에 맞는 현재 React JSX를 복사합니다.

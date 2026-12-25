@@ -9,10 +9,6 @@ navigation: component
 
 - 화면 위에 열어 집중이 필요한 작업을 처리할 때 씁니다.
 
-### 쓰지 않는 경우
-
-- 버튼에 연결된 작은 패널을 열 때는 [Popover](./popover.md)를 씁니다.
-
 ## Basic usage
 
 ```tsx

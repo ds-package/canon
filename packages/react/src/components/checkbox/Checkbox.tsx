@@ -51,9 +51,6 @@ function isEmptyContent(content: ReactNode) {
  * <!-- canon:selection source=docs/components/checkbox.md -->
  * ### 언제 쓰나
  * - 항목을 하나씩 선택하거나 해제할 때 씁니다.
- *
- * ### 쓰지 않는 경우
- * - 설정을 즉시 켜고 끌 때는 {@link Switch}를 씁니다.
  * <!-- /canon:selection -->
  *
  * 하나의 독립적인 결정을 받거나 목록의 항목을 각각 선택하는 checkbox다.

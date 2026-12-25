@@ -9,10 +9,6 @@ navigation: component
 
 - 숫자를 입력할 때 씁니다.
 
-### 쓰지 않는 경우
-
-- 텍스트를 입력할 때는 [TextField](./text-field.md)를 씁니다.
-
 ## Basic usage
 
 ```tsx

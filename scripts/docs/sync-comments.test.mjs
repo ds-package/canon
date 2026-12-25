@@ -101,6 +101,19 @@ test('generates the selection region from the doc and converts component links',
   assert.deepEqual(await syncComments(root, { check: true }), { errors: [], stale: [] })
 })
 
+test('removes a generated exclusion when the document omits the optional list', async (t) => {
+  const root = await fixture(t, {
+    'docs/components/field.md': FIELD_DOC.replace(/### 쓰지 않는 경우[\s\S]*?(?=## 접근성)/, ''),
+    'packages/react/src/Field.tsx': FIELD_GENERATED,
+  })
+
+  assert.deepEqual((await syncComments(root)).errors, [])
+  assert.equal(await read(root, 'packages/react/src/Field.tsx'), FIELD_GENERATED.replace(
+    / \*\n \* ### 쓰지 않는 경우[\s\S]*?(?= \* <!-- \/canon:selection -->)/,
+    '',
+  ))
+})
+
 test('check mode reports stale regions without writing and exits 1', async (t) => {
   const root = await fixture(t, {
     'docs/components/field.md': FIELD_DOC,

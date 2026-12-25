@@ -9,10 +9,6 @@ navigation: component
 
 - 설정을 즉시 켜고 끌 때 씁니다.
 
-### 쓰지 않는 경우
-
-- 양식에서 항목을 각각 선택할 때는 [Checkbox](./checkbox.md)를 씁니다.
-
 ## Basic usage
 
 ```tsx
