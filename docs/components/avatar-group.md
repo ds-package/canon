@@ -31,7 +31,7 @@ import { AvatarGroup, Avatar } from '@canon/react'
 
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
-| `children` | `ReactNode` | 표시할 Avatar를 순서대로 넣습니다. |
+| `children` | `ReactNode` | 표시할 Avatar를 순서대로 넣습니다. Avatar 크기는 모두 `md`로 맞춥니다. |
 | `maxVisible` | `number` | 앞에서부터 표시할 Avatar 수입니다. 양의 정수를 받고 생략하면 모두 표시합니다. |
 | `overflowLabel` | `string` | maxVisible과 함께 지정합니다. 서비스 언어로 쓰고 `{count}` 자리에 나머지 수를 넣습니다. |
 | `aria-label` | `string` | 그룹 이름을 지정합니다. aria-labelledby를 쓰면 생략할 수 있습니다. |

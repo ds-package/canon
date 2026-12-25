@@ -17,10 +17,10 @@ export function ButtonGroupPlayground() {
 export function ToggleButtonGroupPlayground() {
   return (
     <PrimitivesPlayground>
-      <ToggleButtonGroup aria-label="표시 옵션" values={['grid', 'ruler', 'guides']} defaultValue={['grid']}>
-        <ToggleButton>격자</ToggleButton>
-        <ToggleButton>눈금자</ToggleButton>
-        <ToggleButton disabled>안내선</ToggleButton>
+      <ToggleButtonGroup aria-label="표시 옵션" defaultValue={['grid']}>
+        <ToggleButton value="grid">격자</ToggleButton>
+        <ToggleButton value="ruler">눈금자</ToggleButton>
+        <ToggleButton value="guides" disabled>안내선</ToggleButton>
       </ToggleButtonGroup>
     </PrimitivesPlayground>
   )

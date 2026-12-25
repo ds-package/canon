@@ -33,7 +33,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
 | `shape` | `'text' \| 'rectangle' \| 'circle'` | `text` | Skeleton이 차지할 콘텐츠의 모양을 정합니다. | 불러오기 상태를 바꾸는 데 쓰지 않습니다. |
 | `maxVisible` | 표시 상한을 나타내는 양의 정수 | 모두 표시합니다. | AvatarGroup에서 앞에서부터 표시할 Avatar 수를 정합니다. | 사용자가 펼치는 동작을 설정하지 않습니다. |
-| `values` | 자식마다 대응하는 고유한 문자열 목록 | 필수 | ToggleButtonGroup 자식의 순서에 맞춰 값을 정합니다. | 현재 선택 상태를 나타내지 않습니다. |
+| `value` | 묶음에서 버튼을 식별하는 고유하고 비어 있지 않은 문자열 | 단독 ToggleButton에서는 생략합니다. | ToggleButtonGroup의 각 ToggleButton에 지정합니다. | 현재 선택 상태를 나타내지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
@@ -71,7 +71,6 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 
 | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- |
-| `overflowLabel` | 나머지 개수를 읽는 문구, `{count}`에 개수를 넣습니다. | AvatarGroup에 maxVisible을 지정할 때 서비스 언어로 제공합니다. | 화면에 보이는 +N 형식을 바꾸지 않습니다. |
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
@@ -97,8 +96,11 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `items`, `current` | 고유한 단계 이름 목록과 현재 단계 이름 | Stepper에서 순서와 현재 위치를 표시합니다. | 단계 이동 동작을 연결하지 않습니다. |
 | `title` | 비어 있지 않은 텍스트 | AccordionItem의 보이는 제목과 버튼 이름을 정합니다. | 펼친 구역의 본문을 넣는 데 쓰지 않습니다. |
 | 접근 가능한 이름 | 텍스트. IconButton은 필수 | Button 계열의 이름을 제공합니다. | 보이는 label이 있으면 이름을 중복하지 않습니다. |
+| `overflowLabel` | 나머지 개수를 읽는 문구, `{count}`에 개수를 넣습니다. | AvatarGroup에 maxVisible을 지정할 때 서비스 언어로 제공합니다. | 화면에 보이는 +N 형식을 바꾸지 않습니다. |
 
 Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 텍스트를 씁니다. SelectItem의 rich content가 텍스트가 아니면 검색과 보조 기술용 `textValue`를 지정합니다.
+
+서버 컴포넌트에서 전달할 수 있도록 AvatarGroup의 `overflowLabel`은 함수 대신 문자열로 받습니다.
 
 ### Action and interaction
 
@@ -167,6 +169,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `autoFocus` | `boolean \| undefined`, 기본 `false` | Button, IconButton, Select, TextField에서 지원합니다. |
 | `onFocus`, `onBlur` | React Aria focus handler | Select와 TextField에서 지원합니다. |
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. Popover는 트리거와 다른 패널 이름을 `aria-label`로 지정합니다. |
+| `aria-label`, `aria-labelledby` | `string \| undefined` | ButtonGroup, ToggleButtonGroup, AvatarGroup의 이름으로 둘 중 하나가 필수입니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
 | `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |

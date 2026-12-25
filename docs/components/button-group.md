@@ -13,6 +13,7 @@ navigation: component
 
 ### 쓰지 않는 경우
 
+- 켜짐과 꺼짐 상태가 있는 버튼은 [ToggleButtonGroup](./toggle-button-group.md)으로 묶습니다.
 - 버튼 사이에 일정한 간격이 필요하면 [Stack](./stack.md)을 씁니다.
 
 ## Basic usage
@@ -25,6 +26,8 @@ import { ButtonGroup, Button } from '@canon/react'
   <Button>다음</Button>
 </ButtonGroup>
 ```
+
+가로로만 배치하며 폭이 좁아져도 줄바꿈하지 않습니다.
 
 ## Props
 

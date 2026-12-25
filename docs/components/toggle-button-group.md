@@ -13,6 +13,7 @@ navigation: component
 
 ### 쓰지 않는 경우
 
+- 동작을 실행하는 버튼을 붙일 때는 [ButtonGroup](./button-group.md)을 씁니다.
 - 하나만 고를 때는 [SegmentedControl](./segmented-control.md)을 씁니다.
 
 ## Basic usage
@@ -20,9 +21,9 @@ navigation: component
 ```tsx
 import { ToggleButtonGroup, ToggleButton } from '@canon/react'
 
-<ToggleButtonGroup aria-label="표시 옵션" values={['grid', 'ruler']} defaultValue={['grid']}>
-  <ToggleButton>격자</ToggleButton>
-  <ToggleButton>눈금자</ToggleButton>
+<ToggleButtonGroup aria-label="표시 옵션" defaultValue={['grid']}>
+  <ToggleButton value="grid">격자</ToggleButton>
+  <ToggleButton value="ruler">눈금자</ToggleButton>
 </ToggleButtonGroup>
 ```
 
@@ -30,8 +31,7 @@ import { ToggleButtonGroup, ToggleButton } from '@canon/react'
 
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
-| `children` | `ReactNode` | ToggleButton을 순서대로 넣습니다. 개별 버튼에는 checked, defaultChecked, onCheckedChange를 지정하지 않습니다. |
-| `values` | `readonly string[]` | 자식마다 고유하고 비어 있지 않은 값이 하나씩 필요합니다. 자식과 같은 순서로 지정합니다. |
+| `children` | `ReactNode` | ToggleButton마다 고유하고 비어 있지 않은 `value`를 지정합니다. 그룹이 각 버튼의 `checked`, `defaultChecked`, `onCheckedChange`를 관리합니다. |
 | `value` | `readonly string[]` | 제어 방식에서 켜진 값을 지정합니다. onValueChange와 함께 씁니다. |
 | `defaultValue` | `readonly string[]` | 비제어 방식에서 처음 켜진 값입니다. 기본값은 빈 배열입니다. |
 | `onValueChange` | `(value: string[]) => void` | 변경 후 켜진 값을 자식 순서대로 받습니다. |

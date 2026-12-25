@@ -1,11 +1,11 @@
-import { cloneElement, isValidElement, useState } from 'react'
-import type { ButtonGroupProps } from '../button-group/ButtonGroup'
+import { cloneElement, isValidElement, useState, type ReactNode } from 'react'
 import { unwrapFragments } from '../selection-children'
 import type { ToggleButtonProps } from '../toggle-button/ToggleButton'
 
-export type ToggleButtonGroupProps = ButtonGroupProps & {
-  values: readonly string[]
-} & (
+export type ToggleButtonGroupProps = { children: ReactNode } & (
+  | { 'aria-label': string; 'aria-labelledby'?: string }
+  | { 'aria-label'?: string; 'aria-labelledby': string }
+) & (
   | { value: readonly string[]; defaultValue?: never; onValueChange: (value: string[]) => void }
   | { value?: never; defaultValue?: readonly string[]; onValueChange?: (value: string[]) => void }
 )
@@ -18,19 +18,20 @@ export type ToggleButtonGroupProps = ButtonGroupProps & {
  * - 편집 도구에서 여러 표시 옵션을 독립적으로 켜고 끌 때 씁니다.
  *
  * ### 쓰지 않는 경우
+ * - 동작을 실행하는 버튼을 붙일 때는 {@link ButtonGroup}을 씁니다.
  * - 하나만 고를 때는 {@link SegmentedControl}을 씁니다.
  * <!-- /canon:selection -->
  *
  * ### 제약
- * - 그룹 이름과 자식 순서에 맞춘 고유한 values가 필요하다.
+ * - 그룹 이름과 각 자식의 고유하고 비어 있지 않은 value가 필요하다(throw).
+ * - 그룹이 자식의 checked, defaultChecked, onCheckedChange를 덮어쓴다.
  * - value와 defaultValue는 함께 쓸 수 없으며 value에는 onValueChange가 필요하다.
  *
  * ### 예시
- * `<ToggleButtonGroup aria-label="표시 옵션" values={['grid']}><ToggleButton>격자</ToggleButton></ToggleButtonGroup>`
+ * `<ToggleButtonGroup aria-label="표시 옵션"><ToggleButton value="grid">격자</ToggleButton></ToggleButtonGroup>`
  */
 export function ToggleButtonGroup({
   children,
-  values,
   value,
   defaultValue,
   onValueChange,
@@ -47,10 +48,15 @@ export function ToggleButtonGroup({
   if (value !== undefined && typeof onValueChange !== 'function') {
     throw new Error('Controlled ToggleButtonGroup requires onValueChange')
   }
-  const buttons = unwrapFragments(children)
-  if (!Array.isArray(values) || values.length !== buttons.length || !values.length ||
-      new Set(values).size !== values.length || values.some((key) => typeof key !== 'string' || !key.trim())) {
-    throw new Error('ToggleButtonGroup requires one unique non-empty value per child')
+  const buttons = unwrapFragments(children).filter(isValidElement<ToggleButtonProps>)
+  const values = buttons.map(({ props: { value: key } }) => {
+    if (typeof key !== 'string' || !key.trim()) {
+      throw new Error('ToggleButtonGroup requires a non-empty value on each child')
+    }
+    return key
+  })
+  if (new Set(values).size !== values.length) {
+    throw new Error('ToggleButtonGroup requires unique child values')
   }
 
   const current = value ?? selected
@@ -58,7 +64,6 @@ export function ToggleButtonGroup({
     <div className="canon-toggle-button-group" role="group" aria-label={label} aria-labelledby={labelledBy}>
       {buttons.map((button, index) => {
         const key = values[index]
-        if (!isValidElement<ToggleButtonProps>(button)) return button
         return cloneElement(button, {
           key,
           checked: current.includes(key),

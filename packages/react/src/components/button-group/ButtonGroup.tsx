@@ -13,6 +13,7 @@ export type ButtonGroupProps = { children: ReactNode } & (
  * - 관련 동작을 붙은 모양으로 한 줄에 배치할 때 씁니다.
  *
  * ### 쓰지 않는 경우
+ * - 켜짐과 꺼짐 상태가 있는 버튼은 {@link ToggleButtonGroup}으로 묶습니다.
  * - 버튼 사이에 일정한 간격이 필요하면 {@link Stack}을 씁니다.
  * <!-- /canon:selection -->
  *

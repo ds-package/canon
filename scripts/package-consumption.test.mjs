@@ -145,7 +145,7 @@ test('packed packages work from a consumer project', async (t) => {
       return (
         <>
           <ButtonGroup aria-label="Actions"><Button>Save</Button></ButtonGroup>
-          <ToggleButtonGroup aria-label="Options" values={['grid']} defaultValue={['grid']}><ToggleButton>Grid</ToggleButton></ToggleButtonGroup>
+          <ToggleButtonGroup aria-label="Options" defaultValue={['grid']}><ToggleButton value="grid">Grid</ToggleButton></ToggleButtonGroup>
           <AvatarGroup aria-label="Authors"><Avatar name="Mina Park" /></AvatarGroup>
           <VisuallyHidden>Screen reader text</VisuallyHidden>
         </>

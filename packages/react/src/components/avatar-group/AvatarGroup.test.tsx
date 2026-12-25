@@ -25,3 +25,8 @@ test('rejects an invalid display limit or missing count placeholder', () => {
   expect(() => render(<AvatarGroup aria-label="참여자" maxVisible={1} overflowLabel="외"><Avatar name="김 민아" /></AvatarGroup>))
     .toThrow('AvatarGroup requires overflowLabel containing {count} when maxVisible is set')
 })
+
+test('requires a group name', () => {
+  expect(() => render(<AvatarGroup aria-label=" "><Avatar name="김 민아" /></AvatarGroup>))
+    .toThrow('AvatarGroup requires aria-label or aria-labelledby')
+})

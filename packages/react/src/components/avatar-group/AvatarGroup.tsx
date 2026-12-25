@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
-import type { ButtonGroupProps } from '../button-group/ButtonGroup'
 import { unwrapFragments } from '../selection-children'
 import { VisuallyHidden } from '../visually-hidden/VisuallyHidden'
 
-export type AvatarGroupProps = ButtonGroupProps & (
+export type AvatarGroupProps = { children: ReactNode } & (
+  | { 'aria-label': string; 'aria-labelledby'?: string }
+  | { 'aria-label'?: string; 'aria-labelledby': string }
+) & (
   | { maxVisible?: never; overflowLabel?: never }
   | { maxVisible: number; overflowLabel: string }
 )
@@ -20,7 +22,7 @@ export type AvatarGroupProps = ButtonGroupProps & (
  * <!-- /canon:selection -->
  *
  * ### 제약
- * - 그룹 이름을 지정한다.
+ * - 그룹 이름을 지정한다. 자식 Avatar는 md 크기를 사용한다.
  * - maxVisible을 지정하면 {count}가 포함된 overflowLabel을 함께 전달한다.
  *
  * ### 예시
