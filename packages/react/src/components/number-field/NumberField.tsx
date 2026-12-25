@@ -68,6 +68,14 @@ function isFiniteBound(value: number | undefined) {
 }
 
 /**
+ * <!-- canon:selection source=docs/components/number-field.md -->
+ * ### 언제 쓰나
+ * - 숫자를 입력할 때 씁니다.
+ *
+ * ### 쓰지 않는 경우
+ * - 텍스트를 입력할 때는 {@link TextField}를 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 수량, 금액, 비율처럼 숫자로 계산하거나 범위를 검증하는 값을 입력하는 form field다.
  *
  * ### 제약

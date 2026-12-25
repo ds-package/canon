@@ -1,3 +1,5 @@
+import { runInNewContext } from 'node:vm'
+import { appearanceScript } from './appearance.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -79,9 +81,11 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/button-group',
     '/docs/components/button',
     '/docs/components/card',
+    '/docs/components/checkbox',
     '/docs/components/clickable-card',
     '/docs/components/code',
     '/docs/components/combo-box',
+    '/docs/components/dialog',
     '/docs/components/divider',
     '/docs/components/empty-state',
     '/docs/components/field',
@@ -94,14 +98,17 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/link',
     '/docs/components/list-item',
     '/docs/components/menu',
+    '/docs/components/number-field',
     '/docs/components/outline',
     '/docs/components/overflow-list',
     '/docs/components/pagination',
     '/docs/components/popover',
     '/docs/components/progress-bar',
+    '/docs/components/radio-group',
     '/docs/components',
     '/docs/components/section',
     '/docs/components/segmented-control',
+    '/docs/components/select',
     '/docs/components/selectable-card-group',
     '/docs/components/selectable-card',
     '/docs/components/skeleton',
@@ -110,9 +117,12 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/stack',
     '/docs/components/status-dot',
     '/docs/components/stepper',
+    '/docs/components/switch',
     '/docs/components/table',
     '/docs/components/tabs',
     '/docs/components/tag',
+    '/docs/components/text-area',
+    '/docs/components/text-field',
     '/docs/components/text',
     '/docs/components/toast-provider',
     '/docs/components/toggle-button-group',
@@ -134,8 +144,7 @@ test('content previews cover the Avatar sizes and Skeleton shapes', () => {
 })
 
 test('choice playgrounds copy the same size and initial states shown in the preview', () => {
-  const tabs = getChoicePlaygroundModel('tabs', 'sm', true)
-  assert.equal(tabs.theme, 'dark')
+  const tabs = getChoicePlaygroundModel('tabs', 'sm')
   assert.match(tabs.jsx, /<Tabs size="sm" defaultValue="overview">/)
   assert.match(tabs.jsx, /<Tab id="reports" disabled>/)
   assert.match(tabs.jsx, /<TabPanel id="reports">/)
@@ -157,12 +166,10 @@ test('Field playground configures each preview state', () => {
   const basic = getFieldPlaygroundModel('basic')
   assert.deepEqual(basic.fieldProps, { label: '이메일' })
   assert.equal(basic.defaultValue, '')
-  assert.equal(basic.theme, 'light')
   assert.equal(getFieldPlaygroundModel('description').fieldProps.description, '회사 이메일을 입력해 주세요.')
-  const error = getFieldPlaygroundModel('error', true)
+  const error = getFieldPlaygroundModel('error')
   assert.deepEqual(error.fieldProps, { label: '이메일', invalid: true, errorMessage: '이메일 주소의 형식을 확인해 주세요.' })
   assert.equal(error.defaultValue, 'lou@')
-  assert.equal(error.theme, 'dark')
   assert.equal(error.jsx, [
     '<Field label="이메일" invalid errorMessage="이메일 주소의 형식을 확인해 주세요.">',
     '  {(controlProps) => <input {...controlProps} type="email" placeholder="lou@example.com" defaultValue="lou@" />}',
@@ -223,7 +230,6 @@ test('Button playground preview settings and copied JSX share the Canon public i
     disabled: true,
     pending: true,
     shape: 'round',
-    dark: true,
   })
   assert.equal(icon.component, 'IconButton')
   assert.deepEqual(icon.componentProps, {
@@ -241,7 +247,6 @@ test('Button playground preview settings and copied JSX share the Canon public i
   assert.match(icon.jsx, /aria-label="Close"/)
   assert.match(icon.jsx, /disabled/)
   assert.match(icon.jsx, /pending/)
-  assert.equal(icon.theme, 'dark')
 })
 
 test('extracts the document index fields without creating another prose source', () => {
@@ -286,4 +291,16 @@ test('overlay playgrounds show examples of the public JSX API', () => {
   assert.match(menuPlaygroundJsx, /<Menu trigger=.+[\s\S]+<MenuItem id=/)
   assert.match(popoverPlaygroundJsx, /<Popover trigger=.+[\s\S]+<Checkbox>/)
   assert.match(tooltipPlaygroundJsx, /<Tooltip trigger=.+[\s\S]+<\/Tooltip>/)
+})
+
+test('appearance startup restores supported choices and falls back on invalid or unavailable storage', () => {
+  for (const [getItem, expected] of [
+    [(key) => ({ 'canon-docs-theme': 'dark', 'canon-docs-shape': 'sharp' })[key], { theme: 'dark', shape: 'sharp' }],
+    [() => 'constructor', { theme: 'system', shape: 'default' }],
+    [() => { throw new Error('Storage unavailable') }, { theme: 'system', shape: 'default' }],
+  ]) {
+    const dataset = {}
+    runInNewContext(appearanceScript, { document: { documentElement: { dataset } }, localStorage: { getItem } })
+    assert.deepEqual(dataset, expected)
+  }
 })

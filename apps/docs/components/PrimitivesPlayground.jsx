@@ -1,29 +1,15 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Heading, Stack, Text } from '@canon/react'
 
 import { bodySizes, headingLevels, headingSizes, stackGaps } from '../lib/primitives-playground.mjs'
 
 function PrimitivesPlayground({ children }) {
-  const [dark, setDark] = useState(false)
-
-  useEffect(() => {
-    const root = document.documentElement
-    const previousTheme = root.getAttribute('data-theme')
-    root.setAttribute('data-theme', dark ? 'dark' : 'light')
-    return () => {
-      if (previousTheme === null) root.removeAttribute('data-theme')
-      else root.setAttribute('data-theme', previousTheme)
-    }
-  }, [dark])
 
   return (
     <section className="playground" aria-label="Playground">
       <div className="playground-preview">
-        <div className="playground-preview-toolbar">
-          <label><input type="checkbox" checked={dark} onChange={(event) => setDark(event.target.checked)} /> 다크 모드</label>
-        </div>
         <div className="playground-preview-stage playground-primitives-stage">{children}</div>
       </div>
     </section>

@@ -5,7 +5,6 @@ export const initialButtonPlaygroundState = Object.freeze({
   disabled: false,
   pending: false,
   shape: 'square',
-  dark: false,
 })
 
 export function getButtonPlaygroundModel(state) {
@@ -29,7 +28,6 @@ export function getButtonPlaygroundModel(state) {
     return {
       component: 'IconButton',
       componentProps,
-      theme: state.dark ? 'dark' : 'light',
       jsx: [
         '<IconButton',
         '  icon={<XIcon />}',
@@ -51,7 +49,6 @@ export function getButtonPlaygroundModel(state) {
   return {
     component: 'Button',
     componentProps: commonProps,
-    theme: state.dark ? 'dark' : 'light',
     jsx: `<Button ${attributes}>Save changes</Button>`,
   }
 }

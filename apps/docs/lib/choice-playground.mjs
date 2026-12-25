@@ -33,7 +33,7 @@ export const choiceExamples = {
   },
 }
 
-export function getChoicePlaygroundModel(component, size = 'md', dark = false) {
+export function getChoicePlaygroundModel(component, size = 'md') {
   const { name, imports, label, items } = choiceExamples[component]
   const sizeProp = size === 'md' ? '' : ` size="${size}"`
   const disabledProp = (item) => item.disabled ? ' disabled' : ''
@@ -67,7 +67,6 @@ export function getChoicePlaygroundModel(component, size = 'md', dark = false) {
     items,
     label,
     size,
-    theme: dark ? 'dark' : 'light',
     jsx: [`import { ${imports} } from '@canon/react'`, '', ...markup].join('\n'),
   }
 }

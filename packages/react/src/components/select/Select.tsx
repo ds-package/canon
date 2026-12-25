@@ -47,6 +47,14 @@ type SelectUncontrolledProps = {
 export type SelectProps = SelectBaseProps & (SelectControlledProps | SelectUncontrolledProps)
 
 /**
+ * <!-- canon:selection source=docs/components/select.md -->
+ * ### 언제 쓰나
+ * - 정해진 목록에서 하나를 고를 때 씁니다.
+ *
+ * ### 쓰지 않는 경우
+ * - 검색어를 입력해 선택지를 좁힐 때는 {@link ComboBox}를 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 정해진 목록에서 하나를 고르는 form field다.
  *
  * ### 제약

@@ -5,7 +5,7 @@ export const fieldPlaygroundStates = {
   disabled: { title: '비활성', disabled: true },
 }
 
-export function getFieldPlaygroundModel(state, dark = false) {
+export function getFieldPlaygroundModel(state) {
   const { title, ...stateProps } = fieldPlaygroundStates[state]
   const fieldProps = { label: '이메일', ...stateProps }
   const defaultValue = fieldProps.invalid ? 'lou@' : ''
@@ -16,7 +16,6 @@ export function getFieldPlaygroundModel(state, dark = false) {
   return {
     fieldProps,
     defaultValue,
-    theme: dark ? 'dark' : 'light',
     jsx: [
       `<Field ${attributes}>`,
       `  {(controlProps) => <input {...controlProps} type="email" placeholder="lou@example.com"${inputValue} />}`,

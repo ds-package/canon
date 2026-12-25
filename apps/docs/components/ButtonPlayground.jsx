@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, IconButton } from '@canon/react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { getButtonPlaygroundModel, initialButtonPlaygroundState } from '../lib/button-playground.mjs'
 
@@ -17,16 +17,6 @@ export function ButtonPlayground({ initialComponent = 'button' }) {
   const [state, setState] = useState(() => ({ ...initialButtonPlaygroundState, component: initialComponent }))
   const [copyStatus, setCopyStatus] = useState('Copy JSX')
   const model = getButtonPlaygroundModel(state)
-
-  useEffect(() => {
-    const root = document.documentElement
-    const previousTheme = root.getAttribute('data-theme')
-    root.setAttribute('data-theme', model.theme)
-    return () => {
-      if (previousTheme === null) root.removeAttribute('data-theme')
-      else root.setAttribute('data-theme', previousTheme)
-    }
-  }, [model.theme])
 
   function setOption(option, value) {
     setState((current) => ({ ...current, [option]: value }))
@@ -78,7 +68,6 @@ export function ButtonPlayground({ initialComponent = 'button' }) {
           {[
             ['disabled', 'Disabled'],
             ['pending', 'Pending'],
-            ['dark', 'Dark theme'],
           ].map(([option, label]) => (
             <label key={option}>
               <input
@@ -100,7 +89,6 @@ export function ButtonPlayground({ initialComponent = 'button' }) {
         <div className="playground-preview">
           <div className="playground-preview-toolbar">
             <span>Preview</span>
-            <span>{model.theme} theme</span>
           </div>
           <div className="playground-preview-stage playground-button-stage">
             {model.component === 'Button' ? (

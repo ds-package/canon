@@ -1,31 +1,19 @@
 'use client'
 
 import { Button, Field, NumberField, Select, SelectItem, TextArea, TextField } from '@canon/react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { fieldPlaygroundStates, getFieldPlaygroundModel } from '../lib/field-playground.mjs'
 
 export function FieldPlayground() {
   const [size, setSize] = useState('lg')
   const [state, setState] = useState('basic')
-  const [dark, setDark] = useState(false)
   const [resetCount, setResetCount] = useState(0)
   const [copyStatus, setCopyStatus] = useState('Copy JSX')
-  const { fieldProps, defaultValue, theme, jsx } = getFieldPlaygroundModel(state, dark)
-
-  useEffect(() => {
-    const root = document.documentElement
-    const previousTheme = root.getAttribute('data-theme')
-    root.setAttribute('data-theme', theme)
-    return () => {
-      if (previousTheme === null) root.removeAttribute('data-theme')
-      else root.setAttribute('data-theme', previousTheme)
-    }
-  }, [theme])
+  const { fieldProps, defaultValue, jsx } = getFieldPlaygroundModel(state)
 
   function reset() {
     setSize('lg')
     setState('basic')
-    setDark(false)
     setResetCount((count) => count + 1)
     setCopyStatus('Copy JSX')
   }
@@ -54,10 +42,6 @@ export function FieldPlayground() {
               ))}
             </select>
           </label>
-          <label>
-            <input type="checkbox" checked={dark} onChange={(event) => setDark(event.target.checked)} />
-            Dark theme
-          </label>
           <div className="playground-actions">
             <button type="button" onClick={reset}>Reset</button>
             <button type="button" onClick={copyJsx}>{copyStatus}</button>
@@ -69,7 +53,6 @@ export function FieldPlayground() {
         <div className="playground-preview">
           <div className="playground-preview-toolbar">
             <span>Preview</span>
-            <span>{theme} theme</span>
           </div>
           <div className="playground-preview-stage playground-field-stage">
             <Field {...fieldProps}>

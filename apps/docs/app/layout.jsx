@@ -1,6 +1,7 @@
 import './globals.css'
 
 import { DocsShell } from '../components/DocsShell.jsx'
+import { appearanceScript } from '../lib/appearance.mjs'
 import { getDocumentIndex } from '../lib/docs.mjs'
 
 export const metadata = {
@@ -11,7 +12,8 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const documents = await getDocumentIndex()
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: appearanceScript }} /></head>
       <body><DocsShell documents={documents}>{children}</DocsShell></body>
     </html>
   )

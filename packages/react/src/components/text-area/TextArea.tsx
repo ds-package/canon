@@ -51,6 +51,14 @@ function isEmptyContent(content: ReactNode) {
 }
 
 /**
+ * <!-- canon:selection source=docs/components/text-area.md -->
+ * ### 언제 쓰나
+ * - 여러 줄 텍스트를 입력할 때 씁니다.
+ *
+ * ### 쓰지 않는 경우
+ * - 한 줄만 입력할 때는 {@link TextField}를 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 사용자가 여러 줄의 자유로운 텍스트를 입력하는 form field다.
  *
  * ### 제약

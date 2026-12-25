@@ -59,6 +59,14 @@ export type TextFieldProps = TextFieldBaseProps & (TextFieldControlledProps | Te
 const textFieldTypes = new Set<TextFieldType>(['text', 'search', 'email', 'password', 'url', 'tel'])
 
 /**
+ * <!-- canon:selection source=docs/components/text-field.md -->
+ * ### 언제 쓰나
+ * - 한 줄 텍스트를 입력할 때 씁니다.
+ *
+ * ### 쓰지 않는 경우
+ * - 여러 줄을 입력할 때는 {@link TextArea}를 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 사용자가 한 줄의 텍스트를 직접 입력하는 form field다.
  *
  * ### 제약

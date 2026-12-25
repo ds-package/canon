@@ -92,6 +92,14 @@ export interface DialogProps {
 const DialogDescriptionContext = createContext<string | undefined>(undefined)
 
 /**
+ * <!-- canon:selection source=docs/components/dialog.md -->
+ * ### 언제 쓰나
+ * - 화면 위에 열어 집중이 필요한 작업을 처리할 때 씁니다.
+ *
+ * ### 쓰지 않는 경우
+ * - 버튼에 연결된 작은 패널을 열 때는 {@link Popover}를 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 다른 화면 위에 열리고, 닫힐 때까지 사용자의 초점을 내부에 유지하는 overlay다.
  *
  * ### 제약
