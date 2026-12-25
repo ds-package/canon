@@ -124,7 +124,7 @@
   color: var(--semantic-status-negative-emphasis);
 }
 
-.canon-number-field[data-invalid] .canon-number-field-group:not(:has(.canon-number-field-input:focus)) {
+.canon-number-field[data-invalid] .canon-number-field-group {
   border-color: var(--semantic-status-negative-default);
 }
 

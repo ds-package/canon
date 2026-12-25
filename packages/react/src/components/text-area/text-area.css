@@ -65,7 +65,7 @@
   border-width: var(--border-width-selected);
 }
 
-.canon-text-area[data-invalid] .canon-text-area-input:not(:focus) {
+.canon-text-area[data-invalid] .canon-text-area-input {
   border-color: var(--semantic-status-negative-default);
 }
 

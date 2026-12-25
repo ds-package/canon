@@ -20,7 +20,7 @@
   border-width: var(--border-width-selected);
 }
 
-.canon-text-field[data-invalid] .canon-text-field-input:not(:focus) {
+.canon-text-field[data-invalid] .canon-text-field-input {
   border-color: var(--semantic-status-negative-default);
 }
 
