@@ -122,6 +122,10 @@
   border-radius: var(--radius-3xl);
 }
 
+.canon-button[data-size="xl"]:where(:not(.canon-icon-button)) {
+  padding-inline: var(--spacing-250);
+}
+
 .canon-button[data-size="lg"] {
   height: var(--control-height-lg);
 }
@@ -145,6 +149,10 @@
   --canon-button-icon-size: var(--icon-size-14);
 }
 
+.canon-button[data-size="sm"]:where(:not(.canon-icon-button, .canon-toggle-button)) {
+  padding-inline: var(--spacing-150);
+}
+
 .canon-button[data-size="xs"] {
   height: var(--control-height-xs);
   gap: var(--spacing-050);
@@ -156,6 +164,10 @@
   letter-spacing: var(--typography-label-10-letter-spacing);
   line-height: var(--typography-label-10-line-height);
   --canon-button-icon-size: var(--icon-size-11);
+}
+
+.canon-button[data-size="xs"]:where(:not(.canon-icon-button)) {
+  padding-inline: var(--spacing-100);
 }
 
 .canon-button-icon {
