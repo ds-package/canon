@@ -15,13 +15,15 @@ navigation: component
 
 - 상태 이름이나 개수까지 하나의 표시로 묶을 때는 [Badge](./badge.md)를 씁니다.
 
+- 옆 글자나 문맥 없이 점만 두지 않습니다.
+
 ## Basic usage
 
 ```tsx
 import { StatusDot } from '@canon/react'
 
 <><StatusDot tone="positive" aria-hidden /> 연결됨</>
-<StatusDot tone="notice" aria-label="확인 필요" />
+<p>확인이 필요한 항목에는 <StatusDot tone="notice" aria-label="확인 필요" /> 표시가 나타납니다.</p>
 ```
 
 ## Props

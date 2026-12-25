@@ -29,6 +29,8 @@ import { Kbd, Text } from '@canon/react'
 | --- | --- | --- |
 | `children` | `ReactNode` | 표시할 키 하나입니다. 키 조합은 키마다 Kbd를 쓰고 사이에 `+`를 텍스트로 적습니다. |
 
+구분자는 문장의 글자라서 보조 기술이 키 이름과 함께 순서대로 읽습니다.
+
 ## Playground
 
 한 개의 키와 키 조합을 확인할 수 있습니다.

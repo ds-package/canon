@@ -26,10 +26,14 @@ export function Blockquote({ children, source }: BlockquoteProps) {
     throw new Error('Blockquote requires a non-empty source when provided')
   }
 
+  if (source === undefined) {
+    return <blockquote className="canon-blockquote">{children}</blockquote>
+  }
+
   return (
     <figure className="canon-blockquote">
       <blockquote className="canon-blockquote-content">{children}</blockquote>
-      {source && <figcaption className="canon-blockquote-source">{source}</figcaption>}
+      <figcaption className="canon-blockquote-source">{source}</figcaption>
     </figure>
   )
 }

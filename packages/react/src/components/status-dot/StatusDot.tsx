@@ -16,6 +16,7 @@ export type StatusDotProps = {
  *
  * ### 쓰지 않는 경우
  * - 상태 이름이나 개수까지 하나의 표시로 묶을 때는 {@link Badge}를 씁니다.
+ * - 옆 글자나 문맥 없이 점만 두지 않습니다.
  * <!-- /canon:selection -->
  *
  * ### 제약

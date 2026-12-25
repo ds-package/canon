@@ -14,9 +14,12 @@ test('groups the native quote and its visible attribution in reading order', () 
   expect(quote.nextElementSibling?.textContent).toBe('제품 인터뷰')
 })
 
-test('renders an unattributed quote without an empty caption', () => {
+test('renders an unattributed quote without a figure or caption', () => {
   render(<Blockquote><p>진행 상태를 알려 주세요.</p></Blockquote>)
-  expect(screen.getByRole('blockquote').nextElementSibling).toBeNull()
+  const quote = screen.getByRole('blockquote')
+  expect(screen.queryByRole('figure')).toBeNull()
+  expect(quote.classList.contains('canon-blockquote')).toBe(true)
+  expect(quote.nextElementSibling).toBeNull()
 })
 
 test('rejects a blank source at render time', () => {
