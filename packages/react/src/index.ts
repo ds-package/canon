@@ -141,3 +141,6 @@ export { AspectRatio, type AspectRatioProps } from './components/aspect-ratio/As
 export { Grid, type GridProps } from './components/grid/Grid'
 export { FormLayout, FormLayoutGroup, type FormLayoutProps, type FormLayoutGroupProps } from './components/form-layout/FormLayout'
 export { Section, type SectionProps } from './components/section/Section'
+export { Toolbar, type ToolbarProps } from './components/toolbar/Toolbar'
+export { Outline, type OutlineItem, type OutlineProps } from './components/outline/Outline'
+export { OverflowList, type OverflowListItem, type OverflowListProps } from './components/overflow-list/OverflowList'

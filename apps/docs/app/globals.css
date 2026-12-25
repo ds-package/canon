@@ -145,6 +145,18 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   min-height: calc(var(--spacing-400) * 11);
 }
 
+.playground-overflow-width[data-width="medium"] {
+  inline-size: 68%;
+}
+
+.playground-overflow-width[data-width="narrow"] {
+  inline-size: max(40%, var(--spacing-1200));
+}
+
+.playground-outline-headings :is(h3, h4, h5) {
+  margin-block: var(--spacing-050);
+}
+
 .playground-primitives-stage {
   min-height: 0;
   place-items: stretch;

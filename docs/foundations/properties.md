@@ -36,6 +36,10 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `gap` | Stack, FormLayout, Grid, Section 자식 사이 간격 토큰 단계 | `100` | 같은 Stack, FormLayout, Grid, Section 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider는 `horizontal` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
+| `orientation` | Toolbar의 배치와 키보드 이동 방향. `'horizontal' \| 'vertical'` | `horizontal`입니다. | 가로는 좌우 화살표, 세로는 위아래 화살표로 탐색합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
+| `items`, `current` | Outline의 중첩된 페이지 내 링크 목록과 현재 링크의 해시 | 목록은 필수입니다. 현재 위치는 선택입니다. | 한 페이지의 제목 계층과 현재 위치를 표시합니다. | 여러 페이지의 경로를 표시하는 데 쓰지 않습니다. |
+| `items`, `overflowLabel` | OverflowList의 고유 id가 있는 항목과 `{count}`를 포함한 문구 | 둘 다 필수입니다. | 가용 폭에 따라 숨긴 항목의 수를 보조 기술에 전달합니다. | 전체 목록의 표시 상한을 정하지 않습니다. |
+| `renderOverflow` | OverflowList의 숨긴 항목을 받는 렌더 함수 | 개수만 표시합니다. | 더 보기 버튼 등 숨긴 항목을 다루는 UI를 제공합니다. | 가로로 보이는 항목은 바꾸지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
 | `shape` | `'text' \| 'rectangle' \| 'circle'` | `text` | Skeleton이 차지할 콘텐츠의 모양을 정합니다. | 불러오기 상태를 바꾸는 데 쓰지 않습니다. |
 | `maxVisible` | 표시 상한을 나타내는 양의 정수 | 모두 표시합니다. | AvatarGroup에서 앞에서부터 표시할 Avatar 수를 정합니다. | 사용자가 펼치는 동작을 설정하지 않습니다. |

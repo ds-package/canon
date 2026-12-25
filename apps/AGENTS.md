@@ -34,6 +34,7 @@
 ### components/
 - `InteractiveCardPlayground.jsx`: ClickableCard, SelectableCard, SelectableCardGroup, InfoTip 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `GroupPlayground.jsx`: ButtonGroup, ToggleButtonGroup, AvatarGroup, VisuallyHidden 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다. 서버 컴포넌트에서 묶음과 자식을 전달하는 사례를 검증한다.
+- `NavigationGroupsPlayground.jsx`: Toolbar, Outline, OverflowList 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다. OverflowList 예제는 목록 너비를 바꾸고 더 보기 메뉴를 연다.
 - `DataPlayground.jsx`: EmptyState, Pagination, ProgressBar, Table 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `TypographyStatusPlayground.jsx`: Blockquote, Code, Kbd, StatusDot 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.

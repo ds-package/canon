@@ -174,6 +174,20 @@ test('packed packages work from a consumer project', async (t) => {
       )
     }
   `)
+  await mkdir(path.join(consumerDir, 'app/navigation-groups'))
+  await writeFile(path.join(consumerDir, 'app/navigation-groups/page.jsx'), `
+    import { Button, Outline, OverflowList, Toolbar } from '@canon/react'
+
+    export default function NavigationGroups() {
+      return (
+        <>
+          <Toolbar aria-label="Edit"><Button>Copy</Button></Toolbar>
+          <Outline aria-label="Contents" current="#intro" items={[{ href: "#intro", label: "Intro" }]} />
+          <OverflowList items={[{ id: "intro", children: <Button>Intro</Button> }]} overflowLabel="{count} hidden" />
+        </>
+      )
+    }
+  `)
   await mkdir(path.join(consumerDir, 'app/interactive-cards'))
   await writeFile(path.join(consumerDir, 'app/interactive-cards/page.jsx'), `
     import { ClickableCard, InfoTip, SelectableCard, SelectableCardGroup } from '@canon/react'
@@ -214,6 +228,10 @@ test('packed packages work from a consumer project', async (t) => {
     assert.ok(cardsHtml.includes(`class="canon-${name}"`))
   }
 
+  const navigationGroupsHtml = await readFile(path.join(consumerDir, '.next/server/app/navigation-groups.html'), 'utf8')
+  assert.match(navigationGroupsHtml, /role="toolbar"/)
+  assert.match(navigationGroupsHtml, /aria-current="location"/)
+  assert.match(navigationGroupsHtml, /class="canon-overflow-list-item" data-overflow-item=""><button/)
   const groupsHtml = await readFile(path.join(consumerDir, '.next/server/app/groups.html'), 'utf8')
   for (const name of ['button-group', 'toggle-button-group', 'avatar-group', 'visually-hidden']) {
     assert.ok(groupsHtml.includes(`class="canon-${name}"`))
