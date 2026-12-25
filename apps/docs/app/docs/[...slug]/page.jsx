@@ -16,8 +16,13 @@ import { CardPlayground, DividerPlayground, LinkPlayground, ListItemPlayground }
 import { AccordionPlayground, AvatarPlayground, BreadcrumbPlayground, SkeletonPlayground } from '../../../components/ContentNavigationPlayground.jsx'
 
 import { EmptyStatePlayground, PaginationPlayground, ProgressBarPlayground, TablePlayground } from '../../../components/DataPlayground.jsx'
+import { BlockquotePlayground, CodePlayground, KbdPlayground, StatusDotPlayground } from '../../../components/TypographyStatusPlayground.jsx'
 
 const playgrounds = {
+  '/docs/components/blockquote': BlockquotePlayground,
+  '/docs/components/code': CodePlayground,
+  '/docs/components/kbd': KbdPlayground,
+  '/docs/components/status-dot': StatusDotPlayground,
   '/docs/components/accordion': AccordionPlayground,
   '/docs/components/avatar': AvatarPlayground,
   '/docs/components/breadcrumb': BreadcrumbPlayground,

@@ -1,0 +1,15 @@
+.canon-status-dot {
+  display: inline-block;
+  inline-size: var(--spacing-100);
+  block-size: var(--spacing-100);
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--canon-feedback-text);
+}
+
+@media (forced-colors: active) {
+  .canon-status-dot {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

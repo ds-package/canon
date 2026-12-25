@@ -159,6 +159,8 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
 | `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 작성한 안내를 접근 가능한 이름에 덧붙입니다. |
+| `source` | 비어 있지 않은 문자열 | Blockquote 인용문 뒤에 출처를 표시합니다. |
+| `aria-label`, `aria-hidden` | 비어 있지 않은 문자열 또는 true | StatusDot의 이름을 지정하거나, 옆 글자가 같은 상태를 설명할 때 장식용으로 숨깁니다. 둘 중 하나가 필수입니다. |
 | `aria-hidden` | boolean | 장식용 Spinner와 Divider의 보조 기술 노출을 막습니다. |
 | `aria-hidden` | boolean | 같은 이름이 주변에 있는 장식용 Avatar를 보조 기술에서 숨깁니다. |
 | `aria-label` | 비어 있지 않은 텍스트 | Breadcrumb의 내비게이션 이름으로 필수입니다. |

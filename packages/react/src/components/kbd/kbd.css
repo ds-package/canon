@@ -1,0 +1,10 @@
+.canon-kbd {
+  padding-inline: var(--spacing-050);
+  border: var(--border-width-default) solid var(--semantic-border-emphasis);
+  border-radius: var(--radius-sm);
+  background: var(--semantic-surface-tinted);
+  color: var(--semantic-text-default);
+  font-family: var(--font-family-mono);
+  font-size: inherit;
+  white-space: nowrap;
+}

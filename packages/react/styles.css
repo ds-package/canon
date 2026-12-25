@@ -35,6 +35,10 @@
 @import "./src/components/progress-bar/progress-bar.css";
 @import "./src/components/pagination/pagination.css";
 @import "./src/components/table/table.css";
+@import "./src/components/blockquote/blockquote.css";
+@import "./src/components/code/code.css";
+@import "./src/components/kbd/kbd.css";
+@import "./src/components/status-dot/status-dot.css";
 @import "./src/styles/reduced-motion.css";
 @import "./src/components/popover/popover.css";
 @import "./src/components/tooltip/tooltip.css";

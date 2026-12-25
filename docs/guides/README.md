@@ -23,6 +23,7 @@ navigationOrder: 2
 
 Button, Checkbox, Dialog, Field, NumberField, RadioGroup, SegmentedControl, Select, Switch, Tabs, TextArea, TextField, ToggleButton의 실제 사용 근거가 생기면 컴포넌트 이름 하나보다 선택 질문 단위로 가이드를 추가한다. 예를 들면 `overlays`, `selection`, `fields`처럼 여러 컴포넌트의 경계를 비교하는 문서다.
 
+Blockquote, Code, Kbd, StatusDot의 사용 기준은 [Components](../components/README.md)의 각 문서에 있다.
 Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../components/README.md)의 각 문서에 있다.
 
 [Text](../components/text.md)는 본문, [Heading](../components/heading.md)은 문서 계층을 가진 제목에 쓴다.

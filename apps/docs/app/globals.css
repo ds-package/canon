@@ -158,3 +158,9 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   border: 1px solid var(--semantic-border-default);
   background: var(--semantic-surface-tinted);
 }
+
+.playground-status-dot-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100) var(--spacing-200);
+}

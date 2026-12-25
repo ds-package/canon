@@ -1,0 +1,9 @@
+.canon-code {
+  padding-inline: var(--spacing-050);
+  border-radius: var(--radius-sm);
+  background: var(--semantic-surface-tinted);
+  color: var(--semantic-text-default);
+  font-family: var(--font-family-mono);
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
