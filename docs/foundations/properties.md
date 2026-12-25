@@ -26,8 +26,13 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `level` | Heading의 제목 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 시각 크기를 정하는 데 쓰지 않습니다. |
 | `level` | EmptyState 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
 | `columns` | Table의 고유 id, 머리말, 정렬, 행 머리말 여부가 담긴 열 배열 | 필수 | 열의 순서와 의미를 지정합니다. | 본문 행을 넣는 데 쓰지 않습니다. |
+| `ratio` | AspectRatio에서 사용할 가로세로 비율 | `1/1` | 미디어 영역의 비율을 예약합니다. | 원본 미디어를 변형하는 데 쓰지 않습니다. |
+| `columns` | Grid의 같은 너비 열 수. `1`부터 `4` | `2` | 항목을 정해진 열 수에 맞춰 배치합니다. | 뷰포트에 따른 열 변경에 쓰지 않습니다. |
+| `as` | Grid를 렌더할 요소. `'div' \| 'ul' \| 'ol'` | `div` | 목록이면 `ul` 또는 `ol`을 고릅니다. | ARIA grid 위젯에 쓰지 않습니다. |
+| `actions` | FormLayout의 마지막 동작 줄 | 기본 없음 | 폼 동작을 필드 다음에 배치합니다. | 제출 처리를 설정하는 데 쓰지 않습니다. |
+| `action` | Section의 머리말 동작 자리 | 기본 없음 | 구획 제목 곁에 동작을 배치합니다. | 구획 전체에 동작을 연결하는 데 쓰지 않습니다. |
 | `direction` | Stack의 배치 방향. `'vertical' \| 'horizontal'` | `vertical` | 자식을 한 방향으로 쌓습니다. | 키보드 이동 방향을 지정하는 데 쓰지 않습니다. |
-| `gap` | Stack 자식 사이 간격 토큰 단계 | `100` | 같은 Stack 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
+| `gap` | Stack, FormLayout, Grid, Section 자식 사이 간격 토큰 단계 | `100` | 같은 Stack, FormLayout, Grid, Section 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider는 `horizontal` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
