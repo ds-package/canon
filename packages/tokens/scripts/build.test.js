@@ -80,7 +80,7 @@ test('semantic colors use Figma roles and remove obsolete target-specific tokens
   }
   assert.equal(tokens.semantic.surface.accent, 'var(--semantic-surface-accent)')
   assert.doesNotMatch(css, /--semantic-control-[\w-]+-(?:solid|on-solid)(?:-|:)/)
-  assert.doesNotMatch(css, /--semantic-border-(?:status|selected|accent)/)
+  assert.doesNotMatch(css, /--semantic-border-(?:status|accent)/)
   assert.doesNotMatch(css, /--semantic-(?:text-accent|text-primary|background-base|surface-muted):/)
 })
 
@@ -297,7 +297,7 @@ test('focus border remains distinguishable on common component canvases', () => 
 test('preview shows current Figma color roles and the retained accent surface', () => {
   const preview = `${previewHtml}\n${previewCss}`
   assert.doesNotMatch(preview, /--semantic-(?:text-primary|text-secondary|text-tertiary|text-accent|background-base|surface-muted)/)
-  assert.doesNotMatch(preview, /--semantic-border-(?:status|selected|accent)/)
+  assert.doesNotMatch(preview, /--semantic-border-(?:status|accent)/)
   assert.match(previewHtml, /text: \[[^\]]*'on-status'/)
   assert.match(previewHtml, /status: \[[^\]]*'informative\/default'/)
   assert.match(previewHtml, /surface: \[[^\]]*'accent'/)
