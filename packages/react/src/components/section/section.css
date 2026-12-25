@@ -1,0 +1,33 @@
+.canon-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.canon-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  align-items: start;
+  justify-content: space-between;
+}
+
+.canon-section-intro {
+  display: grid;
+  gap: var(--spacing-050);
+}
+
+.canon-section[data-gap="0"] { gap: var(--spacing-0); }
+.canon-section[data-gap="025"] { gap: var(--spacing-025); }
+.canon-section[data-gap="050"] { gap: var(--spacing-050); }
+.canon-section[data-gap="075"] { gap: var(--spacing-075); }
+.canon-section[data-gap="100"] { gap: var(--spacing-100); }
+.canon-section[data-gap="150"] { gap: var(--spacing-150); }
+.canon-section[data-gap="200"] { gap: var(--spacing-200); }
+.canon-section[data-gap="250"] { gap: var(--spacing-250); }
+.canon-section[data-gap="300"] { gap: var(--spacing-300); }
+.canon-section[data-gap="400"] { gap: var(--spacing-400); }
+.canon-section[data-gap="500"] { gap: var(--spacing-500); }
+.canon-section[data-gap="600"] { gap: var(--spacing-600); }
+.canon-section[data-gap="800"] { gap: var(--spacing-800); }
+.canon-section[data-gap="1000"] { gap: var(--spacing-1000); }
+.canon-section[data-gap="1200"] { gap: var(--spacing-1200); }

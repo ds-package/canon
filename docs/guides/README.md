@@ -61,7 +61,6 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Grid](../components/grid.md)는 항목을 같은 너비의 열로 배치할 때 쓴다.
 [Section](../components/section.md)은 제목과 본문을 페이지 구획으로 묶을 때 쓴다.
 
-
 ## Guides
 
 | 가이드 | 답하는 질문 | 근거 수준 |

@@ -1,0 +1,45 @@
+.canon-form-layout,
+.canon-form-layout-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--canon-form-layout-gap, var(--spacing-100));
+}
+
+.canon-form-layout-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.canon-form-layout-legend {
+  font-family: var(--typography-label-16-strong-font-family);
+  font-size: var(--typography-label-16-strong-font-size);
+  font-weight: var(--typography-label-16-strong-font-weight);
+  letter-spacing: var(--typography-label-16-strong-letter-spacing);
+  line-height: var(--typography-label-16-strong-line-height);
+  padding: 0;
+  margin-block-end: var(--canon-form-layout-gap, var(--spacing-100));
+}
+
+.canon-form-layout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}
+
+.canon-form-layout[data-gap="0"] { --canon-form-layout-gap: var(--spacing-0); }
+.canon-form-layout[data-gap="025"] { --canon-form-layout-gap: var(--spacing-025); }
+.canon-form-layout[data-gap="050"] { --canon-form-layout-gap: var(--spacing-050); }
+.canon-form-layout[data-gap="075"] { --canon-form-layout-gap: var(--spacing-075); }
+.canon-form-layout[data-gap="100"] { --canon-form-layout-gap: var(--spacing-100); }
+.canon-form-layout[data-gap="150"] { --canon-form-layout-gap: var(--spacing-150); }
+.canon-form-layout[data-gap="200"] { --canon-form-layout-gap: var(--spacing-200); }
+.canon-form-layout[data-gap="250"] { --canon-form-layout-gap: var(--spacing-250); }
+.canon-form-layout[data-gap="300"] { --canon-form-layout-gap: var(--spacing-300); }
+.canon-form-layout[data-gap="400"] { --canon-form-layout-gap: var(--spacing-400); }
+.canon-form-layout[data-gap="500"] { --canon-form-layout-gap: var(--spacing-500); }
+.canon-form-layout[data-gap="600"] { --canon-form-layout-gap: var(--spacing-600); }
+.canon-form-layout[data-gap="800"] { --canon-form-layout-gap: var(--spacing-800); }
+.canon-form-layout[data-gap="1000"] { --canon-form-layout-gap: var(--spacing-1000); }
+.canon-form-layout[data-gap="1200"] { --canon-form-layout-gap: var(--spacing-1200); }

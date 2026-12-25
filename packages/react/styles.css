@@ -50,7 +50,10 @@
 @import "./src/components/clickable-card/clickable-card.css";
 @import "./src/components/selectable-card/selectable-card.css";
 @import "./src/components/info-tip/info-tip.css";
-@import "./src/components/layout.css";
+@import "./src/components/aspect-ratio/aspect-ratio.css";
+@import "./src/components/grid/grid.css";
+@import "./src/components/form-layout/form-layout.css";
+@import "./src/components/section/section.css";
 @import "./src/styles/reduced-motion.css";
 @import "./src/components/popover/popover.css";
 @import "./src/components/tooltip/tooltip.css";

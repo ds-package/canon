@@ -17,6 +17,12 @@ export interface AspectRatioProps {
  * ### 쓰지 않는 경우
  * - 관련 콘텐츠를 하나의 표면으로 묶을 때는 {@link Card}를 씁니다.
  * <!-- /canon:selection -->
+ *
+ * ### 제약
+ * - 비율은 지원 목록에서 고른다.
+ *
+ * ### 예시
+ * `<AspectRatio ratio="16/9"><img src="/cover.jpg" alt="표지" /></AspectRatio>`
  */
 export function AspectRatio({ children, ratio = '1/1' }: AspectRatioProps) {
   if (!ratios.includes(ratio)) {

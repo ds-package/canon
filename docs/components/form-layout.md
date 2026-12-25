@@ -16,6 +16,8 @@ navigation: component
 
 - 개별 입력의 라벨, 설명, 오류를 연결할 때는 [Field](./field.md) 또는 입력 컴포넌트 자체의 prop을 씁니다.
 
+- 입력과 폼 동작이 없는 요소를 세로로 쌓을 때는 [Stack](./stack.md)을 씁니다.
+
 ## Basic usage
 
 ```tsx
@@ -30,9 +32,9 @@ import { FormLayout, FormLayoutGroup, TextField } from '@canon/react'
 </form>
 ```
 
-`FormLayout`은 배치용 `div`입니다. 폼 제출이 필요한 화면에서는 바깥에 HTML `form`을 두고 제출 방식을 지정합니다. 동작 줄은 입력 뒤에 렌더링됩니다.
+`FormLayout`은 배치용 `div`입니다. 폼 제출이 필요한 화면에서는 바깥에 HTML `form`을 두고 제출 방식을 지정합니다. 동작 줄은 입력 뒤에 렌더링됩니다. 동작은 넣은 순서대로 놓입니다.
 
-관련 입력은 `FormLayoutGroup`으로 묶습니다. HTML `fieldset`의 이름은 `legend`가 제공합니다. 그룹에는 비어 있지 않은 `label`이 필요합니다.
+`FormLayoutGroup`은 `FormLayout` 안에서 씁니다. 관련 입력은 `FormLayoutGroup`으로 묶습니다. HTML `fieldset`의 이름은 `legend`가 제공합니다. 그룹에는 비어 있지 않은 `label`이 필요합니다.
 
 ## Props
 

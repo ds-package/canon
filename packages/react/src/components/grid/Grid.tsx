@@ -20,12 +20,19 @@ export interface GridProps {
  * ### 쓰지 않는 경우
  * - 자식을 한 방향으로 쌓을 때는 {@link Stack}을 씁니다.
  * <!-- /canon:selection -->
+ *
+ * ### 제약
+ * - 목록으로 렌더할 때 직접 자식으로 li를 넣는다.
+ *
+ * ### 예시
+ * `<Grid as="ul" columns={2}><li>보고서</li><li>자료</li></Grid>`
  */
 export function Grid({ children, as: Element = 'div', columns = 2, gap = '100' }: GridProps) {
   if (!columnCounts.includes(columns)) {
     throw new Error('Grid requires columns from 1 to 4')
   }
 
+  // Safari VoiceOver에서 목록 표식을 숨겨도 목록 의미를 유지한다.
   return (
     <Element className="canon-grid" data-columns={columns} data-gap={gap} role={Element === 'div' ? undefined : 'list'}>
       {children}

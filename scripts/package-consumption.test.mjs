@@ -134,6 +134,7 @@ test('packed packages work from a consumer project', async (t) => {
             </FormLayout>
           </Grid>
         </Section>
+        <Section level={2} aria-label="Archive">Archived reports</Section>
         <EmptyState title="No reports" level={2} />
         <ProgressBar aria-label="Upload" value={3} maxValue={5} />
         <Table caption="Reports" columns={[{ id: "title", label: "Title" }]} rows={[]} />
@@ -195,6 +196,7 @@ test('packed packages work from a consumer project', async (t) => {
 
   const dataHtml = await readFile(path.join(consumerDir, '.next/server/app/data.html'), 'utf8')
   assert.match(dataHtml, /<section class="canon-section"[^>]* aria-labelledby=/)
+  assert.match(dataHtml, /<section class="canon-section"[^>]* aria-label="Archive"/)
   assert.match(dataHtml, /class="canon-grid" data-columns="2"/)
   assert.match(dataHtml, /class="canon-aspect-ratio" data-ratio="16\/9"/)
   assert.match(dataHtml, /<fieldset class="canon-form-layout-group"><legend class="canon-form-layout-legend">Profile<\/legend>/)

@@ -7,7 +7,7 @@ export interface SectionProps {
   children: ReactNode
   title?: string
   description?: string
-  level?: HeadingProps['level']
+  level: HeadingProps['level']
   action?: ReactNode
   gap?: StackProps['gap']
   'aria-label'?: string
@@ -23,9 +23,15 @@ export interface SectionProps {
  * ### 쓰지 않는 경우
  * - 내용을 표면에 묶을 때는 {@link Card}를 씁니다. 접어서 보이는 양을 조절할 때는 {@link Accordion}을 씁니다.
  * <!-- /canon:selection -->
+ *
+ * ### 제약
+ * - 제목 수준은 문서 구조에 맞춰 지정한다. 보이는 제목을 생략하면 aria-label이 필요하다.
+ *
+ * ### 예시
+ * `<Section title="보고서" level={2}>보고서 목록</Section>`
  */
 export function Section({
-  children, title, description, level = 2, action, gap = '100', 'aria-label': ariaLabel,
+  children, title, description, level, action, gap = '100', 'aria-label': ariaLabel,
 }: SectionProps) {
   const headingId = useId()
   const hasTitle = Boolean(title?.trim())

@@ -11,10 +11,21 @@ export function AspectRatioPlayground() {
         {['1/1', '4/3', '3/2', '16/9', '3/4'].map((ratio) => (
           <Stack key={ratio} gap="050">
             <Text size={14}>{ratio}</Text>
-            <Card variant="tinted"><AspectRatio ratio={ratio}><Text size={13}>미리보기</Text></AspectRatio></Card>
+            <div>
+              <AspectRatio ratio={ratio}>
+                <img src="../../../avatar-preview.png" alt="삼각형 로고 미리보기" />
+              </AspectRatio>
+            </div>
           </Stack>
         ))}
       </Grid>
+      <Stack gap="050">
+        <Text size={14}>가로 Stack</Text>
+        <Stack direction="horizontal" gap="200">
+          <AspectRatio ratio="16/9"><img src="../../../avatar-preview.png" alt="16:9 로고 미리보기" /></AspectRatio>
+          <AspectRatio ratio="4/3"><img src="../../../avatar-preview.png" alt="4:3 로고 미리보기" /></AspectRatio>
+        </Stack>
+      </Stack>
     </PrimitivesPlayground>
   )
 }
@@ -56,7 +67,7 @@ export function SectionPlayground() {
       <Section title="보고서" level={3} description="이번 주에 공유한 자료입니다." action={<Button>새 보고서</Button>}>
         <Card><Text>주간 진행 요약</Text></Card>
       </Section>
-      <Section aria-label="보관함">
+      <Section level={3} aria-label="보관함">
         <Text color="low">보관된 보고서가 없습니다.</Text>
       </Section>
     </PrimitivesPlayground>
