@@ -18,6 +18,7 @@
 }
 
 .canon-clickable-card[data-hovered] {
+  text-decoration: none;
   border-color: var(--semantic-border-emphasis);
   background: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover)), var(--semantic-surface-default);
 }
