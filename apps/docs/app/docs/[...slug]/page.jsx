@@ -16,7 +16,14 @@ import { CardPlayground, DividerPlayground, LinkPlayground, ListItemPlayground }
 import { AccordionPlayground, AvatarPlayground, BreadcrumbPlayground, SkeletonPlayground } from '../../../components/ContentNavigationPlayground.jsx'
 import { ComboBoxPlayground, SliderPlayground, StepperPlayground, TagPlayground } from '../../../components/SelectionStepsPlayground.jsx'
 
+import { EmptyStatePlayground, PaginationPlayground, ProgressBarPlayground, TablePlayground } from '../../../components/DataPlayground.jsx'
+import { BlockquotePlayground, CodePlayground, KbdPlayground, StatusDotPlayground } from '../../../components/TypographyStatusPlayground.jsx'
+
 const playgrounds = {
+  '/docs/components/blockquote': BlockquotePlayground,
+  '/docs/components/code': CodePlayground,
+  '/docs/components/kbd': KbdPlayground,
+  '/docs/components/status-dot': StatusDotPlayground,
   '/docs/components/combo-box': ComboBoxPlayground,
   '/docs/components/slider': SliderPlayground,
   '/docs/components/stepper': StepperPlayground,
@@ -25,6 +32,10 @@ const playgrounds = {
   '/docs/components/avatar': AvatarPlayground,
   '/docs/components/breadcrumb': BreadcrumbPlayground,
   '/docs/components/skeleton': SkeletonPlayground,
+  '/docs/components/empty-state': EmptyStatePlayground,
+  '/docs/components/pagination': PaginationPlayground,
+  '/docs/components/progress-bar': ProgressBarPlayground,
+  '/docs/components/table': TablePlayground,
   '/docs/components/link': LinkPlayground,
   '/docs/components/divider': DividerPlayground,
   '/docs/components/card': CardPlayground,

@@ -16,6 +16,7 @@ import { orderSteps, tagTones } from './selection-steps-playground.mjs'
 
 import { menuPlaygroundJsx } from './menu-playground.mjs'
 import { popoverPlaygroundJsx } from './popover-playground.mjs'
+import { statusDotExamples } from './typography-status-playground.mjs'
 import { tooltipPlaygroundJsx } from './tooltip-playground.mjs'
 
 test('selection and step examples exercise every tone and all three step positions', () => {
@@ -65,25 +66,33 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/avatar',
     '/docs/components/badge',
     '/docs/components/banner',
+    '/docs/components/blockquote',
     '/docs/components/breadcrumb',
     '/docs/components/button',
     '/docs/components/card',
+    '/docs/components/code',
     '/docs/components/combo-box',
     '/docs/components/divider',
+    '/docs/components/empty-state',
     '/docs/components/field',
     '/docs/components/heading',
     '/docs/components/icon-button',
+    '/docs/components/kbd',
     '/docs/components/link',
     '/docs/components/list-item',
     '/docs/components/menu',
+    '/docs/components/pagination',
     '/docs/components/popover',
+    '/docs/components/progress-bar',
     '/docs/components',
     '/docs/components/segmented-control',
     '/docs/components/skeleton',
     '/docs/components/slider',
     '/docs/components/spinner',
     '/docs/components/stack',
+    '/docs/components/status-dot',
     '/docs/components/stepper',
+    '/docs/components/table',
     '/docs/components/tabs',
     '/docs/components/tag',
     '/docs/components/text',
@@ -91,6 +100,11 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/toggle-button',
     '/docs/components/tooltip',
   ])
+})
+
+test('the StatusDot preview pairs each tone with visible status text', () => {
+  assert.deepEqual(statusDotExamples.map(([tone]) => tone), ['neutral', 'informative', 'positive', 'notice', 'negative'])
+  assert.ok(statusDotExamples.every(([, label]) => label.trim()))
 })
 
 test('content previews cover the Avatar sizes and Skeleton shapes', () => {

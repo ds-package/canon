@@ -1,0 +1,4 @@
+.canon-empty-state {
+  padding: var(--spacing-400) var(--spacing-200);
+  text-align: center;
+}

@@ -1,0 +1,45 @@
+.canon-table-scroll {
+  overflow-x: auto;
+}
+
+.canon-table-scroll:focus-visible {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.canon-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--semantic-text-default);
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  line-height: var(--typography-body-14-line-height);
+}
+
+.canon-table caption,
+.canon-table th {
+  font-weight: var(--typography-body-14-strong-font-weight);
+}
+
+.canon-table caption {
+  padding-block-end: var(--spacing-100);
+  text-align: start;
+}
+
+.canon-table th,
+.canon-table td {
+  padding: var(--spacing-100) var(--spacing-150);
+  border-block-end: var(--border-width-default) solid var(--semantic-border-default);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.canon-table th[scope="col"] {
+  background: var(--semantic-surface-tinted);
+}
+
+.canon-table :is(th, td)[data-align="end"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

@@ -112,6 +112,15 @@ export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps 
 export { Avatar, type AvatarProps } from './components/avatar/Avatar'
 export { Breadcrumb, type BreadcrumbProps } from './components/breadcrumb/Breadcrumb'
 export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton'
+export { EmptyState, type EmptyStateProps } from './components/empty-state/EmptyState'
+export { ProgressBar, type ProgressBarProps } from './components/progress-bar/ProgressBar'
+export { Pagination, type PaginationProps } from './components/pagination/Pagination'
+export { Table, type TableProps } from './components/table/Table'
+
+export { Blockquote, type BlockquoteProps } from './components/blockquote/Blockquote'
+export { Code, type CodeProps } from './components/code/Code'
+export { Kbd, type KbdProps } from './components/kbd/Kbd'
+export { StatusDot, type StatusDotProps } from './components/status-dot/StatusDot'
 
 export { Tag, type TagProps } from './components/tag/Tag'
 export { Slider, type SliderProps } from './components/slider/Slider'

@@ -1,0 +1,34 @@
+.canon-blockquote {
+  margin: var(--spacing-0);
+  padding-inline-start: var(--spacing-150);
+  border-inline-start: var(--border-width-strong) solid var(--semantic-border-emphasis);
+  color: var(--semantic-text-default);
+  font-family: var(--typography-body-16-font-family);
+  font-size: var(--typography-body-16-font-size);
+  font-weight: var(--typography-body-16-font-weight);
+  letter-spacing: var(--typography-body-16-letter-spacing);
+  line-height: var(--typography-body-16-line-height);
+  overflow-wrap: break-word;
+}
+
+.canon-blockquote-content {
+  margin: var(--spacing-0);
+}
+
+:is(blockquote.canon-blockquote, .canon-blockquote-content) > :first-child {
+  margin-block-start: var(--spacing-0);
+}
+
+:is(blockquote.canon-blockquote, .canon-blockquote-content) > :last-child {
+  margin-block-end: var(--spacing-0);
+}
+
+.canon-blockquote-source {
+  margin-block-start: var(--spacing-050);
+  color: var(--semantic-text-low);
+  font-family: var(--typography-body-13-font-family);
+  font-size: var(--typography-body-13-font-size);
+  font-weight: var(--typography-body-13-font-weight);
+  letter-spacing: var(--typography-body-13-letter-spacing);
+  line-height: var(--typography-body-13-line-height);
+}

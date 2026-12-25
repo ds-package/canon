@@ -23,6 +23,7 @@ navigationOrder: 2
 
 Button, Checkbox, Dialog, Field, NumberField, RadioGroup, SegmentedControl, Select, Switch, Tabs, TextArea, TextField, ToggleButton의 실제 사용 근거가 생기면 컴포넌트 이름 하나보다 선택 질문 단위로 가이드를 추가한다. 예를 들면 `overlays`, `selection`, `fields`처럼 여러 컴포넌트의 경계를 비교하는 문서다.
 
+Blockquote, Code, Kbd, StatusDot의 사용 기준은 [Components](../components/README.md)의 각 문서에 있다.
 Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../components/README.md)의 각 문서에 있다.
 
 [Text](../components/text.md)는 본문, [Heading](../components/heading.md)은 문서 계층을 가진 제목에 쓴다.
@@ -32,6 +33,10 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Divider](../components/divider.md)는 인접 영역을 선으로 가를 때 쓴다.
 [Card](../components/card.md)는 관련 콘텐츠를 한 표면에 묶을 때 쓴다.
 [ListItem](../components/list-item.md)은 List에서 표시용 목록을 구성할 때 쓴다.
+[Table](../components/table.md)은 여러 행의 데이터를 공통 열로 비교할 때 쓴다.
+[Pagination](../components/pagination.md)은 같은 화면의 결과를 페이지 단위로 넘길 때 쓴다.
+[ProgressBar](../components/progress-bar.md)는 작업의 진행량을 가로 막대로 보여 줄 때 쓴다.
+[EmptyState](../components/empty-state.md)는 내용이 비어 있는 이유와 다음 행동을 안내할 때 쓴다.
 
 [Avatar](../components/avatar.md)는 사람이나 조직을 이미지나 머리글자로 표시할 때 쓴다.
 [Skeleton](../components/skeleton.md)은 불러올 콘텐츠의 모양을 미리 알 때 자리를 표시하는 데 쓴다.

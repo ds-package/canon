@@ -32,6 +32,8 @@
 - `globals.css`: `@canon/tokens/css`와 `@canon/react/styles.css`를 import하고 shell, markdown, search, `.playground-*` 스타일을 모두 담는다. 색은 `--semantic-*`, 반경은 `--radius-*` 토큰만 쓴다. 새 playground는 `.playground-<name>-stage` 클래스를 여기에 추가한다.
 
 ### components/
+- `DataPlayground.jsx`: EmptyState, Pagination, ProgressBar, Table 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
+- `TypographyStatusPlayground.jsx`: Blockquote, Code, Kbd, StatusDot 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `ContentNavigationPlayground.jsx`: Accordion, Avatar, Breadcrumb, Skeleton 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `SelectionStepsPlayground.jsx`: ComboBox, Slider, Stepper, Tag 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.

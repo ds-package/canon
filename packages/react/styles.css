@@ -31,6 +31,14 @@
 @import "./src/components/avatar/avatar.css";
 @import "./src/components/breadcrumb/breadcrumb.css";
 @import "./src/components/skeleton/skeleton.css";
+@import "./src/components/empty-state/empty-state.css";
+@import "./src/components/progress-bar/progress-bar.css";
+@import "./src/components/pagination/pagination.css";
+@import "./src/components/table/table.css";
+@import "./src/components/blockquote/blockquote.css";
+@import "./src/components/code/code.css";
+@import "./src/components/kbd/kbd.css";
+@import "./src/components/status-dot/status-dot.css";
 @import "./src/components/tag/tag.css";
 @import "./src/components/slider/slider.css";
 @import "./src/components/combo-box/combo-box.css";

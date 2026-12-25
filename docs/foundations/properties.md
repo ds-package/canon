@@ -24,6 +24,8 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `color` | Text의 글자 색 역할. `'default' \| 'low'` | `default` | 일반 표면 위 본문과 보조 설명을 구분합니다. | 상태나 상호작용을 표현하는 데 쓰지 않습니다. |
 | `strong` | Body Strong 스타일 적용 여부 | `false` | Text의 굵기를 높입니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
 | `level` | Heading의 제목 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 시각 크기를 정하는 데 쓰지 않습니다. |
+| `level` | EmptyState 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
+| `columns` | Table의 고유 id, 머리말, 정렬, 행 머리말 여부가 담긴 열 배열 | 필수 | 열의 순서와 의미를 지정합니다. | 본문 행을 넣는 데 쓰지 않습니다. |
 | `direction` | Stack의 배치 방향. `'vertical' \| 'horizontal'` | `vertical` | 자식을 한 방향으로 쌓습니다. | 키보드 이동 방향을 지정하는 데 쓰지 않습니다. |
 | `gap` | Stack 자식 사이 간격 토큰 단계 | `100` | 같은 Stack 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
@@ -54,6 +56,8 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `urgent` | boolean, 기본 `false` | 즉시 알려야 하는 Banner와 Toast를 `alert`로 읽습니다. | 일반 안내에는 기본값을 유지합니다. |
 | `indeterminate` | boolean, `false` | 일부 하위 항목만 선택된 Checkbox에 씁니다. | 별도 form value나 일반 mixed style로 쓰지 않습니다. |
 | `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup, SegmentedControl, Tabs의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
+| `value`, `maxValue` | ProgressBar의 현재 진행량과 양의 유한한 최댓값. 진행량 기본 없음, 최댓값 기본 `100` | 0부터 최댓값까지 작업의 진행량을 표시합니다. 진행량을 모르면 `value`를 생략합니다. | 입력값이나 변경 알림으로 쓰지 않습니다. |
+| `page`, `pageCount`, `onPageChange` | Pagination의 1부터 시작하는 현재 페이지, 전체 페이지 수, 변경 알림 | 같은 영역에서 페이지 단위로 나눈 결과를 탐색합니다. | 결과가 비어 있거나 목적지가 별도 URL일 때는 쓰지 않습니다. |
 | `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
@@ -72,6 +76,10 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
 | `completeLabel` | 비어 있지 않은 필수 텍스트 | Stepper에서 완료한 단계의 이름 뒤에 보조 기술이 읽습니다. | 현재나 남은 단계에는 붙이지 않습니다. |
 | `description` | rich content, ListItem은 `string`, 기본 없음 | field와 choice control의 설명, ListItem의 보조 설명에 씁니다. | 주 글자, label, 오류 메시지를 반복하지 않습니다. |
+| `description` | EmptyState의 보조 설명 문자열, 기본 없음 | 콘텐츠가 비어 있는 이유나 다음 행동을 보충합니다. | 제목을 반복하지 않습니다. |
+| `caption` | Table의 비어 있지 않은 제목 문자열 | 표와 스크롤 영역에 이름을 제공합니다. | 열 머리말을 대신하지 않습니다. |
+| `previousLabel`, `nextLabel`, `getPageLabel` | Pagination 버튼 이름. 기본 `Previous`, `Next`, 번호를 받아 `Page 3`처럼 반환하는 함수 | 탐색 버튼의 이름을 서비스 언어에 맞춥니다. | 탐색 영역 자체의 이름을 대신하지 않습니다. |
+| `title` | EmptyState의 비어 있지 않은 제목 문자열 | 비어 있는 영역의 이유나 상태를 표시합니다. | 설명이나 행동을 대신하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |
 | `leading`, `trailing` | 표시용 콘텐츠, 기본 없음 | ListItem 글자의 앞이나 뒤에 배치합니다. | 줄에 동작을 연결하는 데 쓰지 않습니다. |
 | `leadingIcon`, `trailingIcon` | 아이콘, 기본 없음 | Button label의 앞이나 뒤에 배치합니다. | 별도의 `show*` boolean으로 보임을 제어하지 않습니다. |
@@ -101,6 +109,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | `minValue`, `maxValue`, `step` | 숫자, Slider 기본값은 각각 `0`, `100`, `1` | Slider의 입력 범위와 값 간격을 정합니다. | 여러 값의 범위를 선택하는 데 쓰지 않습니다. |
 | `formatOptions` | locale에 맞는 숫자 표시 규칙, 기본 없음 | NumberField의 숫자 표시를 정합니다. | 통화나 단위 문자열을 직접 붙이지 않습니다. |
 | `rows` | 처음 표시할 줄 수, 기본 `4` | TextArea의 높이를 정합니다. | 입력 가능한 줄 수 제한으로 쓰지 않습니다. |
+| `rows` | Table의 행 데이터 배열, 필수 | 행별 고유 id와 열 순서에 맞춘 셀을 지정합니다. | 표시할 행 수나 표 높이를 설정하는 데 쓰지 않습니다. |
 
 - hover, pressed, focus, filled는 runtime이 계산합니다. public `state`나 상태별 boolean prop을 만들지 않습니다.
 - `disabled`와 `pending` 상태에서는 action이 실행되지 않습니다.
@@ -158,6 +167,8 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
 | `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 작성한 안내를 접근 가능한 이름에 덧붙입니다. |
+| `source` | 비어 있지 않은 문자열 | Blockquote 인용문 뒤에 출처를 표시합니다. |
+| `aria-label`, `aria-hidden` | 비어 있지 않은 문자열 또는 true | StatusDot의 이름을 지정하거나, 옆 글자가 같은 상태를 설명할 때 장식용으로 숨깁니다. 둘 중 하나가 필수입니다. |
 | `aria-hidden` | boolean | 장식용 Spinner와 Divider의 보조 기술 노출을 막습니다. |
 | `aria-hidden` | boolean | 같은 이름이 주변에 있는 장식용 Avatar를 보조 기술에서 숨깁니다. |
 | `aria-label` | 비어 있지 않은 텍스트 | Breadcrumb의 내비게이션 이름으로 필수입니다. |
