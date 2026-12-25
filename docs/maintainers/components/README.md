@@ -1,5 +1,5 @@
 ---
-verified: 2026-12-20
+verified: 2026-12-25
 ---
 # Component authoring rules
 
@@ -31,6 +31,60 @@ verified: 2026-12-20
 - 각 variant의 interaction 묶음을 마친 뒤 다음 variant를 놓습니다. Button 순서는 `primary`, `secondary`, `quiet`, `destructive`입니다.
 - `tone`이 있는 상태 표시 컴포넌트는 tone을 variant 그룹 바깥에 둡니다.
 - 실제 조합만 나열합니다. 빈 상태를 채우려고 존재하지 않는 variant를 만들지 않습니다.
+
+## Figma layer naming
+
+Figma의 이름은 코드의 이름을 그대로 옮깁니다. 표기가 같아야 Figma 레이어와 React 구현을 서로 찾을 수 있습니다.
+
+### Components and properties
+
+- component와 component set 이름은 React export 이름을 PascalCase 그대로 씁니다. 예: `ListItem`, `AccordionItem`.
+- property 이름은 React prop 이름을 camelCase 그대로 씁니다. 값은 코드 값을 그대로 씁니다. 예: `variant=primary`, `size=lg`, `disabled=false`.
+- 글자를 바꾸는 TEXT property도 그 글자를 채우는 prop 이름을 씁니다. 예: `children`, `label`, `errorMessage`.
+
+### Layers
+
+- 내용이 들어가는 레이어는 React prop 이름을 camelCase 그대로 씁니다. 예: `leadingIcon`, `children`, `description`.
+- 그 밖의 구조 레이어는 CSS 파트 이름을 camelCase로 씁니다. 파트 이름은 `canon-<component>-<part>` 클래스의 `<part>`입니다. 예: `canon-button-label`은 `label`, `canon-progress-bar-indicator`는 `indicator`.
+- 다른 컴포넌트의 클래스를 빌려 쓴 요소도 그 클래스의 `<part>`만 씁니다. 예: `canon-text-field-input`은 `input`.
+- 레이어를 묶는 구조는 TSX의 DOM 구조를 따릅니다. 코드에 없는 묶음 레이어를 만들지 않습니다.
+- `Frame 1`, `Rectangle`처럼 Figma가 붙인 기본 이름을 남기지 않습니다.
+- kebab-case, 공백, 대문자로 시작하는 레이어 이름을 쓰지 않습니다. 다른 컴포넌트 인스턴스만 예외입니다.
+
+### When the code has no part name
+
+| 경우 | 이름 | 예 |
+| --- | --- | --- |
+| 클래스 없는 글자이고 prop이 채운다 | 그 prop 이름 | Breadcrumb의 `current` |
+| 클래스 없는 글자이고 prop에서 계산한 값이다 | 코드에서 그 값을 담는 변수 이름 | Avatar의 `initials` |
+| 클래스 없는 글자이고 prop도 변수도 없다 | 부모 레이어 이름에 `Label`을 붙인다 | Pagination의 `ellipsis` 안 `ellipsisLabel` |
+| 클래스 없는 표 요소 | HTML 태그 이름 | Table의 `thead`, `tr`, `th`, `td` |
+| 의사 요소(pseudo-element) | 표준 이름의 마지막 낱말 | Slider의 `track`, `thumb` |
+| 다른 컴포넌트 인스턴스 | 그 컴포넌트 이름 그대로 | `IconButton`, `Link`, `AccordionItem` |
+| 인스턴스가 CSS 파트 자리에 놓인다 | 파트 이름 | ComboBox의 `trigger`, Accordion의 `icon` |
+| CSS 속성 하나를 레이어로 나눠 그려야 한다 | 그 속성 이름을 camelCase로 | Spinner의 `borderBlockStart` |
+
+### Unique names inside a frame
+
+- 부모와 자식의 이름이 같아지면 글자 레이어 쪽에 `Label`을 붙입니다. 예: Stepper의 `item` 안 글자는 `itemLabel`, Table의 `caption` 안 글자는 `captionLabel`입니다.
+- 목록에서 반복하는 형제 레이어는 같은 이름을 씁니다. 예: Pagination의 `page`, Table의 `tr`. 번호를 붙여 구분하지 않습니다.
+
+### Figma-only properties
+
+prop이 아닌 property는 아래 경우에만 둡니다. 그 밖의 property는 만들지 않습니다.
+
+| 경우 | 이름과 형식 | 예 |
+| --- | --- | --- |
+| 코드가 `data-*` 속성으로 드러내는 상태이고 모양이 바뀐다 | 그 속성 이름의 VARIANT | AccordionItem의 `expanded`, ProgressBar의 `indeterminate` |
+| overlay가 열린 모습을 보여야 한다 | `open`의 VARIANT | Select, ComboBox |
+| hover, pressed, focus를 보여야 한다 | `interaction`의 VARIANT. 코드에 스타일이 있는 값만 둔다 | Link는 `default`, `focus` |
+| 선택 내용이 있고 없음만 달라진다 | 그 prop 이름의 BOOLEAN | Banner의 `onDismiss` |
+| 선택 내용이 있고 없음에 따라 여백이나 구조도 달라진다 | 그 prop 이름의 VARIANT, 값은 `false`와 `true` | Tag의 `onDismiss` |
+| 같은 prop 이름의 TEXT property가 이미 있다 | `show`를 붙인 BOOLEAN | Blockquote의 `showSource` |
+| 숫자 prop의 대표 값만 보인다 | 그 prop 이름의 VARIANT | Pagination의 `page` |
+
+- Figma 전용 property는 component 설명에 코드의 어떤 상태인지 적습니다.
+- React API에는 이 property를 추가하지 않습니다. 「Property decisions」 5번과 6번이 React의 기준입니다.
 
 ## Component set alignment
 

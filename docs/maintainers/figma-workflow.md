@@ -12,11 +12,11 @@ Canon Figma 파일을 바꿀 때 필요한 계정, 폰트, 도구의 제약과 �
 | Canon Figma 파일 키 | `9GZgtyTnVbm2YfJoadmIjp` |
 | 소유 계정 | `mini940511@gmail.com` 개인 계정 |
 | 소유 팀 | MinHee |
-| 현재 페이지 | Welcome, Theme, 구분선, Button(Button, IconButton, toggleButton 세트) |
+| 현재 페이지 | Welcome, Theme, 구분선, Buttons(Button, IconButton 세트), Form Controls · Draft, UI Essentials · Draft, Selection & Actions · Draft, Content & Feedback · Draft |
 | 쓰기용 Figma MCP 인증 | `mini940511@gmail.com` |
 | 재인증 | Claude Code에서 `/mcp`를 열고 `plugin:figma:figma` 재인증 |
 
-디자인 기준으로 쓰는 Figma 컴포넌트는 Button과 IconButton뿐이다. 다른 컴포넌트 페이지(Badge, Tabs, SegmentedControls, Radio, Checkbox, Switch, Tooltip, Input, PinInput, NumberInput, Select, Tag, Avatar, Alert, Modal, Progress, Skeleton, Card)는 2026-11-23에 파일에서 삭제했다. 아래 절차에 나오는 다른 컴포넌트 이름은 당시 기록이다.
+디자인 기준으로 쓰는 Figma 컴포넌트는 Button과 IconButton뿐이다. `· Draft` 페이지의 컴포넌트는 코드 기준으로 그린 초안이며 아직 디자인 기준이 아니다. 다른 컴포넌트 페이지(Badge, Tabs, SegmentedControls, Radio, Checkbox, Switch, Tooltip, Input, PinInput, NumberInput, Select, Tag, Avatar, Alert, Modal, Progress, Skeleton, Card)는 2026-11-23에 파일에서 삭제했다. 아래 절차에 나오는 다른 컴포넌트 이름은 당시 기록이다.
 
 1. **Canon 파일에 쓸 때는 Figma MCP를 `mini940511@gmail.com` 계정으로 인증한다.**
    - 이유: linercorp 계정은 이 파일에서 View seat라 쓰기가 `Full seat 필요` 오류로 막힌다.
