@@ -228,14 +228,14 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 | `radius` | default | sharp |
 | --- | --- | --- |
 | `none` | 0 | 0 |
-| `xs` | 4 | 0 |
-| `sm` | 6 | 0 |
-| `md` | 8 | 2 |
-| `lg` | 10 | 2 |
-| `xl` | 12 | 4 |
-| `2xl` | 16 | 4 |
-| `3xl` | 20 | 6 |
-| `4xl` | 24 | 12 |
+| `xs` | 4 | 2 |
+| `sm` | 6 | 4 |
+| `md` | 8 | 6 |
+| `lg` | 10 | 8 |
+| `xl` | 12 | 10 |
+| `2xl` | 16 | 12 |
+| `3xl` | 20 | 14 |
+| `4xl` | 24 | 16 |
 | `full` | 9999 | 9999 |
 
 Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 버튼은 같은 높이의 Button 단계를 쓰며, Tabs는 같은 높이의 Button 단계를 위쪽 두 모서리에 적용한다. Popover와 Toast, Banner는 바깥 모서리에 `radius/xl`을 사용한다.
@@ -255,7 +255,6 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
 | notice 채움 위 글자 | `static/black` | `text/on-status`(흰색) | 노란 바탕 흰 글자 대비 부족 |
 | `shape`의 default 반경 `xs`~`3xl` | 위 radius 표의 default 값 | 2, 4, 6, 8, 10, 12, 14px | 기본 모서리 변경을 코드에 먼저 반영했다 |
-| `shape`의 sharp 반경 `lg`~`3xl` | 위 radius 표의 sharp 값 | 4, 6, 8, 10px | 각진 모서리 보정을 코드에 먼저 반영했다 |
 | `shape`의 `soft` 모드 | 제거. 기본 반경 적용 | `soft` 모드 유지 | 모드 제거를 코드에 먼저 반영했다 |
 
 ## 6. What to check in Figma
