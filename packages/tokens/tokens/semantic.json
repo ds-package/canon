@@ -38,6 +38,7 @@
         "default": { "$value": "{tint.cool.border.default}" },
         "emphasis": { "$value": "{tint.cool.border.emphasis}" },
         "focus": { "$value": "{brand.default.600}" },
+        "selected": { "$value": "{brand.default.950}" },
         "disabled": { "$value": "{tint.cool.border.disabled}" }
       },
       "control": {
@@ -120,6 +121,7 @@
         "default": { "$value": "{color.gray.950}" },
         "emphasis": { "$value": "{color.gray.800}" },
         "focus": { "$value": "{brand.default.300}" },
+        "selected": { "$value": "{brand.default.50}" },
         "disabled": { "$value": "{color.gray.1000}" }
       },
       "control": {

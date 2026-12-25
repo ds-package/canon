@@ -185,6 +185,11 @@ test('intentional contrast overrides stay pinned while Figma values are synchron
   assert.equal(darkVariables.get('--semantic-border-focus'), 'var(--brand-300)')
 })
 
+test('selected borders use the theme brand endpoints', () => {
+  assert.equal(rootVariables.get('--semantic-border-selected'), 'var(--brand-950)')
+  assert.equal(darkVariables.get('--semantic-border-selected'), 'var(--brand-50)')
+})
+
 test('dimensions use unprefixed paths and emit only the supported shape modes', () => {
   const spacing = { 0: 0, '025': 2, '050': 4, '075': 6, 100: 8, 150: 12, 200: 16, 250: 20, 300: 24, 400: 32, 500: 40, 600: 48, 800: 64, 1000: 80, 1200: 96 }
   assert.deepEqual(Object.keys(tokens.spacing).sort(), Object.keys(spacing).sort())
@@ -197,7 +202,7 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
   for (const size of [10, 11, 12, 13, 14, 16, 18, 20, 24, 32, 56]) {
     assert.equal(rootVariables.get(`--icon-size-${size}`), `var(--size-${size})`)
   }
-  for (const [name, width] of Object.entries({ default: 1, strong: 2, selected: 2, focus: 2 })) {
+  for (const [name, width] of Object.entries({ default: 1, strong: 1, selected: 1, focus: 1 })) {
     assert.equal(rootVariables.get(`--border-width-${name}`), `${width}px`)
   }
   const names = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full']
@@ -208,6 +213,9 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
     const variables = mode === 'default' ? rootVariables : declarationsFor(`[data-shape="${mode}"]`)
     names.forEach((name, index) => assert.equal(variables.get(`--radius-${name}`), `${values[index]}px`))
   }
+  assert.equal(rootVariables.get('--size-26'), '26px')
+  assert.equal(rootVariables.get('--radius-5xl'), 'var(--size-26)')
+  assert.equal(declarationsFor('[data-shape="sharp"]').get('--radius-5xl'), 'var(--size-18)')
   assert.deepEqual([...css.matchAll(/\[data-shape="([^"]+)"\]/g)].map(([, mode]) => mode), ['sharp'])
   assert.doesNotMatch(css, /--semantic-(?:spacing|radius|control-height|icon-size|border-width)-/)
 })

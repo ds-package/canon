@@ -3,9 +3,9 @@
     "$type": "dimension",
     "width": {
       "default": { "$value": "1px" },
-      "strong": { "$value": "2px" },
-      "selected": { "$value": "2px" },
-      "focus": { "$value": "2px" }
+      "strong": { "$value": "1px" },
+      "selected": { "$value": "1px" },
+      "focus": { "$value": "1px" }
     }
   }
 }

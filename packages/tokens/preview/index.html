@@ -98,7 +98,7 @@
       surface: ['default', 'raised', 'overlay', 'tinted', 'accent'],
       text: ['default', 'low', 'lowest', 'disabled', 'inverse', 'link', 'placeholder', 'helper', 'on-status'],
       icon: ['default', 'low', 'disabled', 'inverse'],
-      border: ['default', 'emphasis', 'focus', 'disabled'],
+      border: ['default', 'emphasis', 'focus', 'selected', 'disabled'],
       control: ['neutral', 'accent', 'disabled', 'selected', 'selected-hover', 'selected-pressed', 'inverse'],
       overlay: ['hover', 'pressed', 'scrim', 'pressed-inverse', 'hover-inverse'],
       static: ['white', 'black'],
@@ -326,7 +326,7 @@
       grid.className = 'shape-grid'
       section.append(heading, grid)
       shapeGroups.appendChild(section)
-      ;['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'].forEach((name) => {
+      ;['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', 'full'].forEach((name) => {
         const item = document.createElement('div')
         item.className = 'shape-item'
         const sample = document.createElement('div')

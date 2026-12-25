@@ -34,7 +34,12 @@
 }
 
 .canon-dialog:has(> .canon-dialog-close) .canon-dialog-title {
-  padding-right: calc(var(--spacing-400) + var(--spacing-300));
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: calc(var(--spacing-200) + var(--control-height-md));
+  padding-inline-end: calc(var(--control-height-md) + 2 * var(--spacing-100));
+  overflow-wrap: anywhere;
 }
 
 .canon-dialog-description,
@@ -54,7 +59,7 @@
 .canon-dialog-footer {
   display: flex;
   justify-content: flex-end;
-  gap: var(--spacing-150);
+  gap: var(--spacing-100);
   padding: var(--spacing-200) var(--spacing-300);
 }
 
@@ -71,14 +76,29 @@
 
 .canon-dialog > .canon-dialog-close {
   position: absolute;
-  top: var(--spacing-100);
-  right: var(--spacing-150);
+  inset-block-start: var(--spacing-200);
+  inset-inline-end: var(--spacing-100);
   display: grid;
-  width: var(--spacing-400);
+  inline-size: var(--control-height-md);
+  block-size: var(--control-height-md);
+  --canon-corner-radius: var(--radius-xl);
   padding: 0;
   border: 0;
   background: transparent;
   place-items: center;
+}
+
+.canon-dialog > .canon-dialog-close[data-hovered] {
+  background: var(--semantic-overlay-hover);
+}
+
+.canon-dialog > .canon-dialog-close[data-pressed] {
+  background: var(--semantic-overlay-pressed);
+}
+
+.canon-dialog > .canon-dialog-close[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-025);
 }
 
 .canon-dialog-overlay[data-entering] {
