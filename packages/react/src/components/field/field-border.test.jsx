@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import React from 'react'
 import { afterEach, beforeAll, test, expect } from 'vitest'
 
 import { ComboBox, NumberField, Select, SelectItem, TextArea, TextField } from '../../index'
@@ -34,7 +35,7 @@ test.each([
 ])('%s keeps the error border while editing', (_name, field, role, selector) => {
   const { container } = render(field)
   const input = screen.getByRole(role)
-  const border = container.querySelector(selector)!
+  const border = container.querySelector(selector)
   input.focus()
   expect(document.activeElement).toBe(input)
   const focusedStyle = getComputedStyle(border)
