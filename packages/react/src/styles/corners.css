@@ -40,7 +40,6 @@
   }
 
   :where(
-    .canon-banner,
     .canon-card,
     .canon-clickable-card,
     .canon-dialog-modal,
