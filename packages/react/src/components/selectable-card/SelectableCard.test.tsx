@@ -60,6 +60,8 @@ test('단일 선택은 Tab 정지점 하나와 방향키 이동을 제공한다'
   expect(document.activeElement).toBe(team)
   expect(team.checked).toBe(true)
   expect(basic.checked).toBe(false)
+  expect(team.closest('label')?.querySelector('.canon-selectable-card-dot')).not.toBeNull()
+  expect(basic.closest('label')?.querySelector('.canon-selectable-card-dot')).toBeNull()
   expect(change).toHaveBeenCalledWith('team')
   await user.tab()
   expect(document.activeElement).toBe(screen.getByRole('button', { name: '다음' }))
@@ -88,6 +90,7 @@ test('다중 선택은 활성 카드를 Tab 순서에 두고 독립적으로 선
   await user.keyboard(' ')
   expect(design.checked).toBe(true)
   expect(research.checked).toBe(true)
+  expect(research.closest('label')?.querySelector('.canon-selectable-card-indicator svg')).not.toBeNull()
   expect(change).toHaveBeenCalledWith(['design', 'research'])
 })
 
@@ -99,4 +102,68 @@ test('묶음 이름과 카드 value가 없거나 카드 상태를 직접 지정�
   const contradictory = { value: 'one', defaultChecked: true } as unknown as { value: string }
   expect(() => render(<SelectableCardGroup selectionMode="multiple" aria-label="옵션"><SelectableCard {...contradictory}>하나</SelectableCard></SelectableCardGroup>))
     .toThrow('SelectableCard in SelectableCardGroup cannot set checked, defaultChecked, or onCheckedChange')
+})
+
+test('설명이 있어도 카드 이름은 제목만 읽고 설명을 따로 연결한다', () => {
+  render(
+    <>
+      <SelectableCard description="완료 시 이메일을 보냅니다.">완료 알림</SelectableCard>
+      <SelectableCardGroup selectionMode="single" aria-label="요금제">
+        <SelectableCard value="basic" description="개인 작업 공간">기본</SelectableCard>
+      </SelectableCardGroup>
+    </>,
+  )
+  expect(screen.getByRole('checkbox', { name: '완료 알림', description: '완료 시 이메일을 보냅니다.' })).toBeDefined()
+  expect(screen.getByRole('radio', { name: '기본', description: '개인 작업 공간' })).toBeDefined()
+})
+
+test('선택 없는 단일 묶음은 정방향에서 첫 카드, 역방향에서 마지막 카드로 진입한다', async () => {
+  const user = userEvent.setup()
+  render(
+    <>
+      <button>이전</button>
+      <SelectableCardGroup selectionMode="single" aria-label="요금제">
+        <SelectableCard value="basic">기본</SelectableCard>
+        <SelectableCard value="team">팀</SelectableCard>
+      </SelectableCardGroup>
+      <button>다음</button>
+    </>,
+  )
+  const basic = screen.getByRole<HTMLInputElement>('radio', { name: '기본' })
+  const team = screen.getByRole<HTMLInputElement>('radio', { name: '팀' })
+  await user.tab()
+  await user.tab()
+  expect(document.activeElement).toBe(basic)
+  await user.tab()
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: '다음' }))
+  await user.tab({ shift: true })
+  expect(document.activeElement).toBe(team)
+  expect(basic.checked).toBe(false)
+  expect(team.checked).toBe(false)
+})
+
+test('잘못된 묶음 선택 계약은 오류를 낸다', () => {
+  const missingMode = {} as { selectionMode: 'single' }
+  const bothValues = { value: 'basic', defaultValue: 'basic', onValueChange: vi.fn() } as { value: string; onValueChange: (value: string) => void }
+  const missingChange = { value: 'basic' } as { value: string; onValueChange: (value: string) => void }
+  const card = <SelectableCard value="basic">기본</SelectableCard>
+
+  expect(() => render(<SelectableCardGroup {...missingMode} aria-label="요금제">{card}</SelectableCardGroup>))
+    .toThrow('SelectableCardGroup requires single or multiple selectionMode')
+  expect(() => render(<SelectableCardGroup selectionMode="single" {...bothValues} aria-label="요금제">{card}</SelectableCardGroup>))
+    .toThrow('SelectableCardGroup cannot use value and defaultValue together')
+  expect(() => render(<SelectableCardGroup selectionMode="single" {...missingChange} aria-label="요금제">{card}</SelectableCardGroup>))
+    .toThrow('Controlled SelectableCardGroup requires onValueChange')
+})
+
+test('잘못된 단독 카드 선택 계약은 오류를 낸다', () => {
+  const bothChecks = { checked: true, defaultChecked: true, onCheckedChange: vi.fn() } as { checked: boolean; onCheckedChange: (checked: boolean) => void }
+  const missingChange = { checked: true } as { checked: boolean; onCheckedChange: (checked: boolean) => void }
+
+  expect(() => render(<SelectableCard value="basic">기본</SelectableCard>))
+    .toThrow('SelectableCard value requires a SelectableCardGroup')
+  expect(() => render(<SelectableCard {...bothChecks}>기본</SelectableCard>))
+    .toThrow('SelectableCard cannot use checked and defaultChecked together')
+  expect(() => render(<SelectableCard {...missingChange}>기본</SelectableCard>))
+    .toThrow('Controlled SelectableCard requires onCheckedChange')
 })

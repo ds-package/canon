@@ -57,3 +57,25 @@ test('목적지가 빈 문자열이면 오류를 낸다', () => {
   expect(() => render(<ClickableCard href=" ">보고서</ClickableCard>))
     .toThrow('ClickableCard requires either a non-empty href or onPress')
 })
+
+test('aria-label로 링크 및 버튼 카드의 이름을 짧게 지정할 수 있다', () => {
+  render(
+    <>
+      <ClickableCard href="/reports" aria-label="보고서">보고서와 관련 일정 및 참고 자료</ClickableCard>
+      <ClickableCard onPress={() => {}} aria-label="미리보기">미리보기 설명과 작성자 정보</ClickableCard>
+    </>,
+  )
+
+  expect(screen.getByRole('link', { name: '보고서' })).toBeDefined()
+  expect(screen.getByRole('button', { name: '미리보기' })).toBeDefined()
+})
+
+test('href와 onPress를 함께 지정하거나 모두 생략하면 오류를 낸다', () => {
+  const contradictory = { href: '/reports', onPress: vi.fn() } as { href: string }
+  const missing = {} as { href: string }
+
+  expect(() => render(<ClickableCard {...contradictory}>보고서</ClickableCard>))
+    .toThrow('ClickableCard requires either a non-empty href or onPress')
+  expect(() => render(<ClickableCard {...missing}>보고서</ClickableCard>))
+    .toThrow('ClickableCard requires either a non-empty href or onPress')
+})

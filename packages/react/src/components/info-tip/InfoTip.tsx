@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import { Info as InfoIcon } from '@phosphor-icons/react'
 import { IconButton } from '../button/Button'
 import { Popover } from '../popover/Popover'
@@ -27,9 +26,6 @@ export interface InfoTipProps {
  * `<InfoTip aria-label="보관 기간 안내">파일을 30일 동안 보관합니다.</InfoTip>`
  */
 export function InfoTip({ children, 'aria-label': label }: InfoTipProps) {
-  const [open, setOpen] = useState(false)
-  const dismissing = useRef(false)
-
   if (typeof label !== 'string' || !label.trim()) {
     throw new Error('InfoTip requires a non-empty aria-label')
   }
@@ -38,30 +34,8 @@ export function InfoTip({ children, 'aria-label': label }: InfoTipProps) {
   }
 
   return (
-    <span
-      className="canon-info-tip"
-      onFocus={(event) => {
-        const button = event.target
-        if (!button.matches('button')) return
-        if (dismissing.current) {
-          dismissing.current = false
-          return
-        }
-        // React Aria가 입력 방식에 따른 포커스 상태를 반영한 뒤 확인한다.
-        button.ownerDocument.defaultView?.requestAnimationFrame(() => {
-          if (button === button.ownerDocument.activeElement && button.hasAttribute('data-focus-visible')) {
-            setOpen(true)
-          }
-        })
-      }}
-    >
+    <span className="canon-info-tip">
       <Popover
-        open={open}
-        onOpenChange={(next) => {
-          // 닫히면서 돌아오는 포커스로 패널을 다시 열지 않는다.
-          dismissing.current = !next
-          setOpen(next)
-        }}
         trigger={<IconButton aria-label={label} icon={<InfoIcon />} variant="quiet" size="sm" shape="round" />}
       >
         <span className="canon-info-tip-content">{children}</span>

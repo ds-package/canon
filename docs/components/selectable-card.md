@@ -40,6 +40,7 @@ import { SelectableCard } from '@canon/react'
 
 ## Usage guidelines
 
+- form 제출 값은 전달하지 않습니다. 선택 변경은 `onCheckedChange`로 받습니다.
 - 단독 카드는 체크박스로 동작합니다. Space로 켜고 끕니다.
 - 묶음 안에서는 카드의 `checked`, `defaultChecked`, `onCheckedChange`를 지정하면 오류가 발생합니다.
 

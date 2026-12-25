@@ -38,7 +38,7 @@ export function SelectableCardGroupPlayground() {
     <PrimitivesPlayground>
       <Stack gap="200">
         <Stack gap="100">
-          <Text id="card-playground-plan" strong>요금제</Text>
+          <span id="card-playground-plan"><Text strong>요금제</Text></span>
           <SelectableCardGroup aria-labelledby="card-playground-plan" selectionMode="single" defaultValue="basic">
             <SelectableCard value="basic" description="개인 작업 공간">기본</SelectableCard>
             <SelectableCard value="team" description="팀 작업 공간">팀</SelectableCard>
@@ -46,11 +46,18 @@ export function SelectableCardGroupPlayground() {
           </SelectableCardGroup>
         </Stack>
         <Stack gap="100">
-          <Text id="card-playground-topics" strong>관심 주제</Text>
+          <span id="card-playground-topics"><Text strong>관심 주제</Text></span>
           <SelectableCardGroup aria-labelledby="card-playground-topics" selectionMode="multiple" defaultValue={['design']}>
             <SelectableCard value="design">디자인</SelectableCard>
             <SelectableCard value="research">리서치</SelectableCard>
             <SelectableCard value="engineering" disabled>개발</SelectableCard>
+          </SelectableCardGroup>
+        </Stack>
+        <Stack gap="100">
+          <span id="card-playground-paused"><Text strong>변경할 수 없는 알림</Text></span>
+          <SelectableCardGroup aria-labelledby="card-playground-paused" selectionMode="multiple" defaultValue={['security']} disabled>
+            <SelectableCard value="security">보안 알림</SelectableCard>
+            <SelectableCard value="updates">업데이트 알림</SelectableCard>
           </SelectableCardGroup>
         </Stack>
       </Stack>
@@ -61,7 +68,7 @@ export function SelectableCardGroupPlayground() {
 export function InfoTipPlayground() {
   return (
     <PrimitivesPlayground>
-      <Stack direction="horizontal" align="center" gap="050">
+      <Stack direction="horizontal" align="center" gap="100">
         <Text>보관 기간</Text>
         <InfoTip aria-label="파일 보관 기간 안내">파일을 30일 동안 보관합니다.</InfoTip>
       </Stack>

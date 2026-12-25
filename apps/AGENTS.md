@@ -32,6 +32,7 @@
 - `globals.css`: `@canon/tokens/css`와 `@canon/react/styles.css`를 import하고 shell, markdown, search, `.playground-*` 스타일을 모두 담는다. 색은 `--semantic-*`, 반경은 `--radius-*` 토큰만 쓴다. 새 playground는 `.playground-<name>-stage` 클래스를 여기에 추가한다.
 
 ### components/
+- `InteractiveCardPlayground.jsx`: ClickableCard, SelectableCard, SelectableCardGroup, InfoTip 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `GroupPlayground.jsx`: ButtonGroup, ToggleButtonGroup, AvatarGroup, VisuallyHidden 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다. 서버 컴포넌트에서 묶음과 자식을 전달하는 사례를 검증한다.
 - `DataPlayground.jsx`: EmptyState, Pagination, ProgressBar, Table 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `TypographyStatusPlayground.jsx`: Blockquote, Code, Kbd, StatusDot 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.

@@ -40,6 +40,7 @@ import { SelectableCard, SelectableCardGroup } from '@canon/react'
 
 ## Usage guidelines
 
+- form 제출 값은 전달하지 않습니다. 선택 변경은 `onValueChange`로 받습니다.
 - 단일 선택은 Tab으로 묶음에 들어가고 방향키로 카드 사이를 이동하며 선택합니다.
 - 다중 선택은 Tab으로 활성 카드에 차례로 이동하고 Space로 각각 선택하거나 해제합니다.
 

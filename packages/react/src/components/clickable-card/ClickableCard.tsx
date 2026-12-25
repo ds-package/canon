@@ -4,6 +4,7 @@ import { Button, Link, type ButtonProps } from 'react-aria-components'
 export type ClickableCardProps = {
   children: ReactNode
   disabled?: boolean
+  'aria-label'?: string
 } & (
   | { href: string; onPress?: never }
   | { href?: never; onPress: NonNullable<ButtonProps['onPress']> }
@@ -31,14 +32,17 @@ export type ClickableCardProps = {
  * ### 예시
  * `<ClickableCard href="/reports">보고서 보기</ClickableCard>`
  */
-export function ClickableCard({ children, disabled, href, onPress }: ClickableCardProps) {
-  if (href !== undefined ? (typeof href !== 'string' || !href.trim() || onPress !== undefined) : typeof onPress !== 'function') {
+export function ClickableCard({ children, disabled, href, onPress, 'aria-label': label }: ClickableCardProps) {
+  if (href !== undefined && (typeof href !== 'string' || !href.trim() || onPress !== undefined)) {
+    throw new Error('ClickableCard requires either a non-empty href or onPress')
+  }
+  if (href === undefined && typeof onPress !== 'function') {
     throw new Error('ClickableCard requires either a non-empty href or onPress')
   }
 
   if (href !== undefined) {
-    return <Link className="canon-clickable-card" href={disabled ? undefined : href} isDisabled={disabled}>{children}</Link>
+    return <Link className="canon-clickable-card" aria-label={label} href={disabled ? undefined : href} isDisabled={disabled}>{children}</Link>
   }
 
-  return <Button className="canon-clickable-card" onPress={onPress} isDisabled={disabled}>{children}</Button>
+  return <Button className="canon-clickable-card" aria-label={label} onPress={onPress} isDisabled={disabled}>{children}</Button>
 }

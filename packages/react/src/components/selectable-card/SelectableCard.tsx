@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext, useId, type ReactNode } from 'react'
 import { Check as CheckIcon } from '@phosphor-icons/react'
 import { Checkbox, CheckboxGroup, Radio, RadioGroup } from 'react-aria-components'
 
@@ -106,6 +106,8 @@ export type SelectableCardProps = {
  */
 export function SelectableCard({ children, description, disabled, value, checked, defaultChecked, onCheckedChange }: SelectableCardProps) {
   const mode = useContext(CardSelectionMode)
+  const labelId = useId()
+  const descriptionId = useId()
   if (mode && (typeof value !== 'string' || !value.trim())) {
     throw new Error('SelectableCard in SelectableCardGroup requires a non-empty value')
   }
@@ -122,15 +124,20 @@ export function SelectableCard({ children, description, disabled, value, checked
     throw new Error('Controlled SelectableCard requires onCheckedChange')
   }
 
-  const cardProps = { className: 'canon-selectable-card', isDisabled: disabled }
+  const cardProps = {
+    className: 'canon-selectable-card',
+    isDisabled: disabled,
+    'aria-labelledby': description ? labelId : undefined,
+    'aria-describedby': description ? descriptionId : undefined,
+  }
   const content = ({ isSelected }: { isSelected: boolean }) => (
     <>
       <span className="canon-selectable-card-indicator" aria-hidden="true">
         {mode === 'single' ? (isSelected && <span className="canon-selectable-card-dot" />) : (isSelected && <CheckIcon />)}
       </span>
       <span className="canon-selectable-card-content">
-        <span>{children}</span>
-        {description && <span className="canon-selectable-card-description">{description}</span>}
+        <span id={description ? labelId : undefined}>{children}</span>
+        {description && <span id={descriptionId} className="canon-selectable-card-description">{description}</span>}
       </span>
     </>
   )

@@ -1,3 +1,38 @@
+.canon-selectable-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  padding: var(--spacing-200);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-md);
+  background: var(--semantic-surface-default);
+  color: var(--semantic-text-default);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.canon-selectable-card[data-hovered] {
+  border-color: var(--semantic-border-emphasis);
+  background: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover)), var(--semantic-surface-default);
+}
+
+.canon-selectable-card[data-pressed] {
+  background: linear-gradient(var(--semantic-overlay-pressed), var(--semantic-overlay-pressed)), var(--semantic-surface-tinted);
+}
+
+.canon-selectable-card[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.canon-selectable-card[data-disabled] {
+  border-color: var(--semantic-border-disabled);
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}
+
 .canon-selectable-card-group {
   display: grid;
   gap: var(--spacing-100);
@@ -11,6 +46,9 @@
 .canon-selectable-card-description {
   color: var(--semantic-text-helper);
   font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
 }
 
 .canon-selectable-card-indicator {

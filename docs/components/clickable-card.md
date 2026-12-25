@@ -35,10 +35,12 @@ import { ClickableCard } from '@canon/react'
 | `children` | `ReactNode` | 카드 안에 표시하는 콘텐츠입니다. 동작을 읽을 수 있는 이름을 포함합니다. |
 | `href` | `string` | 링크 목적지입니다. 비어 있지 않아야 하며 `onPress`와 함께 쓰면 오류가 발생합니다. |
 | `onPress` | `ButtonProps['onPress']` | 버튼으로 쓸 때 필요한 동작입니다. |
+| `aria-label` | `string` | 카드에 표시된 글자보다 짧은 접근성 이름을 지정합니다. |
 | `disabled` | `boolean` | 이동이나 동작을 차단합니다. |
 
 ## Usage guidelines
 
+- 카드 안 글자가 모두 이름이 되므로 짧게 구성하거나 `aria-label`로 줄입니다.
 - 내부 콘텐츠는 글자, 이미지, `span`처럼 버튼과 링크 안에 둘 수 있는 표시용 요소로 구성합니다.
 - 다른 링크, 버튼, 입력 필드처럼 상호작용하는 요소를 카드 안에 넣지 않습니다.
 - 링크는 Enter로 이동합니다. 버튼은 Enter와 Space로 실행합니다.

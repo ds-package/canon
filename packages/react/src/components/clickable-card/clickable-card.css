@@ -1,5 +1,4 @@
-.canon-clickable-card,
-.canon-selectable-card {
+.canon-clickable-card {
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-100);
@@ -18,21 +17,21 @@
   text-decoration: none;
 }
 
-:is(.canon-clickable-card, .canon-selectable-card)[data-hovered] {
+.canon-clickable-card[data-hovered] {
   border-color: var(--semantic-border-emphasis);
   background: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover)), var(--semantic-surface-default);
 }
 
-:is(.canon-clickable-card, .canon-selectable-card)[data-pressed] {
+.canon-clickable-card[data-pressed] {
   background: linear-gradient(var(--semantic-overlay-pressed), var(--semantic-overlay-pressed)), var(--semantic-surface-tinted);
 }
 
-:is(.canon-clickable-card, .canon-selectable-card)[data-focus-visible] {
+.canon-clickable-card[data-focus-visible] {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-:is(.canon-clickable-card, .canon-selectable-card)[data-disabled] {
+.canon-clickable-card[data-disabled] {
   border-color: var(--semantic-border-disabled);
   color: var(--semantic-text-disabled);
   cursor: not-allowed;
