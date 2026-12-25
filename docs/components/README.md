@@ -59,6 +59,10 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Spinner](./spinner.md) | `SpinnerProps` | `size`, `aria-label`, `aria-hidden` | 완료 시점을 알 수 없는 진행 상태를 표시합니다. | 문서 있음 |
 | [ProgressBar](./progress-bar.md) | `ProgressBarProps` | `aria-label`, `value`, `maxValue` | 진행량을 표시합니다. | 문서 있음 |
 | [Skeleton](./skeleton.md) | `SkeletonProps` | `shape` | 콘텐츠 자리를 먼저 보여 줍니다. | 문서 있음 |
+| [ClickableCard](./clickable-card.md) | `ClickableCardProps` | `children`, `disabled`, `href`, `onPress`, `aria-label` | 카드 전체로 이동하거나 동작을 실행합니다. | 문서 있음 |
+| [SelectableCard](./selectable-card.md) | `SelectableCardProps` | `children`, `description`, `disabled`, `value`, `checked`, `defaultChecked`, `onCheckedChange` | 카드 전체로 옵션을 선택합니다. | 문서 있음 |
+| [SelectableCardGroup](./selectable-card-group.md) | `SelectableCardGroupProps` | `children`, `disabled`, `aria-label`, `aria-labelledby`, `selectionMode`, `value`, `defaultValue`, `onValueChange` | 카드 선택을 하나의 묶음으로 관리합니다. | 문서 있음 |
+| [InfoTip](./info-tip.md) | `InfoTipProps` | `children`, `aria-label` | 정보 아이콘 버튼으로 짧은 설명을 엽니다. | 문서 있음 |
 | [Card](./card.md) | `CardProps` | `children`, `variant` | 관련 콘텐츠를 한 단위로 묶습니다. | 문서 있음 |
 | [Divider](./divider.md) | `DividerProps` | `orientation`, `aria-hidden` | 영역을 나눕니다. | 문서 있음 |
 | [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |

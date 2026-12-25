@@ -1,0 +1,103 @@
+.canon-selectable-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-100);
+  box-sizing: border-box;
+  padding: var(--spacing-200);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-md);
+  background: var(--semantic-surface-default);
+  color: var(--semantic-text-default);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.canon-selectable-card[data-hovered] {
+  border-color: var(--semantic-border-emphasis);
+  background: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover)), var(--semantic-surface-default);
+}
+
+.canon-selectable-card[data-pressed] {
+  background: linear-gradient(var(--semantic-overlay-pressed), var(--semantic-overlay-pressed)), var(--semantic-surface-tinted);
+}
+
+.canon-selectable-card[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.canon-selectable-card[data-disabled] {
+  border-color: var(--semantic-border-disabled);
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
+}
+
+.canon-selectable-card-group {
+  display: grid;
+  gap: var(--spacing-100);
+}
+
+.canon-selectable-card-content {
+  display: grid;
+  gap: var(--spacing-050);
+}
+
+.canon-selectable-card-description {
+  color: var(--semantic-text-helper);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
+}
+
+.canon-selectable-card-indicator {
+  display: grid;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--spacing-250);
+  height: var(--spacing-250);
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--semantic-text-inverse);
+  place-items: center;
+}
+
+.canon-selectable-card[data-selection-mode="single"] .canon-selectable-card-indicator {
+  border-radius: var(--radius-full);
+}
+
+.canon-selectable-card-indicator > svg {
+  width: var(--icon-size-14);
+  height: var(--icon-size-14);
+}
+
+.canon-selectable-card[data-selected]:not([data-disabled]) {
+  border-color: var(--semantic-control-selected);
+}
+
+.canon-selectable-card[data-selected]:not([data-selection-mode="single"], [data-disabled]) .canon-selectable-card-indicator {
+  border-color: var(--semantic-control-selected);
+  background: var(--semantic-control-selected);
+}
+
+.canon-selectable-card-dot {
+  width: var(--icon-size-10);
+  height: var(--icon-size-10);
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-selected);
+}
+
+.canon-selectable-card[data-disabled] .canon-selectable-card-indicator {
+  border-color: var(--semantic-border-disabled);
+  background: var(--semantic-control-disabled);
+  color: var(--semantic-icon-disabled);
+}
+
+.canon-selectable-card[data-disabled] .canon-selectable-card-dot {
+  background: var(--semantic-icon-disabled);
+}
+
+.canon-selectable-card[data-disabled] .canon-selectable-card-description {
+  color: inherit;
+}

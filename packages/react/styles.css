@@ -47,6 +47,9 @@
 @import "./src/components/toggle-button-group/toggle-button-group.css";
 @import "./src/components/avatar-group/avatar-group.css";
 @import "./src/components/visually-hidden/visually-hidden.css";
+@import "./src/components/clickable-card/clickable-card.css";
+@import "./src/components/selectable-card/selectable-card.css";
+@import "./src/components/info-tip/info-tip.css";
 @import "./src/styles/reduced-motion.css";
 @import "./src/components/popover/popover.css";
 @import "./src/components/tooltip/tooltip.css";

@@ -52,6 +52,11 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [ComboBox](../components/combo-box.md)는 검색으로 목록을 좁혀 하나를 선택할 때 쓴다.
 [Stepper](../components/stepper.md)는 절차의 현재 위치를 표시한다.
 
+[ClickableCard](../components/clickable-card.md)는 카드 전체로 이동하거나 동작을 실행할 때 쓴다.
+[SelectableCard](../components/selectable-card.md)는 카드 전체로 옵션을 고를 때 쓴다.
+[SelectableCardGroup](../components/selectable-card-group.md)은 여러 카드의 선택을 함께 관리할 때 쓴다.
+[InfoTip](../components/info-tip.md)은 정보 아이콘으로 짧은 보충 설명을 열 때 쓴다.
+
 ## Guides
 
 | 가이드 | 답하는 질문 | 근거 수준 |

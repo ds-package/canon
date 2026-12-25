@@ -133,3 +133,6 @@ export { ToggleButtonGroup, type ToggleButtonGroupProps } from './components/tog
 export { AvatarGroup, type AvatarGroupProps } from './components/avatar-group/AvatarGroup'
 
 export { VisuallyHidden, type VisuallyHiddenProps } from './components/visually-hidden/VisuallyHidden'
+export { ClickableCard, type ClickableCardProps } from './components/clickable-card/ClickableCard'
+export { SelectableCard, SelectableCardGroup, type SelectableCardProps, type SelectableCardGroupProps } from './components/selectable-card/SelectableCard'
+export { InfoTip, type InfoTipProps } from './components/info-tip/InfoTip'

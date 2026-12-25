@@ -62,6 +62,8 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `page`, `pageCount`, `onPageChange` | Pagination의 1부터 시작하는 현재 페이지, 전체 페이지 수, 변경 알림 | 같은 영역에서 페이지 단위로 나눈 결과를 탐색합니다. | 결과가 비어 있거나 목적지가 별도 URL일 때는 쓰지 않습니다. |
 | `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
 | `value`, `defaultValue`, `onValueChange` | 켜진 값의 배열과 변경 알림 | ToggleButtonGroup에서 여러 버튼의 선택을 관리합니다. | 버튼 하나의 선택 여부에는 checked를 씁니다. |
+| `selectionMode` | `single`, `multiple`. 기본값 없음 | SelectableCardGroup에서 한 장 또는 여러 장을 고릅니다. | 단독 카드의 선택 여부에 쓰지 않습니다. |
+| `value`, `defaultValue`, `onValueChange` | 단일 선택 값은 문자열 또는 `null`, 다중 선택 값은 문자열 배열 | SelectableCardGroup에서 선택을 관리합니다. 묶음 안의 SelectableCard는 자신의 문자열 `value`로 선택지를 식별합니다. | 단독 카드는 `checked`, `defaultChecked`, `onCheckedChange`를 씁니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, 단독 ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
@@ -78,7 +80,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `placeholder` | ComboBox 검색 입력 예시, 기본 없음 | 입력 전에 예시를 보여 줍니다. | 필수 레이블로 쓰지 않습니다. |
 | `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
 | `completeLabel` | 비어 있지 않은 필수 텍스트 | Stepper에서 완료한 단계의 이름 뒤에 보조 기술이 읽습니다. | 현재나 남은 단계에는 붙이지 않습니다. |
-| `description` | rich content, ListItem은 `string`, 기본 없음 | field와 choice control의 설명, ListItem의 보조 설명에 씁니다. | 주 글자, label, 오류 메시지를 반복하지 않습니다. |
+| `description` | rich content, ListItem과 SelectableCard는 `string`, 기본 없음 | field와 choice control의 설명, ListItem과 SelectableCard의 보조 설명에 씁니다. | 주 글자, label, 오류 메시지를 반복하지 않습니다. |
 | `description` | EmptyState의 보조 설명 문자열, 기본 없음 | 콘텐츠가 비어 있는 이유나 다음 행동을 보충합니다. | 제목을 반복하지 않습니다. |
 | `caption` | Table의 비어 있지 않은 제목 문자열 | 표와 스크롤 영역에 이름을 제공합니다. | 열 머리말을 대신하지 않습니다. |
 | `previousLabel`, `nextLabel`, `getPageLabel` | Pagination 버튼 이름. 기본 `Previous`, `Next`, 번호를 받아 `Page 3`처럼 반환하는 함수 | 탐색 버튼의 이름을 서비스 언어에 맞춥니다. | 탐색 영역 자체의 이름을 대신하지 않습니다. |
@@ -106,7 +108,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 
 | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- |
-| `onPress` | action, 기본 없음 | Button, IconButton, MenuItem의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
+| `onPress` | action, 기본 없음 | Button, IconButton, MenuItem, ClickableCard의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
 | `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. | Banner가 닫힐 때만 호출합니다. |
 | `onDismiss`, `dismissLabel` | 함수와 비어 있지 않은 지우기 버튼 이름 | Tag에서 지우기 요청을 처리할 때 함께 지정합니다. | 표시 전용 Tag에는 지정하지 않습니다. |
 | `duration` | 밀리초, 기본 5,000 | Toast의 자동 닫힘 시간을 정합니다. | 보조 동작이 있는 Toast에는 적용하지 않습니다. |
@@ -171,7 +173,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `aria-label`, `aria-labelledby`, `aria-describedby` | `string \| undefined` | Button과 IconButton에서 지원합니다. IconButton은 `aria-label`이 필수입니다. TabList와 SegmentedControl은 `aria-label` 또는 `aria-labelledby`로 그룹 이름을 정하며 SegmentedControl은 둘 중 하나가 필수입니다. Popover는 트리거와 다른 패널 이름을 `aria-label`로 지정합니다. |
 | `aria-label`, `aria-labelledby` | `string \| undefined` | ButtonGroup, ToggleButtonGroup, AvatarGroup의 이름으로 둘 중 하나가 필수입니다. |
 | `className` | `string \| undefined` | Button과 IconButton에서 지원합니다. |
-| `href` | 비어 있지 않은 문자열 | Link의 목적지를 지정합니다. |
+| `href` | 비어 있지 않은 문자열 | Link와 ClickableCard의 목적지를 지정합니다. |
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
 | `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 작성한 안내를 접근 가능한 이름에 덧붙입니다. |
 | `source` | 비어 있지 않은 문자열 | Blockquote 인용문 뒤에 출처를 표시합니다. |

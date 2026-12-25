@@ -164,6 +164,23 @@ test('packed packages work from a consumer project', async (t) => {
       )
     }
   `)
+  await mkdir(path.join(consumerDir, 'app/interactive-cards'))
+  await writeFile(path.join(consumerDir, 'app/interactive-cards/page.jsx'), `
+    import { ClickableCard, InfoTip, SelectableCard, SelectableCardGroup } from '@canon/react'
+
+    export default function InteractiveCards() {
+      return (
+        <>
+          <ClickableCard href="/reports">Reports</ClickableCard>
+          <SelectableCardGroup aria-label="Plans" selectionMode="single" defaultValue="basic">
+            <SelectableCard value="basic">Basic</SelectableCard>
+            <SelectableCard value="team">Team</SelectableCard>
+          </SelectableCardGroup>
+          <InfoTip aria-label="Help">More about plans.</InfoTip>
+        </>
+      )
+    }
+  `)
   run('npm', ['exec', '--', 'next', 'build'], consumerDir)
   assert.match(await readFile(path.join(consumerDir, '.next/server/app/index.html'), 'utf8'), /class="canon-button"/)
 
@@ -175,6 +192,11 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(dataHtml, /class="canon-slider"/)
   assert.match(dataHtml, /class="canon-combo-box /)
   assert.match(dataHtml, /class="canon-stepper"/)
+
+  const cardsHtml = await readFile(path.join(consumerDir, '.next/server/app/interactive-cards.html'), 'utf8')
+  for (const name of ['clickable-card', 'selectable-card-group', 'selectable-card', 'info-tip']) {
+    assert.ok(cardsHtml.includes(`class="canon-${name}"`))
+  }
 
   const groupsHtml = await readFile(path.join(consumerDir, '.next/server/app/groups.html'), 'utf8')
   for (const name of ['button-group', 'toggle-button-group', 'avatar-group', 'visually-hidden']) {
@@ -295,6 +317,16 @@ test('packed packages work from a consumer project', async (t) => {
     [[], "const canon = require('@canon/react')"],
   ]) {
     const names = ['ButtonGroup', 'ToggleButtonGroup', 'AvatarGroup', 'VisuallyHidden']
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), 'function,function,function,function')
+  }
+
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = ['ClickableCard', 'SelectableCard', 'SelectableCardGroup', 'InfoTip']
     assert.equal(run('node', [...flags, '-e',
       `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
     ], consumerDir), 'function,function,function,function')
