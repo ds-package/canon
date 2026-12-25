@@ -350,10 +350,10 @@ test('packed packages work from a consumer project', async (t) => {
     [['--input-type=module'], "import * as canon from '@canon/react'"],
     [[], "const canon = require('@canon/react')"],
   ]) {
-    const names = ['ButtonGroup', 'ToggleButtonGroup', 'AvatarGroup', 'VisuallyHidden']
+    const names = ['ButtonGroup', 'ToggleButtonGroup', 'AvatarGroup', 'VisuallyHidden', 'Toolbar', 'Outline', 'OverflowList']
     assert.equal(run('node', [...flags, '-e',
       `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
-    ], consumerDir), 'function,function,function,function')
+    ], consumerDir), names.map(() => 'function').join(','))
   }
 
   for (const [flags, source] of [

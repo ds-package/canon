@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { VisuallyHidden } from '../visually-hidden/VisuallyHidden'
 
 export interface OverflowListItem {
@@ -40,6 +40,7 @@ function fittingCount(list: HTMLUListElement, reserve: number) {
  *
  * ### 제약
  * - 항목마다 고유한 id를 지정하고 overflowLabel에 {count}를 넣는다.
+ * - 부모가 폭을 정하는 자리에 둔다. flex 행에서는 늘어나는 요소로 감싼다.
  * - renderOverflow로 표시할 버튼은 목록의 가용 폭 안에 들어야 한다. 접힌 항목이 늘어나도 버튼의 너비가 줄지 않게 한다.
  *
  * ### 예시
@@ -48,6 +49,7 @@ function fittingCount(list: HTMLUListElement, reserve: number) {
 export function OverflowList({ items, overflowLabel, renderOverflow }: OverflowListProps) {
   const listRef = useRef<HTMLUListElement>(null)
   const overflowRef = useRef<HTMLLIElement>(null)
+  const moveFocus = useRef(false)
   const [limit, setLimit] = useState<number | null>(null)
 
   if (!overflowLabel?.includes('{count}')) {
@@ -63,12 +65,29 @@ export function OverflowList({ items, overflowLabel, renderOverflow }: OverflowL
 
   const visibleCount = Math.min(limit ?? items.length, items.length)
   const hiddenItems = items.slice(visibleCount)
+  const itemIds = JSON.stringify([...ids])
+
+  const updateLimit = useCallback((next: number) => {
+    const list = listRef.current
+    const activeItem = list?.ownerDocument.activeElement?.closest('[data-overflow-item]')
+    if (list && activeItem?.parentElement === list && !activeItem.hasAttribute('inert')) {
+      moveFocus.current ||= Array.from(list.children).indexOf(activeItem) >= next
+    }
+    setLimit(next)
+  }, [])
 
   useLayoutEffect(() => {
     const list = listRef.current
     if (!list) return
 
-    const measure = () => setLimit(fittingCount(list, 0))
+    const measure = () => {
+      const allFit = fittingCount(list, 0)
+      const overflow = overflowRef.current
+      const itemCount = list.childElementCount - (overflow ? 1 : 0)
+      updateLimit(overflow && allFit < itemCount
+        ? fittingCount(list, overflow.getBoundingClientRect().width)
+        : allFit)
+    }
     measure()
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
     observer?.observe(list)
@@ -76,7 +95,7 @@ export function OverflowList({ items, overflowLabel, renderOverflow }: OverflowL
       observer?.observe(item)
     }
     return () => observer?.disconnect()
-  }, [items])
+  }, [itemIds, updateLimit])
 
   useLayoutEffect(() => {
     const list = listRef.current
@@ -84,27 +103,29 @@ export function OverflowList({ items, overflowLabel, renderOverflow }: OverflowL
     if (!list || !overflow) return
 
     const fits = fittingCount(list, overflow.getBoundingClientRect().width)
-    if (fits < visibleCount) setLimit(fits)
-  })
+    if (fits < visibleCount) updateLimit(fits)
+    if (moveFocus.current) {
+      moveFocus.current = false
+      overflow.querySelector<HTMLElement>('button:not(:disabled), a[href], [tabindex="0"]')?.focus()
+    }
+  }, [itemIds, overflowLabel, renderOverflow, updateLimit, visibleCount])
 
   return (
-    <>
-      <ul ref={listRef} className="canon-overflow-list" role="list">
-        {items.map(({ id, children }, index) => {
-          const hidden = index >= visibleCount
-          return (
-            <li key={id} className="canon-overflow-list-item" data-overflow-item="" data-overflow-hidden={hidden || undefined} inert={hidden || undefined} aria-hidden={hidden || undefined}>
-              {children}
-            </li>
-          )
-        })}
-        {hiddenItems.length > 0 && (
-          <li ref={overflowRef} className="canon-overflow-list-more" aria-hidden={!renderOverflow || undefined}>
-            {renderOverflow ? renderOverflow(hiddenItems, hiddenItems.length) : `+${hiddenItems.length}`}
+    <ul ref={listRef} className="canon-overflow-list" role="list">
+      {items.map(({ id, children }, index) => {
+        const hidden = index >= visibleCount
+        return (
+          <li key={id} className="canon-overflow-list-item" data-overflow-item="" data-overflow-hidden={hidden || undefined} inert={hidden || undefined} aria-hidden={hidden || undefined}>
+            {children}
           </li>
-        )}
-      </ul>
-      <VisuallyHidden><span role="status">{hiddenItems.length > 0 ? overflowLabel.replace(/\{count\}/g, String(hiddenItems.length)) : ''}</span></VisuallyHidden>
-    </>
+        )
+      })}
+      {hiddenItems.length > 0 && (
+        <li ref={overflowRef} className="canon-overflow-list-more">
+          {renderOverflow ? renderOverflow(hiddenItems, hiddenItems.length) : <span aria-hidden="true">+{hiddenItems.length}</span>}
+          <VisuallyHidden>{overflowLabel.replace(/\{count\}/g, String(hiddenItems.length))}</VisuallyHidden>
+        </li>
+      )}
+    </ul>
   )
 }

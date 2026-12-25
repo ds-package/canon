@@ -25,6 +25,7 @@ export type ToolbarProps = {
  * ### 제약
  * - 비어 있지 않은 aria-label 또는 aria-labelledby가 필요하다.
  * - 구분선의 방향은 도구 모음 방향과 직교하게 지정한다.
+ * - TextField, Select, Slider처럼 화살표 키를 쓰는 요소는 넣지 않는다.
  *
  * ### 예시
  * `<Toolbar aria-label="편집"><Button>복사</Button><Button>붙여넣기</Button></Toolbar>`

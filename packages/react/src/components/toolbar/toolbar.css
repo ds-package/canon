@@ -5,6 +5,7 @@
 }
 
 .canon-toolbar[data-orientation="vertical"] {
+  inline-size: max-content;
   flex-direction: column;
   align-items: start;
 }

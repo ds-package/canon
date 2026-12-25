@@ -27,7 +27,7 @@ export interface OutlineProps {
  * ### 제약
  * - 비어 있지 않은 aria-label과 고유한 페이지 내 해시 링크가 필요하다.
  * - 목차는 최대 세 단계까지 중첩한다.
- * - current는 목록에 있는 href를 지정한다.
+ * - current와 일치하는 href가 있을 때만 현재 위치를 표시한다.
  *
  * ### 예시
  * `<Outline aria-label="목차" items={[{ href: "#setup", label: "설치" }]} current="#setup" />`
@@ -51,7 +51,7 @@ export function Outline({ items, current, 'aria-label': label }: OutlineProps) {
             throw new Error('Outline supports at most three levels')
           }
           return (
-            <li key={href}>
+            <li key={href} className="canon-outline-item">
               <AriaLink className="canon-outline-link" href={href} aria-current={current === href ? 'location' : undefined}>{itemLabel}</AriaLink>
               {depth < 3 && subitems?.length ? renderList(subitems, depth === 1 ? 2 : 3) : null}
             </li>
@@ -61,10 +61,5 @@ export function Outline({ items, current, 'aria-label': label }: OutlineProps) {
     )
   }
 
-  const list = renderList(items, 1)
-  if (current !== undefined && !targets.has(current)) {
-    throw new Error('Outline current must match an item href')
-  }
-
-  return <nav className="canon-outline" aria-label={label}>{list}</nav>
+  return <nav className="canon-outline" aria-label={label}>{renderList(items, 1)}</nav>
 }

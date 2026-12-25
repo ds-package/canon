@@ -33,6 +33,7 @@ import { Button, Divider, Toolbar } from '@canon/react'
 Tab으로 도구 모음에 들어가거나 빠져나갑니다.
 가로 도구 모음은 좌우 화살표를 쓰고 세로 도구 모음은 위아래 화살표를 씁니다.
 비활성 버튼은 건너뜁니다.
+TextField, Select, Slider처럼 화살표 키를 쓰는 요소는 넣지 않습니다.
 Button, IconButton, ToggleButton과 버튼 묶음을 함께 배치할 수 있습니다.
 가로로 배치할 때는 세로 Divider를 씁니다. 세로로 배치할 때는 가로 Divider를 씁니다.
 

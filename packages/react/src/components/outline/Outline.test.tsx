@@ -37,7 +37,7 @@ test('rejects unnamed navigation', () => {
 })
 
 test('rejects repeated or invalid targets and empty labels', () => {
-  for (const invalid of [[items[0], items[0]], [{ href: '#', label: 'Intro' }], [{ href: '#intro', label: ' ' }]] as const) {
+  for (const invalid of [[items[0], items[0]], [{ href: '#', label: 'Intro' }], [{ href: '/intro' as '#intro', label: 'Intro' }], [{ href: '#intro', label: ' ' }]] as const) {
     expect(() => render(<Outline aria-label="Contents" items={invalid} />))
       .toThrow('Outline requires unique fragment hrefs and non-empty item labels')
   }
@@ -48,7 +48,7 @@ test('rejects four levels', () => {
     .toThrow('Outline supports at most three levels')
 })
 
-test('rejects a current target missing from the list', () => {
-  expect(() => render(<Outline aria-label="Contents" current="#missing" items={items} />))
-    .toThrow('Outline current must match an item href')
+test('leaves all links unmarked when the current target is absent', () => {
+  render(<Outline aria-label="Contents" current="#missing" items={items} />)
+  expect(screen.getAllByRole('link').every((link) => !link.hasAttribute('aria-current'))).toBe(true)
 })

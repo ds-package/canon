@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test } from 'vitest'
-import { Button, ButtonGroup, Divider, Toolbar } from '../../index'
+import { Button, ButtonGroup, Divider, ToggleButton, ToggleButtonGroup, Toolbar } from '../../index'
 
 afterEach(cleanup)
 
@@ -59,6 +59,26 @@ test('uses the referenced name and vertical arrow keys', async () => {
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Zoom out' }))
   await user.keyboard('{ArrowUp}')
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Zoom in' }))
+})
+
+test('moves by arrow keys into and out of a nested toggle button group', async () => {
+  const user = userEvent.setup()
+  render(
+    <Toolbar aria-label="Edit">
+      <Button>Copy</Button>
+      <ToggleButtonGroup aria-label="View" defaultValue={['grid']}>
+        <ToggleButton value="grid">Grid</ToggleButton>
+        <ToggleButton value="ruler">Ruler</ToggleButton>
+      </ToggleButtonGroup>
+      <Button>Paste</Button>
+    </Toolbar>,
+  )
+  await user.tab()
+  for (const name of ['Grid', 'Ruler', 'Paste']) {
+    await user.keyboard('{ArrowRight}')
+    expect(document.activeElement).toBe(screen.getByRole('button', { name }))
+  }
+  expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true')
 })
 
 test('rejects an unnamed toolbar', () => {
