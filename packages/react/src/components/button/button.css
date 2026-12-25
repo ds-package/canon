@@ -157,6 +157,14 @@
   padding-inline: var(--spacing-150);
 }
 
+.canon-button:is([data-size="xl"], [data-size="lg"]):where(:not(.canon-icon-button)) {
+  gap: var(--spacing-050);
+}
+
+.canon-button:is([data-size="md"], [data-size="sm"]):where(:not(.canon-icon-button, .canon-toggle-button)) {
+  gap: var(--spacing-025);
+}
+
 .canon-button[data-size="xs"] {
   height: var(--control-height-xs);
   gap: var(--spacing-050);
