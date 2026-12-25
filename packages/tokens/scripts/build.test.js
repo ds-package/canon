@@ -212,6 +212,19 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
   assert.doesNotMatch(css, /--semantic-(?:spacing|radius|control-height|icon-size|border-width)-/)
 })
 
+test('corner smoothing is available in the default shape and disabled in sharp', () => {
+  const sharpVariables = declarationsFor('[data-shape="sharp"]')
+  for (const [role, scale, curve] of [
+    ['control', '1.07', 'superellipse(1.12)'],
+    ['surface', '1.8', 'superellipse(1.95)'],
+  ]) {
+    assert.equal(rootVariables.get(`--corner-${role}-scale`), scale)
+    assert.equal(rootVariables.get(`--corner-${role}-curve`), curve)
+    assert.equal(sharpVariables.get(`--corner-${role}-scale`), '1')
+    assert.equal(sharpVariables.get(`--corner-${role}-curve`), 'round')
+  }
+})
+
 test('readable text meets WCAG AA on its supported surfaces', () => {
   const defaultSurfaceText = ['default', 'low', 'lowest', 'placeholder', 'helper', 'link']
   const cases = [

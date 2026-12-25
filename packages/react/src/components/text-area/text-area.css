@@ -10,7 +10,8 @@
 
 .canon-text-area-input[data-size="sm"] {
   padding: var(--spacing-100);
-  border-radius: var(--radius-lg);
+  --canon-corner-radius: var(--radius-lg);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-13-font-family);
   font-size: var(--typography-label-13-font-size);
   font-weight: var(--typography-label-13-font-weight);
@@ -20,7 +21,8 @@
 
 .canon-text-area-input[data-size="md"] {
   padding: var(--spacing-100) var(--spacing-150);
-  border-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-14-font-family);
   font-size: var(--typography-label-14-font-size);
   font-weight: var(--typography-label-14-font-weight);
@@ -30,7 +32,8 @@
 
 .canon-text-area-input[data-size="lg"] {
   padding: var(--spacing-150) var(--spacing-200);
-  border-radius: var(--radius-2xl);
+  --canon-corner-radius: var(--radius-2xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-16-font-family);
   font-size: var(--typography-label-16-font-size);
   font-weight: var(--typography-label-16-font-weight);
@@ -40,7 +43,8 @@
 
 .canon-text-area-input[data-size="xl"] {
   padding: var(--spacing-200) var(--spacing-200);
-  border-radius: var(--radius-3xl);
+  --canon-corner-radius: var(--radius-3xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-16-font-family);
   font-size: var(--typography-label-16-font-size);
   font-weight: var(--typography-label-16-font-weight);

@@ -5,12 +5,14 @@
   gap: var(--spacing-050);
   padding: var(--spacing-050);
   background: var(--semantic-control-neutral);
-  border-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-segmented-control-option {
   border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-segmented-control-option[data-hovered] {

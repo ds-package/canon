@@ -108,7 +108,8 @@
 .canon-button[data-size="xl"],
 .canon-button[data-size="lg"] {
   padding: 0 var(--spacing-200);
-  border-radius: var(--radius-2xl);
+  --canon-corner-radius: var(--radius-2xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-16-font-family);
   font-size: var(--typography-label-16-font-size);
   font-weight: var(--typography-label-16-font-weight);
@@ -119,7 +120,8 @@
 
 .canon-button[data-size="xl"] {
   height: var(--size-56);
-  border-radius: var(--radius-3xl);
+  --canon-corner-radius: var(--radius-3xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-button[data-size="lg"] {
@@ -129,14 +131,16 @@
 .canon-button[data-size="md"] {
   height: var(--control-height-md);
   padding: 0 var(--spacing-150);
-  border-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   --canon-button-icon-size: var(--icon-size-18);
 }
 
 .canon-button[data-size="sm"] {
   height: var(--control-height-sm);
   padding: 0 var(--spacing-100);
-  border-radius: var(--radius-lg);
+  --canon-corner-radius: var(--radius-lg);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-13-font-family);
   font-size: var(--typography-label-13-font-size);
   font-weight: var(--typography-label-13-font-weight);
@@ -149,7 +153,8 @@
   height: var(--control-height-xs);
   gap: var(--spacing-050);
   padding: 0 var(--spacing-075);
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-10-font-family);
   font-size: var(--typography-label-10-font-size);
   font-weight: var(--typography-label-10-font-weight);

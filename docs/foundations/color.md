@@ -240,6 +240,8 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 
 Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 버튼은 같은 높이의 Button 단계를 쓰며, Tabs는 같은 높이의 Button 단계를 위쪽 두 모서리에 적용한다. Popover와 Toast, Banner는 바깥 모서리에 `radius/xl`을 사용한다.
 
+기본 모드의 사각 컴포넌트는 CSS `corner-shape`로 Figma의 Corner smoothing 100%에 가까운 윤곽을 적용합니다. 낮은 컨트롤과 넓은 표면은 직선으로 이어지는 구간의 길이에 맞춰 각각 보정합니다. `corner-shape`를 지원하지 않는 브라우저와 `sharp` 모드는 표의 원호 반경을 사용합니다. 원과 알약 모양도 원호 반경을 사용합니다.
+
 겹친 모서리의 바깥 반경은 안쪽 반경에 둘 사이 여백을 더해 정한다. 정확히 일치하는 단계가 없으면 그보다 작은 단계 중 가장 큰 것을 쓰고, 바깥 반경은 `4xl`을 상한으로 둔다. 여백이 16px 이상이면 Card의 `2xl`, Dialog의 `3xl`처럼 컨테이너에 정해진 단계를 쓴다.
 
 ## 5. Values that differ from Figma
@@ -254,6 +256,7 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 | `border/focus` dark | brand/300 | brand/400 | focus 표시 3:1 |
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
 | notice 채움 위 글자 | `static/black` | `text/on-status`(흰색) | 노란 바탕 흰 글자 대비 부족 |
+| 기본 모드 모서리 곡선 | 크기 범주에 따른 CSS 근사 | Corner smoothing 100% | Figma는 양쪽 변의 여유에 따라 곡선을 조정합니다. |
 
 ## 6. What to check in Figma
 

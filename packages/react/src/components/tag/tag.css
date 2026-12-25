@@ -5,7 +5,8 @@
   min-block-size: var(--size-24);
   padding-inline: var(--spacing-100);
   border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-12-strong-font-family);
   font-size: var(--typography-label-12-strong-font-size);
   font-weight: var(--typography-label-12-strong-font-weight);
