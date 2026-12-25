@@ -1,0 +1,20 @@
+.canon-hover-card {
+  display: inline-block;
+}
+
+.canon-hover-card-popover {
+  box-sizing: border-box;
+  overflow: auto;
+  max-inline-size: min(calc(100vi - 2 * var(--spacing-200)), calc(var(--spacing-400) * 8));
+  overflow-wrap: anywhere;
+  border: var(--border-width-default) solid var(--semantic-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--semantic-surface-overlay);
+  box-shadow: var(--shadow-lg);
+}
+
+.canon-hover-card-content {
+  padding: var(--spacing-200);
+  color: var(--semantic-text-default);
+  font: var(--typography-body-14-font-weight) var(--typography-body-14-font-size) / var(--typography-body-14-line-height) var(--typography-body-14-font-family);
+}

@@ -188,6 +188,21 @@ test('packed packages work from a consumer project', async (t) => {
       )
     }
   `)
+  await mkdir(path.join(consumerDir, 'app/content-details'))
+  await writeFile(path.join(consumerDir, 'app/content-details/page.jsx'), `
+    import { Thumbnail, Timestamp, HoverCard, MetadataList, MetadataListItem } from '@canon/react'
+
+    export default function ContentDetails() {
+      return (
+        <>
+          <Thumbnail alt="Cover" fallback="No image" />
+          <Timestamp date="2026-12-26" />
+          <HoverCard trigger={<a href="/reports">Report</a>}>Preview</HoverCard>
+          <MetadataList><MetadataListItem label="Format">PDF</MetadataListItem></MetadataList>
+        </>
+      )
+    }
+  `)
   await mkdir(path.join(consumerDir, 'app/interactive-cards'))
   await writeFile(path.join(consumerDir, 'app/interactive-cards/page.jsx'), `
     import { ClickableCard, InfoTip, SelectableCard, SelectableCardGroup } from '@canon/react'
@@ -232,6 +247,11 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(navigationGroupsHtml, /role="toolbar"/)
   assert.match(navigationGroupsHtml, /aria-current="location"/)
   assert.match(navigationGroupsHtml, /class="canon-overflow-list-item" data-overflow-item=""><button/)
+  const contentDetailsHtml = await readFile(path.join(consumerDir, '.next/server/app/content-details.html'), 'utf8')
+  assert.match(contentDetailsHtml, /class="canon-thumbnail-fallback">No image</)
+  assert.match(contentDetailsHtml, /<time [^>]+dateTime="2026-12-26T00:00:00.000Z"/i)
+  assert.match(contentDetailsHtml, /<a href="\/reports" aria-expanded="false">Report</)
+  assert.match(contentDetailsHtml, /<dt [^>]+>Format<\/dt><dd [^>]+>PDF<\/dd>/)
   const groupsHtml = await readFile(path.join(consumerDir, '.next/server/app/groups.html'), 'utf8')
   for (const name of ['button-group', 'toggle-button-group', 'avatar-group', 'visually-hidden']) {
     assert.ok(groupsHtml.includes(`class="canon-${name}"`))
@@ -351,6 +371,16 @@ test('packed packages work from a consumer project', async (t) => {
     [[], "const canon = require('@canon/react')"],
   ]) {
     const names = ['ButtonGroup', 'ToggleButtonGroup', 'AvatarGroup', 'VisuallyHidden', 'Toolbar', 'Outline', 'OverflowList']
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), names.map(() => 'function').join(','))
+  }
+
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = ['Thumbnail', 'Timestamp', 'HoverCard', 'MetadataList', 'MetadataListItem']
     assert.equal(run('node', [...flags, '-e',
       `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
     ], consumerDir), names.map(() => 'function').join(','))

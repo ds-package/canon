@@ -1,0 +1,4 @@
+.canon-timestamp {
+  color: var(--semantic-text-low);
+  font: var(--typography-body-13-font-weight) var(--typography-body-13-font-size) / var(--typography-body-13-line-height) var(--typography-body-13-font-family);
+}
