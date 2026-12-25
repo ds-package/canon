@@ -23,7 +23,12 @@ test('실패하거나 주소가 없으면 대체 내용을 표시한다', () => 
   rerender(<Thumbnail src="/cover.jpg" alt="표지" />)
   expect(screen.getByRole('img', { name: '표지' })).toBeTruthy()
   rerender(<Thumbnail alt="표지" />)
-  expect(screen.getByText('표지')).toBeTruthy()
+  const hiddenAlt = screen.getByText('표지')
+  expect(hiddenAlt.className).toBe('canon-visually-hidden')
+  expect(hiddenAlt.closest('[aria-hidden]')).toBeNull()
+  rerender(<Thumbnail src="/missing.jpg" alt="표지" />)
+  fireEvent.error(screen.getByRole('img', { name: '표지' }))
+  expect(screen.getByText('표지').className).toBe('canon-visually-hidden')
 })
 
 test.each([

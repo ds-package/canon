@@ -197,7 +197,7 @@ test('packed packages work from a consumer project', async (t) => {
         <>
           <Thumbnail alt="Cover" fallback="No image" />
           <Timestamp date="2026-12-26" />
-          <HoverCard trigger={<a href="/reports">Report</a>}>Preview</HoverCard>
+          <p>Read the <HoverCard trigger={<a href="/reports">Report</a>}>Preview</HoverCard> now.</p>
           <MetadataList><MetadataListItem label="Format">PDF</MetadataListItem></MetadataList>
         </>
       )
@@ -250,7 +250,7 @@ test('packed packages work from a consumer project', async (t) => {
   const contentDetailsHtml = await readFile(path.join(consumerDir, '.next/server/app/content-details.html'), 'utf8')
   assert.match(contentDetailsHtml, /class="canon-thumbnail-fallback">No image</)
   assert.match(contentDetailsHtml, /<time [^>]+dateTime="2026-12-26T00:00:00.000Z"/i)
-  assert.match(contentDetailsHtml, /<a href="\/reports" aria-expanded="false">Report</)
+  assert.match(contentDetailsHtml, /<p>Read the <span class="canon-hover-card"><span><a href="\/reports" aria-expanded="false">Report<\/a><\/span><\/span> now\.<\/p>/)
   assert.match(contentDetailsHtml, /<dt [^>]+>Format<\/dt><dd [^>]+>PDF<\/dd>/)
   const groupsHtml = await readFile(path.join(consumerDir, '.next/server/app/groups.html'), 'utf8')
   for (const name of ['button-group', 'toggle-button-group', 'avatar-group', 'visually-hidden']) {

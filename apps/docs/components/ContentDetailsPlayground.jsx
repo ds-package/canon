@@ -15,6 +15,7 @@ export function ThumbnailPlayground() {
         <Stack align="center"><Thumbnail src={cover} alt="산과 해" size="md" ratio="4/3" /><Text size={13}>md</Text></Stack>
         <Stack align="center"><Thumbnail src={cover} alt="산과 해" size="lg" ratio="16/9" /><Text size={13}>lg</Text></Stack>
         <Stack align="center"><Thumbnail src="data:image/png,invalid" alt="보고서 표지" fallback="표지 없음" size="lg" /><Text size={13}>대체 내용</Text></Stack>
+        <Stack align="center"><Thumbnail alt="보고서 표지" size="lg" /><Text size={13}>빈 틀</Text></Stack>
       </div>
     </PrimitivesPlayground>
   )
@@ -41,13 +42,13 @@ export function HoverCardPlayground() {
     <PrimitivesPlayground>
       <div className="playground-hover-card-stage">
         <Stack align="start" gap="100">
-          <HoverCard trigger={<a id="hover-card-report" href="../metadata-list/">보고서 정보</a>}>
+          <p>더 자세한 내용은 <HoverCard trigger={<a id="hover-card-report" href="../metadata-list/">보고서 정보</a>}>
             <Stack gap="075">
               <Text strong>12월 보고서</Text>
               <Text>형식 PDF · 언어 한국어</Text>
               <a href="../metadata-list/">보고서 정보 보기</a>
             </Stack>
-          </HoverCard>
+          </HoverCard>에서 확인하세요.</p>
           <a href="../timestamp/">작성일 표시 예제</a>
         </Stack>
       </div>

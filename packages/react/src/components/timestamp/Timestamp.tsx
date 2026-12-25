@@ -29,7 +29,7 @@ function parseDate(value: DateInput | undefined, name: 'date' | 'referenceTime')
 function formatRelative(date: Date, reference: Date, locale: string) {
   const seconds = (+date - +reference) / 1000
   const [unit, divisor] = relativeUnits.find(([, size]) => Math.abs(seconds) >= size) ?? relativeUnits[3]
-  return new Intl.RelativeTimeFormat(locale, { numeric: 'always' }).format(Math.trunc(seconds / divisor) || 0, unit)
+  return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(Math.trunc(seconds / divisor) || 0, unit)
 }
 
 /**
@@ -37,10 +37,10 @@ function formatRelative(date: Date, reference: Date, locale: string) {
  *
  * <!-- canon:selection source=docs/components/timestamp.md -->
  * ### 언제 쓰나
- * - 목록이나 카드에 날짜, 시각, 또는 기준 시각으로부터 지난 시간을 보여 줄 때 씁니다.
+ * - 날짜와 시각을 보여 줄 때 씁니다.
  *
  * ### 쓰지 않는 경우
- * - 사용자가 날짜를 입력하거나 선택해야 하는 경우에는 표시용 Timestamp를 사용하지 않습니다.
+ * - 표시한 시각이 스스로 갱신되어야 할 때는 사용하지 않습니다.
  * <!-- /canon:selection -->
  *
  * ### 제약

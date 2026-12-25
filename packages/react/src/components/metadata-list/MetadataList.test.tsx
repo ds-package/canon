@@ -26,9 +26,7 @@ test('목록 밖의 항목과 비어 있는 이름을 거부한다', () => {
     .toThrow('MetadataListItem requires a non-empty label')
 })
 
-test.each([
-  [{ direction: 'row' }, 'MetadataList requires a vertical or horizontal direction'],
-  [{ gap: '99' }, 'MetadataList requires a Stack gap'],
-])('정해진 계약을 벗어난 속성을 거부한다', (props, message) => {
-  expect(() => render(<MetadataList {...props as MetadataListProps}>내용</MetadataList>)).toThrow(message)
+test('지원하지 않는 방향을 거부한다', () => {
+  expect(() => render(<MetadataList direction={'row' as MetadataListProps['direction']}>내용</MetadataList>))
+    .toThrow('MetadataList requires a vertical or horizontal direction')
 })

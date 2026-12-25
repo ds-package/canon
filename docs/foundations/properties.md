@@ -91,7 +91,8 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
-| `label` | FormLayoutGroup과 MetadataListItem의 비어 있지 않은 텍스트 | 관련 필드를 묶거나 메타데이터 값에 이름을 지정합니다. | 개별 필드의 이름을 대신하지 않습니다. |
+| `label` | FormLayoutGroup의 비어 있지 않은 텍스트 | 관련 필드를 묶는 이름을 지정합니다. | 개별 필드의 이름을 대신하지 않습니다. |
+| `label` | MetadataListItem의 비어 있지 않은 텍스트 | 메타데이터 값에 이름을 지정합니다. | 값을 대신하지 않습니다. |
 | `label` | Slider는 필수 텍스트 또는 rich content, ComboBox는 비어 있지 않은 텍스트 | 값 입력에 보이는 이름을 연결합니다. | placeholder로 대신하지 않습니다. |
 | `placeholder` | ComboBox 검색 입력 예시, 기본 없음 | 입력 전에 예시를 보여 줍니다. | 필수 레이블로 쓰지 않습니다. |
 | `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
@@ -203,7 +204,8 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
-| `trigger` | React element | Popover, Tooltip, Menu에 native button, Button 또는 IconButton을 연결합니다. Tooltip에는 ToggleButton도 연결할 수 있습니다. HoverCard에는 href가 있는 HTML 링크를 연결합니다. |
+| `trigger` | React button element | Popover, Tooltip, Menu에 native button, Button 또는 IconButton을 연결합니다. Tooltip에는 ToggleButton도 연결할 수 있습니다. |
+| `trigger` | href가 있는 HTML 링크 | HoverCard의 미리 보기를 여는 링크를 지정합니다. |
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.

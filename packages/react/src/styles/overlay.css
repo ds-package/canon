@@ -1,3 +1,4 @@
+.canon-hover-card-popover,
 .canon-popover,
 .canon-menu-popover,
 .canon-select-popover,
@@ -6,6 +7,7 @@
   z-index: 100 !important;
 }
 
+.canon-hover-card-popover[data-entering],
 .canon-popover[data-entering],
 .canon-menu-popover[data-entering],
 .canon-tooltip[data-entering] {
@@ -16,6 +18,7 @@
   from { opacity: 0; }
 }
 
+.canon-hover-card-popover,
 .canon-select-popover,
 .canon-popover,
 .canon-menu-popover {

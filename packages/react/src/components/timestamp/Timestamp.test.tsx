@@ -16,8 +16,10 @@ test('기본 시간대는 UTC이며 datetime에는 같은 시각을 기록한다
 })
 
 test('상대 시간은 지정한 기준 시각에서 계산한다', () => {
-  render(<Timestamp date={date} referenceTime="2026-12-27T01:30:00Z" format="relative" locale="en-US" />)
+  const { rerender } = render(<Timestamp date={date} referenceTime="2026-12-27T01:30:00Z" format="relative" locale="en-US" />)
   expect(screen.getByText('2 hours ago').getAttribute('datetime')).toBe('2026-12-26T23:30:00.000Z')
+  rerender(<Timestamp date={date} referenceTime={date} format="relative" locale="en-US" />)
+  expect(screen.getByText('now')).toBeTruthy()
 })
 
 test.each([new Date(NaN), '2026-02-30', '2026-12-26T23:30:00', '12/26/2026'])('잘못된 날짜 %s를 거부한다', (invalid) => {

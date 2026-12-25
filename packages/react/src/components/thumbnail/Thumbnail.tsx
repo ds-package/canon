@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { VisuallyHidden } from '../visually-hidden/VisuallyHidden'
 import { AspectRatio } from '../aspect-ratio/AspectRatio'
 
 const sizes = ['sm', 'md', 'lg'] as const
@@ -14,7 +15,7 @@ export interface ThumbnailProps {
 
 function ThumbnailImage({ src, alt, fallback }: Pick<ThumbnailProps, 'alt' | 'fallback'> & { src: string }) {
   const [failed, setFailed] = useState(false)
-  if (failed) return <span className="canon-thumbnail-fallback">{fallback ?? alt}</span>
+  if (failed) return <ThumbnailFallback alt={alt} fallback={fallback} />
 
   return (
     <img
@@ -22,11 +23,22 @@ function ThumbnailImage({ src, alt, fallback }: Pick<ThumbnailProps, 'alt' | 'fa
       alt={alt}
       onError={() => setFailed(true)}
       ref={(image) => {
-        // 수화 전에 실패한 이미지도 대체한다.
-        if (image?.complete && image.naturalWidth === 0) setFailed(true)
+        // 수화 전에 끝난 요청은 디코딩 실패를 확인해 대체한다.
+        if (image?.complete && image.naturalWidth === 0 && typeof image.decode === 'function') {
+          let active = true
+          image.decode().catch(() => {
+            if (active) setFailed(true)
+          })
+          return () => { active = false }
+        }
       }}
     />
   )
+}
+
+function ThumbnailFallback({ alt, fallback }: Pick<ThumbnailProps, 'alt' | 'fallback'>) {
+  if (fallback === undefined) return <VisuallyHidden>{alt}</VisuallyHidden>
+  return <span className="canon-thumbnail-fallback">{fallback}</span>
 }
 
 /**
@@ -62,7 +74,7 @@ export function Thumbnail({ alt, src, fallback, size = 'md', ratio = '1/1' }: Th
       <AspectRatio ratio={ratio}>
         {src
           ? <ThumbnailImage key={src} src={src} alt={alt} fallback={fallback} />
-          : <span className="canon-thumbnail-fallback">{fallback ?? alt}</span>}
+          : <ThumbnailFallback alt={alt} fallback={fallback} />}
       </AspectRatio>
     </div>
   )

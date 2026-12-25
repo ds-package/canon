@@ -6,7 +6,7 @@ export interface HoverCardProps {
   children: ReactNode
 }
 
-// Tooltip의 기본 포인터 열기와 닫기 지연을 따른다.
+// React Aria Tooltip 기본값과 같은 숫자다.
 const openDelay = 1500
 const closeDelay = 500
 
@@ -24,6 +24,7 @@ const closeDelay = 500
  *
  * ### 제약
  * - trigger에는 href가 있는 HTML a 요소를 사용한다.
+ * - position이 있는 overflow: hidden 조상 안에서는 카드가 잘린다.
  * - 터치에서는 링크 자체의 동작만 제공하므로 미리 보기 안에만 필요한 정보나 동작을 두지 않는다.
  *
  * ### 예시
@@ -31,22 +32,28 @@ const closeDelay = 500
  */
 export function HoverCard({ trigger, children }: HoverCardProps) {
   const id = useId()
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLSpanElement>(null)
   const anchor = useRef<HTMLSpanElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const triggerFocus = useRef<HTMLElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const hovered = useRef(false)
+  const keyboardFocus = useRef(false)
+  const focusFrame = useRef<number>(undefined)
   const pressedWithPointer = useRef(false)
   const [open, setOpen] = useState(false)
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => () => {
+    clearTimeout(timer.current)
+    if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current)
+  }, [])
 
   function closeOnEscape(event: KeyboardEvent | ReactKeyboardEvent) {
     if (event.key !== 'Escape' || event.defaultPrevented) return
     event.preventDefault()
     event.stopPropagation()
     clearTimeout(timer.current)
+    keyboardFocus.current = false
     if (panel.current?.contains(panel.current.ownerDocument.activeElement)) triggerFocus.current?.focus()
     setOpen(false)
   }
@@ -58,12 +65,13 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
     return () => document.removeEventListener('keydown', closeOnEscape)
   }, [open])
 
+  if (trigger.type !== 'a') throw new Error('HoverCard requires an HTML anchor trigger')
   if (typeof trigger.props.href !== 'string' || !trigger.props.href.trim()) {
     throw new Error('HoverCard requires a trigger with a non-empty href')
   }
 
   return (
-    <div
+    <span
       ref={root}
       onKeyDownCapture={open ? closeOnEscape : undefined}
       className="canon-hover-card"
@@ -77,24 +85,37 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
         if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
         hovered.current = false
         clearTimeout(timer.current)
-        const element = event.currentTarget
         timer.current = setTimeout(() => {
-          if (!element.contains(element.ownerDocument.activeElement)) setOpen(false)
+          if (!keyboardFocus.current && !panel.current?.contains(panel.current.ownerDocument.activeElement)) setOpen(false)
         }, closeDelay)
       }}
-      onPointerDown={() => { pressedWithPointer.current = true }}
+      onPointerDown={(event) => {
+        pressedWithPointer.current = true
+        if (event.target instanceof Node && anchor.current?.contains(event.target)) keyboardFocus.current = false
+      }}
       onPointerUp={() => { pressedWithPointer.current = false }}
       onPointerCancel={() => { pressedWithPointer.current = false }}
       onFocus={(event) => {
         if (!anchor.current?.contains(event.target)) return
         triggerFocus.current = event.target
         if (pressedWithPointer.current || event.currentTarget.contains(event.relatedTarget)) return
+        keyboardFocus.current = true
         clearTimeout(timer.current)
-        setOpen(true)
+        const link = event.target
+        // 포커스가 일으킨 스크롤 이벤트가 전달된 다음 프레임에 연다.
+        focusFrame.current = requestAnimationFrame(() => {
+          focusFrame.current = requestAnimationFrame(() => {
+            focusFrame.current = undefined
+            if (keyboardFocus.current && link.ownerDocument.activeElement === link) setOpen(true)
+          })
+        })
       }}
       onBlur={(event) => {
         pressedWithPointer.current = false
-        if (event.currentTarget.contains(event.relatedTarget) || hovered.current) return
+        if (event.currentTarget.contains(event.relatedTarget)) return
+        keyboardFocus.current = false
+        if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current)
+        if (hovered.current) return
         clearTimeout(timer.current)
         setOpen(false)
       }}
@@ -119,6 +140,6 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
           <div ref={panel} id={id} className="canon-hover-card-content">{children}</div>
         </AriaPopover>
       )}
-    </div>
+    </span>
   )
 }

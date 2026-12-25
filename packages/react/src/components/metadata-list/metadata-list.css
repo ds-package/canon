@@ -8,17 +8,18 @@
 
 .canon-metadata-list-item {
   display: grid;
-  gap: var(--canon-metadata-list-gap);
+  gap: var(--spacing-050);
   overflow-wrap: anywhere;
 }
 
 .canon-metadata-list[data-direction="horizontal"] {
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
 }
 
 .canon-metadata-list[data-direction="horizontal"] > .canon-metadata-list-item {
   grid-column: span 2;
   grid-template-columns: subgrid;
+  column-gap: var(--canon-metadata-list-gap);
 }
 
 .canon-metadata-list-label { color: var(--semantic-text-low); }

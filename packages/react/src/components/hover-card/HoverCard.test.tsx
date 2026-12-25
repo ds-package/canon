@@ -28,7 +28,7 @@ test('포커스에서 열리고 Tab으로 카드 안과 밖을 순서대로 이�
 
   await user.tab()
   expect(document.activeElement).toBe(trigger)
-  const cardLink = screen.getByRole('link', { name: '요약' })
+  const cardLink = await screen.findByRole('link', { name: '요약' })
   expect(trigger.getAttribute('aria-expanded')).toBe('true')
   expect(document.getElementById(trigger.getAttribute('aria-controls')!)?.contains(cardLink)).toBe(true)
 
@@ -43,8 +43,9 @@ test('Escape로 닫으면 카드 내부 포커스를 트리거로 돌려준다',
   const user = userEvent.setup()
   const trigger = preview()
   await user.tab()
+  const cardLink = await screen.findByRole('link', { name: '요약' })
   await user.tab()
-  expect(document.activeElement).toBe(screen.getByRole('link', { name: '요약' }))
+  expect(document.activeElement).toBe(cardLink)
   await user.keyboard('{Escape}')
   expect(document.activeElement).toBe(trigger)
   expect(trigger.getAttribute('aria-expanded')).toBe('false')
@@ -81,4 +82,38 @@ test('포인터로 누를 때 포커스가 생겨도 열지 않는다', () => {
 test('주소 없는 트리거는 거부한다', () => {
   expect(() => render(<HoverCard trigger={<a>보고서</a>}>요약</HoverCard>))
     .toThrow('HoverCard requires a trigger with a non-empty href')
+})
+
+test('트리거는 포커스 이동에 따른 스크롤 이벤트 뒤에 연다', () => {
+  vi.useFakeTimers()
+  const trigger = preview()
+  act(() => trigger.focus())
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  act(() => {
+    vi.advanceTimersToNextFrame()
+    fireEvent.scroll(document)
+    vi.advanceTimersToNextFrame()
+  })
+  expect(document.activeElement).toBe(trigger)
+  expect(screen.getByRole('link', { name: '요약' })).toBeTruthy()
+})
+
+test('클릭 포커스가 남아도 포인터로 연 카드는 포인터가 떠나면 닫는다', () => {
+  vi.useFakeTimers()
+  const trigger = preview()
+  fireEvent.pointerDown(trigger)
+  act(() => trigger.focus())
+  fireEvent.pointerUp(trigger)
+  fireEvent.pointerOver(trigger, { pointerType: 'mouse' })
+  act(() => vi.advanceTimersByTime(1500))
+  expect(screen.getByRole('link', { name: '요약' })).toBeTruthy()
+  fireEvent.pointerOut(trigger, { pointerType: 'mouse' })
+  act(() => vi.advanceTimersByTime(500))
+  expect(document.activeElement).toBe(trigger)
+  expect(screen.queryByRole('link', { name: '요약' })).toBeNull()
+})
+
+test('HTML 링크가 아닌 트리거는 거부한다', () => {
+  expect(() => render(<HoverCard trigger={<button>보고서</button>}>요약</HoverCard>))
+    .toThrow('HoverCard requires an HTML anchor trigger')
 })

@@ -27,6 +27,8 @@ import { HoverCard } from '@canon/react'
 ```
 
 트리거에는 비어 있지 않은 `href`를 가진 HTML 링크를 지정합니다.
+Canon Link는 아직 트리거로 쓸 수 없습니다.
+`position`을 지정한 `overflow: hidden` 조상 안에서는 카드가 잘립니다.
 키보드 포커스는 즉시 열고 포인터로 가리키면 잠시 뒤에 엽니다.
 Tab으로 카드 안팎을 이동할 수 있고 Escape로 닫을 수 있습니다.
 터치에서는 링크 자체의 이동 동작을 사용합니다.
