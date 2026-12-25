@@ -185,7 +185,7 @@ const formatTailwind = ({ dictionary }) => {
     } else if (category === 'brand' && second === AXES.brand) {
       target = extend.colors
       tokenPath = ['brand', ...rest]
-    } else if (category === 'shape' && second === AXES.shape) {
+    } else if (category === 'shape' && second === AXES.shape && rest[0] === 'radius') {
       target = extend.borderRadius
       tokenPath = rest.slice(1)
     } else if (category === 'shadow') {

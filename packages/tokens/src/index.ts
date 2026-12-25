@@ -353,6 +353,16 @@ export const tokens = {
       10: typographyStyle('typography-caption-10'),
     },
   },
+  corner: {
+    control: {
+      scale: cssVar('corner-control-scale'),
+      curve: cssVar('corner-control-curve'),
+    },
+    surface: {
+      scale: cssVar('corner-surface-scale'),
+      curve: cssVar('corner-surface-curve'),
+    },
+  },
   radius: {
     none: cssVar('radius-none'),
     xs: cssVar('radius-xs'),

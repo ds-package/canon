@@ -7,18 +7,21 @@
 
 .canon-tab {
   border-block-end: var(--border-width-selected) solid transparent;
-  border-start-start-radius: var(--radius-xl);
-  border-start-end-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
+  border-start-start-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
+  border-start-end-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-tabs[data-size="sm"] .canon-tab {
-  border-start-start-radius: var(--radius-lg);
-  border-start-end-radius: var(--radius-lg);
+  --canon-corner-radius: var(--radius-lg);
+  border-start-start-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
+  border-start-end-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-tabs[data-size="lg"] .canon-tab {
-  border-start-start-radius: var(--radius-2xl);
-  border-start-end-radius: var(--radius-2xl);
+  --canon-corner-radius: var(--radius-2xl);
+  border-start-start-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
+  border-start-end-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-tab[data-hovered] {

@@ -41,7 +41,8 @@
 .canon-slider:focus-visible {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
   outline-offset: var(--spacing-025);
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-slider::-webkit-slider-runnable-track {

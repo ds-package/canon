@@ -11,7 +11,8 @@
 .canon-dialog-modal {
   width: min(448px, 100%);
   max-height: min(80vh, var(--visual-viewport-height, 80vh));
-  border-radius: var(--radius-3xl);
+  --canon-corner-radius: var(--radius-3xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-surface-raised);
   color: var(--semantic-text-default);
   overflow: auto;
@@ -61,7 +62,8 @@
   min-height: var(--control-height-sm);
   padding: 0 var(--spacing-150);
   border: var(--border-width-default) solid var(--semantic-border-default);
-  border-radius: var(--radius-lg);
+  --canon-corner-radius: var(--radius-lg);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-surface-default);
   color: var(--semantic-text-default);
   cursor: pointer;

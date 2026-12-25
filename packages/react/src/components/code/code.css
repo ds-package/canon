@@ -1,6 +1,7 @@
 .canon-code {
   padding-inline: var(--spacing-050);
-  border-radius: var(--radius-sm);
+  --canon-corner-radius: var(--radius-sm);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-surface-tinted);
   color: var(--semantic-text-default);
   font-family: var(--font-family-mono);

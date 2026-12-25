@@ -2,6 +2,16 @@
   "shape": {
     "$type": "dimension",
     "default": {
+      "corner": {
+        "control": {
+          "scale": { "$type": "number", "$value": 1.07 },
+          "curve": { "$type": "string", "$value": "superellipse(1.12)" }
+        },
+        "surface": {
+          "scale": { "$type": "number", "$value": 1.8 },
+          "curve": { "$type": "string", "$value": "superellipse(1.95)" }
+        }
+      },
       "radius": {
         "none": { "$value": "0px" },
         "xs": { "$value": "4px" },
@@ -16,6 +26,16 @@
       }
     },
     "sharp": {
+      "corner": {
+        "control": {
+          "scale": { "$type": "number", "$value": 1 },
+          "curve": { "$type": "string", "$value": "round" }
+        },
+        "surface": {
+          "scale": { "$type": "number", "$value": 1 },
+          "curve": { "$type": "string", "$value": "round" }
+        }
+      },
       "radius": {
         "none": { "$value": "0px" },
         "xs": { "$value": "2px" },

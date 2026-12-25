@@ -550,7 +550,7 @@ test('packed packages work from a consumer project', async (t) => {
   }
   assert.match(
     reactCss,
-    /\.canon-button\[data-size="xl"\]\s*\{\s*height: var\(--size-56\);\s*border-radius: var\(--radius-3xl\);/,
+    /\.canon-button\[data-size="xl"\]\s*\{\s*height: var\(--size-56\);\s*--canon-corner-radius: var\(--radius-3xl\);/,
   )
   for (const selector of ['canon-select-trigger', 'canon-select-popover', 'canon-select-item']) {
     assert.match(reactCss, new RegExp(`\\.${selector}`))
