@@ -9,6 +9,7 @@ import { getDocument, getDocuments } from '../../../lib/docs.mjs'
 
 import { MenuPlayground } from '../../../components/MenuPlayground.jsx'
 import { PopoverPlayground } from '../../../components/PopoverPlayground.jsx'
+import { AspectRatioPlayground, FormLayoutPlayground, GridPlayground, SectionPlayground } from '../../../components/LayoutPlayground.jsx'
 import { HeadingPlayground, StackPlayground, TextPlayground } from '../../../components/PrimitivesPlayground.jsx'
 import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
 
@@ -54,6 +55,10 @@ const playgrounds = {
   '/docs/components/tabs': TabsPlayground,
   '/docs/components/toggle-button': ToggleButtonPlayground,
   '/docs/components/heading': HeadingPlayground,
+  '/docs/components/aspect-ratio': AspectRatioPlayground,
+  '/docs/components/form-layout': FormLayoutPlayground,
+  '/docs/components/grid': GridPlayground,
+  '/docs/components/section': SectionPlayground,
   '/docs/components/stack': StackPlayground,
   '/docs/components/text': TextPlayground,
   '/docs/components/badge': BadgePlayground,

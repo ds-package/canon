@@ -56,6 +56,10 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [SelectableCard](../components/selectable-card.md)는 카드 전체로 옵션을 고를 때 쓴다.
 [SelectableCardGroup](../components/selectable-card-group.md)은 여러 카드의 선택을 함께 관리할 때 쓴다.
 [InfoTip](../components/info-tip.md)은 정보 아이콘으로 짧은 보충 설명을 열 때 쓴다.
+[AspectRatio](../components/aspect-ratio.md)는 미디어가 들어갈 영역의 비율을 고정할 때 쓴다.
+[FormLayout](../components/form-layout.md)은 폼 필드와 마지막 동작 줄을 한 열로 배치할 때 쓴다.
+[Grid](../components/grid.md)는 항목을 같은 너비의 열로 배치할 때 쓴다.
+[Section](../components/section.md)은 제목과 본문을 페이지 구획으로 묶을 때 쓴다.
 
 ## Guides
 

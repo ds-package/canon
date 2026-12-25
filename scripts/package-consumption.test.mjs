@@ -122,9 +122,19 @@ test('packed packages work from a consumer project', async (t) => {
   `)
   await writeFile(path.join(consumerDir, 'app/data/page.jsx'), `
     import { ComboBox, EmptyState, ProgressBar, SelectItem, Slider, Stepper, Table, Tag } from '@canon/react'
+    import { AspectRatio, FormLayout, FormLayoutGroup, Grid, Section } from '@canon/react'
     import Pages from './pages'
     export default function Page() {
       return <>
+        <Section title="Layout" level={2}>
+          <Grid columns={2}>
+            <AspectRatio ratio="16/9">Preview</AspectRatio>
+            <FormLayout actions={<button type="submit">Save</button>}>
+              <FormLayoutGroup label="Profile"><input aria-label="Name" /></FormLayoutGroup>
+            </FormLayout>
+          </Grid>
+        </Section>
+        <Section level={2} aria-label="Archive">Archived reports</Section>
         <EmptyState title="No reports" level={2} />
         <ProgressBar aria-label="Upload" value={3} maxValue={5} />
         <Table caption="Reports" columns={[{ id: "title", label: "Title" }]} rows={[]} />
@@ -185,6 +195,12 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(await readFile(path.join(consumerDir, '.next/server/app/index.html'), 'utf8'), /class="canon-button"/)
 
   const dataHtml = await readFile(path.join(consumerDir, '.next/server/app/data.html'), 'utf8')
+  assert.match(dataHtml, /<section class="canon-section"[^>]* aria-labelledby=/)
+  assert.match(dataHtml, /<section class="canon-section"[^>]* aria-label="Archive"/)
+  assert.match(dataHtml, /class="canon-grid" data-columns="2"/)
+  assert.match(dataHtml, /class="canon-aspect-ratio" data-ratio="16\/9"/)
+  assert.match(dataHtml, /<fieldset class="canon-form-layout-group"><legend class="canon-form-layout-legend">Profile<\/legend>/)
+  assert.match(dataHtml, /class="canon-form-layout-actions"/)
   for (const component of ['empty-state', 'progress-bar', 'table', 'pagination']) {
     assert.ok(dataHtml.includes(`class="canon-${component}"`))
   }
