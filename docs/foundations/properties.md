@@ -33,7 +33,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
 | `shape` | `'text' \| 'rectangle' \| 'circle'` | `text` | Skeleton이 차지할 콘텐츠의 모양을 정합니다. | 불러오기 상태를 바꾸는 데 쓰지 않습니다. |
 | `maxVisible` | 표시 상한을 나타내는 양의 정수 | 모두 표시합니다. | AvatarGroup에서 앞에서부터 표시할 Avatar 수를 정합니다. | 사용자가 펼치는 동작을 설정하지 않습니다. |
-| `value` | 묶음에서 버튼을 식별하는 고유하고 비어 있지 않은 문자열 | 단독 ToggleButton에서는 생략합니다. | ToggleButtonGroup의 각 ToggleButton에 지정합니다. | 현재 선택 상태를 나타내지 않습니다. |
+| `value` | 묶음에서 버튼을 식별하는 고유하고 비어 있지 않은 문자열 | 단독 ToggleButton에서는 생략합니다. | Tooltip으로 감싼 경우에도 ToggleButtonGroup 안의 각 ToggleButton에 지정합니다. 값은 묶음 안에서 겹치지 않게 합니다. | 현재 선택 상태를 나타내지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
@@ -62,7 +62,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `page`, `pageCount`, `onPageChange` | Pagination의 1부터 시작하는 현재 페이지, 전체 페이지 수, 변경 알림 | 같은 영역에서 페이지 단위로 나눈 결과를 탐색합니다. | 결과가 비어 있거나 목적지가 별도 URL일 때는 쓰지 않습니다. |
 | `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
 | `value`, `defaultValue`, `onValueChange` | 켜진 값의 배열과 변경 알림 | ToggleButtonGroup에서 여러 버튼의 선택을 관리합니다. | 버튼 하나의 선택 여부에는 checked를 씁니다. |
-| `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
+| `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, 단독 ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
 NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 SelectItem의 `id`와 RadioOption의 `value`로 정합니다.
@@ -182,7 +182,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
-| `trigger` | React button element | Popover, Tooltip, Menu에 native button, Button 또는 IconButton을 연결합니다. |
+| `trigger` | React button element | Popover, Tooltip, Menu에 native button, Button 또는 IconButton을 연결합니다. Tooltip에는 ToggleButton도 연결할 수 있습니다. |
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.

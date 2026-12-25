@@ -140,12 +140,14 @@ test('packed packages work from a consumer project', async (t) => {
   `)
   await mkdir(path.join(consumerDir, 'app/groups'))
   await writeFile(path.join(consumerDir, 'app/groups/page.jsx'), `
-    import { Avatar, AvatarGroup, Button, ButtonGroup, ToggleButton, ToggleButtonGroup, VisuallyHidden } from '@canon/react'
+    import { Avatar, AvatarGroup, Button, ButtonGroup, ToggleButton, ToggleButtonGroup, Tooltip, VisuallyHidden } from '@canon/react'
     export default function Groups() {
       return (
         <>
           <ButtonGroup aria-label="Actions"><Button>Save</Button></ButtonGroup>
-          <ToggleButtonGroup aria-label="Options" defaultValue={['grid']}><ToggleButton value="grid">Grid</ToggleButton></ToggleButtonGroup>
+          <ToggleButtonGroup aria-label="Options" defaultValue={['grid']}>
+            <Tooltip trigger={<ToggleButton value="grid">Grid</ToggleButton>}>Show grid lines.</Tooltip>
+          </ToggleButtonGroup>
           <AvatarGroup aria-label="Authors"><Avatar name="Mina Park" /></AvatarGroup>
           <VisuallyHidden>Screen reader text</VisuallyHidden>
         </>

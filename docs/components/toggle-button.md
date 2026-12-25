@@ -35,13 +35,14 @@ import { ToggleButton } from '@canon/react'
 | `children` | `string` | 화면에 보이는 필수 이름입니다. 상태가 바뀌어도 이름을 유지합니다. |
 | `size` | `'sm' \| 'md' \| 'lg'` | 기본값은 `md`입니다. |
 | `disabled` | `boolean` | 눌러도 상태가 바뀌지 않습니다. |
-| `value` | `string` | ToggleButtonGroup에서 버튼을 식별하는 고유한 값입니다. 단독으로 쓸 때는 생략합니다. |
+| `value` | `string` | ToggleButtonGroup에서 버튼을 식별하는 고유한 값입니다. 단독으로 쓸 때는 생략합니다. 묶음 안에서 비어 있으면 오류가 납니다. |
 | `checked`, `defaultChecked` | `boolean` | 현재 값과 초기 값입니다. 둘 다 생략하면 꺼진 상태로 시작합니다. |
 | `onCheckedChange` | `(checked: boolean) => void` | 제어 방식에서 필요합니다. |
 
 ## Usage guidelines
 
 - 상태는 `aria-pressed`로 전달합니다. 이름은 두 상태에서 동일하게 유지합니다.
+- ToggleButtonGroup 안에서는 `checked`, `defaultChecked`, `onCheckedChange`를 지정하면 오류가 납니다.
 - Space와 Enter로 상태를 바꿀 수 있습니다.
 
 ## Playground

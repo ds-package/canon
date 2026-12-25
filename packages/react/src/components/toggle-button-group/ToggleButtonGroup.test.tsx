@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
-import { ToggleButton, ToggleButtonGroup, type ToggleButtonGroupProps } from '../../index'
+import { ToggleButton, ToggleButtonGroup, Tooltip, type ToggleButtonGroupProps } from '../../index'
 
 afterEach(cleanup)
 
@@ -41,17 +41,24 @@ test('reports a controlled change without replacing the supplied state', async (
   expect(button.getAttribute('aria-pressed')).toBe('false')
 })
 
-test('rejects unnamed groups and duplicate values', () => {
+test('rejects unnamed groups', () => {
   expect(() => render(<ToggleButtonGroup aria-label=""><ToggleButton value="grid">격자</ToggleButton></ToggleButtonGroup>))
     .toThrow('ToggleButtonGroup requires aria-label or aria-labelledby')
-  expect(() => render(
-    <ToggleButtonGroup aria-label="표시 옵션"><ToggleButton value="grid">격자</ToggleButton><ToggleButton value="grid">안내선</ToggleButton></ToggleButtonGroup>,
-  )).toThrow('ToggleButtonGroup requires unique child values')
 })
 
-test('requires each toggle to have a value', () => {
-  expect(() => render(<ToggleButtonGroup aria-label="표시 옵션"><ToggleButton>격자</ToggleButton></ToggleButtonGroup>))
+test.each([undefined, '', ' '])('requires a non-empty value on each toggle: %j', (value) => {
+  expect(() => render(<ToggleButtonGroup aria-label="표시 옵션"><ToggleButton value={value}>격자</ToggleButton></ToggleButtonGroup>))
     .toThrow('ToggleButtonGroup requires a non-empty value on each child')
+})
+
+test.each([
+  { checked: false, onCheckedChange: vi.fn() } as const,
+  { defaultChecked: false } as const,
+  { onCheckedChange: vi.fn() } as const,
+])('rejects direct checked props in a group: %j', (props) => {
+  expect(() => render(
+    <ToggleButtonGroup aria-label="표시 옵션"><ToggleButton value="grid" {...props}>격자</ToggleButton></ToggleButtonGroup>,
+  )).toThrow('ToggleButton in ToggleButtonGroup cannot use checked, defaultChecked, or onCheckedChange')
 })
 
 test.each([
@@ -69,4 +76,42 @@ test('keeps the selected value when the children are reordered', () => {
   rerender(<ToggleButtonGroup aria-label="표시 옵션">{ruler}{grid}</ToggleButtonGroup>)
   expect(screen.getByRole('button', { name: '격자', pressed: true })).toBeTruthy()
   expect(screen.getByRole('button', { name: '눈금자', pressed: false })).toBeTruthy()
+})
+
+test('toggles a Tooltip trigger with the keyboard and describes it on focus', async () => {
+  const user = userEvent.setup()
+  render(
+    <ToggleButtonGroup aria-label="표시 옵션">
+      <Tooltip trigger={<ToggleButton value="grid">격자</ToggleButton>}>편집 영역에 격자를 표시합니다.</Tooltip>
+    </ToggleButtonGroup>,
+  )
+  const button = screen.getByRole('button', { name: '격자', pressed: false })
+  await user.tab()
+  expect(document.activeElement).toBe(button)
+  expect(button.getAttribute('aria-describedby')).toBe(screen.getByRole('tooltip').id)
+  await user.keyboard(' ')
+  expect(screen.getByRole('button', { name: '격자', pressed: true })).toBe(button)
+  await user.keyboard('{Enter}')
+  expect(screen.getByRole('button', { name: '격자', pressed: false })).toBe(button)
+})
+
+test('preserves text children and keeps selected values when a toggle is temporarily hidden', async () => {
+  const onValueChange = vi.fn()
+  function group(showGrid: boolean) {
+    return (
+      <ToggleButtonGroup aria-label="표시 옵션" defaultValue={['grid']} onValueChange={onValueChange}>
+        편집 화면
+        {showGrid && <ToggleButton value="grid">격자</ToggleButton>}
+        <ToggleButton value="ruler">눈금자</ToggleButton>
+      </ToggleButtonGroup>
+    )
+  }
+
+  const { rerender } = render(group(false))
+  expect(screen.getByRole('group', { name: '표시 옵션' }).textContent).toContain('편집 화면')
+  await userEvent.click(screen.getByRole('button', { name: '눈금자', pressed: false }))
+  expect(onValueChange).toHaveBeenLastCalledWith(['grid', 'ruler'])
+  rerender(group(true))
+  expect(screen.getByRole('button', { name: '격자', pressed: true })).toBeTruthy()
+  expect(screen.getByRole('button', { name: '눈금자', pressed: true })).toBeTruthy()
 })

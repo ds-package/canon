@@ -1,23 +1,27 @@
-import { cloneElement, useContext } from 'react'
+import { cloneElement, useContext, type ReactElement } from 'react'
 import { Tooltip as AriaTooltip, TooltipContext, TooltipTrigger, TooltipTriggerStateContext } from 'react-aria-components'
 import { renderOverlayTrigger, type OverlayTriggerElement } from '../overlay-trigger'
+import { ToggleButton, type ToggleButtonProps } from '../toggle-button/ToggleButton'
 
 export interface TooltipProps {
-  trigger: OverlayTriggerElement
+  trigger: OverlayTriggerElement | ReactElement<ToggleButtonProps, typeof ToggleButton>
   children: string
 }
 
 function DescribedTrigger({ trigger }: Pick<TooltipProps, 'trigger'>) {
   const tooltip = useContext(TooltipContext)
   const state = useContext(TooltipTriggerStateContext)
-  const description = trigger?.props?.['aria-describedby']
+  if (trigger?.type === ToggleButton) return trigger
+
+  const overlayTrigger = trigger as OverlayTriggerElement
+  const description = overlayTrigger?.props?.['aria-describedby']
 
   if (description && state?.isOpen && tooltip && 'id' in tooltip && tooltip.id) {
-    return renderOverlayTrigger(cloneElement(trigger, {
+    return renderOverlayTrigger(cloneElement(overlayTrigger, {
       'aria-describedby': `${description} ${tooltip.id}`,
     }) as OverlayTriggerElement)
   }
-  return renderOverlayTrigger(trigger)
+  return renderOverlayTrigger(overlayTrigger)
 }
 
 /**
@@ -32,7 +36,7 @@ function DescribedTrigger({ trigger }: Pick<TooltipProps, 'trigger'>) {
  * <!-- /canon:selection -->
  *
  * ### 제약
- * - trigger는 native button, Canon Button 또는 IconButton이다.
+ * - trigger는 native button, Canon Button, IconButton 또는 ToggleButton이다.
  * - 설명은 비어 있지 않은 텍스트만 받는다.
  *
  * ### 예시

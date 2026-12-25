@@ -1,6 +1,9 @@
-import { cloneElement, isValidElement, useState, type ReactNode } from 'react'
-import { unwrapFragments } from '../selection-children'
-import type { ToggleButtonProps } from '../toggle-button/ToggleButton'
+import { createContext, useState, type ReactNode } from 'react'
+
+export const ToggleButtonGroupContext = createContext<{
+  value: readonly string[]
+  onCheckedChange: (key: string, checked: boolean) => void
+} | null>(null)
 
 export type ToggleButtonGroupProps = { children: ReactNode } & (
   | { 'aria-label': string; 'aria-labelledby'?: string }
@@ -23,8 +26,8 @@ export type ToggleButtonGroupProps = { children: ReactNode } & (
  * <!-- /canon:selection -->
  *
  * ### 제약
- * - 그룹 이름과 각 자식의 고유하고 비어 있지 않은 value가 필요하다(throw).
- * - 그룹이 자식의 checked, defaultChecked, onCheckedChange를 덮어쓴다.
+ * - 그룹 이름이 필요하다(throw).
+ * - 묶음 안의 ToggleButton마다 비어 있지 않은 value를 지정한다(throw). 값은 묶음 안에서 겹치지 않게 한다.
  * - value와 defaultValue는 함께 쓸 수 없으며 value에는 onValueChange가 필요하다.
  *
  * ### 예시
@@ -48,33 +51,20 @@ export function ToggleButtonGroup({
   if (value !== undefined && typeof onValueChange !== 'function') {
     throw new Error('Controlled ToggleButtonGroup requires onValueChange')
   }
-  const buttons = unwrapFragments(children).filter(isValidElement<ToggleButtonProps>)
-  const values = buttons.map(({ props: { value: key } }) => {
-    if (typeof key !== 'string' || !key.trim()) {
-      throw new Error('ToggleButtonGroup requires a non-empty value on each child')
-    }
-    return key
-  })
-  if (new Set(values).size !== values.length) {
-    throw new Error('ToggleButtonGroup requires unique child values')
+  const current = value ?? selected
+
+  function changeChecked(key: string, checked: boolean) {
+    if (current.includes(key) === checked) return
+    const next = checked ? [...current, key] : current.filter((item) => item !== key)
+    if (value === undefined) setSelected(next)
+    onValueChange?.(next)
   }
 
-  const current = value ?? selected
   return (
     <div className="canon-toggle-button-group" role="group" aria-label={label} aria-labelledby={labelledBy}>
-      {buttons.map((button, index) => {
-        const key = values[index]
-        return cloneElement(button, {
-          key,
-          checked: current.includes(key),
-          defaultChecked: undefined,
-          onCheckedChange: (checked: boolean) => {
-            const next = values.filter((item) => item === key ? checked : current.includes(item))
-            if (value === undefined) setSelected(next)
-            onValueChange?.(next)
-          },
-        })
-      })}
+      <ToggleButtonGroupContext.Provider value={{ value: current, onCheckedChange: changeChecked }}>
+        {children}
+      </ToggleButtonGroupContext.Provider>
     </div>
   )
 }
