@@ -173,6 +173,16 @@ test('packed packages work from a consumer project', async (t) => {
     'Button,Checkbox,Dialog,Field,Menu,MenuItem,NumberField,Popover,RadioGroup,RadioOption,Select,Switch,TextArea,TextField,Tooltip',
   )
 
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = ['Blockquote', 'Code', 'Kbd', 'StatusDot']
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), 'function,function,function,function')
+  }
+
   const feedbackExports = ['Badge', 'Banner', 'Spinner', 'ToastProvider', 'useToast']
   for (const [flags, source] of [
     [['--input-type=module'], "import * as canon from '@canon/react'"],
@@ -382,6 +392,9 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-stack\[data-gap="025"\]\s*\{\s*gap: var\(--spacing-025\)/)
   assert.match(reactCss, /\.canon-stack\[data-align="center"\]\s*\{\s*align-items: center/)
   for (const component of ['link', 'divider', 'card', 'list', 'list-item']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
+  for (const component of ['blockquote', 'code', 'kbd', 'status-dot']) {
     assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
   }
   for (const component of ['avatar', 'skeleton', 'breadcrumb', 'accordion']) {

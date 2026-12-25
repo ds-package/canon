@@ -15,6 +15,7 @@ import { avatarSizes, skeletonShapes } from './content-navigation-playground.mjs
 
 import { menuPlaygroundJsx } from './menu-playground.mjs'
 import { popoverPlaygroundJsx } from './popover-playground.mjs'
+import { statusDotExamples } from './typography-status-playground.mjs'
 import { tooltipPlaygroundJsx } from './tooltip-playground.mjs'
 
 test('builds focused documentation and component navigation from authored metadata', () => {
@@ -58,14 +59,17 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/avatar',
     '/docs/components/badge',
     '/docs/components/banner',
+    '/docs/components/blockquote',
     '/docs/components/breadcrumb',
     '/docs/components/button',
     '/docs/components/card',
+    '/docs/components/code',
     '/docs/components/divider',
     '/docs/components/empty-state',
     '/docs/components/field',
     '/docs/components/heading',
     '/docs/components/icon-button',
+    '/docs/components/kbd',
     '/docs/components/link',
     '/docs/components/list-item',
     '/docs/components/menu',
@@ -77,6 +81,7 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/skeleton',
     '/docs/components/spinner',
     '/docs/components/stack',
+    '/docs/components/status-dot',
     '/docs/components/table',
     '/docs/components/tabs',
     '/docs/components/text',
@@ -84,6 +89,11 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/toggle-button',
     '/docs/components/tooltip',
   ])
+})
+
+test('the StatusDot preview pairs each tone with visible status text', () => {
+  assert.deepEqual(statusDotExamples.map(([tone]) => tone), ['neutral', 'informative', 'positive', 'notice', 'negative'])
+  assert.ok(statusDotExamples.every(([, label]) => label.trim()))
 })
 
 test('content previews cover the Avatar sizes and Skeleton shapes', () => {

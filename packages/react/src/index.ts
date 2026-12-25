@@ -116,3 +116,8 @@ export { EmptyState, type EmptyStateProps } from './components/empty-state/Empty
 export { ProgressBar, type ProgressBarProps } from './components/progress-bar/ProgressBar'
 export { Pagination, type PaginationProps } from './components/pagination/Pagination'
 export { Table, type TableProps } from './components/table/Table'
+
+export { Blockquote, type BlockquoteProps } from './components/blockquote/Blockquote'
+export { Code, type CodeProps } from './components/code/Code'
+export { Kbd, type KbdProps } from './components/kbd/Kbd'
+export { StatusDot, type StatusDotProps } from './components/status-dot/StatusDot'
