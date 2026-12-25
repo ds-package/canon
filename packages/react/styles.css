@@ -43,6 +43,10 @@
 @import "./src/components/slider/slider.css";
 @import "./src/components/combo-box/combo-box.css";
 @import "./src/components/stepper/stepper.css";
+@import "./src/components/button-group/button-group.css";
+@import "./src/components/toggle-button-group/toggle-button-group.css";
+@import "./src/components/avatar-group/avatar-group.css";
+@import "./src/components/visually-hidden/visually-hidden.css";
 @import "./src/styles/reduced-motion.css";
 @import "./src/components/popover/popover.css";
 @import "./src/components/tooltip/tooltip.css";

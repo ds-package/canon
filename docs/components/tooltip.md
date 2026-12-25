@@ -29,7 +29,7 @@ import { Button, Tooltip } from '@canon/react'
 
 | Prop | 타입 | 기본값·의미 |
 | --- | --- | --- |
-| `trigger` | button element | 필수입니다. native button, Canon Button, IconButton 원본만 받습니다. |
+| `trigger` | button element | 필수입니다. native button, Canon Button, IconButton, ToggleButton을 받습니다. |
 | `children` | `string` | 비어 있지 않은 설명입니다. |
 
 ## Usage guidelines

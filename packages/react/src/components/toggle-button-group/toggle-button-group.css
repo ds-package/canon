@@ -1,0 +1,5 @@
+.canon-toggle-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-050);
+}

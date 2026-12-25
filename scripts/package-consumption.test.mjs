@@ -138,6 +138,32 @@ test('packed packages work from a consumer project', async (t) => {
       </>
     }
   `)
+  await mkdir(path.join(consumerDir, 'app/groups'))
+  await writeFile(path.join(consumerDir, 'app/groups/tooltip-option.jsx'), `
+    'use client'
+    import { ToggleButton, Tooltip } from '@canon/react'
+
+    export function TooltipOption() {
+      return <Tooltip trigger={<ToggleButton value="ruler">Ruler</ToggleButton>}>Show ruler.</Tooltip>
+    }
+  `)
+  await writeFile(path.join(consumerDir, 'app/groups/page.jsx'), `
+    import { Avatar, AvatarGroup, Button, ButtonGroup, ToggleButton, ToggleButtonGroup, VisuallyHidden } from '@canon/react'
+    import { TooltipOption } from './tooltip-option'
+    export default function Groups() {
+      return (
+        <>
+          <ButtonGroup aria-label="Actions"><Button>Save</Button></ButtonGroup>
+          <ToggleButtonGroup aria-label="Options" defaultValue={['grid', 'ruler']}>
+            <ToggleButton value="grid">Grid</ToggleButton>
+            <TooltipOption />
+          </ToggleButtonGroup>
+          <AvatarGroup aria-label="Authors"><Avatar name="Mina Park" /></AvatarGroup>
+          <VisuallyHidden>Screen reader text</VisuallyHidden>
+        </>
+      )
+    }
+  `)
   run('npm', ['exec', '--', 'next', 'build'], consumerDir)
   assert.match(await readFile(path.join(consumerDir, '.next/server/app/index.html'), 'utf8'), /class="canon-button"/)
 
@@ -149,6 +175,12 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(dataHtml, /class="canon-slider"/)
   assert.match(dataHtml, /class="canon-combo-box /)
   assert.match(dataHtml, /class="canon-stepper"/)
+
+  const groupsHtml = await readFile(path.join(consumerDir, '.next/server/app/groups.html'), 'utf8')
+  for (const name of ['button-group', 'toggle-button-group', 'avatar-group', 'visually-hidden']) {
+    assert.ok(groupsHtml.includes(`class="canon-${name}"`))
+  }
+  assert.equal((groupsHtml.match(/aria-pressed="true"/g) ?? []).length, 2)
 
   const reactTypes = await readFile(path.join(consumerDir, 'node_modules/@canon/react/dist/index.d.ts'), 'utf8')
   assert.doesNotMatch(reactTypes, /type (?:Aria|Select|TextField)BehaviorProps = Omit/)
@@ -257,6 +289,16 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(renderedSelectionSteps, /type="range"/)
   assert.match(renderedSelectionSteps, /role="combobox"/)
   assert.match(renderedSelectionSteps, /aria-current="step"/)
+
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = ['ButtonGroup', 'ToggleButtonGroup', 'AvatarGroup', 'VisuallyHidden']
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), 'function,function,function,function')
+  }
 
   const renderedButton = run(
     'node',

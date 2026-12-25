@@ -18,6 +18,7 @@ import { ComboBoxPlayground, SliderPlayground, StepperPlayground, TagPlayground 
 
 import { EmptyStatePlayground, PaginationPlayground, ProgressBarPlayground, TablePlayground } from '../../../components/DataPlayground.jsx'
 import { BlockquotePlayground, CodePlayground, KbdPlayground, StatusDotPlayground } from '../../../components/TypographyStatusPlayground.jsx'
+import { AvatarGroupPlayground, ButtonGroupPlayground, ToggleButtonGroupPlayground, VisuallyHiddenPlayground } from '../../../components/GroupPlayground.jsx'
 
 const playgrounds = {
   '/docs/components/blockquote': BlockquotePlayground,
@@ -28,6 +29,10 @@ const playgrounds = {
   '/docs/components/slider': SliderPlayground,
   '/docs/components/stepper': StepperPlayground,
   '/docs/components/tag': TagPlayground,
+  '/docs/components/avatar-group': AvatarGroupPlayground,
+  '/docs/components/button-group': ButtonGroupPlayground,
+  '/docs/components/toggle-button-group': ToggleButtonGroupPlayground,
+  '/docs/components/visually-hidden': VisuallyHiddenPlayground,
   '/docs/components/accordion': AccordionPlayground,
   '/docs/components/avatar': AvatarPlayground,
   '/docs/components/breadcrumb': BreadcrumbPlayground,

@@ -63,11 +63,13 @@ test('component navigation metadata covers the complete authored component corpu
 
   assert.deepEqual(componentRoutes, [
     '/docs/components/accordion',
+    '/docs/components/avatar-group',
     '/docs/components/avatar',
     '/docs/components/badge',
     '/docs/components/banner',
     '/docs/components/blockquote',
     '/docs/components/breadcrumb',
+    '/docs/components/button-group',
     '/docs/components/button',
     '/docs/components/card',
     '/docs/components/code',
@@ -97,8 +99,10 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/tag',
     '/docs/components/text',
     '/docs/components/toast-provider',
+    '/docs/components/toggle-button-group',
     '/docs/components/toggle-button',
     '/docs/components/tooltip',
+    '/docs/components/visually-hidden',
   ])
 })
 
