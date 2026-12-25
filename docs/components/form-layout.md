@@ -15,7 +15,6 @@ navigation: component
 ### 쓰지 않는 경우
 
 - 개별 입력의 라벨, 설명, 오류를 연결할 때는 [Field](./field.md) 또는 입력 컴포넌트 자체의 prop을 씁니다.
-
 - 입력과 폼 동작이 없는 요소를 세로로 쌓을 때는 [Stack](./stack.md)을 씁니다.
 
 ## Basic usage

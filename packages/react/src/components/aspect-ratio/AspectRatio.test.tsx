@@ -17,7 +17,7 @@ test('AspectRatio rejects unsupported ratios', () => {
     .toThrow('AspectRatio requires a ratio of 1/1, 4/3, 3/2, 16/9, or 3/4')
 })
 
-test('places the image directly in the media fill container', () => {
+test('AspectRatio places the image directly in the media fill container', () => {
   const { container } = render(
     <AspectRatio ratio="16/9"><img src="/wide.jpg" alt="가로 표지" width={800} height={600} /></AspectRatio>,
   )
