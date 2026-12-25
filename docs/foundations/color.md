@@ -15,7 +15,7 @@ Figma 변수는 다섯 컬렉션이다.
 | `semantic` | 컴포넌트가 쓰는 역할 이름 | `light`, `dark` |
 | `tint` | 중립 면의 색조 | `cool`, `warm` |
 | `brand` | 브랜드 색 램프 | `default` |
-| `shape` | 모서리 단계 | `default`, `sharp`, `soft` |
+| `shape` | 모서리 단계 | `default`, `sharp` |
 
 컴포넌트는 `semantic`만 쓴다. `tint`, `brand`, `shape`는 light·dark와 상관없이 따로 바꾸는 테마 축이다.
 
@@ -220,22 +220,25 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 | `radius/{단계}` | `shape` 모드를 따름 | `--radius-md` |
 
 - `spacing` 단계 이름은 8px을 `100`으로 둔 배수다. `150`은 8px의 1.5배인 12px이다.
-- 모서리는 `shape` 컬렉션의 모드로 바꾼다.
+- 기본 모서리는 `:root`에서 적용하며, `html[data-shape="sharp"]`로 각진 모서리를 선택할 수 있다.
+- 기존 `data-shape="soft"`는 기본 모서리 값을 사용한다.
 
-| `radius` | default | sharp | soft |
-| --- | --- | --- | --- |
-| `none` | 0 | 0 | 0 |
-| `xs` | 2 | 0 | 4 |
-| `sm` | 4 | 0 | 6 |
-| `md` | 6 | 2 | 8 |
-| `lg` | 8 | 4 | 10 |
-| `xl` | 10 | 6 | 12 |
-| `2xl` | 12 | 8 | 16 |
-| `3xl` | 14 | 10 | 24 |
-| `4xl` | 24 | 12 | 24 |
-| `full` | 9999 | 9999 | 9999 |
+| `radius` | default | sharp |
+| --- | --- | --- |
+| `none` | 0 | 0 |
+| `xs` | 4 | 0 |
+| `sm` | 6 | 0 |
+| `md` | 8 | 2 |
+| `lg` | 10 | 4 |
+| `xl` | 12 | 6 |
+| `2xl` | 16 | 8 |
+| `3xl` | 20 | 10 |
+| `4xl` | 24 | 12 |
+| `full` | 9999 | 9999 |
 
 Button 계열 `xl`은 `radius/3xl`을 사용한다.
+
+겹친 모서리의 바깥 반경은 안쪽 반경에 둘 사이 여백을 더해 정한다. 정확히 일치하는 단계가 없으면 그보다 작은 단계 중 가장 큰 것을 쓰고, 바깥 반경은 `4xl`을 상한으로 둔다. 여백이 16px 이상이면 Card의 `2xl`, Dialog의 `3xl`처럼 컨테이너에 정해진 단계를 쓴다.
 
 ## 5. Values that differ from Figma
 

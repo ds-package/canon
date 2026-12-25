@@ -64,7 +64,7 @@ import { Button } from '@canon/react'
 
 ## Sizes
 
-- `xl` 높이는 56px이고 `radius/3xl` 토큰을 사용합니다. 기본 shape에서 토큰값은 14px입니다.
+- `xl` 높이는 56px이고 `radius/3xl` 토큰을 사용합니다. 기본 shape에서 토큰값은 20px입니다.
 - `xl`의 글자 크기, 아이콘 크기, 좌우 padding은 `lg`와 같습니다.
 - `lg`는 넓은 화면의 중요한 동작에 사용합니다.
 - `sm`과 `xs`는 밀도가 높은 도구 영역에 사용합니다.

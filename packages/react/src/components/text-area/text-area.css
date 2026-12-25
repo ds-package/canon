@@ -10,7 +10,7 @@
 
 .canon-text-area-input[data-size="sm"] {
   padding: var(--spacing-100);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--typography-label-13-font-family);
   font-size: var(--typography-label-13-font-size);
   font-weight: var(--typography-label-13-font-weight);
@@ -20,7 +20,7 @@
 
 .canon-text-area-input[data-size="md"] {
   padding: var(--spacing-100) var(--spacing-150);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   font-family: var(--typography-label-14-font-family);
   font-size: var(--typography-label-14-font-size);
   font-weight: var(--typography-label-14-font-weight);

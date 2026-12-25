@@ -11,7 +11,7 @@
 .canon-dialog-modal {
   width: min(448px, 100%);
   max-height: min(80vh, var(--visual-viewport-height, 80vh));
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-3xl);
   background: var(--semantic-surface-raised);
   color: var(--semantic-text-default);
   overflow: auto;

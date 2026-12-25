@@ -34,7 +34,7 @@
 | `brand.json` | `brand.default.50`~`1000`. `color.blue.*`를 가리킨다. 다른 브랜드는 `data-brand="<mode>"`로 추가한다. |
 | `size.json` | 크기 프리미티브 `size.10`~`size.56`(px). `control.json`과 `icon.json`이 별칭으로 참조한다. |
 | `tint.json` | `tint.cool`(기본)과 `tint.warm`. `background/low`, `surface/*`, `border/default`·`emphasis`·`disabled`, `control/neutral`·`disabled`의 중립색 색조 축이다. |
-| `shape.json` | `shape.default`/`sharp`/`soft`. 모드마다 `radius.*` 스케일(`none`~`4xl`, `full`)을 가진다. |
+| `shape.json` | `shape.default`/`sharp`. 모드마다 `radius.*` 스케일(`none`~`4xl`, `full`)을 가진다. |
 | `semantic.json` | `semantic.light`와 `semantic.dark`. `background`, `surface`, `text`, `icon`, `status`, `border`, `control`, `overlay`, `static`. 위 프리미티브와 축 토큰을 `{...}` 별칭으로 참조한다. 이름 규칙은 `docs/foundations/color.md`의 「2. Semantic naming rules」다. |
 | `spacing.json` | `spacing.*` 간격 스케일. 8px을 `100`으로 둔 이름(`spacing.025`=2px ~ `spacing.1200`=96px)이다. |
 | `control.json` | `control.height.xs`~`lg`. `size.*`를 가리킨다. |
@@ -54,7 +54,7 @@
 ### Working In This Directory
 - `dist/`는 직접 편집하지 않는다. `dist/css/variables.css`와 `dist/tailwind/preset.js`는 `scripts/build.js`가, `dist/index.*`는 `tsup`이 만든다.
 - 토큰 JSON을 바꾸면 `pnpm --filter @canon/tokens build`를 실행한다. 새 공개 CSS 변수는 `src/index.ts`에도 추가해야 한다(`scripts/build.test.js`가 양방향 일치를 검사한다).
-- 같은 셀렉터에서 CSS 변수명이 겹치면 빌드가 `Duplicate CSS variable`로 실패한다. 이름은 경로를 kebab-case로 이어 만든다. `semantic`과 축의 모드 세그먼트, `shape.<mode>`는 이름에서 빠진다(`shape.soft.radius.md` → `--radius-md`).
+- 같은 셀렉터에서 CSS 변수명이 겹치면 빌드가 `Duplicate CSS variable`로 실패한다. 이름은 경로를 kebab-case로 이어 만든다. `semantic`과 축의 모드 세그먼트, `shape.<mode>`는 이름에서 빠진다(`shape.sharp.radius.md` → `--radius-md`).
 - 테마 속성은 문서 최상위 `html`에만 둔다(`data-theme`, `data-tint`, `data-brand`, `data-shape`). 중첩 테마는 지원하지 않는다.
 - 색을 바꿀 때는 WCAG 대비 검사(`scripts/build.test.js`)를 통과해야 한다. Figma와 일부러 다르게 둔 값은 `docs/foundations/color.md`의 「5. Values that differ from Figma」에만 기록한다.
 - `package.json`의 `files`와 `exports`를 바꾸면 `scripts/package-smoke.test.js`의 기대 파일 목록을 함께 고친다.

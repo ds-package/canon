@@ -141,7 +141,7 @@ test('intentional contrast overrides stay pinned while Figma values are synchron
   assert.equal(darkVariables.get('--semantic-border-focus'), 'var(--brand-300)')
 })
 
-test('Figma dimensions use unprefixed paths and preserve every shape mode', () => {
+test('dimensions use unprefixed paths and emit only the supported shape modes', () => {
   const spacing = { 0: 0, '025': 2, '050': 4, '075': 6, 100: 8, 150: 12, 200: 16, 250: 20, 300: 24, 400: 32, 500: 40, 600: 48, 800: 64, 1000: 80, 1200: 96 }
   assert.deepEqual(Object.keys(tokens.spacing).sort(), Object.keys(spacing).sort())
   for (const [name, value] of Object.entries(spacing)) {
@@ -158,13 +158,13 @@ test('Figma dimensions use unprefixed paths and preserve every shape mode', () =
   }
   const names = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full']
   for (const [mode, values] of Object.entries({
-    default: [0, 2, 4, 6, 8, 10, 12, 14, 24, 9999],
+    default: [0, 4, 6, 8, 10, 12, 16, 20, 24, 9999],
     sharp: [0, 0, 0, 2, 4, 6, 8, 10, 12, 9999],
-    soft: [0, 4, 6, 8, 10, 12, 16, 24, 24, 9999],
   })) {
     const variables = mode === 'default' ? rootVariables : declarationsFor(`[data-shape="${mode}"]`)
     names.forEach((name, index) => assert.equal(variables.get(`--radius-${name}`), `${values[index]}px`))
   }
+  assert.deepEqual([...css.matchAll(/\[data-shape="([^"]+)"\]/g)].map(([, mode]) => mode), ['sharp'])
   assert.doesNotMatch(css, /--semantic-(?:spacing|radius|control-height|icon-size|border-width)-/)
 })
 

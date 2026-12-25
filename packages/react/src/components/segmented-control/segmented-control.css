@@ -10,7 +10,7 @@
 
 .canon-segmented-control-option {
   border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
 }
 
 .canon-segmented-control-option[data-hovered] {

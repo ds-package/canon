@@ -2,7 +2,7 @@
 .canon-text-field-input[data-size="sm"] {
   height: var(--control-height-sm);
   padding: 0 var(--spacing-100);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--typography-label-13-font-family);
   font-size: var(--typography-label-13-font-size);
   font-weight: var(--typography-label-13-font-weight);
@@ -14,7 +14,7 @@
 .canon-text-field-input[data-size="md"] {
   height: var(--control-height-md);
   padding: 0 var(--spacing-150);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   font-family: var(--typography-label-14-font-family);
   font-size: var(--typography-label-14-font-size);
   font-weight: var(--typography-label-14-font-weight);
