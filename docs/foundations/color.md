@@ -122,16 +122,16 @@ Figma 변수는 다섯 컬렉션이다.
    - 상태 콜아웃의 면은 `low`가 맡는다.
    - 칠하는 대상별로 `text/status-*`, `border/status-*` 같은 토큰을 따로 만들지 않는다.
 2. **brand는 별도 축이다.**
-   - `control/accent`, `border/focus`, `text/link`가 brand를 따른다. 기본 brand는 blue다.
+   - `control/accent`, `border/focus`, `text/link`가 brand를 따릅니다.
    - 정보 의미는 `status/informative/*`가 따로 맡는다. brand를 바꿔도 정보 색은 움직이지 않는다.
 3. **hover와 pressed는 overlay를 얹어서 만든다.**
    - 채움 토큰 위에 `overlay/hover` 또는 `overlay/pressed`를 한 겹 더한다.
-   - 진한 채움(`control/accent`, `control/selected`, `status/{의미}/default`) 위에는 `overlay/hover-inverse`, `overlay/pressed-inverse`를 쓴다.
+   - `control/accent`와 `status/{의미}/default` 위에는 `overlay/hover-inverse`, `overlay/pressed-inverse`를 씁니다.
    - 예외는 `control/selected`다. 선택된 중립 채움은 `control/selected-hover`, `control/selected-pressed` 전용 토큰을 쓴다.
    - 이유: overlay는 어떤 바탕 위에서도 동작해서 hover·pressed 토큰을 색마다 만들 필요가 없다.
 4. **채움 위 글자는 채움에 맞춰 고른다.**
-   - `status/{의미}/default`, `control/accent` 위 글자는 `text/on-status`(흰색)다.
-   - `control/selected`, `background/inverse` 위 글자는 `text/inverse`다.
+   - `status/{의미}/default` 위 글자는 `text/on-status`(흰색)입니다.
+   - `control/accent`, `control/selected`, `background/inverse` 위에는 `text/inverse`를 씁니다. Button과 IconButton의 primary 아이콘도 이 값을 따릅니다.
    - `status/notice/default`(yellow) 위 글자만 `static/black`이다. 노란 바탕에 흰 글자는 대비가 부족하다.
 5. **disabled는 칠하는 곳으로 고른다.**
    - 글자 `text/disabled`, 아이콘 `icon/disabled`, 테두리 `border/disabled`, 채움 `control/disabled`다.
@@ -145,7 +145,9 @@ Figma 변수는 다섯 컬렉션이다.
 - `tint`는 중립 면의 색조를 바꾼다.
   - `cool`은 중립 회색, `warm`은 따뜻한 회색이다.
   - 영향을 받는 토큰: `background/low`, `surface/*`, `border/default`·`emphasis`·`disabled`, `control/neutral`, `control/disabled`
-- `brand`는 `brand/50`~`brand/1000` 램프다. 기본값은 blue 램프와 같다.
+- `brand`는 `brand/50`~`brand/1000` 램프입니다. 코드 기본값은 [회색 팔레트](../../packages/tokens/tokens/brand.json)입니다. 기존 gray 프리미티브를 우선 사용하고, 강조 버튼과 링크의 대비에 맞춰 일부 단계를 조정했습니다.
+  - 전역 CSS의 `:root`에서 `--brand-*`를 재정의하면 해당 단계를 참조하는 역할에 적용됩니다. `canon init`으로 만든 CSS에는 재정의 예시가 주석으로 들어 있습니다.
+  - `--brand-600`만 재정의하면 라이트 링크와 포커스에 적용됩니다. 강조 버튼을 바꾸려면 라이트는 `--brand-1000`, 다크는 `--brand-400`을 재정의합니다. `--brand-400`은 다크 링크에도 적용됩니다.
 - `shape`는 모서리 단계를 바꾼다. 「4. Size tokens」에 있다.
 
 ## 3. Semantic values
@@ -162,7 +164,7 @@ light 값은 `tint=cool` 기준이다. `*` 표시는 「5. Values that differ fr
 | `surface/overlay` | white | gray/900 |
 | `surface/tinted` | gray/50 | gray/950 |
 | `control/neutral` | gray/50 | gray/950 |
-| `control/accent` | brand/600 | brand/600 |
+| `control/accent` | brand/1000 * | brand/400 * |
 | `control/selected` | gray/1000 | gray/50 |
 | `control/selected-hover` | gray/950 | gray/100 |
 | `control/selected-pressed` | gray/950 | gray/100 |
@@ -246,6 +248,8 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 
 | 토큰 | 코드 | Figma | 이유 |
 | --- | --- | --- | --- |
+| `brand/default` | 회색 | 동기화 후 대조 | 강조 버튼과 링크 대비에 맞춘 기본 팔레트 |
+| `control/accent`와 primary 전경 | brand/1000, brand/400과 text/inverse | 동기화 후 대조 | 라이트에서는 어두운 버튼, 다크에서는 밝은 버튼을 씁니다. |
 | `text/low` dark | gray/300 | gray/400 | 2026-11-15 대비 계약(지원 글자 4.5:1) |
 | `border/focus` dark | brand/300 | brand/400 | focus 표시 3:1 |
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |

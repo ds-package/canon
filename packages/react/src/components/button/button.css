@@ -18,7 +18,7 @@
 
 .canon-button[data-variant="primary"] {
   background: var(--semantic-control-accent);
-  color: var(--semantic-text-on-status);
+  color: var(--semantic-text-inverse);
 }
 
 .canon-button[data-variant="primary"][data-hovered] {

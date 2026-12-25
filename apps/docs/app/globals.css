@@ -27,12 +27,13 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
 .sidebar-section { display: grid; gap: 8px; }
 .sidebar-section h2 { margin: 0; padding: 0 8px; color: var(--semantic-text-low); font-size: 12px; font-weight: 600; letter-spacing: .04em; line-height: 20px; text-transform: uppercase; }
 .sidebar-links { display: grid; gap: 2px; }
-.sidebar-links a { padding: 7px 8px; border-radius: var(--radius-md); color: var(--semantic-text-low); }
+.sidebar-links a { padding: 7px 8px; border-inline-start: 3px solid transparent; border-radius: var(--radius-md); color: var(--semantic-text-low); }
 .sidebar-links a:hover { background: var(--semantic-overlay-hover); color: var(--semantic-text-default); text-decoration: none; }
-.sidebar-links a[aria-current="page"] { background: var(--semantic-surface-accent); color: var(--semantic-text-default); font-weight: 600; }
+.sidebar-links a[aria-current="page"] { border-inline-start-color: currentColor; background: var(--semantic-surface-accent); color: var(--semantic-text-default); font-weight: 600; }
 .mobile-navigation { display: none; }
 .content { min-width: 0; padding: 48px clamp(24px, 6vw, 80px) 80px; }
 .markdown { max-width: 840px; line-height: 1.7; }
+.markdown a { text-decoration: underline; text-underline-offset: .15em; }
 .markdown h1 { font-size: 36px; line-height: 1.25; }
 .markdown h2 { margin-top: 48px; font-size: 25px; }
 .markdown h3 { margin-top: 32px; }
@@ -143,6 +144,18 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
 
 .playground-menu-stage {
   min-height: calc(var(--spacing-400) * 11);
+}
+
+.playground-overflow-width[data-width="medium"] {
+  inline-size: 68%;
+}
+
+.playground-overflow-width[data-width="narrow"] {
+  inline-size: max(40%, var(--spacing-1200));
+}
+
+.playground-outline-headings :is(h3, h4, h5) {
+  margin-block: var(--spacing-050);
 }
 
 .playground-primitives-stage {

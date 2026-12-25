@@ -129,7 +129,9 @@ test('packed init creates a usable brand override and preserves an existing styl
   const stylesheet = path.join(consumer, 'canon.css')
   const css = await readFile(stylesheet, 'utf8')
   assert.match(css, /@import '@canon\/tokens\/css'/)
-  assert.match(css, /--brand-500: #[0-9a-f]{6};/)
+  for (const step of [400, 600, 1000]) {
+    assert.match(css, new RegExp(`--brand-${step}: #[0-9a-f]{6};`))
+  }
   await assert.rejects(readFile(path.join(consumer, 'canon.config.json')), { code: 'ENOENT' })
   await writeFile(stylesheet, '/* user CSS */\n')
   run(process.execPath, [cli, 'init'], consumer)

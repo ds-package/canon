@@ -60,6 +60,9 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [FormLayout](../components/form-layout.md)은 폼 필드와 마지막 동작 줄을 한 열로 배치할 때 쓴다.
 [Grid](../components/grid.md)는 항목을 같은 너비의 열로 배치할 때 쓴다.
 [Section](../components/section.md)은 제목과 본문을 페이지 구획으로 묶을 때 쓴다.
+[Toolbar](../components/toolbar.md)는 관련 동작을 한 줄에 모아 화살표 키로 탐색할 때 쓴다.
+[Outline](../components/outline.md)은 같은 페이지의 제목으로 이동할 때 쓴다.
+[OverflowList](../components/overflow-list.md)는 가로 폭이 부족하면 뒤쪽 항목을 접을 때 쓴다.
 
 ## Guides
 

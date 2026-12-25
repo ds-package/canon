@@ -1,0 +1,11 @@
+.canon-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.canon-toolbar[data-orientation="vertical"] {
+  inline-size: max-content;
+  flex-direction: column;
+  align-items: start;
+}

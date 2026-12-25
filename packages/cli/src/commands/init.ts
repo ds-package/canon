@@ -7,9 +7,10 @@ const CSS_CONTENT = `/* Canon Design System */
 
 /* 여기서 CSS Variables를 오버라이드하세요 */
 :root {
-  /* 예시: 브랜드 컬러 변경
-  --brand-500: #3b82f6;
+  /* 예시: 강조 버튼과 링크에 파란 브랜드 색 적용
+  --brand-400: #bfdbfe;
   --brand-600: #2563eb;
+  --brand-1000: #172554;
   */
 }
 `
