@@ -7,7 +7,7 @@ import {
   TextField as AriaTextField,
 } from 'react-aria-components'
 
-export type TextAreaSize = 'sm' | 'md' | 'lg'
+export type TextAreaSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface TextAreaBaseProps {
   label: ReactNode

@@ -38,6 +38,16 @@
   line-height: var(--typography-label-16-line-height);
 }
 
+.canon-number-field-group[data-size="xl"] {
+  height: var(--size-56);
+  border-radius: var(--radius-3xl);
+  font-family: var(--typography-label-16-font-family);
+  font-size: var(--typography-label-16-font-size);
+  font-weight: var(--typography-label-16-font-weight);
+  letter-spacing: var(--typography-label-16-letter-spacing);
+  line-height: var(--typography-label-16-line-height);
+}
+
 .canon-number-field-group[data-hovered] {
   border-color: var(--semantic-border-emphasis);
 }

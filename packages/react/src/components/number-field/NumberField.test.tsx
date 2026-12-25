@@ -154,3 +154,11 @@ test('rejects inaccessible or ambiguous runtime input', () => {
     'NumberField bounds must be finite numbers',
   )
 })
+
+test('exposes every documented size through the DOM contract', () => {
+  for (const size of ['sm', 'md', 'lg', 'xl'] as const) {
+    const { unmount } = render(<NumberField label="Quantity" size={size} />)
+    expect(screen.getByRole('group').getAttribute('data-size')).toBe(size)
+    unmount()
+  }
+})

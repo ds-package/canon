@@ -38,6 +38,16 @@
   line-height: var(--typography-label-16-line-height);
 }
 
+.canon-text-area-input[data-size="xl"] {
+  padding: var(--spacing-200) var(--spacing-200);
+  border-radius: var(--radius-3xl);
+  font-family: var(--typography-label-16-font-family);
+  font-size: var(--typography-label-16-font-size);
+  font-weight: var(--typography-label-16-font-weight);
+  letter-spacing: var(--typography-label-16-letter-spacing);
+  line-height: var(--typography-label-16-line-height);
+}
+
 .canon-text-area-input::placeholder {
   color: var(--semantic-text-placeholder);
 }

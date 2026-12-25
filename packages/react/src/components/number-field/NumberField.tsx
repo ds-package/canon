@@ -10,7 +10,7 @@ import {
   Text,
 } from 'react-aria-components'
 
-export type NumberFieldSize = 'sm' | 'md' | 'lg'
+export type NumberFieldSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface NumberFieldBaseProps {
   label: ReactNode

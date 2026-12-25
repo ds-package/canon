@@ -174,3 +174,15 @@ test('rejects ambiguous or incomplete controlled state at runtime', () => {
     'Controlled Select requires onValueChange',
   )
 })
+
+test('exposes every documented size through the DOM contract', () => {
+  for (const size of ['sm', 'md', 'lg', 'xl'] as const) {
+    const { unmount } = render(
+      <Select label="Fruit" size={size}>
+        <SelectItem id="apple">Apple</SelectItem>
+      </Select>,
+    )
+    expect(screen.getByRole('button', { name: /Fruit/ }).getAttribute('data-size')).toBe(size)
+    unmount()
+  }
+})
