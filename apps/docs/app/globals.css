@@ -164,3 +164,9 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   flex-wrap: wrap;
   gap: var(--spacing-100) var(--spacing-200);
 }
+
+.playground-tag-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+}

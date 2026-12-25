@@ -1,0 +1,66 @@
+.canon-stepper {
+  display: grid;
+  gap: var(--spacing-100);
+  color: var(--semantic-text-default);
+}
+
+.canon-stepper-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-100) var(--spacing-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canon-stepper-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-075);
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
+.canon-stepper-marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--size-24);
+  block-size: var(--size-24);
+  box-sizing: border-box;
+  border: var(--border-width-default) solid var(--semantic-border-emphasis);
+  border-radius: var(--radius-full);
+}
+
+.canon-stepper-marker svg {
+  inline-size: var(--icon-size-16);
+  block-size: var(--icon-size-16);
+}
+
+.canon-stepper-item[data-state="complete"] .canon-stepper-marker {
+  color: var(--semantic-status-positive-emphasis);
+  background: var(--semantic-status-positive-low);
+  border-color: var(--semantic-status-positive-emphasis);
+}
+
+.canon-stepper-item[aria-current="step"] {
+  color: var(--semantic-text-default);
+  font-weight: var(--typography-label-14-strong-font-weight);
+}
+
+.canon-stepper-item[aria-current="step"] .canon-stepper-marker {
+  border-width: var(--border-width-strong);
+}
+
+.canon-stepper-complete-label {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: var(--border-width-default);
+  block-size: var(--border-width-default);
+  white-space: nowrap;
+  overflow: hidden;
+}

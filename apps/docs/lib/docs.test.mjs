@@ -12,11 +12,18 @@ import { getFieldPlaygroundModel } from './field-playground.mjs'
 import { getChoicePlaygroundModel } from './choice-playground.mjs'
 import { feedbackExamples, spinnerSizes } from './feedback-playground.mjs'
 import { avatarSizes, skeletonShapes } from './content-navigation-playground.mjs'
+import { orderSteps, tagTones } from './selection-steps-playground.mjs'
 
 import { menuPlaygroundJsx } from './menu-playground.mjs'
 import { popoverPlaygroundJsx } from './popover-playground.mjs'
 import { statusDotExamples } from './typography-status-playground.mjs'
 import { tooltipPlaygroundJsx } from './tooltip-playground.mjs'
+
+test('selection and step examples exercise every tone and all three step positions', () => {
+  assert.deepEqual(tagTones.map(([tone]) => tone), ['neutral', 'informative', 'positive', 'notice', 'negative'])
+  assert.equal(orderSteps.length, 3)
+  assert.equal(new Set(orderSteps).size, 3)
+})
 
 test('builds focused documentation and component navigation from authored metadata', () => {
   const documents = [
@@ -64,6 +71,7 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/button',
     '/docs/components/card',
     '/docs/components/code',
+    '/docs/components/combo-box',
     '/docs/components/divider',
     '/docs/components/empty-state',
     '/docs/components/field',
@@ -79,11 +87,14 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components',
     '/docs/components/segmented-control',
     '/docs/components/skeleton',
+    '/docs/components/slider',
     '/docs/components/spinner',
     '/docs/components/stack',
     '/docs/components/status-dot',
+    '/docs/components/stepper',
     '/docs/components/table',
     '/docs/components/tabs',
+    '/docs/components/tag',
     '/docs/components/text',
     '/docs/components/toast-provider',
     '/docs/components/toggle-button',

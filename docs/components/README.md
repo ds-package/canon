@@ -64,13 +64,16 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |
 | [List](./list-item.md) | `ListProps` | `children` | 표시용 ListItem을 목록으로 묶습니다. | 문서 있음 |
 | [EmptyState](./empty-state.md) | `EmptyStateProps` | `children`, `level`, `title`, `description` | 데이터가 없을 때 다음 행동을 안내합니다. | 문서 있음 |
-| ComboBox | - | - | 목록을 검색해 고릅니다. | 예정: 화면·AI |
+| [ComboBox](./combo-box.md) | `ComboBoxProps` | `children`, `label`, `description`, `errorMessage`, `disabled`, `required`, `invalid`, `name`, `placeholder`, `emptyMessage`, `value`, `defaultValue`, `onValueChange` | 검색어를 입력해 목록에서 항목 하나를 고릅니다. | 문서 있음 |
 | [Table](./table.md) | `TableProps` | `caption`, `columns`, `rows` | 여러 행의 데이터를 공통 열로 비교합니다. | 문서 있음 |
 | [Pagination](./pagination.md) | `PaginationProps` | `aria-label`, `page`, `pageCount`, `onPageChange`, `previousLabel`, `nextLabel`, `getPageLabel` | 페이지 단위의 결과를 탐색합니다. | 문서 있음 |
 | SideNav, AppShell | - | - | 앱의 기본 화면 구조와 이동을 만듭니다. | 예정: 화면·AI |
 | [Breadcrumb](./breadcrumb.md) | `BreadcrumbProps` | `items`, `current`, `aria-label` | 현재 위치의 상위 경로를 보여 줍니다. | 문서 있음 |
 | [Accordion](./accordion.md) | `AccordionProps` | `children`, `defaultValue` | 제목으로 구역을 접거나 펼칩니다. | 문서 있음 |
 | [AccordionItem](./accordion.md) | `AccordionItemProps` | `id`, `title`, `level`, `children` | Accordion에서 한 구역을 구성합니다. | 문서 있음 |
+| [Tag](./tag.md) | `TagProps` | `children`, `tone`, `variant`, `onDismiss`, `dismissLabel` | 분류나 선택한 값을 표시합니다. | 문서 있음 |
+| [Slider](./slider.md) | `SliderProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `minValue`, `maxValue`, `step`, `name`, `value`, `defaultValue`, `onValueChange` | 범위 안에서 숫자 하나를 고릅니다. | 문서 있음 |
+| [Stepper](./stepper.md) | `StepperProps` | `label`, `items`, `current`, `completeLabel` | 순서가 있는 절차에서 현재 단계를 표시합니다. | 문서 있음 |
 | Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |

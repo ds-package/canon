@@ -121,3 +121,8 @@ export { Blockquote, type BlockquoteProps } from './components/blockquote/Blockq
 export { Code, type CodeProps } from './components/code/Code'
 export { Kbd, type KbdProps } from './components/kbd/Kbd'
 export { StatusDot, type StatusDotProps } from './components/status-dot/StatusDot'
+
+export { Tag, type TagProps } from './components/tag/Tag'
+export { Slider, type SliderProps } from './components/slider/Slider'
+export { ComboBox, type ComboBoxProps } from './components/combo-box/ComboBox'
+export { Stepper, type StepperProps } from './components/stepper/Stepper'

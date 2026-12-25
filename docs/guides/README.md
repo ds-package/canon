@@ -43,6 +43,11 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Breadcrumb](../components/breadcrumb.md)은 계층형 사이트에서 현재 페이지와 상위 경로를 표시할 때 쓴다.
 [Accordion](../components/accordion.md)은 같은 페이지의 구역을 제목으로 접거나 펼칠 때 쓴다.
 
+[Tag](../components/tag.md)는 분류나 선택한 값을 표시한다.
+[Slider](../components/slider.md)는 범위 안의 값 하나를 고를 때 쓴다.
+[ComboBox](../components/combo-box.md)는 검색으로 목록을 좁혀 하나를 선택할 때 쓴다.
+[Stepper](../components/stepper.md)는 절차의 현재 위치를 표시한다.
+
 ## Guides
 
 | 가이드 | 답하는 질문 | 근거 수준 |

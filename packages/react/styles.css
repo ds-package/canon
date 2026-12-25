@@ -39,6 +39,10 @@
 @import "./src/components/code/code.css";
 @import "./src/components/kbd/kbd.css";
 @import "./src/components/status-dot/status-dot.css";
+@import "./src/components/tag/tag.css";
+@import "./src/components/slider/slider.css";
+@import "./src/components/combo-box/combo-box.css";
+@import "./src/components/stepper/stepper.css";
 @import "./src/styles/reduced-motion.css";
 @import "./src/components/popover/popover.css";
 @import "./src/components/tooltip/tooltip.css";

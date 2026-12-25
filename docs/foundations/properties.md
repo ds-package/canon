@@ -58,6 +58,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `value`, `onValueChange` | 값과 변경 알림 | text, NumberField, Select, RadioGroup, SegmentedControl, Tabs의 현재 값을 다룹니다. | boolean 선택이나 overlay 열림 상태에 쓰지 않습니다. |
 | `value`, `maxValue` | ProgressBar의 현재 진행량과 양의 유한한 최댓값. 진행량 기본 없음, 최댓값 기본 `100` | 0부터 최댓값까지 작업의 진행량을 표시합니다. 진행량을 모르면 `value`를 생략합니다. | 입력값이나 변경 알림으로 쓰지 않습니다. |
 | `page`, `pageCount`, `onPageChange` | Pagination의 1부터 시작하는 현재 페이지, 전체 페이지 수, 변경 알림 | 같은 영역에서 페이지 단위로 나눈 결과를 탐색합니다. | 결과가 비어 있거나 목적지가 별도 URL일 때는 쓰지 않습니다. |
+| `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
@@ -70,6 +71,10 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
+| `label` | Slider는 필수 텍스트 또는 rich content, ComboBox는 비어 있지 않은 텍스트 | 값 입력에 보이는 이름을 연결합니다. | placeholder로 대신하지 않습니다. |
+| `placeholder` | ComboBox 검색 입력 예시, 기본 없음 | 입력 전에 예시를 보여 줍니다. | 필수 레이블로 쓰지 않습니다. |
+| `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
+| `completeLabel` | 비어 있지 않은 필수 텍스트 | Stepper에서 완료한 단계의 이름 뒤에 보조 기술이 읽습니다. | 현재나 남은 단계에는 붙이지 않습니다. |
 | `description` | rich content, ListItem은 `string`, 기본 없음 | field와 choice control의 설명, ListItem의 보조 설명에 씁니다. | 주 글자, label, 오류 메시지를 반복하지 않습니다. |
 | `description` | EmptyState의 보조 설명 문자열, 기본 없음 | 콘텐츠가 비어 있는 이유나 다음 행동을 보충합니다. | 제목을 반복하지 않습니다. |
 | `caption` | Table의 비어 있지 않은 제목 문자열 | 표와 스크롤 영역에 이름을 제공합니다. | 열 머리말을 대신하지 않습니다. |
@@ -85,6 +90,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `src` | 이미지 URL, 기본 없음 | Avatar의 이미지 원천을 지정합니다. | 이동할 목적지를 넣는 데 쓰지 않습니다. |
 | `items` | 상위 경로의 링크 데이터 배열 | Breadcrumb에 상위 경로를 바깥부터 안쪽 순서로 지정합니다. | 현재 페이지를 넣는 데 쓰지 않습니다. |
 | `current` | 비어 있지 않은 텍스트 | Breadcrumb의 현재 페이지 이름을 표시합니다. | 링크의 목적지를 넣는 데 쓰지 않습니다. |
+| `items`, `current` | 고유한 단계 이름 목록과 현재 단계 이름 | Stepper에서 순서와 현재 위치를 표시합니다. | 단계 이동 동작을 연결하지 않습니다. |
 | `title` | 비어 있지 않은 텍스트 | AccordionItem의 보이는 제목과 버튼 이름을 정합니다. | 펼친 구역의 본문을 넣는 데 쓰지 않습니다. |
 | 접근 가능한 이름 | 텍스트. IconButton은 필수 | Button 계열의 이름을 제공합니다. | 보이는 label이 있으면 이름을 중복하지 않습니다. |
 
@@ -96,9 +102,11 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | --- | --- | --- | --- |
 | `onPress` | action, 기본 없음 | Button, IconButton, MenuItem의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
 | `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. | Banner가 닫힐 때만 호출합니다. |
+| `onDismiss`, `dismissLabel` | 함수와 비어 있지 않은 지우기 버튼 이름 | Tag에서 지우기 요청을 처리할 때 함께 지정합니다. | 표시 전용 Tag에는 지정하지 않습니다. |
 | `duration` | 밀리초, 기본 5,000 | Toast의 자동 닫힘 시간을 정합니다. | 보조 동작이 있는 Toast에는 적용하지 않습니다. |
 | `action` | `{ label: string; onPress: () => void }`, 기본 없음 | Toast의 보조 동작을 연결합니다. | 닫기 버튼을 대신하지 않습니다. |
 | `minValue`, `maxValue`, `step` | 숫자, 기본 없음 | NumberField의 입력 범위를 정합니다. | 식별자에 쓰지 않습니다. |
+| `minValue`, `maxValue`, `step` | 숫자, Slider 기본값은 각각 `0`, `100`, `1` | Slider의 입력 범위와 값 간격을 정합니다. | 여러 값의 범위를 선택하는 데 쓰지 않습니다. |
 | `formatOptions` | locale에 맞는 숫자 표시 규칙, 기본 없음 | NumberField의 숫자 표시를 정합니다. | 통화나 단위 문자열을 직접 붙이지 않습니다. |
 | `rows` | 처음 표시할 줄 수, 기본 `4` | TextArea의 높이를 정합니다. | 입력 가능한 줄 수 제한으로 쓰지 않습니다. |
 | `rows` | Table의 행 데이터 배열, 필수 | 행별 고유 id와 열 순서에 맞춘 셀을 지정합니다. | 표시할 행 수나 표 높이를 설정하는 데 쓰지 않습니다. |

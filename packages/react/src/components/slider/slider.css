@@ -1,0 +1,82 @@
+.canon-slider-field > .canon-field {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+.canon-slider-field > .canon-field > :not(label, output) {
+  grid-column: 1 / -1;
+}
+
+.canon-slider-value {
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
+}
+
+.canon-slider {
+  --canon-slider-track: var(--semantic-text-low);
+  --canon-slider-thumb: var(--semantic-control-selected);
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--size-32);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.canon-slider[data-invalid] {
+  --canon-slider-track: var(--semantic-status-negative-default);
+}
+
+.canon-slider[data-disabled] {
+  --canon-slider-track: var(--semantic-text-disabled);
+  --canon-slider-thumb: var(--semantic-control-disabled);
+  cursor: not-allowed;
+}
+
+.canon-slider:focus-visible {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-025);
+  border-radius: var(--radius-md);
+}
+
+.canon-slider::-webkit-slider-runnable-track {
+  block-size: var(--spacing-050);
+  border-radius: var(--radius-full);
+  background: var(--canon-slider-track);
+}
+
+.canon-slider::-moz-range-track {
+  block-size: var(--spacing-050);
+  border-radius: var(--radius-full);
+  background: var(--canon-slider-track);
+}
+
+.canon-slider::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: var(--size-20);
+  block-size: var(--size-20);
+  margin-block-start: calc(-1 * var(--spacing-100));
+  border: var(--border-width-default) solid var(--semantic-border-emphasis);
+  border-radius: var(--radius-full);
+  background: var(--canon-slider-thumb);
+}
+
+.canon-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--size-20);
+  block-size: var(--size-20);
+  border: var(--border-width-default) solid var(--semantic-border-emphasis);
+  border-radius: var(--radius-full);
+  background: var(--canon-slider-thumb);
+}
+
+@media (forced-colors: active) {
+  .canon-slider {
+    appearance: auto;
+  }
+}
