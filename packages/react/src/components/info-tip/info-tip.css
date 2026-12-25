@@ -1,0 +1,12 @@
+.canon-info-tip {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.canon-info-tip-content {
+  font-family: var(--typography-body-14-font-family);
+  font-size: var(--typography-body-14-font-size);
+  font-weight: var(--typography-body-14-font-weight);
+  letter-spacing: var(--typography-body-14-letter-spacing);
+  line-height: var(--typography-body-14-line-height);
+}

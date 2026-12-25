@@ -62,6 +62,8 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `page`, `pageCount`, `onPageChange` | Pagination의 1부터 시작하는 현재 페이지, 전체 페이지 수, 변경 알림 | 같은 영역에서 페이지 단위로 나눈 결과를 탐색합니다. | 결과가 비어 있거나 목적지가 별도 URL일 때는 쓰지 않습니다. |
 | `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
 | `value`, `defaultValue`, `onValueChange` | 켜진 값의 배열과 변경 알림 | ToggleButtonGroup에서 여러 버튼의 선택을 관리합니다. | 버튼 하나의 선택 여부에는 checked를 씁니다. |
+| `selectionMode` | `single`, `multiple`. 기본값 없음 | SelectableCardGroup에서 한 장 또는 여러 장을 고릅니다. | 단독 카드의 선택 여부에 쓰지 않습니다. |
+| `value`, `defaultValue`, `onValueChange` | 단일 선택 값은 문자열 또는 `null`, 다중 선택 값은 문자열 배열 | SelectableCardGroup에서 선택을 관리합니다. 묶음 안의 SelectableCard는 자신의 문자열 `value`로 선택지를 식별합니다. | 단독 카드는 `checked`, `defaultChecked`, `onCheckedChange`를 씁니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, 단독 ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
