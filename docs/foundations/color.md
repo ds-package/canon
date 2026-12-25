@@ -229,10 +229,10 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 | `xs` | 4 | 0 |
 | `sm` | 6 | 0 |
 | `md` | 8 | 2 |
-| `lg` | 10 | 4 |
-| `xl` | 12 | 6 |
-| `2xl` | 16 | 8 |
-| `3xl` | 20 | 10 |
+| `lg` | 10 | 2 |
+| `xl` | 12 | 4 |
+| `2xl` | 16 | 4 |
+| `3xl` | 20 | 6 |
 | `4xl` | 24 | 12 |
 | `full` | 9999 | 9999 |
 
@@ -251,6 +251,7 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
 | notice 채움 위 글자 | `static/black` | `text/on-status`(흰색) | 노란 바탕 흰 글자 대비 부족 |
 | `shape`의 default 반경 `xs`~`3xl` | 위 radius 표의 default 값 | 2, 4, 6, 8, 10, 12, 14px | 기본 모서리 변경을 코드에 먼저 반영했다 |
+| `shape`의 sharp 반경 `lg`~`3xl` | 위 radius 표의 sharp 값 | 4, 6, 8, 10px | 각진 모서리 보정을 코드에 먼저 반영했다 |
 | `shape`의 `soft` 모드 | 제거. 기본 반경 적용 | `soft` 모드 유지 | 모드 제거를 코드에 먼저 반영했다 |
 
 ## 6. What to check in Figma

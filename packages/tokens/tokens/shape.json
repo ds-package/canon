@@ -21,10 +21,10 @@
         "xs": { "$value": "0px" },
         "sm": { "$value": "0px" },
         "md": { "$value": "2px" },
-        "lg": { "$value": "4px" },
-        "xl": { "$value": "6px" },
-        "2xl": { "$value": "8px" },
-        "3xl": { "$value": "10px" },
+        "lg": { "$value": "2px" },
+        "xl": { "$value": "4px" },
+        "2xl": { "$value": "4px" },
+        "3xl": { "$value": "6px" },
         "full": { "$value": "9999px" },
         "4xl": { "$value": "12px" }
       }

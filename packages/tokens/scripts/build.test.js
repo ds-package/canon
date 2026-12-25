@@ -159,7 +159,7 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
   const names = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full']
   for (const [mode, values] of Object.entries({
     default: [0, 4, 6, 8, 10, 12, 16, 20, 24, 9999],
-    sharp: [0, 0, 0, 2, 4, 6, 8, 10, 12, 9999],
+    sharp: [0, 0, 0, 2, 2, 4, 4, 6, 12, 9999],
   })) {
     const variables = mode === 'default' ? rootVariables : declarationsFor(`[data-shape="${mode}"]`)
     names.forEach((name, index) => assert.equal(variables.get(`--radius-${name}`), `${values[index]}px`))
