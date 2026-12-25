@@ -29,14 +29,22 @@ import { ToggleButtonGroup, ToggleButton } from '@canon/react'
 
 ## Tooltip
 
+Tooltip과 트리거는 같은 클라이언트 컴포넌트에서 만듭니다.
+
 ```tsx
+'use client'
+
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@canon/react'
 
-<ToggleButtonGroup aria-label="표시 옵션">
-  <Tooltip trigger={<ToggleButton value="grid">격자</ToggleButton>}>
-    편집 영역에 격자를 표시합니다.
-  </Tooltip>
-</ToggleButtonGroup>
+export function DisplayOptions() {
+  return (
+    <ToggleButtonGroup aria-label="표시 옵션">
+      <Tooltip trigger={<ToggleButton value="grid">격자</ToggleButton>}>
+        편집 영역에 격자를 표시합니다.
+      </Tooltip>
+    </ToggleButtonGroup>
+  )
+}
 ```
 
 ## Props
