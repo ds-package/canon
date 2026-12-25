@@ -61,7 +61,7 @@
   min-height: var(--control-height-sm);
   padding: 0 var(--spacing-150);
   border: var(--border-width-default) solid var(--semantic-border-default);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--semantic-surface-default);
   color: var(--semantic-text-default);
   cursor: pointer;

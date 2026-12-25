@@ -131,7 +131,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 
 #### React differences
 
-공통 계약을 아직 React에 옮기지 않은 항목입니다. 각 컴포넌트 문서는 현재 React 값을 설명합니다. 반경을 제외한 Button과 IconButton 행의 Figma 값은 2026-11-23에 Canon Figma 파일에서 직접 읽었습니다. 입력의 좌우 여백은 2026-12-25에 공유된 Figma 값을 기록합니다.
+공통 계약을 아직 React에 옮기지 않은 항목입니다. 각 컴포넌트 문서는 현재 React 값을 설명합니다. 반경 단계는 [Color의 radius 표](./color.md#4-size-tokens)를 따릅니다. Button과 IconButton 행의 Figma 값은 2026-11-23에 Canon Figma 파일에서 직접 읽었습니다. 입력의 좌우 여백은 2026-12-25에 공유된 Figma 값을 기록합니다.
 
 | 항목 | 공통 계약 | 현재 React | Figma | 상태 |
 | --- | --- | --- | --- | --- |
@@ -140,7 +140,6 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | Button과 IconButton 기본 `size` | `lg` | 계약과 같음 | `xl` | Figma 기본값만 다름 |
 | Button 아이콘 | `leadingIcon`, `trailingIcon` 콘텐츠로 표현 | 계약과 같음 | `showLeadingIcon`, `showTrailingIcon` boolean | Figma authoring 전용 |
 | TextField, TextArea, Select의 `xl` 좌우 여백 | 컴포넌트별 크기 정의를 따름 | 16px. Button `xl`과 같은 간격 토큰 사용 | 12px | Figma 좌우 여백만 다름 |
-| Button과 IconButton의 기본 shape 반경 | [Color의 radius 단계](./color.md#4-size-tokens)를 따름 | `xl` 20px, `lg` 16px, `md` 12px, `sm` 10px, `xs` 8px. IconButton의 `round`는 `full` 사용 | 2026-12-25 대조에서 `lg` 12px. `md`는 Button 10px, IconButton 8px 또는 10px | Figma radius 반영 대기 |
 
 Button과 IconButton 외 컴포넌트의 Figma는 Chakra UI에서 가져온 초안이며 디자인 정리 전입니다. 표에서 확인한 항목 외의 값은 아직 비교 기준으로 쓰지 않습니다.
 

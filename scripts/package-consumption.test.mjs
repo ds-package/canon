@@ -21,16 +21,15 @@ test('packed packages work from a consumer project', async (t) => {
 
   await mkdir(packDir)
   await mkdir(consumerDir)
-  // 2.0.0 트리에서는 아직 배포되지 않은 모션 토큰에 맞춰 2.1.0으로 패키징한다.
+  // shortcut: 릴리스 전에는 새 peer 최소 버전으로 패키징한다. 토큰 3.0.0을 배포하면 원본 패키지를 직접 패킹한다.
   const tokensDir = path.join(repoRoot, 'packages/tokens')
   const stagedTokens = path.join(workDir, 'tokens')
   const tokenManifest = require('../packages/tokens/package.json')
-  const tokenVersion = tokenManifest.version === '2.0.0' ? '2.1.0' : tokenManifest.version
   await mkdir(stagedTokens)
   for (const file of tokenManifest.files) {
     await cp(path.join(tokensDir, file), path.join(stagedTokens, file), { recursive: true })
   }
-  await writeFile(path.join(stagedTokens, 'package.json'), JSON.stringify({ ...tokenManifest, version: tokenVersion }))
+  await writeFile(path.join(stagedTokens, 'package.json'), JSON.stringify({ ...tokenManifest, version: '3.0.0' }))
   run('npm', ['pack', '--pack-destination', packDir], stagedTokens)
   run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/cli'))
   run('npm', ['pack', '--pack-destination', packDir], path.join(repoRoot, 'packages/react'))
