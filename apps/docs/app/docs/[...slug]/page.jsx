@@ -15,11 +15,17 @@ import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
 import { CardPlayground, DividerPlayground, LinkPlayground, ListItemPlayground } from '../../../components/ContentPlayground.jsx'
 import { AccordionPlayground, AvatarPlayground, BreadcrumbPlayground, SkeletonPlayground } from '../../../components/ContentNavigationPlayground.jsx'
 
+import { EmptyStatePlayground, PaginationPlayground, ProgressBarPlayground, TablePlayground } from '../../../components/DataPlayground.jsx'
+
 const playgrounds = {
   '/docs/components/accordion': AccordionPlayground,
   '/docs/components/avatar': AvatarPlayground,
   '/docs/components/breadcrumb': BreadcrumbPlayground,
   '/docs/components/skeleton': SkeletonPlayground,
+  '/docs/components/empty-state': EmptyStatePlayground,
+  '/docs/components/pagination': PaginationPlayground,
+  '/docs/components/progress-bar': ProgressBarPlayground,
+  '/docs/components/table': TablePlayground,
   '/docs/components/link': LinkPlayground,
   '/docs/components/divider': DividerPlayground,
   '/docs/components/card': CardPlayground,

@@ -1,0 +1,58 @@
+.canon-progress-bar-track {
+  display: block;
+  position: relative;
+}
+
+.canon-progress-bar {
+  display: block;
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--spacing-100);
+  overflow: hidden;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--semantic-control-neutral);
+}
+
+.canon-progress-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.canon-progress-bar::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-accent);
+}
+
+.canon-progress-bar::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-accent);
+}
+
+.canon-progress-bar-indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 32.5%;
+  inline-size: 35%;
+  border-radius: var(--radius-full);
+  background: var(--semantic-control-accent);
+  animation: canon-progress-bar-move var(--duration-600) var(--motion-continuous-easing) infinite alternate;
+}
+
+.canon-progress-bar[data-indeterminate]::-moz-progress-bar {
+  background: transparent;
+}
+
+@keyframes canon-progress-bar-move {
+  from { inset-inline-start: 0; }
+  to { inset-inline-start: 65%; }
+}
+
+@media (forced-colors: active) {
+  .canon-progress-bar {
+    appearance: auto;
+  }
+
+  .canon-progress-bar-indicator {
+    display: none;
+  }
+}

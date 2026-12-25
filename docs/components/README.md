@@ -53,15 +53,16 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Stack](./stack.md) | `StackProps` | `children`, `direction`, `gap`, `align` | 자식을 한 방향으로 쌓고 Canon 간격을 적용합니다. | 문서 있음 |
 | [Avatar](./avatar.md) | `AvatarProps` | `name`, `src`, `size`, `aria-hidden` | 사람이나 조직을 표시합니다. | 문서 있음 |
 | [Spinner](./spinner.md) | `SpinnerProps` | `size`, `aria-label`, `aria-hidden` | 완료 시점을 알 수 없는 진행 상태를 표시합니다. | 문서 있음 |
-| ProgressBar | - | - | 진행량을 표시합니다. | 예정: 기본 |
+| [ProgressBar](./progress-bar.md) | `ProgressBarProps` | `aria-label`, `value`, `maxValue` | 진행량을 표시합니다. | 문서 있음 |
 | [Skeleton](./skeleton.md) | `SkeletonProps` | `shape` | 콘텐츠 자리를 먼저 보여 줍니다. | 문서 있음 |
 | [Card](./card.md) | `CardProps` | `children`, `variant` | 관련 콘텐츠를 한 단위로 묶습니다. | 문서 있음 |
 | [Divider](./divider.md) | `DividerProps` | `orientation`, `aria-hidden` | 영역을 나눕니다. | 문서 있음 |
 | [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |
 | [List](./list-item.md) | `ListProps` | `children` | 표시용 ListItem을 목록으로 묶습니다. | 문서 있음 |
-| EmptyState | - | - | 데이터가 없을 때 다음 행동을 안내합니다. | 예정: 화면·AI |
+| [EmptyState](./empty-state.md) | `EmptyStateProps` | `children`, `level`, `title`, `description` | 데이터가 없을 때 다음 행동을 안내합니다. | 문서 있음 |
 | ComboBox | - | - | 목록을 검색해 고릅니다. | 예정: 화면·AI |
-| Table, Pagination | - | - | 여러 행의 데이터를 보고 넘깁니다. | 예정: 화면·AI |
+| [Table](./table.md) | `TableProps` | `caption`, `columns`, `rows` | 여러 행의 데이터를 공통 열로 비교합니다. | 문서 있음 |
+| [Pagination](./pagination.md) | `PaginationProps` | `aria-label`, `page`, `pageCount`, `onPageChange`, `previousLabel`, `nextLabel`, `getPageLabel` | 페이지 단위의 결과를 탐색합니다. | 문서 있음 |
 | SideNav, AppShell | - | - | 앱의 기본 화면 구조와 이동을 만듭니다. | 예정: 화면·AI |
 | [Breadcrumb](./breadcrumb.md) | `BreadcrumbProps` | `items`, `current`, `aria-label` | 현재 위치의 상위 경로를 보여 줍니다. | 문서 있음 |
 | [Accordion](./accordion.md) | `AccordionProps` | `children`, `defaultValue` | 제목으로 구역을 접거나 펼칩니다. | 문서 있음 |
