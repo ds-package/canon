@@ -87,6 +87,9 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [ToggleButtonGroup](./toggle-button-group.md) | `ToggleButtonGroupProps` | `children`, `value`, `defaultValue`, `onValueChange`, `aria-label`, `aria-labelledby` | 여러 버튼을 각각 켜고 끕니다. | 문서 있음 |
 | [AvatarGroup](./avatar-group.md) | `AvatarGroupProps` | `children`, `maxVisible`, `overflowLabel`, `aria-label`, `aria-labelledby` | 여러 사람이나 조직을 겹친 Avatar로 표시합니다. | 문서 있음 |
 | [VisuallyHidden](./visually-hidden.md) | `VisuallyHiddenProps` | `children` | 화면 배치에서 글자를 숨기고 보조 기술에 남깁니다. | 문서 있음 |
+| [Toolbar](./toolbar.md) | `ToolbarProps` | `children`, `orientation`, `aria-label`, `aria-labelledby` | 관련 동작을 한 줄에 모아 화살표 키로 탐색합니다. | 문서 있음 |
+| [Outline](./outline.md) | `OutlineProps` | `items`, `current`, `aria-label` | 같은 페이지의 제목으로 이동하는 목차를 표시합니다. | 문서 있음 |
+| [OverflowList](./overflow-list.md) | `OverflowListProps` | `items`, `overflowLabel`, `renderOverflow` | 가용 폭에 들어가는 항목과 숨긴 항목의 수를 표시합니다. | 문서 있음 |
 | Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |

@@ -88,6 +88,8 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/link',
     '/docs/components/list-item',
     '/docs/components/menu',
+    '/docs/components/outline',
+    '/docs/components/overflow-list',
     '/docs/components/pagination',
     '/docs/components/popover',
     '/docs/components/progress-bar',
@@ -109,6 +111,7 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/toast-provider',
     '/docs/components/toggle-button-group',
     '/docs/components/toggle-button',
+    '/docs/components/toolbar',
     '/docs/components/tooltip',
     '/docs/components/visually-hidden',
   ])

@@ -20,6 +20,7 @@ import { ComboBoxPlayground, SliderPlayground, StepperPlayground, TagPlayground 
 import { EmptyStatePlayground, PaginationPlayground, ProgressBarPlayground, TablePlayground } from '../../../components/DataPlayground.jsx'
 import { BlockquotePlayground, CodePlayground, KbdPlayground, StatusDotPlayground } from '../../../components/TypographyStatusPlayground.jsx'
 import { ClickableCardPlayground, SelectableCardPlayground, SelectableCardGroupPlayground, InfoTipPlayground } from '../../../components/InteractiveCardPlayground.jsx'
+import { OutlinePlayground, OverflowListPlayground, ToolbarPlayground } from '../../../components/NavigationGroupsPlayground.jsx'
 import { AvatarGroupPlayground, ButtonGroupPlayground, ToggleButtonGroupPlayground, VisuallyHiddenPlayground } from '../../../components/GroupPlayground.jsx'
 
 const playgrounds = {
@@ -31,6 +32,9 @@ const playgrounds = {
   '/docs/components/slider': SliderPlayground,
   '/docs/components/stepper': StepperPlayground,
   '/docs/components/tag': TagPlayground,
+  '/docs/components/outline': OutlinePlayground,
+  '/docs/components/overflow-list': OverflowListPlayground,
+  '/docs/components/toolbar': ToolbarPlayground,
   '/docs/components/avatar-group': AvatarGroupPlayground,
   '/docs/components/button-group': ButtonGroupPlayground,
   '/docs/components/clickable-card': ClickableCardPlayground,
