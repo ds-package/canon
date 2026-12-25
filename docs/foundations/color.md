@@ -222,23 +222,25 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 | `radius/{단계}` | `shape` 모드를 따름 | `--radius-md` |
 
 - `spacing` 단계 이름은 8px을 `100`으로 둔 배수다. `150`은 8px의 1.5배인 12px이다.
-- 기본 모서리는 `:root`에서 적용하며, 최상위 `html`의 `data-shape`를 `sharp`로 설정하면 `[data-shape="sharp"]`에 지정된 각진 모서리를 적용한다.
+- 기본 모서리는 `:root`에서 적용하며, 최상위 `html`의 `data-shape`를 `sharp`로 설정하면 `[data-shape="sharp"]`가 기본값보다 작은 모서리 반경을 적용한다.
 - 기존 `data-shape="soft"`는 기본 모서리 값을 사용한다.
 
 | `radius` | default | sharp |
 | --- | --- | --- |
 | `none` | 0 | 0 |
-| `xs` | 4 | 0 |
-| `sm` | 6 | 0 |
-| `md` | 8 | 2 |
-| `lg` | 10 | 2 |
-| `xl` | 12 | 4 |
-| `2xl` | 16 | 4 |
-| `3xl` | 20 | 6 |
-| `4xl` | 24 | 12 |
+| `xs` | 4 | 2 |
+| `sm` | 6 | 4 |
+| `md` | 8 | 6 |
+| `lg` | 10 | 8 |
+| `xl` | 12 | 10 |
+| `2xl` | 16 | 12 |
+| `3xl` | 20 | 14 |
+| `4xl` | 24 | 16 |
 | `full` | 9999 | 9999 |
 
 Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 버튼은 같은 높이의 Button 단계를 쓰며, Tabs는 같은 높이의 Button 단계를 위쪽 두 모서리에 적용한다. Popover와 Toast, Banner는 바깥 모서리에 `radius/xl`을 사용한다.
+
+기본 모드의 사각 컴포넌트는 CSS `corner-shape`로 Figma의 Corner smoothing 100%에 가까운 윤곽을 적용합니다. 낮은 컨트롤과 넓은 표면은 직선으로 이어지는 구간의 길이에 맞춰 각각 보정합니다. Banner는 한 줄 높이를 기준으로 낮은 컨트롤과 같은 보정을 적용합니다. `corner-shape`를 지원하지 않는 브라우저와 `sharp` 모드는 표의 원호 반경을 사용합니다. 원과 알약 모양도 원호 반경을 사용합니다.
 
 겹친 모서리의 바깥 반경은 안쪽 반경에 둘 사이 여백을 더해 정한다. 정확히 일치하는 단계가 없으면 그보다 작은 단계 중 가장 큰 것을 쓰고, 바깥 반경은 `4xl`을 상한으로 둔다. 여백이 16px 이상이면 Card의 `2xl`, Dialog의 `3xl`처럼 컨테이너에 정해진 단계를 쓴다.
 
@@ -254,9 +256,7 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 | `border/focus` dark | brand/300 | brand/400 | focus 표시 3:1 |
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
 | notice 채움 위 글자 | `static/black` | `text/on-status`(흰색) | 노란 바탕 흰 글자 대비 부족 |
-| `shape`의 default 반경 `xs`~`3xl` | 위 radius 표의 default 값 | 2, 4, 6, 8, 10, 12, 14px | 기본 모서리 변경을 코드에 먼저 반영했다 |
-| `shape`의 sharp 반경 `lg`~`3xl` | 위 radius 표의 sharp 값 | 4, 6, 8, 10px | 각진 모서리 보정을 코드에 먼저 반영했다 |
-| `shape`의 `soft` 모드 | 제거. 기본 반경 적용 | `soft` 모드 유지 | 모드 제거를 코드에 먼저 반영했다 |
+| 기본 모드 모서리 곡선 | 크기 범주에 따른 CSS 근사 | Corner smoothing 100% | Figma는 양쪽 변의 여유에 따라 곡선을 조정합니다. |
 
 ## 6. What to check in Figma
 

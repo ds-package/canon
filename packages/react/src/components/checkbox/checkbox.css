@@ -21,7 +21,8 @@
   width: var(--spacing-250);
   height: var(--spacing-250);
   border: var(--border-width-default) solid var(--semantic-border-default);
-  border-radius: var(--radius-sm);
+  --canon-corner-radius: var(--radius-sm);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-surface-default);
   color: var(--semantic-text-inverse);
   place-items: center;

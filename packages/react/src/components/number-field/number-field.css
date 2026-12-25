@@ -10,7 +10,8 @@
 
 .canon-number-field-group[data-size="sm"] {
   height: var(--control-height-sm);
-  border-radius: var(--radius-lg);
+  --canon-corner-radius: var(--radius-lg);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-13-font-family);
   font-size: var(--typography-label-13-font-size);
   font-weight: var(--typography-label-13-font-weight);
@@ -20,7 +21,8 @@
 
 .canon-number-field-group[data-size="md"] {
   height: var(--control-height-md);
-  border-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-14-font-family);
   font-size: var(--typography-label-14-font-size);
   font-weight: var(--typography-label-14-font-weight);
@@ -30,7 +32,8 @@
 
 .canon-number-field-group[data-size="lg"] {
   height: var(--control-height-lg);
-  border-radius: var(--radius-2xl);
+  --canon-corner-radius: var(--radius-2xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-16-font-family);
   font-size: var(--typography-label-16-font-size);
   font-weight: var(--typography-label-16-font-weight);
@@ -40,7 +43,8 @@
 
 .canon-number-field-group[data-size="xl"] {
   height: var(--size-56);
-  border-radius: var(--radius-3xl);
+  --canon-corner-radius: var(--radius-3xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   font-family: var(--typography-label-16-font-family);
   font-size: var(--typography-label-16-font-size);
   font-weight: var(--typography-label-16-font-weight);

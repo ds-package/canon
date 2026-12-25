@@ -203,13 +203,26 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
   const names = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full']
   for (const [mode, values] of Object.entries({
     default: [0, 4, 6, 8, 10, 12, 16, 20, 24, 9999],
-    sharp: [0, 0, 0, 2, 2, 4, 4, 6, 12, 9999],
+    sharp: [0, 2, 4, 6, 8, 10, 12, 14, 16, 9999],
   })) {
     const variables = mode === 'default' ? rootVariables : declarationsFor(`[data-shape="${mode}"]`)
     names.forEach((name, index) => assert.equal(variables.get(`--radius-${name}`), `${values[index]}px`))
   }
   assert.deepEqual([...css.matchAll(/\[data-shape="([^"]+)"\]/g)].map(([, mode]) => mode), ['sharp'])
   assert.doesNotMatch(css, /--semantic-(?:spacing|radius|control-height|icon-size|border-width)-/)
+})
+
+test('corner smoothing is available in the default shape and disabled in sharp', () => {
+  const sharpVariables = declarationsFor('[data-shape="sharp"]')
+  for (const [role, scale, curve] of [
+    ['control', '1.07', 'superellipse(1.12)'],
+    ['surface', '1.8', 'superellipse(1.95)'],
+  ]) {
+    assert.equal(rootVariables.get(`--corner-${role}-scale`), scale)
+    assert.equal(rootVariables.get(`--corner-${role}-curve`), curve)
+    assert.equal(sharpVariables.get(`--corner-${role}-scale`), '1')
+    assert.equal(sharpVariables.get(`--corner-${role}-curve`), 'round')
+  }
 })
 
 test('readable text meets WCAG AA on its supported surfaces', () => {

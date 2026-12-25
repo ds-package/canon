@@ -1,0 +1,60 @@
+@supports (corner-shape: superellipse(1)) {
+  /* shortcut: 컨트롤과 표면별 측정값을 사용한다. CSS에서 자신의 상자 크기를 참조할 수 있으면 변 길이에 맞춰 보정한다. */
+  :where(
+    .canon-accordion-trigger,
+    .canon-banner,
+    .canon-button[data-size]:not([data-shape="round"]),
+    .canon-card,
+    .canon-checkbox-control,
+    .canon-clickable-card,
+    .canon-code,
+    .canon-dialog-close,
+    .canon-dialog-modal,
+    .canon-kbd,
+    .canon-menu-item,
+    .canon-menu-popover,
+    .canon-number-field-group[data-size],
+    .canon-pagination-control,
+    .canon-pagination-page,
+    .canon-popover,
+    .canon-segmented-control,
+    .canon-segmented-control-option,
+    .canon-select-item,
+    .canon-select-popover,
+    .canon-select-trigger[data-size],
+    .canon-selectable-card,
+    .canon-selectable-card:not([data-selection-mode="single"]) .canon-selectable-card-indicator,
+    .canon-skeleton:not([data-shape="circle"]),
+    .canon-slider:focus-visible,
+    .canon-tab,
+    .canon-tag,
+    .canon-text-area-input,
+    .canon-text-field-input[data-size],
+    .canon-toast,
+    .canon-tooltip
+  ) {
+    --canon-corner-scale: initial;
+    --canon-corner-curve: initial;
+    --canon-corner-rendered-radius: calc(var(--canon-corner-radius) * var(--canon-corner-scale, var(--corner-control-scale, 1)));
+    corner-shape: var(--canon-corner-curve, var(--corner-control-curve, round));
+  }
+
+  :where(
+    .canon-card,
+    .canon-clickable-card,
+    .canon-dialog-modal,
+    .canon-menu-item,
+    .canon-menu-popover,
+    .canon-popover,
+    .canon-segmented-control:not([data-size="sm"]),
+    .canon-segmented-control-option,
+    .canon-select-item,
+    .canon-select-popover,
+    .canon-selectable-card,
+    .canon-text-area-input,
+    .canon-toast
+  ) {
+    --canon-corner-scale: var(--corner-surface-scale, 1);
+    --canon-corner-curve: var(--corner-surface-curve, round);
+  }
+}

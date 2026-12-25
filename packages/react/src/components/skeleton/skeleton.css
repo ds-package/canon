@@ -1,14 +1,16 @@
 .canon-skeleton {
   display: block;
   block-size: var(--typography-body-14-font-size);
-  border-radius: var(--radius-sm);
+  --canon-corner-radius: var(--radius-sm);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-surface-tinted);
   animation: canon-skeleton-pulse var(--duration-600) var(--motion-transition-easing) infinite alternate;
 }
 
 .canon-skeleton[data-shape="rectangle"] {
   block-size: var(--spacing-800);
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }
 
 .canon-skeleton[data-shape="circle"] {

@@ -2,6 +2,16 @@
   "shape": {
     "$type": "dimension",
     "default": {
+      "corner": {
+        "control": {
+          "scale": { "$type": "number", "$value": 1.07 },
+          "curve": { "$type": "string", "$value": "superellipse(1.12)" }
+        },
+        "surface": {
+          "scale": { "$type": "number", "$value": 1.8 },
+          "curve": { "$type": "string", "$value": "superellipse(1.95)" }
+        }
+      },
       "radius": {
         "none": { "$value": "0px" },
         "xs": { "$value": "4px" },
@@ -16,17 +26,27 @@
       }
     },
     "sharp": {
+      "corner": {
+        "control": {
+          "scale": { "$type": "number", "$value": 1 },
+          "curve": { "$type": "string", "$value": "round" }
+        },
+        "surface": {
+          "scale": { "$type": "number", "$value": 1 },
+          "curve": { "$type": "string", "$value": "round" }
+        }
+      },
       "radius": {
         "none": { "$value": "0px" },
-        "xs": { "$value": "0px" },
-        "sm": { "$value": "0px" },
-        "md": { "$value": "2px" },
-        "lg": { "$value": "2px" },
-        "xl": { "$value": "4px" },
-        "2xl": { "$value": "4px" },
-        "3xl": { "$value": "6px" },
+        "xs": { "$value": "2px" },
+        "sm": { "$value": "4px" },
+        "md": { "$value": "6px" },
+        "lg": { "$value": "8px" },
+        "xl": { "$value": "10px" },
+        "2xl": { "$value": "12px" },
+        "3xl": { "$value": "14px" },
         "full": { "$value": "9999px" },
-        "4xl": { "$value": "12px" }
+        "4xl": { "$value": "16px" }
       }
     }
   }

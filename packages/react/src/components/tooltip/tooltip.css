@@ -1,6 +1,7 @@
 .canon-tooltip {
   max-inline-size: min(100%, calc(var(--spacing-400) * 8));
-  border-radius: var(--radius-md);
+  --canon-corner-radius: var(--radius-md);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: var(--semantic-background-inverse);
   color: var(--semantic-text-inverse);
   box-shadow: var(--shadow-lg);

@@ -14,7 +14,8 @@
   box-sizing: border-box;
   padding: var(--spacing-0) var(--spacing-150);
   border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-xl);
+  --canon-corner-radius: var(--radius-xl);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: transparent;
   color: var(--semantic-text-default);
   font-family: var(--typography-label-14-font-family);

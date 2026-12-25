@@ -158,7 +158,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | IconButton `variant` | `primary`, `secondary`, `quiet`. 기본 `secondary` | 계약과 같음 | 계약과 같음. 기본 `primary` | Figma 기본값만 다름 |
 | Button과 IconButton 기본 `size` | `lg` | 계약과 같음 | `xl` | Figma 기본값만 다름 |
 | Button 아이콘 | `leadingIcon`, `trailingIcon` 콘텐츠로 표현 | 계약과 같음 | `showLeadingIcon`, `showTrailingIcon` boolean | Figma authoring 전용 |
-| TextField, TextArea, Select의 `xl` 좌우 여백 | 컴포넌트별 크기 정의를 따름 | 16px. Button `xl`과 같은 간격 토큰 사용 | 12px | Figma 좌우 여백만 다름 |
+| TextField, TextArea, Select의 `xl` 좌우 여백 | 컴포넌트별 크기 정의를 따름 | 16px | 12px | Figma 좌우 여백만 다름 |
 
 Button과 IconButton 외 컴포넌트의 Figma는 Chakra UI에서 가져온 초안이며 디자인 정리 전입니다. 표에서 확인한 항목 외의 값은 아직 비교 기준으로 쓰지 않습니다.
 
