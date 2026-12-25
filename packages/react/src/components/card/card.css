@@ -1,7 +1,7 @@
 .canon-card {
   padding: var(--spacing-200);
   border: var(--border-width-default) solid var(--semantic-border-default);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-2xl);
   background: var(--semantic-surface-default);
   color: var(--semantic-text-default);
 }

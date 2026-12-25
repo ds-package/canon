@@ -129,14 +129,14 @@
 .canon-button[data-size="md"] {
   height: var(--control-height-md);
   padding: 0 var(--spacing-150);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   --canon-button-icon-size: var(--icon-size-18);
 }
 
 .canon-button[data-size="sm"] {
   height: var(--control-height-sm);
   padding: 0 var(--spacing-100);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--typography-label-13-font-family);
   font-size: var(--typography-label-13-font-size);
   font-weight: var(--typography-label-13-font-weight);

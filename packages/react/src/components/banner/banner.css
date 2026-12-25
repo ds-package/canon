@@ -4,7 +4,7 @@
   gap: var(--spacing-150);
   padding: var(--spacing-100) var(--spacing-150);
   border-inline-start: var(--border-width-strong) solid var(--canon-feedback-border-emphasis);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
   font-family: var(--typography-body-14-font-family);
   font-size: var(--typography-body-14-font-size);
   font-weight: var(--typography-body-14-font-weight);

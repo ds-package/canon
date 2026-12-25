@@ -7,8 +7,18 @@
 
 .canon-tab {
   border-block-end: var(--border-width-selected) solid transparent;
-  border-start-start-radius: var(--radius-md);
-  border-start-end-radius: var(--radius-md);
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-xl);
+}
+
+.canon-tabs[data-size="sm"] .canon-tab {
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+}
+
+.canon-tabs[data-size="lg"] .canon-tab {
+  border-start-start-radius: var(--radius-2xl);
+  border-start-end-radius: var(--radius-2xl);
 }
 
 .canon-tab[data-hovered] {
