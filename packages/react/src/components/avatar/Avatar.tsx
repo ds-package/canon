@@ -57,7 +57,7 @@ export function Avatar({ name, src, size = 'md', 'aria-hidden': hidden }: Avatar
     .flatMap((word) => word.match(/[\p{L}\p{N}]/u)?.[0] ?? [])
     .slice(0, 2)
     .join('')
-    .replace(/[a-z]/g, (letter) => letter.toUpperCase())
+    .toUpperCase()
 
   return (
     <span className="canon-avatar" data-size={size} role={hidden ? undefined : 'img'}
