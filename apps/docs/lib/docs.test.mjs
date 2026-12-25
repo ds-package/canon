@@ -63,6 +63,7 @@ test('component navigation metadata covers the complete authored component corpu
 
   assert.deepEqual(componentRoutes, [
     '/docs/components/accordion',
+    '/docs/components/aspect-ratio',
     '/docs/components/avatar-group',
     '/docs/components/avatar',
     '/docs/components/badge',
@@ -78,6 +79,8 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/divider',
     '/docs/components/empty-state',
     '/docs/components/field',
+    '/docs/components/form-layout',
+    '/docs/components/grid',
     '/docs/components/heading',
     '/docs/components/icon-button',
     '/docs/components/info-tip',
@@ -89,6 +92,7 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/popover',
     '/docs/components/progress-bar',
     '/docs/components',
+    '/docs/components/section',
     '/docs/components/segmented-control',
     '/docs/components/selectable-card-group',
     '/docs/components/selectable-card',

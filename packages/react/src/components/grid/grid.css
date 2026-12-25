@@ -1,0 +1,30 @@
+.canon-grid {
+  display: grid;
+}
+
+.canon-grid:is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.canon-grid[data-columns="1"] { grid-template-columns: minmax(0, 1fr); }
+.canon-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.canon-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.canon-grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.canon-grid[data-gap="0"] { gap: var(--spacing-0); }
+.canon-grid[data-gap="025"] { gap: var(--spacing-025); }
+.canon-grid[data-gap="050"] { gap: var(--spacing-050); }
+.canon-grid[data-gap="075"] { gap: var(--spacing-075); }
+.canon-grid[data-gap="100"] { gap: var(--spacing-100); }
+.canon-grid[data-gap="150"] { gap: var(--spacing-150); }
+.canon-grid[data-gap="200"] { gap: var(--spacing-200); }
+.canon-grid[data-gap="250"] { gap: var(--spacing-250); }
+.canon-grid[data-gap="300"] { gap: var(--spacing-300); }
+.canon-grid[data-gap="400"] { gap: var(--spacing-400); }
+.canon-grid[data-gap="500"] { gap: var(--spacing-500); }
+.canon-grid[data-gap="600"] { gap: var(--spacing-600); }
+.canon-grid[data-gap="800"] { gap: var(--spacing-800); }
+.canon-grid[data-gap="1000"] { gap: var(--spacing-1000); }
+.canon-grid[data-gap="1200"] { gap: var(--spacing-1200); }

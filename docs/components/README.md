@@ -54,6 +54,11 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [StatusDot](./status-dot.md) | `StatusDotProps` | `tone`, `aria-label`, `aria-hidden` | 상태를 작은 점으로 표시합니다. | 문서 있음 |
 | [Text](./text.md) | `TextProps` | `children`, `as`, `size`, `color`, `strong` | 본문의 글자 단계와 강조를 적용합니다. | 문서 있음 |
 | [Heading](./heading.md) | `HeadingProps` | `children`, `level`, `size`, `id` | 문서의 제목 계층과 시각 크기를 지정합니다. | 문서 있음 |
+| [AspectRatio](./aspect-ratio.md) | `AspectRatioProps` | `children`, `ratio` | 콘텐츠를 지정한 가로세로 비율에 담습니다. | 문서 있음 |
+| [Grid](./grid.md) | `GridProps` | `children`, `as`, `columns`, `gap` | 자식을 같은 너비의 열에 배치합니다. | 문서 있음 |
+| [FormLayout](./form-layout.md) | `FormLayoutProps` | `children`, `gap`, `actions` | 폼의 필드와 마지막 동작 줄을 한 열에 배치합니다. | 문서 있음 |
+| FormLayoutGroup | `FormLayoutGroupProps` | `children`, `label` | 폼에서 관련된 필드를 묶습니다. | 문서 있음 |
+| [Section](./section.md) | `SectionProps` | `children`, `title`, `description`, `level`, `action`, `gap`, `aria-label` | 제목과 설명, 내용을 페이지 구획으로 묶습니다. | 문서 있음 |
 | [Stack](./stack.md) | `StackProps` | `children`, `direction`, `gap`, `align` | 자식을 한 방향으로 쌓고 Canon 간격을 적용합니다. | 문서 있음 |
 | [Avatar](./avatar.md) | `AvatarProps` | `name`, `src`, `size`, `aria-hidden` | 사람이나 조직을 표시합니다. | 문서 있음 |
 | [Spinner](./spinner.md) | `SpinnerProps` | `size`, `aria-label`, `aria-hidden` | 완료 시점을 알 수 없는 진행 상태를 표시합니다. | 문서 있음 |

@@ -25,9 +25,15 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `strong` | Body Strong 스타일 적용 여부 | `false` | Text의 굵기를 높입니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
 | `level` | Heading의 제목 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 시각 크기를 정하는 데 쓰지 않습니다. |
 | `level` | EmptyState 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
+| `level` | Section 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
 | `columns` | Table의 고유 id, 머리말, 정렬, 행 머리말 여부가 담긴 열 배열 | 필수 | 열의 순서와 의미를 지정합니다. | 본문 행을 넣는 데 쓰지 않습니다. |
+| `ratio` | AspectRatio에서 사용할 가로세로 비율 | `1/1` | 미디어 영역의 비율을 예약합니다. | 원본 미디어를 변형하는 데 쓰지 않습니다. |
+| `columns` | Grid의 같은 너비 열 수. `1`부터 `4` | `2` | 항목을 정해진 열 수에 맞춰 배치합니다. | 뷰포트에 따른 열 변경에 쓰지 않습니다. |
+| `as` | Grid를 렌더할 요소. `'div' \| 'ul' \| 'ol'` | `div` | 목록이면 `ul` 또는 `ol`을 고릅니다. | ARIA grid 위젯에 쓰지 않습니다. |
+| `actions` | FormLayout의 마지막 동작 줄 | 기본 없음 | 폼 동작을 필드 다음에 배치합니다. | 제출 처리를 설정하는 데 쓰지 않습니다. |
+| `action` | Section의 머리말 동작 자리 | 기본 없음 | 구획 제목 곁에 동작을 배치합니다. | 구획 전체에 동작을 연결하는 데 쓰지 않습니다. |
 | `direction` | Stack의 배치 방향. `'vertical' \| 'horizontal'` | `vertical` | 자식을 한 방향으로 쌓습니다. | 키보드 이동 방향을 지정하는 데 쓰지 않습니다. |
-| `gap` | Stack 자식 사이 간격 토큰 단계 | `100` | 같은 Stack 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
+| `gap` | Stack, FormLayout, Grid, Section 자식 사이 간격 토큰 단계 | `100` | 같은 Stack, FormLayout, Grid, Section 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider는 `horizontal` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
@@ -76,6 +82,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
+| `label` | FormLayoutGroup의 비어 있지 않은 텍스트 | 관련 필드를 묶는 이름을 지정합니다. | 개별 필드의 이름을 대신하지 않습니다. |
 | `label` | Slider는 필수 텍스트 또는 rich content, ComboBox는 비어 있지 않은 텍스트 | 값 입력에 보이는 이름을 연결합니다. | placeholder로 대신하지 않습니다. |
 | `placeholder` | ComboBox 검색 입력 예시, 기본 없음 | 입력 전에 예시를 보여 줍니다. | 필수 레이블로 쓰지 않습니다. |
 | `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
@@ -84,6 +91,8 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `description` | EmptyState의 보조 설명 문자열, 기본 없음 | 콘텐츠가 비어 있는 이유나 다음 행동을 보충합니다. | 제목을 반복하지 않습니다. |
 | `caption` | Table의 비어 있지 않은 제목 문자열 | 표와 스크롤 영역에 이름을 제공합니다. | 열 머리말을 대신하지 않습니다. |
 | `previousLabel`, `nextLabel`, `getPageLabel` | Pagination 버튼 이름. 기본 `Previous`, `Next`, 번호를 받아 `Page 3`처럼 반환하는 함수 | 탐색 버튼의 이름을 서비스 언어에 맞춥니다. | 탐색 영역 자체의 이름을 대신하지 않습니다. |
+| `description` | Section의 보조 설명 문자열, 기본 없음 | 구획 제목 아래에 설명을 표시합니다. | 제목을 반복하지 않습니다. |
+| `title` | Section의 보이는 제목 문자열, 기본 없음 | 구획의 이름과 보이는 제목을 연결합니다. | 구획의 본문을 넣는 데 쓰지 않습니다. |
 | `title` | EmptyState의 비어 있지 않은 제목 문자열 | 비어 있는 영역의 이유나 상태를 표시합니다. | 설명이나 행동을 대신하지 않습니다. |
 | `errorMessage` | rich content, 기본 없음 | `invalid` 상태를 설명합니다. | `invalid` 없이 일반 helper text로 쓰지 않습니다. |
 | `leading`, `trailing` | 표시용 콘텐츠, 기본 없음 | ListItem 글자의 앞이나 뒤에 배치합니다. | 줄에 동작을 연결하는 데 쓰지 않습니다. |
