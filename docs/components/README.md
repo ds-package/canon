@@ -74,6 +74,10 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Tag](./tag.md) | `TagProps` | `children`, `tone`, `variant`, `onDismiss`, `dismissLabel` | 분류나 선택한 값을 표시합니다. | 문서 있음 |
 | [Slider](./slider.md) | `SliderProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `minValue`, `maxValue`, `step`, `name`, `value`, `defaultValue`, `onValueChange` | 범위 안에서 숫자 하나를 고릅니다. | 문서 있음 |
 | [Stepper](./stepper.md) | `StepperProps` | `label`, `items`, `current`, `completeLabel` | 순서가 있는 절차에서 현재 단계를 표시합니다. | 문서 있음 |
+| [ButtonGroup](./button-group.md) | `ButtonGroupProps` | `children`, `aria-label`, `aria-labelledby` | 관련 버튼을 한 줄에 붙입니다. | 문서 있음 |
+| [ToggleButtonGroup](./toggle-button-group.md) | `ToggleButtonGroupProps` | `children`, `values`, `value`, `defaultValue`, `onValueChange`, `aria-label`, `aria-labelledby` | 여러 버튼을 각각 켜고 끕니다. | 문서 있음 |
+| [AvatarGroup](./avatar-group.md) | `AvatarGroupProps` | `children`, `maxVisible`, `overflowLabel`, `aria-label`, `aria-labelledby` | 여러 사람이나 조직을 겹친 Avatar로 표시합니다. | 문서 있음 |
+| [VisuallyHidden](./visually-hidden.md) | `VisuallyHiddenProps` | `children` | 화면 배치에서 글자를 숨기고 보조 기술에 남깁니다. | 문서 있음 |
 | Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |

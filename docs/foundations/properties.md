@@ -32,6 +32,8 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider는 `horizontal` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
 | `shape` | `'text' \| 'rectangle' \| 'circle'` | `text` | Skeleton이 차지할 콘텐츠의 모양을 정합니다. | 불러오기 상태를 바꾸는 데 쓰지 않습니다. |
+| `maxVisible` | 표시 상한을 나타내는 양의 정수 | 모두 표시합니다. | AvatarGroup에서 앞에서부터 표시할 Avatar 수를 정합니다. | 사용자가 펼치는 동작을 설정하지 않습니다. |
+| `values` | 자식마다 대응하는 고유한 문자열 목록 | 필수 | ToggleButtonGroup 자식의 순서에 맞춰 값을 정합니다. | 현재 선택 상태를 나타내지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
@@ -59,6 +61,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `value`, `maxValue` | ProgressBar의 현재 진행량과 양의 유한한 최댓값. 진행량 기본 없음, 최댓값 기본 `100` | 0부터 최댓값까지 작업의 진행량을 표시합니다. 진행량을 모르면 `value`를 생략합니다. | 입력값이나 변경 알림으로 쓰지 않습니다. |
 | `page`, `pageCount`, `onPageChange` | Pagination의 1부터 시작하는 현재 페이지, 전체 페이지 수, 변경 알림 | 같은 영역에서 페이지 단위로 나눈 결과를 탐색합니다. | 결과가 비어 있거나 목적지가 별도 URL일 때는 쓰지 않습니다. |
 | `value`, `onValueChange` | Slider는 숫자, ComboBox는 선택 항목의 ID 또는 `null` | 현재 값과 변경 알림을 연결합니다. | 여러 값을 한 번에 지정하지 않습니다. |
+| `value`, `defaultValue`, `onValueChange` | 켜진 값의 배열과 변경 알림 | ToggleButtonGroup에서 여러 버튼의 선택을 관리합니다. | 버튼 하나의 선택 여부에는 checked를 씁니다. |
 | `checked`, `onCheckedChange` | boolean과 변경 알림 | Checkbox, Switch, ToggleButton의 선택 여부를 다룹니다. | Select나 RadioGroup의 선택 key에 쓰지 않습니다. |
 | `open`, `onOpenChange` | boolean과 변경 알림 | Dialog, Popover, Menu의 열림 여부를 다룹니다. | 단순 visibility나 interaction 상태에 쓰지 않습니다. |
 
@@ -68,6 +71,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 
 | 이름 | 값과 기본값 | 사용 | 사용하지 않는 조건 |
 | --- | --- | --- | --- |
+| `overflowLabel` | 나머지 개수를 읽는 문구, `{count}`에 개수를 넣습니다. | AvatarGroup에 maxVisible을 지정할 때 서비스 언어로 제공합니다. | 화면에 보이는 +N 형식을 바꾸지 않습니다. |
 | `children` | 텍스트 또는 rich content | 각 컴포넌트가 허용하는 label과 콘텐츠에 씁니다. | 보임 여부를 위한 `showChildren`을 만들지 않습니다. |
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |

@@ -1,0 +1,35 @@
+.canon-avatar-group {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--border-width-default);
+}
+
+.canon-avatar-group > :not(:first-child) {
+  margin-inline-start: calc(-1 * var(--spacing-050));
+}
+
+.canon-avatar-group > * {
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 0 var(--border-width-default) var(--semantic-border-emphasis);
+}
+
+.canon-avatar-group-overflow {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--size-32);
+  min-block-size: var(--size-32);
+  box-sizing: border-box;
+  padding-inline: var(--spacing-100);
+  background: var(--semantic-surface-tinted);
+  color: var(--semantic-text-default);
+  font-family: var(--typography-body-13-strong-font-family);
+  font-size: var(--typography-body-13-strong-font-size);
+  font-weight: var(--typography-body-13-strong-font-weight);
+  line-height: var(--typography-body-13-strong-line-height);
+}
+
+@media (forced-colors: active) {
+  .canon-avatar-group > * {
+    outline: var(--border-width-default) solid currentColor;
+  }
+}

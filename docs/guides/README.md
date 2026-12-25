@@ -42,6 +42,10 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Skeleton](../components/skeleton.md)은 불러올 콘텐츠의 모양을 미리 알 때 자리를 표시하는 데 쓴다.
 [Breadcrumb](../components/breadcrumb.md)은 계층형 사이트에서 현재 페이지와 상위 경로를 표시할 때 쓴다.
 [Accordion](../components/accordion.md)은 같은 페이지의 구역을 제목으로 접거나 펼칠 때 쓴다.
+[ButtonGroup](../components/button-group.md)은 관련 버튼을 한 줄에 붙여 표시할 때 쓴다.
+[ToggleButtonGroup](../components/toggle-button-group.md)은 여러 표시 옵션을 독립적으로 켜고 끌 때 쓴다.
+[AvatarGroup](../components/avatar-group.md)은 여러 사람이나 조직을 겹친 Avatar로 표시할 때 쓴다.
+[VisuallyHidden](../components/visually-hidden.md)은 화면 배치에서 글자를 숨기고 보조 기술에 남길 때 쓴다.
 
 [Tag](../components/tag.md)는 분류나 선택한 값을 표시한다.
 [Slider](../components/slider.md)는 범위 안의 값 하나를 고를 때 쓴다.

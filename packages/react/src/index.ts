@@ -126,3 +126,10 @@ export { Tag, type TagProps } from './components/tag/Tag'
 export { Slider, type SliderProps } from './components/slider/Slider'
 export { ComboBox, type ComboBoxProps } from './components/combo-box/ComboBox'
 export { Stepper, type StepperProps } from './components/stepper/Stepper'
+export { ButtonGroup, type ButtonGroupProps } from './components/button-group/ButtonGroup'
+
+export { ToggleButtonGroup, type ToggleButtonGroupProps } from './components/toggle-button-group/ToggleButtonGroup'
+
+export { AvatarGroup, type AvatarGroupProps } from './components/avatar-group/AvatarGroup'
+
+export { VisuallyHidden, type VisuallyHiddenProps } from './components/visually-hidden/VisuallyHidden'
