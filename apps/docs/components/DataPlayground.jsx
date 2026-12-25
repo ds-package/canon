@@ -68,7 +68,7 @@ export function TablePlayground() {
       <Table
         caption="주간 보고서"
         columns={[
-          { id: 'title', label: '제목' },
+          { id: 'title', label: '제목', rowHeader: true },
           { id: 'date', label: '작성 날짜' },
           { id: 'views', label: '조회 수', align: 'end' },
         ]}

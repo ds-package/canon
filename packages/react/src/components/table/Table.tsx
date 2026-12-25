@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 export interface TableProps {
   caption: string
-  columns: readonly { id: string; label: string; align?: 'start' | 'end' }[]
+  columns: readonly { id: string; label: string; align?: 'start' | 'end'; rowHeader?: boolean }[]
   rows: readonly { id: string; cells: readonly ReactNode[] }[]
 }
 
@@ -23,7 +23,7 @@ export interface TableProps {
  *
  * ### 예시
  * ```tsx
- * <Table caption="보고서" columns={[{ id: "title", label: "제목" }]} rows={[]} />
+ * <Table caption="보고서" columns={[{ id: "title", label: "제목" }]} rows={[{ id: "weekly", cells: ["주간 보고서"] }]} />
  * ```
  */
 export function Table({ caption, columns, rows }: TableProps) {
@@ -53,8 +53,10 @@ export function Table({ caption, columns, rows }: TableProps) {
         <tbody>
           {rows.map(({ id, cells }) => (
             <tr key={id}>
-              {columns.map((column, index) => (
-                <td key={column.id} data-align={column.align ?? 'start'}>{cells[index]}</td>
+              {columns.map(({ id: columnId, align = 'start', rowHeader }, index) => rowHeader ? (
+                <th key={columnId} scope="row" data-align={align}>{cells[index]}</th>
+              ) : (
+                <td key={columnId} data-align={align}>{cells[index]}</td>
               ))}
             </tr>
           ))}

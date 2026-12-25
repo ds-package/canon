@@ -1,19 +1,82 @@
-.canon-pagination,
-.canon-pagination-item {
+.canon-pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-050);
 }
 
-.canon-pagination {
-  flex-wrap: wrap;
+.canon-pagination-page,
+.canon-pagination-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--control-height-md);
+  box-sizing: border-box;
+  padding: var(--spacing-0) var(--spacing-150);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--semantic-text-default);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  line-height: var(--typography-label-14-line-height);
+  cursor: pointer;
 }
 
-.canon-pagination-item {
-  color: var(--semantic-text-low);
-}
-
-.canon-pagination-page {
+.canon-pagination-page,
+.canon-pagination-ellipsis {
+  display: inline-grid;
+  place-items: center;
   min-inline-size: var(--control-height-md);
   font-variant-numeric: tabular-nums;
+}
+
+.canon-pagination-ellipsis {
+  box-sizing: border-box;
+  padding-inline: var(--spacing-150);
+  border: var(--border-width-default) solid transparent;
+  color: var(--semantic-text-low);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+}
+
+.canon-pagination [data-page-count] > span,
+.canon-pagination [data-page-count]::before {
+  grid-area: 1 / 1;
+}
+
+/* 가장 긴 페이지 번호에 맞춰 번호와 줄임표 자리를 같은 너비로 유지한다. */
+.canon-pagination [data-page-count]::before {
+  content: attr(data-page-count);
+  visibility: hidden;
+}
+
+.canon-pagination-page[aria-current="page"] {
+  border-color: currentColor;
+  background: var(--semantic-control-neutral);
+}
+
+.canon-pagination-page[data-hovered],
+.canon-pagination-control[data-hovered] {
+  background: var(--semantic-overlay-hover);
+}
+
+.canon-pagination-page[data-pressed],
+.canon-pagination-control[data-pressed] {
+  background: var(--semantic-overlay-pressed);
+}
+
+.canon-pagination-page[data-focus-visible],
+.canon-pagination-control[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--border-width-focus);
+}
+
+.canon-pagination-control[aria-disabled="true"] {
+  border-color: var(--semantic-border-disabled);
+  background: var(--semantic-control-disabled);
+  color: var(--semantic-text-disabled);
+  cursor: not-allowed;
 }

@@ -30,3 +30,11 @@ test.each([
 ] as const)('rejects invalid props %j', (props, message) => {
   expect(() => render(<Table {...{ caption: '주간 보고서', columns, rows, ...props }} />)).toThrow(message)
 })
+
+test('renders a designated body column as a row header', () => {
+  render(<Table caption="주간 보고서" columns={[{ ...columns[0], rowHeader: true }, columns[1]]} rows={rows} />)
+  const rowHeader = screen.getByRole('rowheader', { name: '12월 요약' })
+  expect(rowHeader.getAttribute('scope')).toBe('row')
+  expect(screen.getByRole('columnheader', { name: '제목' }).getAttribute('scope')).toBe('col')
+  expect(screen.getByRole('cell', { name: '128' })).toBeTruthy()
+})

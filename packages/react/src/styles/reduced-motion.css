@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: reduce) {
-  .canon-progress-bar[data-indeterminate],
+  .canon-progress-bar-indicator,
   .canon-button-spinner,
   .canon-spinner,
   .canon-dialog-overlay,

@@ -1,7 +1,5 @@
 import { Button as AriaButton } from 'react-aria-components'
 
-import { Button } from '../button/Button'
-
 export interface PaginationProps {
   'aria-label': string
   page: number
@@ -51,39 +49,47 @@ export function Pagination({
     throw new Error('Pagination requires onPageChange and getPageLabel functions')
   }
 
-  const pages = pageCount <= 5
+  const pages = pageCount <= 7
     ? Array.from({ length: pageCount }, (_, index) => index + 1)
-    : [...new Set([1, page - 1, page, page + 1, pageCount])].filter((number) => number >= 1 && number <= pageCount)
+    : page <= 4
+      ? [1, 2, 3, 4, 5, 'end-gap', pageCount]
+      : page >= pageCount - 3
+        ? [1, 'start-gap', pageCount - 4, pageCount - 3, pageCount - 2, pageCount - 1, pageCount]
+        : [1, 'start-gap', page - 1, page, page + 1, 'end-gap', pageCount]
 
   return (
     <nav className="canon-pagination" aria-label={label}>
-      <Button size="md" variant="quiet" disabled={page === 1} onPress={() => onPageChange(page - 1)}>
+      <AriaButton className="canon-pagination-control" aria-disabled={page === 1 || undefined} onPress={() => {
+        if (page > 1) onPageChange(page - 1)
+      }}>
         {previousLabel}
-      </Button>
-      {pages.map((number, index) => {
+      </AriaButton>
+      {pages.map((number) => {
+        if (typeof number === 'string') {
+          return <span className="canon-pagination-ellipsis" aria-hidden data-page-count={pageCount} key={number}><span>…</span></span>
+        }
         const pageLabel = getPageLabel(number)
         if (typeof pageLabel !== 'string' || !pageLabel.trim()) {
           throw new Error('Pagination requires getPageLabel to return a non-empty label')
         }
         return (
-          <span className="canon-pagination-item" key={number}>
-            {index > 0 && number - pages[index - 1] > 1 && <span aria-hidden>…</span>}
-            <AriaButton
-              className="canon-button canon-pagination-page"
-              data-variant={number === page ? 'secondary' : 'quiet'}
-              data-size="md"
-              aria-label={pageLabel}
-              aria-current={number === page ? 'page' : undefined}
-              onPress={() => { if (number !== page) onPageChange(number) }}
-            >
-              {number}
-            </AriaButton>
-          </span>
+          <AriaButton
+            key={number}
+            className="canon-pagination-page"
+            data-page-count={pageCount}
+            aria-label={pageLabel}
+            aria-current={number === page ? 'page' : undefined}
+            onPress={() => { if (number !== page) onPageChange(number) }}
+          >
+            <span>{number}</span>
+          </AriaButton>
         )
       })}
-      <Button size="md" variant="quiet" disabled={page === pageCount} onPress={() => onPageChange(page + 1)}>
+      <AriaButton className="canon-pagination-control" aria-disabled={page === pageCount || undefined} onPress={() => {
+        if (page < pageCount) onPageChange(page + 1)
+      }}>
         {nextLabel}
-      </Button>
+      </AriaButton>
     </nav>
   )
 }

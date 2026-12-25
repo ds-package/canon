@@ -24,8 +24,19 @@ test('exposes a named value and bounds and removes the value when progress is un
 test.each([
   [{ 'aria-label': ' ' }, 'ProgressBar requires a non-empty aria-label'],
   [{ maxValue: 0 }, 'ProgressBar requires a positive finite maxValue'],
-  [{ value: Infinity }, 'ProgressBar requires value to be between 0 and maxValue'],
-  [{ value: 6, maxValue: 5 }, 'ProgressBar requires value to be between 0 and maxValue'],
 ] as const)('rejects invalid props %j', (props, message) => {
   expect(() => render(<ProgressBar {...{ 'aria-label': '업로드', ...props }} />)).toThrow(message)
+})
+
+test.each([
+  [-1, 0],
+  [6, 5],
+  [NaN, 0],
+  [-Infinity, 0],
+  [Infinity, 5],
+])('renders value %s as %s within the known range', (value, expected) => {
+  render(<ProgressBar aria-label="업로드" value={value} maxValue={5} />)
+  const progress = screen.getByRole<HTMLProgressElement>('progressbar', { name: '업로드', value: { now: expected } })
+  expect(progress.value).toBe(expected)
+  expect(progress.hasAttribute('data-indeterminate')).toBe(false)
 })

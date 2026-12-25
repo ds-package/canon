@@ -31,20 +31,21 @@ export function ProgressBar({ 'aria-label': label, value, maxValue = 100 }: Prog
   if (!Number.isFinite(maxValue) || maxValue <= 0) {
     throw new Error('ProgressBar requires a positive finite maxValue')
   }
-  if (value !== undefined && (!Number.isFinite(value) || value < 0 || value > maxValue)) {
-    throw new Error('ProgressBar requires value to be between 0 and maxValue')
-  }
+  const progress = value === undefined ? undefined : Math.min(maxValue, Math.max(0, Number.isNaN(value) ? 0 : value))
 
   return (
-    <progress
-      className="canon-progress-bar"
-      data-indeterminate={value === undefined || undefined}
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={maxValue}
-      aria-valuenow={value}
-      max={maxValue}
-      value={value}
-    />
+    <span className="canon-progress-bar-track">
+      <progress
+        className="canon-progress-bar"
+        data-indeterminate={progress === undefined || undefined}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={maxValue}
+        aria-valuenow={progress}
+        max={maxValue}
+        value={progress}
+      />
+      {progress === undefined && <span className="canon-progress-bar-indicator" aria-hidden />}
+    </span>
   )
 }

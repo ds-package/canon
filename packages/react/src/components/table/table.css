@@ -4,6 +4,7 @@
 
 .canon-table-scroll:focus-visible {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 .canon-table {
@@ -34,11 +35,11 @@
   white-space: nowrap;
 }
 
-.canon-table th {
+.canon-table th[scope="col"] {
   background: var(--semantic-surface-tinted);
 }
 
-.canon-table [data-align="end"] {
+.canon-table :is(th, td)[data-align="end"] {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
