@@ -187,6 +187,32 @@ test('packed packages work from a consumer project', async (t) => {
     ], consumerDir), 'function,function,function,function,function')
   }
 
+  for (const [flags, source] of [
+    [['--input-type=module'], "import * as canon from '@canon/react'"],
+    [[], "const canon = require('@canon/react')"],
+  ]) {
+    const names = ['Tag', 'Slider', 'ComboBox', 'Stepper']
+    assert.equal(run('node', [...flags, '-e',
+      `${source}; process.stdout.write(${JSON.stringify(names)}.map(name => typeof canon[name]).join(','))`,
+    ], consumerDir), 'function,function,function,function')
+  }
+
+  const renderedSelectionSteps = run('node', ['--input-type=module', '-e', `
+    import { createElement as h } from 'react';
+    import { renderToString } from 'react-dom/server';
+    import { Tag, Slider, ComboBox, SelectItem, Stepper } from '@canon/react';
+    process.stdout.write(renderToString(h('div', null,
+      h(Tag, null, 'Design'),
+      h(Slider, { label: 'Volume' }),
+      h(ComboBox, { label: 'Fruit' }, h(SelectItem, { id: 'apple' }, 'Apple')),
+      h(Stepper, { label: 'Checkout', items: ['Cart'], current: 'Cart' })
+    )));
+  `], consumerDir)
+  assert.match(renderedSelectionSteps, /class="canon-tag /)
+  assert.match(renderedSelectionSteps, /type="range"/)
+  assert.match(renderedSelectionSteps, /role="combobox"/)
+  assert.match(renderedSelectionSteps, /aria-current="step"/)
+
   const renderedButton = run(
     'node',
     [
@@ -350,6 +376,9 @@ test('packed packages work from a consumer project', async (t) => {
     assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
   }
   for (const component of ['avatar', 'skeleton', 'breadcrumb', 'accordion']) {
+    assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
+  }
+  for (const component of ['tag', 'slider', 'combo-box', 'stepper']) {
     assert.match(reactCss, new RegExp(`\\.canon-${component}\\s*\\{`))
   }
   const dialogOverlay = reactCss.match(/\.canon-dialog-overlay\s*\{([^}]+)\}/)?.[1]

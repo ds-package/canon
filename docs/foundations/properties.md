@@ -77,6 +77,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `src` | 이미지 URL, 기본 없음 | Avatar의 이미지 원천을 지정합니다. | 이동할 목적지를 넣는 데 쓰지 않습니다. |
 | `items` | 상위 경로의 링크 데이터 배열 | Breadcrumb에 상위 경로를 바깥부터 안쪽 순서로 지정합니다. | 현재 페이지를 넣는 데 쓰지 않습니다. |
 | `current` | 비어 있지 않은 텍스트 | Breadcrumb의 현재 페이지 이름을 표시합니다. | 링크의 목적지를 넣는 데 쓰지 않습니다. |
+| `items`, `current` | 고유한 단계 이름 목록과 현재 단계 이름 | Stepper에서 순서와 현재 위치를 표시합니다. | 단계 이동 동작을 연결하지 않습니다. |
 | `title` | 비어 있지 않은 텍스트 | AccordionItem의 보이는 제목과 버튼 이름을 정합니다. | 펼친 구역의 본문을 넣는 데 쓰지 않습니다. |
 | 접근 가능한 이름 | 텍스트. IconButton은 필수 | Button 계열의 이름을 제공합니다. | 보이는 label이 있으면 이름을 중복하지 않습니다. |
 
@@ -88,6 +89,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | --- | --- | --- | --- |
 | `onPress` | action, 기본 없음 | Button, IconButton, MenuItem의 동작을 연결합니다. | 링크 이동에 쓰지 않습니다. |
 | `onDismiss` | `() => void` | Banner에 닫기 버튼을 추가하고 닫기 요청을 전달합니다. | Banner가 닫힐 때만 호출합니다. |
+| `onDismiss`, `dismissLabel` | 함수와 비어 있지 않은 지우기 버튼 이름 | Tag에서 지우기 요청을 처리할 때 함께 지정합니다. | 표시 전용 Tag에는 지정하지 않습니다. |
 | `duration` | 밀리초, 기본 5,000 | Toast의 자동 닫힘 시간을 정합니다. | 보조 동작이 있는 Toast에는 적용하지 않습니다. |
 | `action` | `{ label: string; onPress: () => void }`, 기본 없음 | Toast의 보조 동작을 연결합니다. | 닫기 버튼을 대신하지 않습니다. |
 | `minValue`, `maxValue`, `step` | 숫자, 기본 없음 | NumberField의 입력 범위를 정합니다. | 식별자에 쓰지 않습니다. |

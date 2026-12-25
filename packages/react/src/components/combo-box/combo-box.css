@@ -1,0 +1,8 @@
+.canon-combo-box {
+  min-inline-size: 0;
+}
+
+.canon-combo-box .canon-text-field-input:focus-visible {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-025);
+}

@@ -112,3 +112,8 @@ export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps 
 export { Avatar, type AvatarProps } from './components/avatar/Avatar'
 export { Breadcrumb, type BreadcrumbProps } from './components/breadcrumb/Breadcrumb'
 export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton'
+
+export { Tag, type TagProps } from './components/tag/Tag'
+export { Slider, type SliderProps } from './components/slider/Slider'
+export { ComboBox, type ComboBoxProps } from './components/combo-box/ComboBox'
+export { Stepper, type StepperProps } from './components/stepper/Stepper'

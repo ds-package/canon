@@ -34,6 +34,7 @@
 ### components/
 - `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `ContentNavigationPlayground.jsx`: Accordion, Avatar, Breadcrumb, Skeleton 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
+- `SelectionStepsPlayground.jsx`: ComboBox, Slider, Stepper, Tag 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
 - `ContentNavigationPlayground.jsx`는 서버 컴포넌트로 유지해 정적 빌드에서 `@canon/react`의 서버 컴포넌트 import를 검증한다.
 - `PrimitivesPlayground.jsx`: Text, Heading, Stack 예제가 테마 전환과 미리보기 틀을 공유한다.
 - `FeedbackPlayground.jsx`: Badge, Banner, Spinner, Toast 예제가 테마 전환과 미리보기 틀을 공유한다.

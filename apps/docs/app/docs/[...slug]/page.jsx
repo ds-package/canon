@@ -14,8 +14,13 @@ import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
 
 import { CardPlayground, DividerPlayground, LinkPlayground, ListItemPlayground } from '../../../components/ContentPlayground.jsx'
 import { AccordionPlayground, AvatarPlayground, BreadcrumbPlayground, SkeletonPlayground } from '../../../components/ContentNavigationPlayground.jsx'
+import { ComboBoxPlayground, SliderPlayground, StepperPlayground, TagPlayground } from '../../../components/SelectionStepsPlayground.jsx'
 
 const playgrounds = {
+  '/docs/components/combo-box': ComboBoxPlayground,
+  '/docs/components/slider': SliderPlayground,
+  '/docs/components/stepper': StepperPlayground,
+  '/docs/components/tag': TagPlayground,
   '/docs/components/accordion': AccordionPlayground,
   '/docs/components/avatar': AvatarPlayground,
   '/docs/components/breadcrumb': BreadcrumbPlayground,
