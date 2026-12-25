@@ -19,7 +19,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | --- | --- | --- | --- | --- |
 | `variant` | 컴포넌트의 스타일. Button 계열은 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'`, Card는 `'default' \| 'tinted'` | 컴포넌트별로 정합니다. | 동작 컴포넌트는 쓰임에 맞는 스타일 하나를 고릅니다. 상태 표시 컴포넌트는 면 처리를 고릅니다. Card는 표면을 고릅니다. | 외곽 형태와 interaction 상태를 값에 섞지 않습니다. |
 | `tone` | 상태 표시 컴포넌트의 의미색. 값은 해당 컴포넌트를 만들 때 정합니다. | 컴포넌트별로 정합니다. | Badge, Tag, Alert처럼 면 처리와 의미색을 따로 고르는 컴포넌트에 씁니다. | Button과 IconButton에는 두지 않습니다. |
-| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, field와 Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
+| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, TextField, TextArea, Select, NumberField는 `'sm' \| 'md' \| 'lg' \| 'xl'`, Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `as` | Text를 렌더할 요소. `'span' \| 'p'` | `span` | 문단에서 `p`를 씁니다. | 제목 계층을 표현하는 데 쓰지 않습니다. |
 | `color` | Text의 글자 색 역할. `'default' \| 'low'` | `default` | 일반 표면 위 본문과 보조 설명을 구분합니다. | 상태나 상호작용을 표현하는 데 쓰지 않습니다. |
 | `strong` | Body Strong 스타일 적용 여부 | `false` | Text의 굵기를 높입니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
@@ -131,7 +131,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 
 #### React differences
 
-공통 계약을 아직 React에 옮기지 않은 항목입니다. 각 컴포넌트 문서는 현재 React 값을 설명합니다. Figma 칸은 2026-11-23에 Canon Figma 파일에서 직접 읽은 값입니다.
+공통 계약을 아직 React에 옮기지 않은 항목입니다. 각 컴포넌트 문서는 현재 React 값을 설명합니다. Button과 IconButton 행의 Figma 값은 2026-11-23에 Canon Figma 파일에서 직접 읽었습니다. 입력의 좌우 여백은 2026-12-25에 공유된 Figma 값을 기록합니다.
 
 | 항목 | 공통 계약 | 현재 React | Figma | 상태 |
 | --- | --- | --- | --- | --- |
@@ -139,8 +139,9 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | IconButton `variant` | `primary`, `secondary`, `quiet`. 기본 `secondary` | 계약과 같음 | 계약과 같음. 기본 `primary` | Figma 기본값만 다름 |
 | Button과 IconButton 기본 `size` | `lg` | 계약과 같음 | `xl` | Figma 기본값만 다름 |
 | Button 아이콘 | `leadingIcon`, `trailingIcon` 콘텐츠로 표현 | 계약과 같음 | `showLeadingIcon`, `showTrailingIcon` boolean | Figma authoring 전용 |
+| TextField, TextArea, Select의 `xl` 좌우 여백 | 컴포넌트별 크기 정의를 따름 | 16px. Button `xl`과 같은 간격 토큰 사용 | 12px | Figma 좌우 여백만 다름 |
 
-Button과 IconButton 외 컴포넌트의 Figma는 Chakra UI에서 가져온 초안이며 디자인 정리 전입니다. 이 컴포넌트들의 Figma 값은 아직 비교 기준으로 쓰지 않습니다.
+Button과 IconButton 외 컴포넌트의 Figma는 Chakra UI에서 가져온 초안이며 디자인 정리 전입니다. 표에서 확인한 항목 외의 값은 아직 비교 기준으로 쓰지 않습니다.
 
 React는 2026-11-23에 기본값을 반영했습니다. Figma도 같은 날 `tone`을 없애고 네 variant로 다시 묶었습니다. Figma 기본값은 component set의 왼쪽 위 variant로 정해지므로 정렬 규칙상 `primary`, `xl`로 표시됩니다.
 

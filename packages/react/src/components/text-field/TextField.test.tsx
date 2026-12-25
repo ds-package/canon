@@ -116,7 +116,7 @@ test('associates description and validation error with the input', () => {
 })
 
 test('exposes every documented size through the DOM contract', () => {
-  for (const size of ['sm', 'md', 'lg'] as const) {
+  for (const size of ['sm', 'md', 'lg', 'xl'] as const) {
     const { unmount } = render(<TextField label={size} size={size} />)
     expect(screen.getByLabelText(size).getAttribute('data-size')).toBe(size)
     unmount()

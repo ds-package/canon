@@ -1,10 +1,11 @@
 'use client'
 
-import { Field } from '@canon/react'
+import { Button, Field, NumberField, Select, SelectItem, TextArea, TextField } from '@canon/react'
 import { useEffect, useState } from 'react'
 import { fieldPlaygroundStates, getFieldPlaygroundModel } from '../lib/field-playground.mjs'
 
 export function FieldPlayground() {
+  const [size, setSize] = useState('lg')
   const [state, setState] = useState('basic')
   const [dark, setDark] = useState(false)
   const [resetCount, setResetCount] = useState(0)
@@ -22,6 +23,7 @@ export function FieldPlayground() {
   }, [theme])
 
   function reset() {
+    setSize('lg')
     setState('basic')
     setDark(false)
     setResetCount((count) => count + 1)
@@ -87,6 +89,34 @@ export function FieldPlayground() {
         </div>
       </div>
       <pre className="playground-code"><code>{jsx}</code></pre>
+      <section className="playground-preview" aria-label="입력 크기 비교">
+        <div className="playground-controls">
+          <label>
+            비교 크기
+            <select value={size} onChange={(event) => setSize(event.target.value)}>
+              {['sm', 'md', 'lg', 'xl'].map((value) => (
+                <option key={value} value={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="playground-input-size-stage">
+          {[size, 'xl'].map((value, index) => (
+            <div className="playground-input-size-column" key={index}>
+              <div><TextField label={`TextField · ${value}`} size={value} placeholder="이메일" /></div>
+              <div><TextArea label={`TextArea · ${value}`} size={value} rows={2} placeholder="메모" /></div>
+              <div>
+                <Select label={`Select · ${value}`} size={value} placeholder="도시 선택">
+                  <SelectItem id="seoul">서울</SelectItem>
+                  <SelectItem id="busan">부산</SelectItem>
+                </Select>
+              </div>
+              <div><NumberField label={`NumberField · ${value}`} size={value} defaultValue={1} /></div>
+            </div>
+          ))}
+          <Button size="xl">Button · xl</Button>
+        </div>
+      </section>
     </section>
   )
 }

@@ -13,7 +13,7 @@ import {
   Text,
 } from 'react-aria-components'
 
-export type SelectSize = 'sm' | 'md' | 'lg'
+export type SelectSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface SelectBaseProps {
   children: ReactElement<SelectItemProps> | ReactElement<SelectItemProps>[]

@@ -8,7 +8,7 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components'
 
-export type TextFieldSize = 'sm' | 'md' | 'lg'
+export type TextFieldSize = 'sm' | 'md' | 'lg' | 'xl'
 export type TextFieldType = 'text' | 'search' | 'email' | 'password' | 'url' | 'tel'
 
 interface TextFieldBaseProps {

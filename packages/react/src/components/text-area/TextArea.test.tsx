@@ -90,7 +90,7 @@ test('associates description and validation error with the textarea', () => {
 })
 
 test('exposes every documented size through the DOM contract', () => {
-  for (const size of ['sm', 'md', 'lg'] as const) {
+  for (const size of ['sm', 'md', 'lg', 'xl'] as const) {
     const { unmount } = render(<TextArea label={size} size={size} />)
     expect(screen.getByRole('textbox', { name: size }).getAttribute('data-size')).toBe(size)
     unmount()

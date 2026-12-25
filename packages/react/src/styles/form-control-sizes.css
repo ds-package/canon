@@ -33,3 +33,15 @@
   letter-spacing: var(--typography-label-16-letter-spacing);
   line-height: var(--typography-label-16-line-height);
 }
+
+.canon-select-trigger[data-size="xl"],
+.canon-text-field-input[data-size="xl"] {
+  height: var(--size-56);
+  padding: 0 var(--spacing-200);
+  border-radius: var(--radius-3xl);
+  font-family: var(--typography-label-16-font-family);
+  font-size: var(--typography-label-16-font-size);
+  font-weight: var(--typography-label-16-font-weight);
+  letter-spacing: var(--typography-label-16-letter-spacing);
+  line-height: var(--typography-label-16-line-height);
+}

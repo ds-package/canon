@@ -70,6 +70,24 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   justify-content: center;
   gap: var(--spacing-100);
 }
+.playground-input-size-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: start;
+  gap: var(--spacing-200);
+  padding: var(--spacing-200);
+}
+.playground-input-size-column {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.playground-input-size-stage > .canon-button { grid-row: 1; grid-column: 3; align-self: end; }
+@media (max-width: 680px) {
+  .playground-input-size-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .playground-input-size-stage > .canon-button { grid-row: 5; grid-column: 1 / -1; justify-self: start; }
+}
+
 .playground-field-stage > .canon-field { width: min(100%, 36ch); }
 .playground-field-stage .canon-text-field-input[aria-invalid="true"] { border-color: var(--semantic-status-negative-default); }
 .playground-field-stage .canon-text-field-input:disabled {
