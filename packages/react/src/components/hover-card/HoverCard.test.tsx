@@ -84,18 +84,24 @@ test('주소 없는 트리거는 거부한다', () => {
     .toThrow('HoverCard requires a trigger with a non-empty href')
 })
 
-test('트리거는 포커스 이동에 따른 스크롤 이벤트 뒤에 연다', () => {
-  vi.useFakeTimers()
+test('키보드로 열면 포커스 이동 뒤의 스크롤에도 유지한다', () => {
   const trigger = preview()
   act(() => trigger.focus())
-  expect(trigger.getAttribute('aria-expanded')).toBe('false')
-  act(() => {
-    vi.advanceTimersToNextFrame()
-    fireEvent.scroll(document)
-    vi.advanceTimersToNextFrame()
-  })
+  expect(trigger.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.scroll(document)
+  fireEvent.scroll(document)
   expect(document.activeElement).toBe(trigger)
   expect(screen.getByRole('link', { name: '요약' })).toBeTruthy()
+})
+
+test('포인터로 열면 스크롤에 닫는다', () => {
+  vi.useFakeTimers()
+  const trigger = preview()
+  fireEvent.pointerOver(trigger, { pointerType: 'mouse' })
+  act(() => vi.advanceTimersByTime(1500))
+  expect(trigger.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.scroll(document)
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
 })
 
 test('클릭 포커스가 남아도 포인터로 연 카드는 포인터가 떠나면 닫는다', () => {

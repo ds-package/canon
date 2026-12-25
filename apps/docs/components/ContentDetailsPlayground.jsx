@@ -69,7 +69,7 @@ export function MetadataListPlayground() {
         </Stack>
         <Stack gap="100">
           <Text strong>세로</Text>
-          <MetadataList gap="050">
+          <MetadataList gap="150">
             <MetadataListItem label="형식">PDF</MetadataListItem>
             <MetadataListItem label="언어">한국어</MetadataListItem>
           </MetadataList>

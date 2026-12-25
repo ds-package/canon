@@ -39,14 +39,10 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const hovered = useRef(false)
   const keyboardFocus = useRef(false)
-  const focusFrame = useRef<number>(undefined)
   const pressedWithPointer = useRef(false)
   const [open, setOpen] = useState(false)
 
-  useEffect(() => () => {
-    clearTimeout(timer.current)
-    if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current)
-  }, [])
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   function closeOnEscape(event: KeyboardEvent | ReactKeyboardEvent) {
     if (event.key !== 'Escape' || event.defaultPrevented) return
@@ -101,20 +97,12 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
         if (pressedWithPointer.current || event.currentTarget.contains(event.relatedTarget)) return
         keyboardFocus.current = true
         clearTimeout(timer.current)
-        const link = event.target
-        // 포커스가 일으킨 스크롤 이벤트가 전달된 다음 프레임에 연다.
-        focusFrame.current = requestAnimationFrame(() => {
-          focusFrame.current = requestAnimationFrame(() => {
-            focusFrame.current = undefined
-            if (keyboardFocus.current && link.ownerDocument.activeElement === link) setOpen(true)
-          })
-        })
+        setOpen(true)
       }}
       onBlur={(event) => {
         pressedWithPointer.current = false
         if (event.currentTarget.contains(event.relatedTarget)) return
         keyboardFocus.current = false
-        if (focusFrame.current !== undefined) cancelAnimationFrame(focusFrame.current)
         if (hovered.current) return
         clearTimeout(timer.current)
         setOpen(false)
@@ -131,7 +119,10 @@ export function HoverCard({ trigger, children }: HoverCardProps) {
           className="canon-hover-card-popover"
           isNonModal
           isOpen
-          onOpenChange={setOpen}
+          onOpenChange={(next) => {
+            // 키보드로 열었을 때는 스크롤 요청보다 포커스 이탈과 Escape를 따른다.
+            if (next || !keyboardFocus.current) setOpen(next)
+          }}
           placement="bottom start"
           triggerRef={anchor}
           // shortcut: 트리거 뒤의 Tab 순서를 위해 포털 위치를 지정한다. React Aria에서 이 prop을 제거하면 PortalProvider로 옮긴다.
