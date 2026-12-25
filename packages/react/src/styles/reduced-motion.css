@@ -14,3 +14,10 @@
     transition: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .canon-skeleton { animation: none; }
+
+  .canon-accordion-panel,
+  .canon-accordion-item[data-expanded] > .canon-accordion-panel { transition: none; }
+}

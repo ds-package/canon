@@ -1,0 +1,62 @@
+.canon-accordion {
+  color: var(--semantic-text-default);
+}
+
+.canon-accordion-item {
+  border-block-end: var(--border-width-default) solid var(--semantic-border-default);
+}
+
+.canon-accordion-heading {
+  margin: 0;
+}
+
+.canon-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-100);
+  inline-size: 100%;
+  padding: var(--spacing-150) var(--spacing-200);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font-family: var(--typography-body-14-strong-font-family);
+  font-size: var(--typography-body-14-strong-font-size);
+  font-weight: var(--typography-body-14-strong-font-weight);
+  line-height: var(--typography-body-14-strong-line-height);
+  text-align: start;
+}
+
+.canon-accordion-trigger[data-hovered] {
+  background: var(--semantic-surface-tinted);
+}
+
+.canon-accordion-trigger[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.canon-accordion-icon {
+  inline-size: var(--icon-size-16);
+  block-size: var(--icon-size-16);
+  flex: none;
+}
+
+.canon-accordion-item[data-expanded] .canon-accordion-icon {
+  transform: rotate(180deg);
+}
+
+.canon-accordion-panel {
+  overflow: clip;
+  height: var(--disclosure-panel-height);
+  transition: height var(--motion-collapse-duration) var(--motion-collapse-easing);
+}
+
+.canon-accordion-item[data-expanded] > .canon-accordion-panel {
+  transition: height var(--motion-expand-duration) var(--motion-expand-easing);
+}
+
+.canon-accordion-content {
+  padding: var(--spacing-100) var(--spacing-200) var(--spacing-200);
+}

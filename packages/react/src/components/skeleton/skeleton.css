@@ -1,0 +1,22 @@
+.canon-skeleton {
+  display: block;
+  block-size: var(--typography-body-14-font-size);
+  border-radius: var(--radius-sm);
+  background: var(--semantic-surface-tinted);
+  animation: canon-skeleton-pulse var(--duration-600) var(--motion-transition-easing) infinite alternate;
+}
+
+.canon-skeleton[data-shape="rectangle"] {
+  block-size: var(--spacing-800);
+  border-radius: var(--radius-md);
+}
+
+.canon-skeleton[data-shape="circle"] {
+  inline-size: var(--size-40);
+  block-size: var(--size-40);
+  border-radius: var(--radius-full);
+}
+
+@keyframes canon-skeleton-pulse {
+  to { background-color: var(--semantic-border-emphasis); }
+}

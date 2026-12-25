@@ -11,6 +11,7 @@ import { getButtonPlaygroundModel, initialButtonPlaygroundState } from './button
 import { getFieldPlaygroundModel } from './field-playground.mjs'
 import { getChoicePlaygroundModel } from './choice-playground.mjs'
 import { feedbackExamples, spinnerSizes } from './feedback-playground.mjs'
+import { avatarSizes, skeletonShapes } from './content-navigation-playground.mjs'
 
 import { menuPlaygroundJsx } from './menu-playground.mjs'
 import { popoverPlaygroundJsx } from './popover-playground.mjs'
@@ -53,8 +54,11 @@ test('component navigation metadata covers the complete authored component corpu
     .map((document) => document.route)
 
   assert.deepEqual(componentRoutes, [
+    '/docs/components/accordion',
+    '/docs/components/avatar',
     '/docs/components/badge',
     '/docs/components/banner',
+    '/docs/components/breadcrumb',
     '/docs/components/button',
     '/docs/components/card',
     '/docs/components/divider',
@@ -67,6 +71,7 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/popover',
     '/docs/components',
     '/docs/components/segmented-control',
+    '/docs/components/skeleton',
     '/docs/components/spinner',
     '/docs/components/stack',
     '/docs/components/tabs',
@@ -75,6 +80,11 @@ test('component navigation metadata covers the complete authored component corpu
     '/docs/components/toggle-button',
     '/docs/components/tooltip',
   ])
+})
+
+test('content previews cover the Avatar sizes and Skeleton shapes', () => {
+  assert.deepEqual(avatarSizes, ['sm', 'md', 'lg'])
+  assert.deepEqual(skeletonShapes.map(([shape]) => shape), ['text', 'rectangle', 'circle'])
 })
 
 test('choice playgrounds copy the same size and initial states shown in the preview', () => {

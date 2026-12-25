@@ -107,3 +107,8 @@ export { Link, type LinkProps } from './components/link/Link'
 export { Divider, type DividerProps } from './components/divider/Divider'
 export { Card, type CardProps } from './components/card/Card'
 export { List, type ListProps, ListItem, type ListItemProps } from './components/list-item/ListItem'
+
+export { Accordion, AccordionItem, type AccordionProps, type AccordionItemProps } from './components/accordion/Accordion'
+export { Avatar, type AvatarProps } from './components/avatar/Avatar'
+export { Breadcrumb, type BreadcrumbProps } from './components/breadcrumb/Breadcrumb'
+export { Skeleton, type SkeletonProps } from './components/skeleton/Skeleton'

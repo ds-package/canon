@@ -51,10 +51,10 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Text](./text.md) | `TextProps` | `children`, `as`, `size`, `color`, `strong` | 본문의 글자 단계와 강조를 적용합니다. | 문서 있음 |
 | [Heading](./heading.md) | `HeadingProps` | `children`, `level`, `size`, `id` | 문서의 제목 계층과 시각 크기를 지정합니다. | 문서 있음 |
 | [Stack](./stack.md) | `StackProps` | `children`, `direction`, `gap`, `align` | 자식을 한 방향으로 쌓고 Canon 간격을 적용합니다. | 문서 있음 |
-| Avatar | - | - | 사람이나 조직을 표시합니다. | 예정: 기본 |
+| [Avatar](./avatar.md) | `AvatarProps` | `name`, `src`, `size`, `aria-hidden` | 사람이나 조직을 표시합니다. | 문서 있음 |
 | [Spinner](./spinner.md) | `SpinnerProps` | `size`, `aria-label`, `aria-hidden` | 완료 시점을 알 수 없는 진행 상태를 표시합니다. | 문서 있음 |
 | ProgressBar | - | - | 진행량을 표시합니다. | 예정: 기본 |
-| Skeleton | - | - | 콘텐츠 자리를 먼저 보여 줍니다. | 예정: 기본 |
+| [Skeleton](./skeleton.md) | `SkeletonProps` | `shape` | 콘텐츠 자리를 먼저 보여 줍니다. | 문서 있음 |
 | [Card](./card.md) | `CardProps` | `children`, `variant` | 관련 콘텐츠를 한 단위로 묶습니다. | 문서 있음 |
 | [Divider](./divider.md) | `DividerProps` | `orientation`, `aria-hidden` | 영역을 나눕니다. | 문서 있음 |
 | [ListItem](./list-item.md) | `ListItemProps` | `children`, `description`, `leading`, `trailing` | 표시용 목록의 한 줄을 표시합니다. | 문서 있음 |
@@ -63,7 +63,9 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | ComboBox | - | - | 목록을 검색해 고릅니다. | 예정: 화면·AI |
 | Table, Pagination | - | - | 여러 행의 데이터를 보고 넘깁니다. | 예정: 화면·AI |
 | SideNav, AppShell | - | - | 앱의 기본 화면 구조와 이동을 만듭니다. | 예정: 화면·AI |
-| Breadcrumbs | - | - | 현재 위치의 상위 경로를 보여 줍니다. | 예정: 화면·AI |
+| [Breadcrumb](./breadcrumb.md) | `BreadcrumbProps` | `items`, `current`, `aria-label` | 현재 위치의 상위 경로를 보여 줍니다. | 문서 있음 |
+| [Accordion](./accordion.md) | `AccordionProps` | `children`, `defaultValue` | 제목으로 구역을 접거나 펼칩니다. | 문서 있음 |
+| [AccordionItem](./accordion.md) | `AccordionItemProps` | `id`, `title`, `level`, `children` | Accordion에서 한 구역을 구성합니다. | 문서 있음 |
 | Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |

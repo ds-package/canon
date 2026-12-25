@@ -33,6 +33,11 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Card](../components/card.md)는 관련 콘텐츠를 한 표면에 묶을 때 쓴다.
 [ListItem](../components/list-item.md)은 List에서 표시용 목록을 구성할 때 쓴다.
 
+[Avatar](../components/avatar.md)는 사람이나 조직을 이미지나 머리글자로 표시할 때 쓴다.
+[Skeleton](../components/skeleton.md)은 불러올 콘텐츠의 모양을 미리 알 때 자리를 표시하는 데 쓴다.
+[Breadcrumb](../components/breadcrumb.md)은 계층형 사이트에서 현재 페이지와 상위 경로를 표시할 때 쓴다.
+[Accordion](../components/accordion.md)은 같은 페이지의 구역을 제목으로 접거나 펼칠 때 쓴다.
+
 ## Guides
 
 | 가이드 | 답하는 질문 | 근거 수준 |

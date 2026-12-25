@@ -29,6 +29,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider는 `horizontal` | RadioGroup의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `shape` | `'square' \| 'round'` | `square` | IconButton의 외곽 형태를 정합니다. | 동작 의미나 아이콘 종류를 나타내지 않습니다. |
+| `shape` | `'text' \| 'rectangle' \| 'circle'` | `text` | Skeleton이 차지할 콘텐츠의 모양을 정합니다. | 불러오기 상태를 바꾸는 데 쓰지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
@@ -72,6 +73,11 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `icon` | 필수 아이콘 | IconButton에 씁니다. | 접근 가능한 이름 없이 쓰지 않습니다. |
 | `pendingLabel` | 비어 있지 않은 텍스트, 기본 `Loading` | Button 진행 상태의 이름으로 씁니다. | 보이는 Button label을 대체하지 않습니다. |
 | `dismissLabel` | string | Banner와 Toast의 닫기 버튼 이름입니다. | 닫기 버튼이 없는 Banner에는 지정하지 않습니다. |
+| `name` | 비어 있지 않은 텍스트 | Avatar의 접근 가능한 이름과 머리글자를 정합니다. | 이미지 주소를 넣는 데 쓰지 않습니다. |
+| `src` | 이미지 URL, 기본 없음 | Avatar의 이미지 원천을 지정합니다. | 이동할 목적지를 넣는 데 쓰지 않습니다. |
+| `items` | 상위 경로의 링크 데이터 배열 | Breadcrumb에 상위 경로를 바깥부터 안쪽 순서로 지정합니다. | 현재 페이지를 넣는 데 쓰지 않습니다. |
+| `current` | 비어 있지 않은 텍스트 | Breadcrumb의 현재 페이지 이름을 표시합니다. | 링크의 목적지를 넣는 데 쓰지 않습니다. |
+| `title` | 비어 있지 않은 텍스트 | AccordionItem의 보이는 제목과 버튼 이름을 정합니다. | 펼친 구역의 본문을 넣는 데 쓰지 않습니다. |
 | 접근 가능한 이름 | 텍스트. IconButton은 필수 | Button 계열의 이름을 제공합니다. | 보이는 label이 있으면 이름을 중복하지 않습니다. |
 
 Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 텍스트를 씁니다. SelectItem의 rich content가 텍스트가 아니면 검색과 보조 기술용 `textValue`를 지정합니다.
@@ -123,6 +129,7 @@ React는 2026-11-23에 기본값을 반영했습니다. Figma도 같은 날 `ton
 | 이름 | 대응하는 현재 값과 변경 알림 | 생략 기본값 |
 | --- | --- | --- |
 | `defaultValue` | `value`, `onValueChange` | 빈 값 또는 미선택. Tabs는 첫 사용 가능한 탭입니다. |
+| `defaultValue` (Accordion) | 없음 | 모든 구역을 접은 채로 시작합니다. |
 | `defaultChecked` | `checked`, `onCheckedChange` | `false` |
 | `defaultOpen` | `open`, `onOpenChange` | `false` |
 
@@ -144,6 +151,8 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `target` | `'_self' \| '_blank'` | Link를 현재 탭이나 새 탭에서 엽니다. |
 | `newWindowLabel` | 비어 있지 않은 문자열 | Link가 새 탭을 열 때 서비스 언어로 작성한 안내를 접근 가능한 이름에 덧붙입니다. |
 | `aria-hidden` | boolean | 장식용 Spinner와 Divider의 보조 기술 노출을 막습니다. |
+| `aria-hidden` | boolean | 같은 이름이 주변에 있는 장식용 Avatar를 보조 기술에서 숨깁니다. |
+| `aria-label` | 비어 있지 않은 텍스트 | Breadcrumb의 내비게이션 이름으로 필수입니다. |
 | `autoComplete`, `inputMode`, `pattern`, `minLength`, `maxLength` | native input props | TextField의 검증된 allowlist에서 지원합니다. |
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
