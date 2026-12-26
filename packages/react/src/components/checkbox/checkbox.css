@@ -78,3 +78,8 @@
 .canon-checkbox[data-readonly] .canon-checkbox-button {
   cursor: default;
 }
+
+.canon-checkbox-description,
+.canon-checkbox-error {
+  padding-inline-start: calc(var(--spacing-250) + var(--spacing-100));
+}

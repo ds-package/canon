@@ -52,6 +52,20 @@
   line-height: var(--typography-label-16-line-height);
 }
 
+.canon-text-area-input[data-resize="none"] {
+  resize: none;
+}
+
+/* label을 화면에서만 숨기고 접근 가능한 이름으로 남긴다. */
+.canon-text-area[data-label-hidden] .canon-text-area-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .canon-text-area-input::placeholder {
   color: var(--semantic-text-placeholder);
 }
@@ -63,6 +77,12 @@
 .canon-text-area-input:focus {
   border-color: var(--semantic-border-selected);
   border-width: var(--border-width-selected);
+}
+
+/* :focus-visible을 쓰지 않는 이유는 text-field.css의 같은 규칙에 적었다. */
+.canon-text-area-input[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-text-area[data-invalid] .canon-text-area-input {

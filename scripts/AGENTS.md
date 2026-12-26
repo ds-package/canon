@@ -18,6 +18,7 @@
 | Directory | Purpose |
 |-----------|---------|
 | `docs/` | 문서 검증기와 그 fixture 테스트 (see `docs/AGENTS.md`) |
+| `hooks/` | Claude Code hook 진입점 `consistency.mjs`. `.claude/settings.json`이 PostToolUse(`Edit\|Write\|MultiEdit`)에서 `post`, Stop에서 `stop`으로 실행한다. 감시 경로(`scripts/docs/inputs.mjs`의 `isCheckedPath`: 검증기가 읽는 경로와 모든 AGENTS.md, `.omc`·`node_modules` 같은 segment 제외) 파일이 바뀌면 `validateDocs`와 `syncComments({ check: true })`를 실행하고, 실패하면 `decision: "block"`과 오류 목록을 돌려준다. Stop은 작업 트리에 감시 경로 변경이 있을 때만 검사하고 `stop_hook_active`이면 다시 막지 않는다. `typescript`가 없으면 세션마다 한 번 경고하고 건너뛴다. 검사 항목은 `docs/`의 검증기가 정하므로 여기에 규칙을 복제하지 않는다. 검증기가 읽는 새 입력 경로가 생기면 `inputs.mjs`의 `CHECKED_PATHS`에 추가한다. 검증기의 로컬 절대 경로 검사도 같은 목록을 쓴다. PostToolUse의 `file_path`는 symlink를 풀어(macOS `/tmp` → `/private/tmp` 등) 저장소 상대 경로로 바꾼 뒤 판단한다. 검사기가 예외로 멈추면(예: playground 모듈 구문 오류) 예외 요약을 담아 `decision: "block"`으로 막고 종료 코드는 0이다. Stop의 변경 목록은 `git status --porcelain -z`로 읽어 비ASCII 경로도 감시한다. `session_id`가 없으면 경고 marker를 부모 프로세스(`process.ppid`) 단위로 둔다. `consistency.test.mjs`(`node:test` 6개)가 감시 경로, `runChecks`의 오류 수집, `post`의 비감시 경로 무시와 잘못된 모드, `stop`의 block과 `stop_hook_active`, 예외의 block, typescript 없음 경고를 검증한다. 테스트는 hook을 임시 root로 복사해 그 root를 검사하게 한다. |
 
 ## For AI Agents
 

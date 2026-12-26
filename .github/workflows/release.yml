@@ -41,6 +41,8 @@ jobs:
         with:
           # changeset이 있으면 "Version Packages" PR 생성
           # PR이 머지되면 자동으로 npm 배포
+          # 버전을 올린 뒤 모바일 생성 파일 머리말의 @canon/tokens 버전도 다시 생성한다.
+          version: pnpm run version
           publish: pnpm release
           title: 'chore: version packages'
           commit: 'chore: version packages'

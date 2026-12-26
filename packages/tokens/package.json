@@ -32,6 +32,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.js && tsup",
+    "build:mobile": "node scripts/build-mobile.js",
     "dev": "tsup --watch src --watch tokens --watch scripts/build.js",
     "test": "pnpm build && node --test scripts/*.test.js"
   },

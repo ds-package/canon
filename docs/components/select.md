@@ -26,7 +26,7 @@ import { Select, SelectItem } from '@canon/react'
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - Canon에는 read-only Select가 없습니다.
 - `label`은 보이며 필수입니다. `placeholder`로 대신하지 않습니다.

@@ -20,6 +20,12 @@
   border-width: var(--border-width-selected);
 }
 
+/* 글자 입력은 :focus-visible이 마우스 클릭에도 맞으므로 React Aria의 키보드 포커스 표시만 쓴다. */
+.canon-text-field-input[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
+}
+
 .canon-text-field[data-invalid] .canon-text-field-input {
   border-color: var(--semantic-status-negative-default);
 }
