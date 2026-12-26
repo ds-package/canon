@@ -66,6 +66,7 @@ export { TextArea } from './components/text-area/TextArea'
 
 export type {
   TextAreaProps,
+  TextAreaResize,
   TextAreaSize,
 } from './components/text-area/TextArea'
 
