@@ -5,7 +5,7 @@
 
 .canon-link[data-focus-visible] {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--spacing-025);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-link-new-window-label {

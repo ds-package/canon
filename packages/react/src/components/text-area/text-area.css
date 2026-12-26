@@ -56,14 +56,13 @@
   color: var(--semantic-text-placeholder);
 }
 
-.canon-text-area-input:hover:not(:disabled) {
+.canon-text-area-input:hover:not(:disabled, :focus) {
   border-color: var(--semantic-border-emphasis);
 }
 
-.canon-text-area-input:focus-visible {
-  border-color: var(--semantic-border-focus);
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+.canon-text-area-input:focus {
+  border-color: var(--semantic-border-selected);
+  border-width: var(--border-width-selected);
 }
 
 .canon-text-area[data-invalid] .canon-text-area-input {

@@ -92,8 +92,8 @@
 }
 
 .canon-radio-option-button[data-focus-visible] .canon-radio-option-control {
-  outline: 2px solid var(--semantic-border-focus);
-  outline-offset: 2px;
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-radio-group-description,

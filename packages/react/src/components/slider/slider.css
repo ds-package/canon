@@ -40,7 +40,7 @@
 
 .canon-slider:focus-visible {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--spacing-025);
+  outline-offset: var(--spacing-050);
   --canon-corner-radius: var(--radius-md);
   border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
 }

@@ -276,7 +276,8 @@ code {
 .sample-card label { display: block; margin-bottom: 8px; font-size: var(--font-size-14); font-weight: 600; }
 .sample-card input { width: 100%; padding: 12px; font: inherit; color: var(--semantic-text-default); background: var(--semantic-surface-default); border: 1px solid var(--semantic-border-default); border-radius: var(--radius-md); }
 .sample-card input::placeholder { color: var(--semantic-text-placeholder); }
-.sample-card input:focus-visible, .sample-actions button:focus-visible, .theme-control button:focus-visible { outline: 2px solid var(--semantic-border-focus); outline-offset: 2px; }
+.sample-card input:focus { border-color: var(--semantic-border-selected); border-width: var(--border-width-selected); outline: none; }
+.sample-actions button:focus-visible, .theme-control button:focus-visible { outline: var(--border-width-focus) solid var(--semantic-border-focus); outline-offset: var(--spacing-050); }
 .sample-helper { display: block; margin-top: 8px; color: var(--semantic-text-helper); font-size: var(--font-size-12); }
 .sample-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .sample-actions button { padding: 10px 16px; border-radius: var(--radius-md); cursor: pointer; }

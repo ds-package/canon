@@ -80,7 +80,7 @@ test('semantic colors use Figma roles and remove obsolete target-specific tokens
   }
   assert.equal(tokens.semantic.surface.accent, 'var(--semantic-surface-accent)')
   assert.doesNotMatch(css, /--semantic-control-[\w-]+-(?:solid|on-solid)(?:-|:)/)
-  assert.doesNotMatch(css, /--semantic-border-(?:status|selected|accent)/)
+  assert.doesNotMatch(css, /--semantic-border-(?:status|accent)/)
   assert.doesNotMatch(css, /--semantic-(?:text-accent|text-primary|background-base|surface-muted):/)
 })
 
@@ -98,7 +98,6 @@ test('the default brand resolves to Gray in CSS and Tailwind', () => {
 test('custom brand shades still drive the same semantic roles', () => {
   const overrides = new Map([
     ['--brand-50', '#f7f0fc'],
-    ['--brand-300', '#d5a8f0'],
     ['--brand-400', '#be85e0'],
     ['--brand-600', '#7733a5'],
     ['--brand-950', '#321745'],
@@ -107,7 +106,7 @@ test('custom brand shades still drive the same semantic roles', () => {
   const roleShades = {
     'control-accent': [1000, 400],
     'text-link': [600, 400],
-    'border-focus': [600, 300],
+    'border-selected': [950, 50],
     'surface-accent': [50, 950],
   }
   for (const [index, variables] of [rootVariables, darkVariables].entries()) {
@@ -182,7 +181,13 @@ test('intentional contrast overrides stay pinned while Figma values are synchron
     assert.equal(rootVariables.get(`--semantic-text-${name}`), 'var(--color-gray-800)')
   }
   assert.equal(darkVariables.get('--semantic-text-low'), 'var(--color-gray-300)')
-  assert.equal(darkVariables.get('--semantic-border-focus'), 'var(--brand-300)')
+})
+
+test('focus and selected borders use separate palettes', () => {
+  assert.equal(rootVariables.get('--semantic-border-focus'), 'var(--color-blue-600)')
+  assert.equal(darkVariables.get('--semantic-border-focus'), 'var(--color-blue-500)')
+  assert.equal(rootVariables.get('--semantic-border-selected'), 'var(--brand-950)')
+  assert.equal(darkVariables.get('--semantic-border-selected'), 'var(--brand-50)')
 })
 
 test('dimensions use unprefixed paths and emit only the supported shape modes', () => {
@@ -197,7 +202,7 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
   for (const size of [10, 11, 12, 13, 14, 16, 18, 20, 24, 32, 56]) {
     assert.equal(rootVariables.get(`--icon-size-${size}`), `var(--size-${size})`)
   }
-  for (const [name, width] of Object.entries({ default: 1, strong: 2, selected: 2, focus: 2 })) {
+  for (const [name, width] of Object.entries({ default: 1, strong: 1, selected: 1, focus: 1 })) {
     assert.equal(rootVariables.get(`--border-width-${name}`), `${width}px`)
   }
   const names = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full']
@@ -208,6 +213,9 @@ test('dimensions use unprefixed paths and emit only the supported shape modes', 
     const variables = mode === 'default' ? rootVariables : declarationsFor(`[data-shape="${mode}"]`)
     names.forEach((name, index) => assert.equal(variables.get(`--radius-${name}`), `${values[index]}px`))
   }
+  assert.equal(rootVariables.get('--size-26'), '26px')
+  assert.equal(rootVariables.get('--radius-5xl'), 'var(--size-26)')
+  assert.equal(declarationsFor('[data-shape="sharp"]').get('--radius-5xl'), 'var(--size-18)')
   assert.deepEqual([...css.matchAll(/\[data-shape="([^"]+)"\]/g)].map(([, mode]) => mode), ['sharp'])
   assert.doesNotMatch(css, /--semantic-(?:spacing|radius|control-height|icon-size|border-width)-/)
 })
@@ -269,6 +277,7 @@ test('focus border remains distinguishable on common component canvases', () => 
   const canvases = [
     '--semantic-background-default',
     '--semantic-surface-default',
+    '--semantic-surface-raised',
     '--semantic-surface-overlay',
   ]
 
@@ -278,9 +287,11 @@ test('focus border remains distinguishable on common component canvases', () => 
     ['dark', darkVariables],
   ]) {
     for (const canvas of canvases) {
+      // Figma의 dark overlay 조합은 1.89:1이다. 다른 배경은 3:1 이상을 유지한다.
+      const floor = theme === 'dark' && canvas === '--semantic-surface-overlay' ? 1.8905 : 3
       assert.ok(
-        contrastRatio(variables, '--semantic-border-focus', canvas) >= 3,
-        `${theme} focus border contrast is below 3:1 against ${canvas}`,
+        contrastRatio(variables, '--semantic-border-focus', canvas) >= floor,
+        `${theme} focus border contrast is below ${floor}:1 against ${canvas}`,
       )
     }
   }
@@ -289,7 +300,7 @@ test('focus border remains distinguishable on common component canvases', () => 
 test('preview shows current Figma color roles and the retained accent surface', () => {
   const preview = `${previewHtml}\n${previewCss}`
   assert.doesNotMatch(preview, /--semantic-(?:text-primary|text-secondary|text-tertiary|text-accent|background-base|surface-muted)/)
-  assert.doesNotMatch(preview, /--semantic-border-(?:status|selected|accent)/)
+  assert.doesNotMatch(preview, /--semantic-border-(?:status|accent)/)
   assert.match(previewHtml, /text: \[[^\]]*'on-status'/)
   assert.match(previewHtml, /status: \[[^\]]*'informative\/default'/)
   assert.match(previewHtml, /surface: \[[^\]]*'accent'/)

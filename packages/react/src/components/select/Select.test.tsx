@@ -35,7 +35,9 @@ test('selects an option from a visibly labelled trigger', async () => {
   expect(screen.getByText('Choose fruit')).toBeTruthy()
 
   await user.click(trigger)
+  expect(trigger.getAttribute('aria-expanded')).toBe('true')
   await user.click(screen.getByRole('option', { name: 'Banana' }))
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
 
   expect(screen.getByRole('button', { name: /Fruit/ }).textContent).toContain('Banana')
 })

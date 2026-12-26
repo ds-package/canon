@@ -156,6 +156,7 @@ export const tokens = {
       default: cssVar('semantic-border-default'),
       emphasis: cssVar('semantic-border-emphasis'),
       focus: cssVar('semantic-border-focus'),
+      selected: cssVar('semantic-border-selected'),
       disabled: cssVar('semantic-border-disabled'),
     },
     control: {
@@ -189,6 +190,7 @@ export const tokens = {
     18: cssVar('size-18'),
     20: cssVar('size-20'),
     24: cssVar('size-24'),
+    26: cssVar('size-26'),
     32: cssVar('size-32'),
     40: cssVar('size-40'),
     48: cssVar('size-48'),
@@ -373,6 +375,7 @@ export const tokens = {
     '2xl': cssVar('radius-2xl'),
     '3xl': cssVar('radius-3xl'),
     '4xl': cssVar('radius-4xl'),
+    '5xl': cssVar('radius-5xl'),
     full: cssVar('radius-full'),
   },
   duration: {
