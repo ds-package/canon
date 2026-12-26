@@ -55,3 +55,8 @@ test('Select keeps the error border while the list is open', async () => {
   expect(openStyle.borderTopColor).toBe('rgb(255, 0, 0)')
   expect(openStyle.outlineStyle).not.toBe('solid')
 })
+
+test('a disabled field shows no border even when invalid', () => {
+  const { container } = render(<TextField label="Field" disabled invalid errorMessage="Check this value." />)
+  expect(getComputedStyle(container.querySelector('.canon-text-field-input')).borderTopColor).toBe('rgba(0, 0, 0, 0)')
+})

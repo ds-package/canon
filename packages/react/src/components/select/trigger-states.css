@@ -1,5 +1,5 @@
 .canon-select-trigger[data-hovered] {
-  border-color: var(--semantic-border-emphasis);
+  background-image: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover));
 }
 
 .canon-select-trigger[aria-expanded="true"] {
@@ -17,7 +17,7 @@
 }
 
 .canon-select[data-disabled] .canon-select-trigger {
-  border-color: var(--semantic-border-disabled);
+  border-color: transparent;
   background: var(--semantic-control-disabled);
   color: var(--semantic-text-disabled);
   cursor: not-allowed;
