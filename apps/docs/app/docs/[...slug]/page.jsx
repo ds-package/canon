@@ -10,6 +10,7 @@ import { getDocument, getDocuments } from '../../../lib/docs.mjs'
 import { MenuPlayground } from '../../../components/MenuPlayground.jsx'
 import { PopoverPlayground } from '../../../components/PopoverPlayground.jsx'
 import { AspectRatioPlayground, FormLayoutPlayground, GridPlayground, SectionPlayground } from '../../../components/LayoutPlayground.jsx'
+import { HoverCardPlayground, MetadataListPlayground, ThumbnailPlayground, TimestampPlayground } from '../../../components/ContentDetailsPlayground.jsx'
 import { HeadingPlayground, StackPlayground, TextPlayground } from '../../../components/PrimitivesPlayground.jsx'
 import { TooltipPlayground } from '../../../components/TooltipPlayground.jsx'
 
@@ -32,6 +33,10 @@ const playgrounds = {
   '/docs/components/slider': SliderPlayground,
   '/docs/components/stepper': StepperPlayground,
   '/docs/components/tag': TagPlayground,
+  '/docs/components/thumbnail': ThumbnailPlayground,
+  '/docs/components/timestamp': TimestampPlayground,
+  '/docs/components/hover-card': HoverCardPlayground,
+  '/docs/components/metadata-list': MetadataListPlayground,
   '/docs/components/outline': OutlinePlayground,
   '/docs/components/overflow-list': OverflowListPlayground,
   '/docs/components/toolbar': ToolbarPlayground,

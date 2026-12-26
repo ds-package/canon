@@ -6,6 +6,7 @@
   .canon-dialog-modal,
   .canon-popover[data-entering],
   .canon-menu-popover[data-entering],
+  .canon-hover-card-popover[data-entering],
   .canon-tooltip[data-entering] {
     animation: none;
   }

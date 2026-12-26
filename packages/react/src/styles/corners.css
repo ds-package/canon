@@ -17,6 +17,7 @@
     .canon-pagination-control,
     .canon-pagination-page,
     .canon-popover,
+    .canon-hover-card-popover,
     .canon-segmented-control,
     .canon-segmented-control-option,
     .canon-select-item,
@@ -30,6 +31,7 @@
     .canon-tag,
     .canon-text-area-input,
     .canon-text-field-input[data-size],
+    .canon-thumbnail,
     .canon-toast,
     .canon-tooltip
   ) {
@@ -46,6 +48,7 @@
     .canon-menu-item,
     .canon-menu-popover,
     .canon-popover,
+    .canon-hover-card-popover,
     .canon-segmented-control:not([data-size="sm"]),
     .canon-segmented-control-option,
     .canon-select-item,
