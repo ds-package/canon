@@ -79,6 +79,12 @@
   border-width: var(--border-width-selected);
 }
 
+/* :focus-visible을 쓰지 않는 이유는 text-field.css의 같은 규칙에 적었다. */
+.canon-text-area-input[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
+}
+
 .canon-text-area[data-invalid] .canon-text-area-input {
   border-color: var(--semantic-status-negative-default);
 }

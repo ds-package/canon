@@ -61,6 +61,12 @@
   border-width: var(--border-width-selected);
 }
 
+/* :focus-visible을 쓰지 않는 이유는 text-field.css의 같은 규칙에 적었다. */
+.canon-number-field-group:has(.canon-number-field-input[data-focus-visible]) {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
+}
+
 .canon-number-field-input {
   flex: 1;
   min-width: 0;

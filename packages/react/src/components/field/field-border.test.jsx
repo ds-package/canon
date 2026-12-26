@@ -17,6 +17,8 @@ beforeAll(() => {
   style.textContent = styles.map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n')
     .replaceAll('var(--semantic-border-selected)', 'blue')
     .replaceAll('var(--semantic-status-negative-default)', 'red')
+    .replaceAll('var(--border-width-focus)', '1px')
+    .replaceAll('var(--semantic-border-focus)', 'green')
   document.head.append(style)
   return () => style.remove()
 })
@@ -32,16 +34,21 @@ test.each([
   ['ComboBox', <ComboBox {...invalidField} emptyMessage="No results">
     <SelectItem id="apple">Apple</SelectItem>
   </ComboBox>, 'combobox', '.canon-text-field-input'],
-])('%s keeps the error border while editing', (_name, field, role, selector) => {
+])('%s keeps the error border while editing and adds the ring only for keyboard focus', async (_name, field, role, selector) => {
+  const user = userEvent.setup()
   const { container } = render(field)
   const input = screen.getByRole(role)
   const border = container.querySelector(selector)
-  input.focus()
+  await user.click(input)
   expect(document.activeElement).toBe(input)
-  const focusedStyle = getComputedStyle(border)
-  expect(focusedStyle.borderTopColor).toBe('rgb(255, 0, 0)')
-  expect(focusedStyle.outlineStyle).not.toBe('solid')
-  expect(getComputedStyle(input).outline).toBe('none')
+  expect(getComputedStyle(border).borderTopColor).toBe('rgb(255, 0, 0)')
+  // jsdom은 outline 단축 속성을 풀지 않으므로 단축 값으로 비교한다.
+  expect(getComputedStyle(border).outline).not.toBe('1px solid green')
+  await user.tab({ shift: true })
+  await user.tab()
+  expect(document.activeElement).toBe(input)
+  expect(getComputedStyle(border).borderTopColor).toBe('rgb(255, 0, 0)')
+  expect(getComputedStyle(border).outline).toBe('1px solid green')
 })
 
 test('Select keeps the error border while the list is open', async () => {

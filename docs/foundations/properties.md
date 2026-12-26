@@ -145,6 +145,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 - Select는 목록이 열려 있을 때 트리거에 `border/selected` 테두리를 그립니다. 이 상태는 옵션 선택 여부와 별개입니다.
 - 오류가 있는 입력은 초점이 있거나 Select 목록이 열려 있을 때도 오류 테두리 색을 유지합니다. 입력 중 테두리 두께는 `border/width/selected`를 씁니다.
 - Button, Select 트리거, NumberField의 증감 버튼, ComboBox 버튼처럼 글자를 입력하지 않는 조작 요소는 키보드 포커스에 `border/focus` 링을 표시합니다. 바깥 링의 간격은 `spacing/050`을 씁니다. 그룹에 잘리는 NumberField 증감 버튼의 링은 버튼 안쪽에 그립니다.
+- TextField, TextArea, ComboBox의 입력과 NumberField의 그룹도 키보드로 초점이 들어오면 같은 `border/focus` 바깥 링을 표시합니다. 입력 중 테두리와 함께 보이며, 마우스로 누르거나 터치해 초점을 주면 링은 표시하지 않습니다. 키보드 포커스 판정은 React Aria를 따릅니다.
 - `disabled`와 `pending` 상태에서는 action이 실행되지 않습니다.
 - 위치에는 `leading`, `trailing`을 씁니다. `left`, `right`를 public prop으로 만들지 않습니다.
 
