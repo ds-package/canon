@@ -11,7 +11,7 @@ navigationOrder: 5
 
 [Mobile foundation](./mobile-foundation.md)의 결정 7은 모바일 토큰 출력을 컴포넌트 구현보다 먼저 정한다. 같은 문서의 결과와 제약은 이 결정이 Swift와 Kotlin 출력 형식, pt·dp·sp 단위와 행간·자간 변환, 다크 appearance, brand·tint 테마 전달, shadow와 elevation 대응, Pretendard 번들링과 Dynamic Type 스케일 곡선을 다루도록 요구한다.
 
-현재 토큰 정본은 `packages/tokens/tokens/*.json` 12개다. [`build.js`](../../packages/tokens/scripts/build.js)는 Style Dictionary 4로 이 JSON을 읽어 CSS 변수와 Tailwind 프리셋을 만든다. CSS 이름은 `cssPath`가 정한다. `semantic`과 축(`tint`, `brand`)의 모드 세그먼트, `shape.<mode>` 접두사, `typography` 경로 끝의 `default`를 빼고 kebab-case로 잇는다. 그래서 `semantic.light.surface.default`의 별칭 `{tint.cool.surface.default}`는 `var(--tint-surface-default)`가 되고, `[data-tint="warm"]`가 그 변수를 바꾸면 semantic 값도 따라 바뀐다. 축 전환은 이 별칭 체인에 의존한다. 모바일 출력도 별칭을 처음부터 끝까지 풀어 버리지 않고 이 체인을 보존해야 한다.
+현재 토큰 정본은 `packages/tokens/tokens/*.json` 13개다. [`build.js`](../../packages/tokens/scripts/build.js)는 Style Dictionary 4로 이 JSON을 읽어 CSS 변수와 Tailwind 프리셋을 만든다. CSS 이름은 `cssPath`가 정한다. `semantic`과 축(`tint`, `brand`)의 모드 세그먼트, `shape.<mode>` 접두사, `typography` 경로 끝의 `default`를 빼고 kebab-case로 잇는다. 그래서 `semantic.light.surface.default`의 별칭 `{tint.cool.surface.default}`는 `var(--tint-surface-default)`가 되고, `[data-tint="warm"]`가 그 변수를 바꾸면 semantic 값도 따라 바뀐다. 축 전환은 이 별칭 체인에 의존한다. 모바일 출력도 별칭을 처음부터 끝까지 풀어 버리지 않고 이 체인을 보존해야 한다.
 
 현재 토큰의 사실:
 

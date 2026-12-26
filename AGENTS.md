@@ -16,7 +16,7 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 | `tsconfig.base.json` | 각 패키지 `tsconfig.json`이 확장하는 공통 TypeScript 설정(`strict`, `moduleResolution: bundler`). |
 | `.npmrc` | `auto-install-peers=true`, `strict-peer-dependencies=false`. |
 | `pnpm-lock.yaml` | 잠금 파일. CI는 `pnpm install --frozen-lockfile`로 설치한다. |
-| `Package.swift` | Swift Package manifest. `CanonTokens` library(iOS 16)를 `Sources/CanonTokens`에서 빌드한다(`docs/decisions/mobile-tokens.md` 결정 2). |
+| `Package.swift` | Swift Package manifest. `CanonTokens`와 `CanonUI` library(iOS 16)를 `Sources/`에서 빌드한다(`docs/decisions/mobile-tokens.md` 결정 2). |
 | `primitive-color-palette.svg` | 프리미티브 컬러 팔레트를 그린 정적 이미지. 다른 파일이 참조하지 않는다. |
 
 ## Subdirectories

@@ -214,6 +214,12 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.
 
+#### Dialog composition
+
+- `DialogTrigger`에는 트리거(native `button` 또는 Canon `Button`)와 `Dialog`를 이 순서로 넣습니다.
+- Dialog의 제목, 설명, 본문, 푸터는 각각 rich `children`으로 구성합니다.
+- `DialogClose`의 `children`은 선택 사항입니다. 생략하면 닫기 아이콘을 표시하며 `aria-label`을 지정합니다.
+
 ### iOS and Android
 
 모바일은 Button, IconButton, Checkbox, Switch, TextField를 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
