@@ -59,7 +59,7 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 ### Testing Requirements
 
 - `pnpm check`: `pnpm test && pnpm test:docs && pnpm typecheck`. CI와 `pnpm release`가 같은 명령을 쓴다.
-- `pnpm test`: `packages/*`를 빌드한 뒤 `@canon/react`의 vitest와 `node --test` 묶음(토큰 빌드·프리뷰, Figma 플러그인, 패키지 소비 검증)을 실행한다.
+- `pnpm test`: `packages/*`를 빌드한 뒤 `@canon/react`의 vitest와 `node --test` 묶음(토큰 빌드·프리뷰, Figma 플러그인, 패키지 소비 검증, 시안 도구)을 실행한다.
 - `pnpm test:docs`: 문서 검증기와 선택 주석 생성기의 테스트, 문서 검증(`node scripts/docs/validate.mjs`), 선택 주석 최신성 검사(`node scripts/docs/sync-comments.mjs --check`), docs 앱 테스트, docs 정적 빌드를 차례로 실행한다. `docs/`, `DESIGN.md`, `apps/docs`, `packages/react/src`의 public interface를 바꿨다면 실행한다.
 - `pnpm sync:comments`: `docs/components/<component>.md`의 `## 선택` 절로 `packages/react/src`의 JSDoc 생성 영역을 다시 쓴다.
 - `pnpm typecheck`: 모든 workspace에서 `tsc --noEmit`을 실행한다.
