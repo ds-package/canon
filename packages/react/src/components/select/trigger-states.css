@@ -33,3 +33,7 @@
   height: var(--icon-size-16);
   color: var(--semantic-icon-low);
 }
+
+.canon-select[data-disabled] .canon-select-value[data-placeholder] {
+  color: var(--semantic-text-disabled);
+}
