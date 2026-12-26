@@ -1,5 +1,5 @@
 .canon-select-trigger[data-hovered] {
-  border-color: var(--semantic-border-emphasis);
+  background-image: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover));
 }
 
 .canon-select-trigger[aria-expanded="true"] {
@@ -17,7 +17,7 @@
 }
 
 .canon-select[data-disabled] .canon-select-trigger {
-  border-color: var(--semantic-border-disabled);
+  border-color: transparent;
   background: var(--semantic-control-disabled);
   color: var(--semantic-text-disabled);
   cursor: not-allowed;
@@ -32,4 +32,8 @@
   width: var(--icon-size-16);
   height: var(--icon-size-16);
   color: var(--semantic-icon-low);
+}
+
+.canon-select[data-disabled] .canon-select-value[data-placeholder] {
+  color: var(--semantic-text-disabled);
 }
