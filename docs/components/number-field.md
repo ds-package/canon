@@ -26,7 +26,7 @@ import { NumberField } from '@canon/react'
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - 빈 값은 `0`이 아니라 `null`입니다.
 - `step`은 양의 유한한 숫자, `minValue`와 `maxValue`는 유한한 숫자이고 `minValue`가 `maxValue`보다 크면 안 됩니다. 값은 유한한 숫자나 `null`이어야 합니다.

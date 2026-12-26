@@ -4,7 +4,7 @@
 **Generated:** 2026-11-22 · **Updated:** 2026-11-28
 
 ## Purpose
-`apps/`에는 배포 대상 애플리케이션이 들어 있고 현재는 `docs/`(`@canon/docs`) 하나뿐이다. `apps/docs`는 Next.js App Router 정적 사이트로, 저장소 루트의 `DESIGN.md`와 `docs/**/*.md`(`docs/maintainers/` 제외)를 읽어 문서 web, 사이드바, 검색, 컴포넌트 playground를 만든다. 이 파일이 `apps/docs` 하위 트리 전체의 유일한 설명 문서다.
+`apps/`에는 배포하는 문서 사이트 `docs/`(`@canon/docs`)와 배포하지 않는 시안 도구 `drafts/`(`@canon/drafts`)가 있다. `apps/docs`는 Next.js App Router 정적 사이트로, 저장소 루트의 `DESIGN.md`와 `docs/**/*.md`(`docs/maintainers/` 제외)를 읽어 문서 web, 사이드바, 검색, 컴포넌트 playground를 만든다. 이 파일이 `apps/docs` 하위 트리 전체의 유일한 설명 문서다.
 
 ## Key Files
 
@@ -14,6 +14,22 @@
 | `docs/next.config.mjs` | `output: 'export'`, `trailingSlash: true`, `agentRules: false`. `basePath`는 `NODE_ENV === 'production'`일 때만 `/canon`(GitHub Pages 하위 경로)이다. |
 | `docs/tsconfig.json` | `allowJs`, `checkJs: false`, `strict: false`. `app/**/*.jsx`, `components/**/*.jsx`, `lib/**/*.mjs`와 Next.js가 만드는 `.next/types/**/*.ts`, `.next/dev/types/**/*.ts`를 포함한다. |
 | `docs/next-env.d.ts` | Next.js가 만드는 타입 참조 파일이다. 직접 고치지 않는다. |
+
+## drafts/
+
+제품 요청을 여러 방향의 화면 시안으로 그리는 도구다. 쓰는 절차의 정본은 `.claude/skills/canon-drafts/SKILL.md`다. `pnpm --filter @canon/drafts draft <context|new|check|build|shots|choose|site> [이름]`으로 실행하고, 먼저 `packages/*`를 빌드해야 한다. 다른 저장소의 시안은 `--root <폴더>`(또는 `CANON_DRAFTS_ROOT`)로 그 폴더의 `drafts/`에서 찾고 결과를 그 폴더의 `dist/`에 쓴다. 바깥 시안은 kit, 부품, 날짜 도구를 `@canon/drafts/...`로 가져오고 검사 규칙은 같다. 부품은 이 저장소의 `parts/`에서만 만든다.
+
+| 경로 | 설명 |
+|------|------|
+| `drafts/scripts/cli.mjs` | 명령 진입점. 결과는 커밋하지 않는 `drafts/dist/`에 쓴다. |
+| `drafts/scripts/check.mjs` | 방향 파일과 가져온 파일에서 임의 색·치수, 없는 토큰, 손으로 만든 컨트롤을 막는다. 변수나 함수로 만든 값은 읽지 못한다. |
+| `drafts/scripts/site.mjs` | `draft site`의 조건과, 고른 방향과 부품만 남기는 번들 설정. |
+| `drafts/scripts/context.mjs` | `docs/components/`, React 타입 선언, 토큰 CSS에서 시안용 context 한 파일을 만든다. |
+| `drafts/src/kit.tsx` | 시안이 쓰는 `text`, `useWide`, `Gap`, `createPart`, `appear`. Canon 컴포넌트가 아니다. |
+| `drafts/src/viewer.tsx`, `drafts/src/viewer.css` | 방향 비교 화면. |
+| `drafts/src/site.tsx`, `drafts/src/base.css` | `draft site`가 고른 방향만 담아 만드는 페이지의 시작점과 두 화면이 함께 쓰는 바탕 CSS. |
+| `drafts/parts/<이름>/` | Canon에 없는 부품의 후보. `part.json`의 `chosen`은 사용자가 고른 후보이며 `draft choose`로만 바꾼다. 정식 컴포넌트가 아니다. `@canon/react`로 옮긴 부품은 폴더를 지우고 화면이 `@canon/react`에서 가져오게 한다. 지금은 남은 부품 시안이 없어 폴더가 없다. |
+| `drafts/drafts/<이름>/` | 시안 하나. `brief.md`, `draft.json`, 방향마다 `<id>.tsx`. |
 
 ## Subdirectories
 
