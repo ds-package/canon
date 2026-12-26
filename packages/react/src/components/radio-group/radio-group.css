@@ -5,11 +5,11 @@
 }
 
 .canon-radio-group-label {
-  font-family: var(--typography-label-14-semibold-font-family);
-  font-size: var(--typography-label-14-semibold-font-size);
-  font-weight: var(--typography-label-14-semibold-font-weight);
-  letter-spacing: var(--typography-label-14-semibold-letter-spacing);
-  line-height: var(--typography-label-14-semibold-line-height);
+  font-family: var(--typography-label-14-font-family);
+  font-size: var(--typography-label-14-font-size);
+  font-weight: var(--typography-label-14-font-weight);
+  letter-spacing: var(--typography-label-14-letter-spacing);
+  line-height: var(--typography-label-14-line-height);
 }
 
 .canon-radio-group-options {
