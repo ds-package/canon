@@ -25,7 +25,7 @@
 
 .canon-selectable-card[data-focus-visible] {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: calc(-1 * var(--border-width-focus));
+  outline-offset: var(--spacing-050);
 }
 
 .canon-selectable-card[data-disabled] {
