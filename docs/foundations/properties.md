@@ -19,7 +19,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | --- | --- | --- | --- | --- |
 | `variant` | 컴포넌트의 스타일. Button 계열은 `'primary' \| 'secondary' \| 'quiet' \| 'destructive'`, Card는 `'default' \| 'tinted'` | 컴포넌트별로 정합니다. | 동작 컴포넌트는 쓰임에 맞는 스타일 하나를 고릅니다. 상태 표시 컴포넌트는 면 처리를 고릅니다. Card는 표면을 고릅니다. | 외곽 형태와 interaction 상태를 값에 섞지 않습니다. |
 | `tone` | 상태 표시 컴포넌트의 의미색. 값은 해당 컴포넌트를 만들 때 정합니다. | 컴포넌트별로 정합니다. | Badge, Tag, Alert처럼 면 처리와 의미색을 따로 고르는 컴포넌트에 씁니다. | Button과 IconButton에는 두지 않습니다. |
-| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, TextField, TextArea, Select, NumberField는 `'sm' \| 'md' \| 'lg' \| 'xl'`, Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
+| `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, TextField, TextArea, Select, NumberField는 `'sm' \| 'md' \| 'lg' \| 'xl'`, Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36`, Thumbnail은 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `as` | Text를 렌더할 요소. `'span' \| 'p'` | `span` | 문단에서 `p`를 씁니다. | 제목 계층을 표현하는 데 쓰지 않습니다. |
 | `color` | Text의 글자 색 역할. `'default' \| 'low'` | `default` | 일반 표면 위 본문과 보조 설명을 구분합니다. | 상태나 상호작용을 표현하는 데 쓰지 않습니다. |
 | `strong` | Body Strong 스타일 적용 여부 | `false` | Text의 굵기를 높입니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
@@ -27,13 +27,13 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `level` | EmptyState 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
 | `level` | Section 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
 | `columns` | Table의 고유 id, 머리말, 정렬, 행 머리말 여부가 담긴 열 배열 | 필수 | 열의 순서와 의미를 지정합니다. | 본문 행을 넣는 데 쓰지 않습니다. |
-| `ratio` | AspectRatio에서 사용할 가로세로 비율 | `1/1` | 미디어 영역의 비율을 예약합니다. | 원본 미디어를 변형하는 데 쓰지 않습니다. |
+| `ratio` | AspectRatio와 Thumbnail에서 사용할 가로세로 비율 | `1/1` | 미디어 영역의 비율을 예약합니다. | 원본 미디어를 변형하는 데 쓰지 않습니다. |
 | `columns` | Grid의 같은 너비 열 수. `1`부터 `4` | `2` | 항목을 정해진 열 수에 맞춰 배치합니다. | 뷰포트에 따른 열 변경에 쓰지 않습니다. |
 | `as` | Grid를 렌더할 요소. `'div' \| 'ul' \| 'ol'` | `div` | 목록이면 `ul` 또는 `ol`을 고릅니다. | ARIA grid 위젯에 쓰지 않습니다. |
 | `actions` | FormLayout의 마지막 동작 줄 | 기본 없음 | 폼 동작을 필드 다음에 배치합니다. | 제출 처리를 설정하는 데 쓰지 않습니다. |
 | `action` | Section의 머리말 동작 자리 | 기본 없음 | 구획 제목 곁에 동작을 배치합니다. | 구획 전체에 동작을 연결하는 데 쓰지 않습니다. |
-| `direction` | Stack의 배치 방향. `'vertical' \| 'horizontal'` | `vertical` | 자식을 한 방향으로 쌓습니다. | 키보드 이동 방향을 지정하는 데 쓰지 않습니다. |
-| `gap` | Stack, FormLayout, Grid, Section 자식 사이 간격 토큰 단계 | `100` | 같은 Stack, FormLayout, Grid, Section 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
+| `direction` | Stack과 MetadataList의 배치 방향. `'vertical' \| 'horizontal'` | `vertical` | 자식을 한 방향으로 쌓습니다. | 키보드 이동 방향을 지정하는 데 쓰지 않습니다. |
+| `gap` | Stack, FormLayout, Grid, Section, MetadataList 자식 사이 간격 토큰 단계 | `100` | 같은 Stack, FormLayout, Grid, Section, MetadataList 안에서 균일하게 간격을 둡니다. | 컨테이너 바깥 여백에 쓰지 않습니다. |
 | `align` | Stack의 교차축 정렬. `'start' \| 'center' \| 'end' \| 'stretch'` | `stretch` | 배치 방향과 직교하는 축으로 맞춥니다. | 소스 순서를 바꾸는 데 쓰지 않습니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | RadioGroup은 `vertical`, Divider와 Toolbar는 `horizontal` | RadioGroup과 Toolbar의 배치와 키보드 이동 방향을 정합니다. 의미 있는 Divider의 방향은 `aria-orientation`으로 전달합니다. | 단순 정렬 전용 prop으로 쓰지 않습니다. |
 | `items`, `current` | Outline의 중첩된 페이지 내 링크 목록과 현재 링크의 해시 | 목록은 필수입니다. 현재 위치는 선택입니다. | 한 페이지의 제목 계층과 현재 위치를 표시합니다. | 여러 페이지의 경로를 표시하는 데 쓰지 않습니다. |
@@ -44,6 +44,12 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `maxVisible` | 표시 상한을 나타내는 양의 정수 | 모두 표시합니다. | AvatarGroup에서 앞에서부터 표시할 Avatar 수를 정합니다. | 사용자가 펼치는 동작을 설정하지 않습니다. |
 | `value` | 묶음에서 버튼을 식별하는 고유하고 비어 있지 않은 문자열 | 단독 ToggleButton에서는 생략합니다. | Tooltip으로 감싼 경우에도 ToggleButtonGroup 안의 각 ToggleButton에 지정합니다. 값은 묶음 안에서 겹치지 않게 합니다. | 현재 선택 상태를 나타내지 않습니다. |
 | `id` | 비어 있지 않고 목록에서 고유한 항목 key | 필수 | SelectItem과 MenuItem을 식별하고 Tab과 TabPanel을 연결합니다. | 표시 순서나 label로 대신하지 않습니다. |
+| `alt` | Thumbnail 이미지의 대체 텍스트 | 필수 | 이미지가 전달하는 정보를 쓰고 장식용이면 빈 문자열을 명시합니다. | 파일 이름으로 대신하지 않습니다. |
+| `fallback` | Thumbnail에 이미지가 없을 때 표시할 텍스트 | `alt` | 주소가 없거나 불러오기 실패 시 사용합니다. | 이미지 위에 덧붙이는 설명으로 쓰지 않습니다. |
+| `date` | Timestamp가 표시할 Date 또는 ISO 문자열 | 필수 | 날짜 또는 시각을 지정합니다. | 지역화된 표시 문자열을 입력으로 쓰지 않습니다. |
+| `format` | Timestamp의 날짜, 날짜와 시각, 상대 시간 형식 | `date` | 표시할 시간 정밀도와 기준을 고릅니다. | 기계가 읽는 날짜 값을 변경하지 않습니다. |
+| `referenceTime` | Timestamp의 상대 시간 기준 날짜 또는 시각 | 상대 시간에 필수입니다. | 입력 시각과의 차이를 계산합니다. | 절대 시각 표시에 쓰지 않습니다. |
+| `locale`, `timeZone` | Timestamp 표시의 로캘과 시간대 | `en-US`, `UTC` | 날짜와 시각을 읽는 지역과 기준 시간대를 지정합니다. | 입력의 시간대 오프셋을 대신하지 않습니다. |
 
 스타일 축은 컴포넌트 종류에 따라 정합니다.
 
@@ -86,6 +92,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `label` | 필수 텍스트 또는 rich content | Field, Select, TextField, TextArea, NumberField, RadioGroup에 씁니다. | placeholder나 주변 문맥으로 대신하지 않습니다. |
 | `placeholder` | 텍스트, 기본 없음 | Select, TextField, TextArea의 입력 예시에 씁니다. | label이나 입력 조건 설명을 대신하지 않습니다. |
 | `label` | FormLayoutGroup의 비어 있지 않은 텍스트 | 관련 필드를 묶는 이름을 지정합니다. | 개별 필드의 이름을 대신하지 않습니다. |
+| `label` | MetadataListItem의 비어 있지 않은 텍스트 | 메타데이터 값에 이름을 지정합니다. | 값을 대신하지 않습니다. |
 | `label` | Slider는 필수 텍스트 또는 rich content, ComboBox는 비어 있지 않은 텍스트 | 값 입력에 보이는 이름을 연결합니다. | placeholder로 대신하지 않습니다. |
 | `placeholder` | ComboBox 검색 입력 예시, 기본 없음 | 입력 전에 예시를 보여 줍니다. | 필수 레이블로 쓰지 않습니다. |
 | `emptyMessage` | 비어 있지 않은 필수 텍스트 | ComboBox에 검색 결과가 없을 때 표시합니다. | 입력 오류 메시지로 쓰지 않습니다. |
@@ -104,7 +111,7 @@ NumberField의 빈 값은 `0`이 아니라 빈 값입니다. 선택 key는 Selec
 | `pendingLabel` | 비어 있지 않은 텍스트, 기본 `Loading` | Button 진행 상태의 이름으로 씁니다. | 보이는 Button label을 대체하지 않습니다. |
 | `dismissLabel` | string | Banner와 Toast의 닫기 버튼 이름입니다. | 닫기 버튼이 없는 Banner에는 지정하지 않습니다. |
 | `name` | 비어 있지 않은 텍스트 | Avatar의 접근 가능한 이름과 머리글자를 정합니다. | 이미지 주소를 넣는 데 쓰지 않습니다. |
-| `src` | 이미지 URL, 기본 없음 | Avatar의 이미지 원천을 지정합니다. | 이동할 목적지를 넣는 데 쓰지 않습니다. |
+| `src` | 이미지 URL, 기본 없음 | Avatar와 Thumbnail의 이미지 원천을 지정합니다. | 이동할 목적지를 넣는 데 쓰지 않습니다. |
 | `items` | 상위 경로의 링크 데이터 배열 | Breadcrumb에 상위 경로를 바깥부터 안쪽 순서로 지정합니다. | 현재 페이지를 넣는 데 쓰지 않습니다. |
 | `current` | 비어 있지 않은 텍스트 | Breadcrumb의 현재 페이지 이름을 표시합니다. | 링크의 목적지를 넣는 데 쓰지 않습니다. |
 | `items`, `current` | 고유한 단계 이름 목록과 현재 단계 이름 | Stepper에서 순서와 현재 위치를 표시합니다. | 단계 이동 동작을 연결하지 않습니다. |
@@ -132,6 +139,10 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 | `rows` | Table의 행 데이터 배열, 필수 | 행별 고유 id와 열 순서에 맞춘 셀을 지정합니다. | 표시할 행 수나 표 높이를 설정하는 데 쓰지 않습니다. |
 
 - hover, pressed, focus, filled는 runtime이 계산합니다. public `state`나 상태별 boolean prop을 만들지 않습니다.
+- TextField, TextArea, ComboBox의 입력과 NumberField의 숫자 입력에 초점이 들어오면 `border/selected` 테두리로 입력 중임을 표시합니다. NumberField는 입력을 둘러싼 그룹에 테두리를 그립니다.
+- Select는 목록이 열려 있을 때 트리거에 `border/selected` 테두리를 그립니다. 이 상태는 옵션 선택 여부와 별개입니다.
+- 오류가 있는 입력은 초점이 있거나 Select 목록이 열려 있을 때도 오류 테두리 색을 유지합니다. 입력 중 테두리 두께는 `border/width/selected`를 씁니다.
+- Button, Select 트리거, NumberField의 증감 버튼, ComboBox 버튼처럼 글자를 입력하지 않는 조작 요소는 키보드 포커스에 `border/focus` 링을 표시합니다. 바깥 링의 간격은 `spacing/050`을 씁니다. 그룹에 잘리는 NumberField 증감 버튼의 링은 버튼 안쪽에 그립니다.
 - `disabled`와 `pending` 상태에서는 action이 실행되지 않습니다.
 - 위치에는 `leading`, `trailing`을 씁니다. `left`, `right`를 public prop으로 만들지 않습니다.
 
@@ -198,6 +209,7 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 | `type` | `'text' \| 'search' \| 'email' \| 'password' \| 'url' \| 'tel'`, 기본 `text` | TextField 입력 종류입니다. 숫자 입력에는 NumberField를 씁니다. |
 | `textValue` | `string \| undefined` | 텍스트가 아닌 SelectItem 콘텐츠에 지정합니다. |
 | `trigger` | React button element | Popover, Tooltip, Menu에 native button, Button 또는 IconButton을 연결합니다. Tooltip에는 ToggleButton도 연결할 수 있습니다. |
+| `trigger` | href가 있는 HTML 링크 | HoverCard의 미리 보기를 여는 링크를 지정합니다. |
 | `closeOnInteractOutside`, `closeOnEscape` | boolean, 각각 기본 `false`, `true` | Dialog 닫힘 동작을 정합니다. |
 
 검증하지 않은 React Aria 또는 native prop은 지원 범위에 추가하지 않습니다.

@@ -1,0 +1,34 @@
+.canon-thumbnail {
+  display: inline-block;
+  flex: none;
+  max-inline-size: 100%;
+  inline-size: var(--size-40);
+  overflow: hidden;
+  vertical-align: middle;
+  --canon-corner-radius: var(--radius-lg);
+  border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
+  background: var(--semantic-surface-tinted);
+}
+
+.canon-thumbnail[data-size="sm"] {
+  inline-size: var(--size-32);
+  --canon-corner-radius: var(--radius-md);
+}
+
+.canon-thumbnail[data-size="lg"] {
+  inline-size: var(--size-56);
+  --canon-corner-radius: var(--radius-xl);
+}
+
+.canon-thumbnail-fallback {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-025);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: var(--semantic-text-default);
+  font: var(--typography-label-11-font-weight) var(--typography-label-11-font-size) / var(--typography-label-11-line-height) var(--typography-label-11-font-family);
+}

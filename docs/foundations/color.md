@@ -92,7 +92,7 @@ Figma 변수는 다섯 컬렉션이다.
 | `control` | 컨트롤의 채움 | `neutral`, `accent`, `selected`, `selected-hover`, `selected-pressed`, `inverse`, `disabled` |
 | `text` | 글자 | `default`, `low`, `lowest`, `placeholder`, `helper`, `link`, `disabled`, `inverse`, `on-status` |
 | `icon` | 아이콘 | `default`, `low`, `disabled`, `inverse` |
-| `border` | 테두리 | `default`, `emphasis`, `focus`, `disabled` |
+| `border` | 테두리 | `default`, `emphasis`, `focus`, `selected`, `disabled` |
 | `status` | 상태 의미의 글자·채움·면 | `{의미}/emphasis`, `{의미}/default`, `{의미}/low` |
 | `overlay` | 상태 변화를 얹는 반투명 층 | `hover`, `pressed`, `hover-inverse`, `pressed-inverse`, `scrim` |
 | `static` | 모드와 상관없는 고정색 | `white`, `black` |
@@ -122,7 +122,7 @@ Figma 변수는 다섯 컬렉션이다.
    - 상태 콜아웃의 면은 `low`가 맡는다.
    - 칠하는 대상별로 `text/status-*`, `border/status-*` 같은 토큰을 따로 만들지 않는다.
 2. **brand는 별도 축이다.**
-   - `control/accent`, `border/focus`, `text/link`가 brand를 따릅니다.
+   - `control/accent`, `border/selected`, `text/link`가 brand를 따릅니다.
    - 정보 의미는 `status/informative/*`가 따로 맡는다. brand를 바꿔도 정보 색은 움직이지 않는다.
 3. **hover와 pressed는 overlay를 얹어서 만든다.**
    - 채움 토큰 위에 `overlay/hover` 또는 `overlay/pressed`를 한 겹 더한다.
@@ -191,7 +191,8 @@ light 값은 `tint=cool` 기준이다. `*` 표시는 「5. Values that differ fr
 | --- | --- | --- |
 | `border/default` | gray/200 | gray/950 |
 | `border/emphasis` | gray/400 | gray/800 |
-| `border/focus` | brand/600 | brand/300 * |
+| `border/focus` | blue/600 | blue/500 |
+| `border/selected` | brand/950 | brand/50 |
 | `border/disabled` | gray/100 | gray/1000 |
 | `overlay/hover` | blackAlpha/50 | whiteAlpha/50 |
 | `overlay/pressed` | blackAlpha/50 | whiteAlpha/50 |
@@ -218,7 +219,7 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 | `spacing/{단계}` | `025`=2, `050`=4, `075`=6, `100`=8, `150`=12, `200`=16, `250`=20, `300`=24, `400`=32, `500`=40, `600`=48, `800`=64, `1000`=80, `1200`=96 (px) | `--spacing-100` |
 | `control/height/{크기}` | `xs`=24, `sm`=32, `md`=40, `lg`=48 | `--control-height-md` |
 | `icon/size/{px}` | 10, 11, 12, 13, 14, 16, 18, 20, 24, 32, 56 | `--icon-size-16` |
-| `border/width/{역할}` | `default`=1, `focus`·`selected`·`strong`=2 | `--border-width-default` |
+| `border/width/{역할}` | `default`·`focus`·`selected`·`strong`=1 | `--border-width-default` |
 | `radius/{단계}` | `shape` 모드를 따름 | `--radius-md` |
 
 - `spacing` 단계 이름은 8px을 `100`으로 둔 배수다. `150`은 8px의 1.5배인 12px이다.
@@ -236,6 +237,7 @@ Figma `semantic`에는 색 말고 크기 토큰도 있다. 코드 CSS 변수에�
 | `2xl` | 16 | 12 |
 | `3xl` | 20 | 14 |
 | `4xl` | 24 | 16 |
+| `5xl` | 26 | 18 |
 | `full` | 9999 | 9999 |
 
 Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 버튼은 같은 높이의 Button 단계를 쓰며, Tabs는 같은 높이의 Button 단계를 위쪽 두 모서리에 적용한다. Popover와 Toast, Banner는 바깥 모서리에 `radius/xl`을 사용한다.
@@ -253,7 +255,6 @@ Button 계열 `xl`은 `radius/3xl`을 사용한다. Pagination과 Dialog 닫기 
 | `brand/default` | 회색 | 동기화 후 대조 | 강조 버튼과 링크 대비에 맞춘 기본 팔레트 |
 | `control/accent`와 primary 전경 | brand/1000, brand/400과 text/inverse | 동기화 후 대조 | 라이트에서는 어두운 버튼, 다크에서는 밝은 버튼을 씁니다. |
 | `text/low` dark | gray/300 | gray/400 | 2026-11-15 대비 계약(지원 글자 4.5:1) |
-| `border/focus` dark | brand/300 | brand/400 | focus 표시 3:1 |
 | `surface/accent` | brand/50, brand/950 | 없음 | SelectItem 선택 배경과 docs 내비 활성 배경이 쓴다 |
 | notice 채움 위 글자 | `static/black` | `text/on-status`(흰색) | 노란 바탕 흰 글자 대비 부족 |
 | 기본 모드 모서리 곡선 | 크기 범주에 따른 CSS 근사 | Corner smoothing 100% | Figma는 양쪽 변의 여유에 따라 곡선을 조정합니다. |
