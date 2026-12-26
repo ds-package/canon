@@ -140,6 +140,14 @@
   --canon-button-icon-size: var(--icon-size-18);
 }
 
+.canon-button[data-size="md"]:where(:not(.canon-toggle-button)) {
+  font-family: var(--typography-label-15-font-family);
+  font-size: var(--typography-label-15-font-size);
+  font-weight: var(--typography-label-15-font-weight);
+  letter-spacing: var(--typography-label-15-letter-spacing);
+  line-height: var(--typography-label-15-line-height);
+}
+
 .canon-button[data-size="sm"] {
   height: var(--control-height-sm);
   padding: 0 var(--spacing-100);
