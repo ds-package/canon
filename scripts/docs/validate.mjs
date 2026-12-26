@@ -354,7 +354,7 @@ async function validateCssDataValues(root, checker, propTypes, componentDefaults
       }
       const defaultValue = defaultsByType.get(typeName)?.get(prop)
       for (const value of values) {
-        if (ruled.has(`${typeName}.${prop}=${value}`) || value === defaultValue) continue
+        if (ruled.has(`${typeName}.${prop}=${value}`) || value === String(defaultValue)) continue
         errors.push(`${REACT_STYLES_PATH}: ${typeName}.${prop} value '${value}' has no [data-${prop}="${value}"] rule and is not the default`)
       }
     }
@@ -412,13 +412,31 @@ const PLAYGROUND_DIR = 'apps/docs/lib'
 const toPascalCase = (name) => name.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('')
 // 두 값 목록을 집합으로 비교한다. 중복과 순서는 따지지 않는다.
 const sameValues = (left, right) => {
-  const [a, b] = [new Set(left), new Set(right)]
+  // 숫자 literal union은 문자열로 읽으므로 양쪽을 문자열로 맞춘다.
+  const [a, b] = [new Set(left.map(String)), new Set(right.map(String))]
   return a.size === b.size && [...a].every((value) => b.has(value))
 }
 
 // playground 모델이 컴포넌트에 넘기는 props는 public Props의 부분집합이고, literal union prop의 값은 union 안에 있어야 한다.
 // `<name>PlaygroundOptions`를 export하는 playground는 `{ [state.component 값]: { [prop]: 허용 값[] } }` 구조다.
 // 허용 값 집합은 그 prop의 union과 같아야 하고, 그 컴포넌트로 연 모델의 값은 컴포넌트 기본값과 같아야 한다.
+// shortcut: 여러 컴포넌트의 예시를 묶은 playground는 상태와 모델 쌍이 없어 prop 값을 검사하지 않는다.
+// 이 파일들의 prop 값까지 검사하려면 모델 형식을 맞추고 목록에서 뺀다. 새 playground는 쌍을 export하거나 여기에 추가한다.
+const GROUPED_PLAYGROUNDS = new Set([
+  'choice-playground.mjs',
+  'content-navigation-playground.mjs',
+  'dialog-playground.mjs',
+  'feedback-playground.mjs',
+  'field-playground.mjs',
+  'form-controls-playground.mjs',
+  'menu-playground.mjs',
+  'popover-playground.mjs',
+  'primitives-playground.mjs',
+  'selection-steps-playground.mjs',
+  'tooltip-playground.mjs',
+  'typography-status-playground.mjs',
+])
+
 async function validatePlaygrounds(root, checker, propTypes, componentDefaults, errors) {
   let files
   try {
@@ -433,9 +451,11 @@ async function validatePlaygrounds(root, checker, propTypes, componentDefaults, 
     const exportNamed = (pattern) => Object.entries(exports).find(([name]) => pattern.test(name))
     const getModel = exportNamed(/^get\w+PlaygroundModel$/)?.[1]
     const initial = exportNamed(/^initial\w+PlaygroundState$/)?.[1]
-    // shortcut: 상태 하나로 props 객체를 만드는 playground(`get<Name>PlaygroundModel`과 `initial<Name>PlaygroundState` 쌍)만 검사한다.
-    // 여러 컴포넌트의 예시를 묶은 파일은 건너뛴다. 그런 파일의 prop 값까지 검사하려면 파일마다 모델 형식을 맞춘다.
-    if (typeof getModel !== 'function' || !initial) continue
+    if (GROUPED_PLAYGROUNDS.has(file)) continue
+    if (typeof getModel !== 'function' || !initial) {
+      errors.push(`${relative}: missing get<Name>PlaygroundModel or initial<Name>PlaygroundState export`)
+      continue
+    }
 
     const inspect = (state, label) => {
       const model = getModel(state)
@@ -454,7 +474,7 @@ async function validatePlaygrounds(root, checker, propTypes, componentDefaults, 
           continue
         }
         const values = literalUnion(checker, type, prop)
-        if (values && value !== undefined && !values.includes(value)) {
+        if (values && value !== undefined && !values.includes(String(value))) {
           errors.push(`${relative}: ${component} playground passes ${prop} '${value}' outside ${typeName}.${prop} (${formatValues(values)})`)
         }
       }
@@ -767,7 +787,7 @@ async function validatePropertyCoverage(root, errors) {
 
 // 커밋하면 안 되는 로컬 절대 경로다. 사용자 홈, macOS 임시 디렉터리, 홈의 인증서 디렉터리를 가리키는 경로는 다른 checkout에서
 // 동작하지 않고, public 저장소에 실행 환경 정보를 드러낸다. 이 파일 자체가 걸리지 않게 인증서 디렉터리 이름은 `\x2E`로, `folders`는 group으로 쓴다.
-const LOCAL_PATH_PATTERN = new RegExp(String.raw`/Users/[\w.-]+/|/home/[\w.-]+/|/private/(?:var|tmp)/[\w.-]|/var/(?:folders)/|~/\x2Ecerts\b`, 'g')
+const LOCAL_PATH_PATTERN = new RegExp(String.raw`(?<![\w.-])/Users/[\w.-]+/|(?<![\w.-])/home/[\w.-]+/|/private/(?:var|tmp)/[\w.-]|/var/(?:folders)/|~/\x2Ecerts\b`, 'g')
 const LOCAL_PATH_EXTENSIONS = new Set(['.md', '.mjs', '.js', '.cjs', '.ts', '.tsx', '.jsx', '.json', '.yml', '.yaml', '.py', '.txt', '.css', '.html', '.swift', '.kt', '.kts', '.diff'])
 // 의도된 예외다. 검사기 테스트는 실패 fixture에 로컬 경로를 일부러 쓴다.
 const LOCAL_PATH_ALLOWED = new Set(['scripts/docs/validate.test.mjs'])

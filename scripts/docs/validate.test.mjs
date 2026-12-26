@@ -442,6 +442,13 @@ test('reads CSS data selectors from the files styles.css imports', async (t) => 
   assert.deepEqual(await validateDocs(root), [])
 })
 
+test('does not read a home or Users folder inside a relative path as a local path', async (t) => {
+  const root = await buttonFixture(t, {
+    files: { 'docs/guides/README.md': '시작 가이드. @canon/react 예시는 `../components/home/sections/Hero.jsx`와 `apps/Users/list/page.jsx`에 둔다.\n' },
+  })
+  assert.deepEqual((await validateDocs(root)).filter((error) => error.includes('local')), [])
+})
+
 test('rejects CSS data values outside the props unions and union values without rules', async (t) => {
   const root = await buttonFixture(t, {
     files: {
@@ -470,8 +477,8 @@ test('accepts playground options and defaults that match the props unions and co
     files: {
       'apps/docs/lib/button-playground.mjs': playground(['ghost', 'solid'], 'solid'),
       'apps/docs/lib/plain-playground.mjs': playground(null, 'ghost', ', disabled: true'),
-      // 상태와 모델 쌍이 없는 묶음 playground는 검사하지 않는다.
-      'apps/docs/lib/grouped-playground.mjs': 'export const groupedExamples = { badge: {} }',
+      // GROUPED_PLAYGROUNDS에 있는 묶음 playground는 쌍이 없어도 검사하지 않는다.
+      'apps/docs/lib/feedback-playground.mjs': 'export const feedbackExamples = { badge: {} }',
     },
   })
   assert.deepEqual(await validateDocs(root), [])
