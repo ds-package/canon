@@ -44,7 +44,7 @@ export function HoverCardPlayground() {
         <Stack align="start" gap="100">
           <p>더 자세한 내용은 <HoverCard trigger={<a id="hover-card-report" href="../metadata-list/">보고서 정보</a>}>
             <Stack gap="075">
-              <Text strong>12월 보고서</Text>
+              <Text weight="semibold">12월 보고서</Text>
               <Text>형식 PDF · 언어 한국어</Text>
               <a href="../metadata-list/">보고서 정보 보기</a>
             </Stack>
@@ -61,14 +61,14 @@ export function MetadataListPlayground() {
     <PrimitivesPlayground>
       <div className="playground-metadata-list-stage">
         <Stack gap="100">
-          <Text strong>가로</Text>
+          <Text weight="semibold">가로</Text>
           <MetadataList direction="horizontal" gap="150">
             <MetadataListItem label="형식">PDF</MetadataListItem>
             <MetadataListItem label="언어">한국어</MetadataListItem>
           </MetadataList>
         </Stack>
         <Stack gap="100">
-          <Text strong>세로</Text>
+          <Text weight="semibold">세로</Text>
           <MetadataList gap="150">
             <MetadataListItem label="형식">PDF</MetadataListItem>
             <MetadataListItem label="언어">한국어</MetadataListItem>

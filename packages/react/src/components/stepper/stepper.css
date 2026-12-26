@@ -49,7 +49,7 @@
 
 .canon-stepper-item[aria-current="step"] {
   color: var(--semantic-text-default);
-  font-weight: var(--typography-label-14-strong-font-weight);
+  font-weight: var(--typography-label-14-semibold-font-weight);
 }
 
 .canon-stepper-item[aria-current="step"] .canon-stepper-marker {

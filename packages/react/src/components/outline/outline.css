@@ -26,7 +26,7 @@
 
 .canon-outline-link[aria-current="location"] {
   color: var(--semantic-text-default);
-  font-weight: var(--typography-body-14-strong-font-weight);
+  font-weight: var(--typography-body-14-semibold-font-weight);
 }
 
 .canon-outline-link[data-focus-visible] {

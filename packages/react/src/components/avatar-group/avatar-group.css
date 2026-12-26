@@ -22,10 +22,10 @@
   padding-inline: var(--spacing-100);
   background: var(--semantic-surface-tinted);
   color: var(--semantic-text-default);
-  font-family: var(--typography-body-13-strong-font-family);
-  font-size: var(--typography-body-13-strong-font-size);
-  font-weight: var(--typography-body-13-strong-font-weight);
-  line-height: var(--typography-body-13-strong-line-height);
+  font-family: var(--typography-body-13-semibold-font-family);
+  font-size: var(--typography-body-13-semibold-font-size);
+  font-weight: var(--typography-body-13-semibold-font-weight);
+  line-height: var(--typography-body-13-semibold-line-height);
 }
 
 @media (forced-colors: active) {

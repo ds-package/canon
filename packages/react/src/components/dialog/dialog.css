@@ -26,11 +26,11 @@
 .canon-dialog-title {
   margin: 0;
   padding: var(--spacing-200) var(--spacing-300) 0;
-  font-family: var(--typography-label-18-strong-font-family);
-  font-size: var(--typography-label-18-strong-font-size);
-  font-weight: var(--typography-label-18-strong-font-weight);
-  letter-spacing: var(--typography-label-18-strong-letter-spacing);
-  line-height: var(--typography-label-18-strong-line-height);
+  font-family: var(--typography-label-18-semibold-font-family);
+  font-size: var(--typography-label-18-semibold-font-size);
+  font-weight: var(--typography-label-18-semibold-font-weight);
+  letter-spacing: var(--typography-label-18-semibold-letter-spacing);
+  line-height: var(--typography-label-18-semibold-line-height);
 }
 
 .canon-dialog:has(> .canon-dialog-close) .canon-dialog-title {

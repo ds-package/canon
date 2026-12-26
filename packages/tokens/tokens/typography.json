@@ -132,7 +132,17 @@
             "lineHeight": "{line-height.7}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.18}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.7}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.18}",
@@ -152,7 +162,17 @@
             "lineHeight": "{line-height.6_5}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.16}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.6_5}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.16}",
@@ -172,7 +192,17 @@
             "lineHeight": "{line-height.5_5}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.14}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.5_5}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.14}",
@@ -192,7 +222,17 @@
             "lineHeight": "{line-height.5}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.13}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.5}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.13}",
@@ -214,7 +254,17 @@
             "lineHeight": "{line-height.7}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.18}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.7}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.18}",
@@ -234,7 +284,17 @@
             "lineHeight": "{line-height.6}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.16}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.6}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.16}",
@@ -254,7 +314,17 @@
             "lineHeight": "{line-height.5}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.14}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.5}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.14}",
@@ -274,7 +344,17 @@
             "lineHeight": "{line-height.4_5}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.13}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.4_5}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.13}",
@@ -294,7 +374,17 @@
             "lineHeight": "{line-height.4}"
           }
         },
+        "semibold": {
+          "$value": {
+            "fontFamily": "{font.family.sans}",
+            "fontSize": "{font.size.12}",
+            "fontWeight": "{font.weight.semibold}",
+            "letterSpacing": "{letter-spacing.normal}",
+            "lineHeight": "{line-height.4}"
+          }
+        },
         "strong": {
+          "$deprecated": "Use semibold.",
           "$value": {
             "fontFamily": "{font.family.sans}",
             "fontSize": "{font.size.12}",

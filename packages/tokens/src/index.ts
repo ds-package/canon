@@ -310,40 +310,58 @@ export const tokens = {
     body: {
       18: {
         default: typographyStyle('typography-body-18'),
+        semibold: typographyStyle('typography-body-18-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-body-18-strong'),
       },
       16: {
         default: typographyStyle('typography-body-16'),
+        semibold: typographyStyle('typography-body-16-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-body-16-strong'),
       },
       14: {
         default: typographyStyle('typography-body-14'),
+        semibold: typographyStyle('typography-body-14-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-body-14-strong'),
       },
       13: {
         default: typographyStyle('typography-body-13'),
+        semibold: typographyStyle('typography-body-13-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-body-13-strong'),
       },
     },
     label: {
       18: {
         default: typographyStyle('typography-label-18'),
+        semibold: typographyStyle('typography-label-18-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-label-18-strong'),
       },
       16: {
         default: typographyStyle('typography-label-16'),
+        semibold: typographyStyle('typography-label-16-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-label-16-strong'),
       },
       14: {
         default: typographyStyle('typography-label-14'),
+        semibold: typographyStyle('typography-label-14-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-label-14-strong'),
       },
       13: {
         default: typographyStyle('typography-label-13'),
+        semibold: typographyStyle('typography-label-13-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-label-13-strong'),
       },
       12: {
         default: typographyStyle('typography-label-12'),
+        semibold: typographyStyle('typography-label-12-semibold'),
+        /** @deprecated `semibold`를 쓴다. */
         strong: typographyStyle('typography-label-12-strong'),
       },
       11: typographyStyle('typography-label-11'),

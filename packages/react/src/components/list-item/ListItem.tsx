@@ -61,7 +61,7 @@ export function ListItem({ children, description, leading, trailing }: ListItemP
       <ListContext.Provider value={false}>
         {leading}
         <div className="canon-list-item-text">
-          <Text size={14} strong>{children}</Text>
+          <Text size={14} weight="semibold">{children}</Text>
           {description && <Text size={13} color="low">{description}</Text>}
         </div>
         {trailing}

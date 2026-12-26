@@ -18,23 +18,23 @@ navigationOrder: 2
 | Heading | `Heading/24` | 24px / 32px | SemiBold | 0% |
 | Heading | `Heading/20` | 20px / 28px | SemiBold | 0% |
 | Body | `Body/18` | 18px / 28px | Regular | 0% |
-| Body | `Body/18 Strong` | 18px / 28px | SemiBold | 0% |
+| Body | `Body/18 SemiBold` | 18px / 28px | SemiBold | 0% |
 | Body | `Body/16` | 16px / 26px | Regular | 0% |
-| Body | `Body/16 Strong` | 16px / 26px | SemiBold | 0% |
+| Body | `Body/16 SemiBold` | 16px / 26px | SemiBold | 0% |
 | Body | `Body/14` | 14px / 22px | Regular | 0% |
-| Body | `Body/14 Strong` | 14px / 22px | SemiBold | 0% |
+| Body | `Body/14 SemiBold` | 14px / 22px | SemiBold | 0% |
 | Body | `Body/13` | 13px / 20px | Regular | 0% |
-| Body | `Body/13 Strong` | 13px / 20px | SemiBold | 0% |
+| Body | `Body/13 SemiBold` | 13px / 20px | SemiBold | 0% |
 | Label | `Label/18` | 18px / 28px | Medium | 0% |
-| Label | `Label/18 Strong` | 18px / 28px | SemiBold | 0% |
+| Label | `Label/18 SemiBold` | 18px / 28px | SemiBold | 0% |
 | Label | `Label/16` | 16px / 24px | Medium | 0% |
-| Label | `Label/16 Strong` | 16px / 24px | SemiBold | 0% |
+| Label | `Label/16 SemiBold` | 16px / 24px | SemiBold | 0% |
 | Label | `Label/14` | 14px / 20px | Medium | 0% |
-| Label | `Label/14 Strong` | 14px / 20px | SemiBold | 0% |
+| Label | `Label/14 SemiBold` | 14px / 20px | SemiBold | 0% |
 | Label | `Label/13` | 13px / 18px | Medium | 0% |
-| Label | `Label/13 Strong` | 13px / 18px | SemiBold | 0% |
+| Label | `Label/13 SemiBold` | 13px / 18px | SemiBold | 0% |
 | Label | `Label/12` | 12px / 16px | Medium | 0% |
-| Label | `Label/12 Strong` | 12px / 16px | SemiBold | 0% |
+| Label | `Label/12 SemiBold` | 12px / 16px | SemiBold | 0% |
 | Label | `Label/11` | 11px / 16px | Medium | 0% |
 | Label | `Label/10` | 10px / 16px | Medium | 0% |
 | Caption | `Caption/12` | 12px / 20px | Regular | 0% |
@@ -47,8 +47,9 @@ navigationOrder: 2
    - 이유: 크기 단어는 몇 px인지 스타일을 열어 봐야 안다.
 2. **굵기는 역할에 고정한다.** Display는 Bold, Heading은 SemiBold, Body는 Regular, Label은 Medium, Caption은 Regular다.
    - 이유: 같은 역할의 굵기를 스타일마다 다시 판단하지 않게 한다.
-3. **강조는 Body와 Label에만 `Strong`으로 두고 SemiBold를 쓴다.**
+3. **강조는 Body와 Label에만 두고, 이름에 굵기 `SemiBold`를 그대로 쓴다.**
    - 이유: 기본 스타일과 강조 스타일의 관계를 두 역할 안에서만 예측할 수 있게 한다.
+   - 옛 이름 `Strong`은 `@canon/tokens`에 deprecated 토큰(`typography.body.16.strong`, `--typography-body-16-strong-*`)으로만 남아 있다. 새 코드는 `semibold`를 쓴다.
 4. **10px, 11px, 12px는 Label과 Caption에서 쓴다.** Label은 배지, 태그, 탭에 쓴다.
    - 이유: 작은 크기에서도 컨트롤용 글자와 보조 설명의 역할을 구분한다.
 
