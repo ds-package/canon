@@ -43,6 +43,7 @@
 - `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
 - `ContentNavigationPlayground.jsx`: Accordion, Avatar, Breadcrumb, Skeleton 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
 - `SelectionStepsPlayground.jsx`: ComboBox, Slider, Stepper, Tag 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `ContentDetailsPlayground.jsx`: Thumbnail, Timestamp, HoverCard, MetadataList 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
 - `ContentNavigationPlayground.jsx`는 서버 컴포넌트로 유지해 정적 빌드에서 `@canon/react`의 서버 컴포넌트 import를 검증한다.
 - `LayoutPlayground.jsx`: AspectRatio, FormLayout, Grid, Section 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
 - `PrimitivesPlayground.jsx`: Text, Heading, Stack 예제가 미리보기 틀을 공유한다.

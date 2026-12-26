@@ -1,0 +1,42 @@
+.canon-metadata-list {
+  display: grid;
+  margin: 0;
+  gap: var(--canon-metadata-list-gap);
+  color: var(--semantic-text-default);
+  font: var(--typography-body-14-font-weight) var(--typography-body-14-font-size) / var(--typography-body-14-line-height) var(--typography-body-14-font-family);
+}
+
+.canon-metadata-list-item {
+  display: grid;
+  gap: var(--spacing-050);
+  overflow-wrap: anywhere;
+}
+
+.canon-metadata-list[data-direction="horizontal"] {
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+}
+
+.canon-metadata-list[data-direction="horizontal"] > .canon-metadata-list-item {
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+  column-gap: var(--canon-metadata-list-gap);
+}
+
+.canon-metadata-list-label { color: var(--semantic-text-low); }
+.canon-metadata-list-value { margin: 0; }
+
+.canon-metadata-list[data-gap="0"] { --canon-metadata-list-gap: var(--spacing-0); }
+.canon-metadata-list[data-gap="025"] { --canon-metadata-list-gap: var(--spacing-025); }
+.canon-metadata-list[data-gap="050"] { --canon-metadata-list-gap: var(--spacing-050); }
+.canon-metadata-list[data-gap="075"] { --canon-metadata-list-gap: var(--spacing-075); }
+.canon-metadata-list[data-gap="100"] { --canon-metadata-list-gap: var(--spacing-100); }
+.canon-metadata-list[data-gap="150"] { --canon-metadata-list-gap: var(--spacing-150); }
+.canon-metadata-list[data-gap="200"] { --canon-metadata-list-gap: var(--spacing-200); }
+.canon-metadata-list[data-gap="250"] { --canon-metadata-list-gap: var(--spacing-250); }
+.canon-metadata-list[data-gap="300"] { --canon-metadata-list-gap: var(--spacing-300); }
+.canon-metadata-list[data-gap="400"] { --canon-metadata-list-gap: var(--spacing-400); }
+.canon-metadata-list[data-gap="500"] { --canon-metadata-list-gap: var(--spacing-500); }
+.canon-metadata-list[data-gap="600"] { --canon-metadata-list-gap: var(--spacing-600); }
+.canon-metadata-list[data-gap="800"] { --canon-metadata-list-gap: var(--spacing-800); }
+.canon-metadata-list[data-gap="1000"] { --canon-metadata-list-gap: var(--spacing-1000); }
+.canon-metadata-list[data-gap="1200"] { --canon-metadata-list-gap: var(--spacing-1200); }

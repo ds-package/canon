@@ -212,3 +212,25 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
 .playground-dialog-stage {
   min-height: 280px;
 }
+
+.playground-thumbnail-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--spacing-200);
+}
+.playground-timestamp-stage { inline-size: 100%; }
+.playground-metadata-list-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-400);
+}
+.playground-hover-card-stage { padding-block-end: var(--spacing-1200); }
+.playground-hover-card-stage a {
+  color: var(--semantic-text-default);
+  text-decoration: underline;
+}
+.playground-hover-card-stage a:focus-visible {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-025);
+}

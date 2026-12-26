@@ -90,6 +90,11 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | [Toolbar](./toolbar.md) | `ToolbarProps` | `children`, `orientation`, `aria-label`, `aria-labelledby` | 관련 동작을 한 줄에 모아 화살표 키로 탐색합니다. | 문서 있음 |
 | [Outline](./outline.md) | `OutlineProps` | `items`, `current`, `aria-label` | 같은 페이지의 제목으로 이동하는 목차를 표시합니다. | 문서 있음 |
 | [OverflowList](./overflow-list.md) | `OverflowListProps` | `items`, `overflowLabel`, `renderOverflow` | 가용 폭에 들어가는 항목과 숨긴 항목의 수를 표시합니다. | 문서 있음 |
+| [Thumbnail](./thumbnail.md) | `ThumbnailProps` | `alt`, `src`, `fallback`, `size`, `ratio` | 콘텐츠 이미지를 작게 미리 보여 줍니다. | 문서 있음 |
+| [Timestamp](./timestamp.md) | `TimestampProps` | `date`, `format`, `referenceTime`, `locale`, `timeZone` | 날짜나 시각을 표시합니다. | 문서 있음 |
+| [HoverCard](./hover-card.md) | `HoverCardProps` | `trigger`, `children` | 링크에 연결된 미리 보기를 표시합니다. | 문서 있음 |
+| [MetadataList](./metadata-list.md) | `MetadataListProps` | `children`, `direction`, `gap` | 이름과 값 쌍을 목록으로 표시합니다. | 문서 있음 |
+| MetadataListItem | `MetadataListItemProps` | `label`, `children` | 메타데이터 목록의 이름과 값 한 쌍입니다. | MetadataList 문서 참조 |
 | Drawer, BottomSheet | - | - | 화면 옆이나 아래에서 패널을 엽니다. | 예정: 화면·AI |
 | DatePicker | - | - | 날짜를 고릅니다. | 예정: 화면·AI |
 | CommandPalette | - | - | 키보드로 명령과 화면을 찾습니다. | 예정: 화면·AI |
