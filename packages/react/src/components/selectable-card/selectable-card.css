@@ -45,7 +45,10 @@
 }
 
 .canon-selectable-card-label {
-  font-weight: var(--typography-body-14-semibold-font-weight);
+  font-size: var(--typography-label-14-semibold-font-size);
+  font-weight: var(--typography-label-14-semibold-font-weight);
+  letter-spacing: var(--typography-label-14-semibold-letter-spacing);
+  line-height: var(--typography-label-14-semibold-line-height);
 }
 
 .canon-selectable-card-description {
