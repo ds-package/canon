@@ -35,6 +35,7 @@ a:focus-visible, .search input:focus-visible { outline: var(--border-width-focus
 .content { min-width: 0; padding: 48px clamp(24px, 6vw, 80px) 80px; }
 .markdown { max-width: 840px; line-height: 1.7; }
 .markdown a { text-decoration: underline; text-underline-offset: .15em; }
+.markdown :is(h1, h2, h3, h4, h5, h6, th, strong), .playground > h2, .playground-outline-headings :is(h3, h4, h5) { font-weight: var(--font-weight-semibold); }
 .markdown h1 { font-size: 36px; line-height: 1.25; }
 .markdown h2 { margin-top: 48px; font-size: 25px; }
 .markdown h3 { margin-top: 32px; }
