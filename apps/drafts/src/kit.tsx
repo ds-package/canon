@@ -106,7 +106,7 @@ const RISE = 'var(--spacing-100)'
 const STEP = 'var(--spacing-300)'
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** 상태가 바뀔 때 부드럽게 이을 속성을 고른다. 길이와 곡선은 Canon Switch와 같다. */
+/** 상태가 바뀔 때 부드럽게 이을 속성을 고른다. */
 export function transition(...properties: ('background' | 'opacity' | 'transform')[]) {
   return properties.map((property) => `${property} ${DURATION.state}ms ease-out`).join(', ')
 }
@@ -120,7 +120,7 @@ export function play(element: HTMLElement | null, frames: Keyframe[], length: 's
   setTimeout(() => { animation.finish(); done?.() }, DURATION[length])
 }
 
-/** 기다리는 동안 되풀이한다. 한 번의 길이는 Button의 대기 표시와 같다. */
+/** 기다리는 동안 되풀이한다. */
 export function repeat(element: HTMLElement | null, frames: Keyframe[], offset = 0) {
   if (!element || still()) return
   element.animate(frames, { duration: DURATION.wait, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -offset * DURATION.wait })

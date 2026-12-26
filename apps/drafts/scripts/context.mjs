@@ -80,7 +80,7 @@ export function contextMarkdown(root) {
   return [
     '# Canon 시안 context',
     '생성물입니다. 고치려면 정본을 고치고 `draft context`를 다시 실행합니다.',
-    '## 디자인 기준', '아래 절은 정본에서 그대로 옮긴 것입니다. 시안에서는 아이콘을 `@phosphor-icons/react`에서 바로 가져오고, 움직임은 `kit`의 `transition`, `appear`, `step`, `play`, `repeat`으로만 넣습니다.', ...rules,
+    '## 디자인 기준', '아래 절은 정본에서 그대로 옮긴 것입니다. 시안에서는 아이콘을 `@phosphor-icons/react`에서 바로 가져오고, 움직임은 `kit`의 `transition`, `appear`, `step`, `play`, `repeat`으로만 넣습니다. 아래 모션 토큰은 컴포넌트가 쓰는 값이고 시안에서는 직접 쓰지 않습니다.', ...rules,
     '## 고르는 기준', ...selection,
     '## 아직 없는 컴포넌트', '아래 부품이 필요하면 부품 시안을 만듭니다. 이 목록은 계획을 약속하지 않습니다.', planned.join('\n'),
     '## 이미 만든 부품 시안', draftParts(root).join('\n') || '- 없음',
