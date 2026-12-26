@@ -44,6 +44,10 @@
   gap: var(--spacing-050);
 }
 
+.canon-selectable-card-label {
+  font-weight: var(--typography-body-14-semibold-font-weight);
+}
+
 .canon-selectable-card-description {
   color: var(--semantic-text-helper);
   font-size: var(--typography-body-14-font-size);

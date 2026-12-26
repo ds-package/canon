@@ -136,7 +136,7 @@ export function SelectableCard({ children, description, disabled, value, checked
         {mode === 'single' ? (isSelected && <span className="canon-selectable-card-dot" />) : (isSelected && <CheckIcon />)}
       </span>
       <span className="canon-selectable-card-content">
-        <span id={description ? labelId : undefined}>{children}</span>
+        <span id={description ? labelId : undefined} className="canon-selectable-card-label">{children}</span>
         {description && <span id={descriptionId} className="canon-selectable-card-description">{description}</span>}
       </span>
     </>
