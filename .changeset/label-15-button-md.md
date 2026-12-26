@@ -1,6 +1,6 @@
 ---
 "@canon/tokens": minor
-"@canon/react": patch
+"@canon/react": minor
 ---
 
 Add the Label/15 typography and use it for the `md` Button to match Figma.
