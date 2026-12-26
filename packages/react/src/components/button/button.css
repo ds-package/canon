@@ -157,9 +157,13 @@
   padding-inline: var(--spacing-150);
 }
 
+.canon-button:where(:not(.canon-icon-button, .canon-toggle-button)),
+.canon-button[data-size="xs"] {
+  gap: var(--spacing-050);
+}
+
 .canon-button[data-size="xs"] {
   height: var(--control-height-xs);
-  gap: var(--spacing-050);
   padding: 0 var(--spacing-075);
   --canon-corner-radius: var(--radius-md);
   border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
