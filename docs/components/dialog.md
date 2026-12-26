@@ -26,7 +26,7 @@ import { Button, Dialog, DialogClose, DialogDescription, DialogFooter, DialogTit
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - `DialogTrigger`의 두 번째 자식으로 렌더링합니다.
 - 직접 자식으로 `DialogTitle`과 `DialogDescription`이 필요합니다.

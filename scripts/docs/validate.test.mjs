@@ -159,7 +159,9 @@ test('rejects local links outside the repository even when targets exist', async
   )
   await writeFile(path.join(root, 'docs/README.md'), '# Docs\n')
 
-  assert.deepEqual(await validateDocs(root), [
+  // 임시 디렉터리 경로는 OS에 따라 로컬 절대 경로 검사에도 걸린다. 이 테스트는 route 링크 오류만 본다.
+  const errors = (await validateDocs(root)).filter((error) => !error.includes('local absolute path'))
+  assert.deepEqual(errors, [
     `DESIGN.md: local link escapes repository ../${path.basename(outside)}`,
     `DESIGN.md: local link escapes repository ${outside}`,
   ])
@@ -386,3 +388,290 @@ test('requires the selection region in the JSDoc of documented public components
     'packages/react/src/index.ts: public component SelectItem has no JSDoc',
   ])
 })
+
+const BUTTON_SOURCE = "export interface ButtonProps { label: string; variant?: 'solid' | 'ghost'; size?: 'sm' | 'md'; disabled?: boolean }\n" +
+  FIELD_JSDOC +
+  "export function Button({ variant = 'solid', size = 'md', disabled = false }: ButtonProps) { return null }\n"
+
+const BUTTON_CONTRACT = CONTRACT.replace('| `label` |', '| `label`, `variant`, `size`, `disabled` |')
+
+// Button 하나를 공개하는 fixture다. CSS_DATA_CLASSES가 `canon-button`을 ButtonProps에 잇는다. `files`는 기본 파일을 덮어쓸 수 있다.
+async function buttonFixture(t, { files = {}, source = BUTTON_SOURCE } = {}) {
+  const root = await fixture(t)
+  await writeFile(path.join(root, 'DESIGN.md'), REQUIRED_DESIGN)
+  await writeFile(path.join(root, 'docs/README.md'), '# Docs\n')
+  await mkdir(path.join(root, 'packages/react/src'), { recursive: true })
+  await writeFile(path.join(root, 'packages/react/src/index.ts'), "export { Button } from './Button'\nexport type { ButtonProps } from './Button'\n")
+  await writeFile(path.join(root, 'packages/react/src/Button.tsx'), source)
+  await writeFile(path.join(root, 'docs/foundations/properties.md'), BUTTON_CONTRACT)
+  await writeFile(
+    path.join(root, 'docs/components/README.md'),
+    `## Implementation coverage matrix\n\n| Component | Public type | Public props |\n| --- | --- | --- |\n| [Button](./button.md) | \`ButtonProps\` | \`label\`, \`variant\`, \`size\`, \`disabled\` |\n`,
+  )
+  for (const [file, content] of Object.entries(files)) {
+    await mkdir(path.dirname(path.join(root, file)), { recursive: true })
+    await writeFile(path.join(root, file), content)
+  }
+  return root
+}
+
+test('accepts CSS data selectors that match the props unions, letting defaults rely on base styles', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'packages/react/styles.css': [
+        '.canon-button[data-variant="ghost"][data-hovered] {}',
+        '.canon-button[data-size="sm"] {}',
+        '/* .canon-button[data-size="xl"] {} */',
+        '.canon-checkbox-button[data-selected] .canon-checkbox-control {}',
+      ].join('\n'),
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [])
+})
+
+test('reads CSS data selectors from the files styles.css imports', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'packages/react/styles.css': '@import "./src/components/button/button.css";\n',
+      'packages/react/src/components/button/button.css': [
+        '.canon-button[data-variant="ghost"] {}',
+        '.canon-button[data-size="sm"] {}',
+      ].join('\n'),
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [])
+})
+
+test('rejects CSS data values outside the props unions and union values without rules', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'packages/react/styles.css': [
+        '.canon-button[data-variant="primary"] {}',
+        '.canon-unlisted[data-size="sm"] {}',
+      ].join('\n'),
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [
+    'packages/react/styles.css: .canon-button[data-variant="primary"] is not a ButtonProps or IconButtonProps or ToggleButtonProps variant value',
+    'packages/react/styles.css: .canon-unlisted[data-size] has no props type in CSS_DATA_CLASSES',
+    'packages/react/styles.css: ButtonProps.variant value \'ghost\' has no [data-variant="ghost"] rule and is not the default',
+    'packages/react/styles.css: ButtonProps.size value \'sm\' has no [data-size="sm"] rule and is not the default',
+  ])
+})
+
+const playground = (options, initialVariant, extraProps = '') => [
+  options ? `export const buttonPlaygroundOptions = { button: { variant: ${JSON.stringify(options)} } }` : '',
+  `export const initialButtonPlaygroundState = { component: 'button', variant: '${initialVariant}', size: 'md' }`,
+  `export function getButtonPlaygroundModel(state) { return { component: 'Button', componentProps: { variant: state.variant, size: state.size${extraProps} } } }`,
+].join('\n')
+
+test('accepts playground options and defaults that match the props unions and component defaults', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'apps/docs/lib/button-playground.mjs': playground(['ghost', 'solid'], 'solid'),
+      'apps/docs/lib/plain-playground.mjs': playground(null, 'ghost', ', disabled: true'),
+      // 상태와 모델 쌍이 없는 묶음 playground는 검사하지 않는다.
+      'apps/docs/lib/grouped-playground.mjs': 'export const groupedExamples = { badge: {} }',
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [])
+})
+
+test('rejects playground options, defaults, and props that drift from the public types', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'apps/docs/lib/button-playground.mjs': playground(['solid', 'primary'], 'ghost'),
+      'apps/docs/lib/plain-playground.mjs': playground(null, 'quiet', ', tone: "accent"'),
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [
+    "apps/docs/lib/button-playground.mjs: buttonPlaygroundOptions.button.variant (solid, primary) differs from ButtonProps.variant (solid, ghost)",
+    "apps/docs/lib/button-playground.mjs: Button playground opens with variant 'ghost' but Button defaults to 'solid'",
+    "apps/docs/lib/plain-playground.mjs: Button playground passes variant 'quiet' outside ButtonProps.variant (solid, ghost)",
+    'apps/docs/lib/plain-playground.mjs: Button playground passes tone, which is not a ButtonProps prop',
+  ])
+})
+
+test('checks example prop values in docs code against the props unions', async (t) => {
+  const accepted = await buttonFixture(t, {
+    files: {
+      'docs/components/button.md': '# Button\n\n```tsx\n<Button variant="ghost" icon={<XIcon size="huge" />} onPress={() => go(">")}>Go</Button>\n<XIcon variant="any" />\n```\n\n기본값은 `variant="solid"`이고 `name="x"`는 자유롭다.\n',
+      'docs/decisions/old.md': '---\nid: old\nstatus: adopted\nverified: 2026-11-01\n---\n`<Button variant="primary">`\n',
+    },
+  })
+  assert.deepEqual(await validateDocs(accepted), [])
+
+  const rejected = await buttonFixture(t, {
+    files: {
+      'docs/components/button.md': '# Button\n\n```tsx\n<Button\n  variant="primary"\n  size="md"\n>\n  Save\n</Button>\n```\n\n대신 `variant="quiet"`를 쓴다.\n',
+      'docs/guide.md': '# Guide\n\n`<Button size="lg">`\n',
+    },
+  })
+  assert.deepEqual(await validateDocs(rejected), [
+    'docs/components/button.md: example variant="primary" is not a ButtonProps variant value (solid, ghost)',
+    'docs/components/button.md: example variant="quiet" is not a ButtonProps variant value (solid, ghost)',
+    'docs/guide.md: example size="lg" is not a ButtonProps size value (sm, md)',
+  ])
+})
+
+test('rejects anchor links because the docs site generates no heading ids', async (t) => {
+  const root = await fixture(t)
+  await writeFile(path.join(root, 'DESIGN.md'), `${REQUIRED_DESIGN}\n[Docs](./docs/README.md) [External](https://example.com/#top)`)
+  await writeFile(path.join(root, 'docs/README.md'), '# Docs\n\n```md\n[code](#ignored)\n```\n')
+  assert.deepEqual(await validateDocs(root), [])
+
+  await writeFile(
+    path.join(root, 'docs/workflow.md'),
+    '# Workflow\n\n  ```md\n  [indented](#a)\n  ```\n\n~~~\n[tilde](#b)\n~~~\n\n````md\n```\n[nested](#c)\n````\n\n[code line](../scripts/docs/validate.mjs#L1)\n',
+  )
+  assert.deepEqual(await validateDocs(root), [])
+
+  await writeFile(path.join(root, 'docs/color.md'), '# Color\n\n[아래](#토큰) [Workflow](./workflow.md#순서)\n')
+  await writeFile(
+    path.join(root, 'docs/decisions/mobile-components.md'),
+    '---\nid: mobile-components\nstatus: proposed\nverified: 2026-11-01\n---\n[규칙](#주석-규칙)\n',
+  )
+  const reason = 'does not move to a heading because the docs site renders Markdown with remark-gfm only and generates no heading ids; link the document without #'
+  assert.deepEqual(await validateDocs(root), [
+    `docs/color.md: anchor link #토큰 ${reason}`,
+    `docs/color.md: anchor link ./workflow.md#순서 ${reason}`,
+    `docs/decisions/mobile-components.md: anchor link #주석-규칙 ${reason}`,
+  ])
+})
+
+test('reads data attributes inside :is() and reports selectors whose owner class cannot be found', async (t) => {
+  const accepted = await buttonFixture(t, {
+    files: { 'packages/react/styles.css': '.canon-button:is([data-variant="ghost"], [data-size="sm"]) {}\n' },
+  })
+  assert.deepEqual(await validateDocs(accepted), [])
+
+  const rejected = await buttonFixture(t, {
+    files: { 'packages/react/styles.css': '.canon-button[data-variant="ghost"], [data-size="sm"] {}\n.canon-button > [data-size="md"] {}\n' },
+  })
+  assert.deepEqual(await validateDocs(rejected), [
+    'packages/react/styles.css: cannot find the .canon-* class that owns [data-size="sm"] in selector ".canon-button[data-variant="ghost"], [data-size="sm"]"',
+    'packages/react/styles.css: cannot find the .canon-* class that owns [data-size="md"] in selector ".canon-button > [data-size="md"]"',
+    "packages/react/styles.css: ButtonProps.size value 'sm' has no [data-size=\"sm\"] rule and is not the default",
+  ])
+})
+
+const TOKEN_FILES = {
+  // cssPath는 실제 build.js처럼 semantic mode 경로 segment를 뺀다.
+  'packages/tokens/scripts/build.js': "export const cssPath = (segments) => segments.filter((_, index) => !(segments[0] === 'semantic' && index === 1))\nexport const toKebab = (segment) => String(segment).replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()\n",
+  'packages/tokens/tokens/semantic.json': JSON.stringify({ semantic: { $type: 'color', light: { surface: { accent: { $value: '#eef' } } } } }),
+  'packages/tokens/tokens/typography.json': JSON.stringify({ typography: { label: { $value: { fontSize: '14px', lineHeight: '20px' } } } }),
+}
+
+test('requires CSS var() names to come from tokens, local declarations, or runtime variables', async (t) => {
+  const css = [
+    '.canon-button[data-variant="ghost"] { --canon-button-fill: var(--semantic-surface-accent); }',
+    '.canon-button[data-size="sm"] { background: var(--canon-button-fill); font-size: var(--typography-label-font-size); width: var(--trigger-width); }',
+  ]
+  const accepted = await buttonFixture(t, { files: { ...TOKEN_FILES, 'packages/react/styles.css': css.join('\n') } })
+  assert.deepEqual(await validateDocs(accepted), [])
+
+  const typo = [...css, '.canon-button { color: var(--semantic-surface-acent); border-color: var(--canon-button-fil); outline-color: var(--semantic-surface-acent); }']
+  const rejected = await buttonFixture(t, { files: { ...TOKEN_FILES, 'packages/react/styles.css': typo.join('\n') } })
+  const reason = 'is not a packages/tokens/tokens CSS variable, a variable declared in this file, or a CSS_RUNTIME_VARIABLES entry'
+  assert.deepEqual(await validateDocs(rejected), [
+    `packages/react/styles.css: var(--semantic-surface-acent) ${reason}`,
+    `packages/react/styles.css: var(--canon-button-fil) ${reason}`,
+  ])
+})
+
+test('checks JSX expression literals, DESIGN.md, and component JSDoc examples', async (t) => {
+  const jsdoc = "/**\n * 버튼이다.\n *\n * ### 예시\n * ```tsx\n * <Button variant={'quiet'}>Save</Button>\n * ```\n *\n * 기본값은 `size=\"lg\"`이다.\n */\n"
+  const root = await buttonFixture(t, {
+    source: BUTTON_SOURCE.replace(FIELD_JSDOC, jsdoc.replace(' */\n', ' *\n * <!-- canon:selection source=docs/components/field.md -->\n * <!-- /canon:selection -->\n */\n')),
+    files: {
+      'docs/components/button.md': '# Button\n\n```tsx\n<Button variant={"primary"} size={size} icon={<X variant={"any"} />}>Go</Button>\n```\n',
+    },
+  })
+  await writeFile(path.join(root, 'DESIGN.md'), `${REQUIRED_DESIGN}\n\n\`<Button variant="destructive">\``)
+  assert.deepEqual(await validateDocs(root), [
+    'DESIGN.md: example variant="destructive" is not a ButtonProps variant value (solid, ghost)',
+    'docs/components/button.md: example variant="primary" is not a ButtonProps variant value (solid, ghost)',
+    'packages/react/src/Button.tsx: example variant="quiet" is not a ButtonProps variant value (solid, ghost)',
+    'packages/react/src/Button.tsx: example size="lg" is not a ButtonProps size value (sm, md)',
+  ])
+})
+
+test('skips inline values in sentences about another component and links inside inline code', async (t) => {
+  // Chip은 두 번째 공개 컴포넌트다. Chip 이야기를 하는 문장의 inline 값은 Button으로 대조하지 않는다.
+  const source = BUTTON_SOURCE + "export interface ChipProps { label: string }\n" + FIELD_JSDOC + 'export function Chip(_props: ChipProps) { return null }\n'
+  const components = `## Implementation coverage matrix\n\n| Component | Public type | Public props |\n| --- | --- | --- |\n| [Button](./button.md) | \`ButtonProps\` | \`label\`, \`variant\`, \`size\`, \`disabled\` |\n| [Chip](./chip.md) | \`ChipProps\` | \`label\` |\n`
+  const root = await buttonFixture(t, {
+    source,
+    files: {
+      'packages/react/src/index.ts': "export { Button, Chip } from './Button'\nexport type { ButtonProps, ChipProps } from './Button'\n",
+      'docs/components/README.md': components,
+      'docs/components/button.md': '# Button\n\n상태 표시는 Chip을 쓰고 Chip은 `variant="outline"`을 쓴다. Button은 `variant="solid"`를 쓴다.\n\n링크 문법은 `[x](#y)`처럼 쓴다.\n',
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [])
+
+  await writeFile(path.join(root, 'docs/components/button.md'), "# Button\n\nChip을 고려한다. Button은 `variant='outline'`을 쓴다.\n")
+  assert.deepEqual(await validateDocs(root), [
+    'docs/components/button.md: example variant="outline" is not a ButtonProps variant value (solid, ghost)',
+  ])
+})
+
+test('reads single-quoted and unquoted attribute values in CSS and JSX', async (t) => {
+  const root = await buttonFixture(t, {
+    files: {
+      'packages/react/styles.css': ".canon-button[data-variant=ghost] {}\n.canon-button[data-size='sm'] {}\n.canon-button[data-variant=primary] {}\n",
+      'docs/components/button.md': "# Button\n\n```tsx\n<Button variant='quiet'>Go</Button>\n```\n",
+    },
+  })
+  assert.deepEqual(await validateDocs(root), [
+    'packages/react/styles.css: .canon-button[data-variant="primary"] is not a ButtonProps or IconButtonProps or ToggleButtonProps variant value',
+    'docs/components/button.md: example variant="quiet" is not a ButtonProps variant value (solid, ghost)',
+  ])
+})
+
+test('compares playground option values as sets', async (t) => {
+  const root = await buttonFixture(t, {
+    files: { 'apps/docs/lib/button-playground.mjs': playground(['ghost', 'solid', 'ghost'], 'solid') },
+  })
+  assert.deepEqual(await validateDocs(root), [])
+  const missing = await buttonFixture(t, {
+    files: { 'apps/docs/lib/button-playground.mjs': playground(['solid', 'solid'], 'solid') },
+  })
+  assert.deepEqual(await validateDocs(missing), [
+    'apps/docs/lib/button-playground.mjs: buttonPlaygroundOptions.button.variant (solid, solid) differs from ButtonProps.variant (solid, ghost)',
+  ])
+})
+
+test('rejects local absolute paths in tracked text and skips install directories and allowed files', async (t) => {
+  const root = await fixture(t)
+  await writeFile(path.join(root, 'DESIGN.md'), REQUIRED_DESIGN)
+  await writeFile(path.join(root, 'docs/README.md'), '# Docs\n\n설치된 복사본은 `<RUN_DIR>`나 `$HOME` 아래에 둔다. `/Users/<name>/` 같은 자리표시자는 경로가 아니다. 문서 주소 https://example.com/home/docs/ 는 URL이다.\n')
+  await mkdir(path.join(root, '.claude'), { recursive: true })
+  await writeFile(path.join(root, '.claude/settings.local.json'), '{"dir": "/Users/alice/canon"}\n')
+  await mkdir(path.join(root, 'docs/.omc/state'), { recursive: true })
+  await writeFile(path.join(root, 'docs/.omc/state/notes.json'), '{"cwd": "/Users/alice/canon"}\n')
+  await mkdir(path.join(root, 'scripts/docs'), { recursive: true })
+  await writeFile(path.join(root, 'scripts/docs/validate.test.mjs'), "const sample = '/Users/alice/canon'\n")
+  await mkdir(path.join(root, 'packages/react/node_modules/x'), { recursive: true })
+  await writeFile(path.join(root, 'packages/react/node_modules/x/index.js'), "module.exports = '/home/bob/x'\n")
+  assert.deepEqual(await validateDocs(root), [])
+
+  await writeFile(path.join(root, 'docs/guide.md'), '# Guide\n\n복사본은 /Users/alice/canon/에 있다.\n')
+  await mkdir(path.join(root, 'evals/agent-usage/tools'), { recursive: true })
+  await writeFile(path.join(root, 'evals/agent-usage/tools/run.py'), "ROOT = '/private/tmp/run'\nCA = '~/.ce" + "rts/ca.pem'\n")
+  await mkdir(path.join(root, 'packages/tokens/scripts'), { recursive: true })
+  await writeFile(path.join(root, 'packages/tokens/scripts/build.js'), "// /home/bob/canon\n")
+  await mkdir(path.join(root, 'evals/agent-usage/results/run-1'), { recursive: true })
+  await writeFile(path.join(root, 'evals/agent-usage/results/run-1/components.md.diff'), '+ TMPDIR=/var/folders/xy/T\n')
+  await writeFile(path.join(root, '.claude/settings.json'), '{"command": "/home/bob/hook.sh"}\n')
+  const reason = 'must not be committed; use a repository-relative path or an environment variable'
+  assert.deepEqual(await validateDocs(root), [
+    `.claude/settings.json:1: local absolute path /home/bob/ ${reason}`,
+    `docs/guide.md:3: local absolute path /Users/alice/ ${reason}`,
+    `evals/agent-usage/results/run-1/components.md.diff:1: local absolute path /var/folders/ ${reason}`,
+    `evals/agent-usage/tools/run.py:1: local absolute path /private/tmp/r ${reason}`,
+    `evals/agent-usage/tools/run.py:2: local absolute path ~/${'.ce'}rts ${reason}`,
+    `packages/tokens/scripts/build.js:1: local absolute path /home/bob/ ${reason}`,
+  ])
+})
+

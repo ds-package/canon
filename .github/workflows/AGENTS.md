@@ -10,7 +10,7 @@ GitHub Actions 워크플로 세 개를 담는다. PR과 main push의 전체 검�
 
 | File | Description |
 |------|-------------|
-| `ci.yml` | `CI`. `main` 대상 PR과 `main` push에서 `ubuntu-latest`로 `pnpm install --frozen-lockfile` 후 `pnpm check`를 실행한다. |
+| `ci.yml` | `CI`. `main` 대상 PR과 `main` push에서 `ubuntu-latest`로 `pnpm install --frozen-lockfile` 후 `pnpm check`를 실행한다. PR에서는 그 전에 changeset 검사를 실행한다. checkout은 `fetch-depth: 0`이다. |
 | `docs.yml` | `Docs`. `main` push와 수동 실행(`workflow_dispatch`)에서 `pnpm --filter @canon/docs... build` 후 `apps/docs/out`을 Pages artifact로 올려 배포한다. 권한은 `contents: read`, `pages: write`, `id-token: write`이고 `concurrency` 그룹 `pages`는 진행 중인 실행을 취소한다. |
 | `release.yml` | `Release`. `main` push에서 `changesets/action@v1`을 `publish: pnpm release`로 실행한다. changeset이 있으면 `chore: version packages` PR을 만들고, 버전 PR이 머지되면 `pnpm release`(`pnpm check && changeset publish`)로 배포한다. 권한은 `contents: write`, `pull-requests: write`다. |
 
@@ -18,6 +18,7 @@ GitHub Actions 워크플로 세 개를 담는다. PR과 main push의 전체 검�
 
 ### Working In This Directory
 - `ci.yml`, `docs.yml`, `release.yml`은 모두 pnpm 10(`pnpm/action-setup@v4`), Node 20(`actions/setup-node@v4`, pnpm 캐시)을 쓴다. 루트 `package.json`의 `engines`는 `node >=20.9.0`, `pnpm >=9.0.0`이다. 버전을 바꿀 때는 세 파일을 함께 고친다.
+- `ci.yml`의 `Require a changeset for package changes` 단계는 `pull_request`에서만 실행한다. 이 저장소의 changesets version PR(head branch `changeset-release/`, 같은 저장소)은 changeset을 소비하므로 건너뛰고, fork의 같은 이름 브랜치는 건너뛰지 않는다. `git diff origin/<base>...HEAD`로 배포 대상 변경을 본다. 대상은 `packages/`와 `@canon/tokens`의 모바일 생성물 `Package.swift`, `Sources/`, `android/`이고, 모든 `AGENTS.md`, `packages/**/*.test.*`, `packages/**/__tests__/**`, `android/**/src/test/**`, `android/gradle/**`, `android/gradlew*`는 제외한다. `git diff --quiet`의 종료 코드 0은 변경 없음, 1은 변경 있음이고, 그 밖의 값(base를 찾지 못한 128 등)은 오류로 실패시킨다. 변경이 있으면 같은 범위에 새로 추가된(`--diff-filter=A`) `.changeset/*.md`(`README.md` 제외)가 있어야 하고, 기존 changeset 수정만으로는 통과하지 않는다. 없으면 `::error::`와 함께 실패한다. 모바일 생성물은 tokens 변경과 함께 바뀌므로 tokens changeset이 같이 있는 것이 정상이다. merge base를 찾으려고 checkout이 `fetch-depth: 0`이다. `pnpm changeset status`는 private `apps/docs` 변경도 요구할 수 있어 쓰지 않았다.
 - `ci.yml`과 `release.yml`의 검증은 모두 `pnpm check`(`pnpm test && pnpm test:docs && pnpm typecheck`)다. `docs.yml`은 `pnpm check`를 실행하지 않고 빌드만 하므로, 문서 검증기를 통과하지 못한 `main`도 Pages에는 배포될 수 있다.
 - `docs.yml`이 올리는 경로 `apps/docs/out`은 `apps/docs/next.config.mjs`의 `output: 'export'` 결과다. 이 설정이나 `basePath`(`/canon`)를 바꾸면 워크플로 경로도 확인한다.
 - `release.yml`에 필요한 시크릿은 `NPM_TOKEN`(`NODE_AUTH_TOKEN`으로 전달)이며 `GITHUB_TOKEN`은 자동 제공된다. npm registry는 `https://registry.npmjs.org`다.
@@ -25,7 +26,7 @@ GitHub Actions 워크플로 세 개를 담는다. PR과 main push의 전체 검�
 - 로컬에서 워크플로를 실행할 수 없다. 변경은 YAML 문법과 위 경로·스크립트 이름이 루트 `package.json`에 있는지로만 확인한다.
 
 ### Testing Requirements
-- 워크플로 자체를 검증하는 테스트는 없다. 워크플로가 호출하는 `pnpm check`, `pnpm --filter @canon/docs... build`를 로컬에서 실행해 확인한다.
+- 워크플로 자체를 검증하는 테스트는 없다. changeset 단계의 shell은 임시 git 저장소에서 `BASE_REF=origin/main bash`로 직접 실행해 확인할 수 있다. 워크플로가 호출하는 `pnpm check`, `pnpm --filter @canon/docs... build`를 로컬에서 실행해 확인한다.
 
 ### Common Patterns
 - 모든 job이 `actions/checkout@v4` → pnpm 설정 → Node 설정 → `pnpm install --frozen-lockfile` 순서다. 락파일을 바꾸면 CI가 실패하므로 의존성 변경은 `pnpm-lock.yaml`과 함께 커밋한다.
