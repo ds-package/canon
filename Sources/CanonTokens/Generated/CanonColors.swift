@@ -1,0 +1,169 @@
+// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 2.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
+import SwiftUI
+
+/// semantic 색 세트다. light와 dark가 각각 한 세트이고, 사용하는 지점에서 color scheme으로 고른다.
+public struct CanonColors: Equatable, Sendable {
+    public let backgroundDefault: Color
+    public let backgroundInverse: Color
+    public let backgroundLow: Color
+    public let surfaceDefault: Color
+    public let surfaceRaised: Color
+    public let surfaceOverlay: Color
+    public let surfaceTinted: Color
+    public let surfaceAccent: Color
+    public let textDefault: Color
+    public let textLow: Color
+    public let textLowest: Color
+    public let textDisabled: Color
+    public let textInverse: Color
+    public let textLink: Color
+    public let textPlaceholder: Color
+    public let textHelper: Color
+    public let textOnStatus: Color
+    public let iconDefault: Color
+    public let iconLow: Color
+    public let iconDisabled: Color
+    public let iconInverse: Color
+    public let borderDefault: Color
+    public let borderEmphasis: Color
+    public let borderFocus: Color
+    public let borderDisabled: Color
+    public let controlNeutral: Color
+    public let controlAccent: Color
+    public let controlDisabled: Color
+    public let controlSelected: Color
+    public let controlSelectedHover: Color
+    public let controlSelectedPressed: Color
+    public let controlInverse: Color
+    public let overlayHover: Color
+    public let overlayPressed: Color
+    public let overlayScrim: Color
+    public let overlayPressedInverse: Color
+    public let overlayHoverInverse: Color
+    public let staticWhite: Color
+    public let staticBlack: Color
+    public let statusInformativeLow: Color
+    public let statusInformativeEmphasis: Color
+    public let statusInformativeDefault: Color
+    public let statusPositiveLow: Color
+    public let statusPositiveEmphasis: Color
+    public let statusPositiveDefault: Color
+    public let statusNoticeLow: Color
+    public let statusNoticeEmphasis: Color
+    public let statusNoticeDefault: Color
+    public let statusNegativeLow: Color
+    public let statusNegativeEmphasis: Color
+    public let statusNegativeDefault: Color
+
+    static func light(tint: TintPalette, brand: BrandPalette) -> CanonColors {
+        CanonColors(
+            backgroundDefault: Primitive.white, // {color.white}
+            backgroundInverse: Primitive.gray1100, // {color.gray.1100}
+            backgroundLow: tint.backgroundLow, // {tint.cool.background.low}
+            surfaceDefault: tint.surfaceDefault, // {tint.cool.surface.default}
+            surfaceRaised: tint.surfaceRaised, // {tint.cool.surface.raised}
+            surfaceOverlay: tint.surfaceOverlay, // {tint.cool.surface.overlay}
+            surfaceTinted: tint.surfaceTinted, // {tint.cool.surface.tinted}
+            surfaceAccent: brand.c50, // {brand.default.50}
+            textDefault: Primitive.gray1000, // {color.gray.1000}
+            textLow: Primitive.gray900, // {color.gray.900}
+            textLowest: Primitive.gray800, // {color.gray.800}
+            textDisabled: Primitive.gray500, // {color.gray.500}
+            textInverse: Primitive.white, // {color.white}
+            textLink: brand.c600, // {brand.default.600}
+            textPlaceholder: Primitive.gray800, // {color.gray.800}
+            textHelper: Primitive.gray800, // {color.gray.800}
+            textOnStatus: Primitive.white, // {color.white}
+            iconDefault: Primitive.gray1000, // {color.gray.1000}
+            iconLow: Primitive.gray900, // {color.gray.900}
+            iconDisabled: Primitive.gray500, // {color.gray.500}
+            iconInverse: Primitive.white, // {color.white}
+            borderDefault: tint.borderDefault, // {tint.cool.border.default}
+            borderEmphasis: tint.borderEmphasis, // {tint.cool.border.emphasis}
+            borderFocus: brand.c600, // {brand.default.600}
+            borderDisabled: tint.borderDisabled, // {tint.cool.border.disabled}
+            controlNeutral: tint.controlNeutral, // {tint.cool.control.neutral}
+            controlAccent: brand.c600, // {brand.default.600}
+            controlDisabled: tint.controlDisabled, // {tint.cool.control.disabled}
+            controlSelected: Primitive.gray1000, // {color.gray.1000}
+            controlSelectedHover: Primitive.gray950, // {color.gray.950}
+            controlSelectedPressed: Primitive.gray950, // {color.gray.950}
+            controlInverse: Primitive.gray1100, // {color.gray.1100}
+            overlayHover: Primitive.blackAlpha50, // {color.blackAlpha.50}
+            overlayPressed: Primitive.blackAlpha50, // {color.blackAlpha.50}
+            overlayScrim: Primitive.blackAlpha500, // {color.blackAlpha.500}
+            overlayPressedInverse: Primitive.whiteAlpha50, // {color.whiteAlpha.50}
+            overlayHoverInverse: Primitive.whiteAlpha50, // {color.whiteAlpha.50}
+            staticWhite: Primitive.white, // {color.white}
+            staticBlack: Primitive.black, // {color.black}
+            statusInformativeLow: Primitive.blue50, // {color.blue.50}
+            statusInformativeEmphasis: Primitive.blue800, // {color.blue.800}
+            statusInformativeDefault: Primitive.blue600, // {color.blue.600}
+            statusPositiveLow: Primitive.green50, // {color.green.50}
+            statusPositiveEmphasis: Primitive.green800, // {color.green.800}
+            statusPositiveDefault: Primitive.green700, // {color.green.700}
+            statusNoticeLow: Primitive.yellow50, // {color.yellow.50}
+            statusNoticeEmphasis: Primitive.yellow900, // {color.yellow.900}
+            statusNoticeDefault: Primitive.yellow500, // {color.yellow.500}
+            statusNegativeLow: Primitive.red50, // {color.red.50}
+            statusNegativeEmphasis: Primitive.red800, // {color.red.800}
+            statusNegativeDefault: Primitive.red600 // {color.red.600}
+        )
+    }
+
+    static func dark(tint: TintPalette, brand: BrandPalette) -> CanonColors {
+        CanonColors(
+            backgroundDefault: Primitive.gray1000, // {color.gray.1000}
+            backgroundInverse: Primitive.white, // {color.white}
+            backgroundLow: Primitive.gray1100, // {color.gray.1100}
+            surfaceDefault: Primitive.gray1000, // {color.gray.1000}
+            surfaceRaised: Primitive.gray950, // {color.gray.950}
+            surfaceOverlay: Primitive.gray900, // {color.gray.900}
+            surfaceTinted: Primitive.gray950, // {color.gray.950}
+            surfaceAccent: brand.c950, // {brand.default.950}
+            textDefault: Primitive.white, // {color.white}
+            textLow: Primitive.gray300, // {color.gray.300}
+            textLowest: Primitive.gray600, // {color.gray.600}
+            textDisabled: Primitive.gray800, // {color.gray.800}
+            textInverse: Primitive.gray1000, // {color.gray.1000}
+            textLink: brand.c400, // {brand.default.400}
+            textPlaceholder: Primitive.gray600, // {color.gray.600}
+            textHelper: Primitive.gray500, // {color.gray.500}
+            textOnStatus: Primitive.white, // {color.white}
+            iconDefault: Primitive.gray100, // {color.gray.100}
+            iconLow: Primitive.gray500, // {color.gray.500}
+            iconDisabled: Primitive.gray800, // {color.gray.800}
+            iconInverse: Primitive.black, // {color.black}
+            borderDefault: Primitive.gray950, // {color.gray.950}
+            borderEmphasis: Primitive.gray800, // {color.gray.800}
+            borderFocus: brand.c300, // {brand.default.300}
+            borderDisabled: Primitive.gray1000, // {color.gray.1000}
+            controlNeutral: Primitive.gray950, // {color.gray.950}
+            controlAccent: brand.c600, // {brand.default.600}
+            controlDisabled: Primitive.gray1000, // {color.gray.1000}
+            controlSelected: Primitive.gray50, // {color.gray.50}
+            controlSelectedHover: Primitive.gray100, // {color.gray.100}
+            controlSelectedPressed: Primitive.gray100, // {color.gray.100}
+            controlInverse: Primitive.white, // {color.white}
+            overlayHover: Primitive.whiteAlpha50, // {color.whiteAlpha.50}
+            overlayPressed: Primitive.whiteAlpha50, // {color.whiteAlpha.50}
+            overlayScrim: Primitive.blackAlpha700, // {color.blackAlpha.700}
+            overlayPressedInverse: Primitive.blackAlpha50, // {color.blackAlpha.50}
+            overlayHoverInverse: Primitive.blackAlpha50, // {color.blackAlpha.50}
+            staticWhite: Primitive.white, // {color.white}
+            staticBlack: Primitive.black, // {color.black}
+            statusInformativeLow: Primitive.blue950, // {color.blue.950}
+            statusInformativeEmphasis: Primitive.blue300, // {color.blue.300}
+            statusInformativeDefault: Primitive.blue600, // {color.blue.600}
+            statusPositiveLow: Primitive.green950, // {color.green.950}
+            statusPositiveEmphasis: Primitive.green300, // {color.green.300}
+            statusPositiveDefault: Primitive.green700, // {color.green.700}
+            statusNoticeLow: Primitive.yellow950, // {color.yellow.950}
+            statusNoticeEmphasis: Primitive.yellow300, // {color.yellow.300}
+            statusNoticeDefault: Primitive.yellow500, // {color.yellow.500}
+            statusNegativeLow: Primitive.red950, // {color.red.950}
+            statusNegativeEmphasis: Primitive.red300, // {color.red.300}
+            statusNegativeDefault: Primitive.red600 // {color.red.600}
+        )
+    }
+}
