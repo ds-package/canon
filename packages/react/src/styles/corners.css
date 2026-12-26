@@ -9,6 +9,7 @@
     .canon-clickable-card,
     .canon-code,
     .canon-dialog-close,
+    .canon-dialog > .canon-dialog-close,
     .canon-dialog-modal,
     .canon-kbd,
     .canon-menu-item,
