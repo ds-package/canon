@@ -11,7 +11,8 @@ export const SELECTION_END = '<!-- /canon:selection -->'
 const SOURCE_DIR = 'packages/react/src'
 const DOCS_DIR = 'docs/components'
 const SELECTION_HEADING = '## 선택'
-const SELECTION_LISTS = ['언제 쓰나', '쓰지 않는 경우']
+const REQUIRED_SELECTION_LIST = '언제 쓰나'
+const SELECTION_LISTS = [REQUIRED_SELECTION_LIST, '쓰지 않는 경우']
 
 const INDEX_FILE = `${SOURCE_DIR}/index.ts`
 
@@ -56,7 +57,7 @@ function toJSDocText(text, where, exports, errors) {
   })
 }
 
-// `## 선택` 절에서 `### 언제 쓰나`, `### 쓰지 않는 경우` 두 목록을 읽는다. 문서 하나는 컴포넌트 하나를 다룬다.
+// `## 선택` 절에서 `### 언제 쓰나`, `### 쓰지 않는 경우` 목록을 읽는다. `### 쓰지 않는 경우`는 생략할 수 있다. 문서 하나는 컴포넌트 하나를 다룬다.
 function readSelection(source, docPath, component, exports, errors) {
   const lines = source.replace(/\r\n/g, '\n').split('\n')
   const start = lines.findIndex((line) => line.trim() === SELECTION_HEADING)
@@ -73,6 +74,7 @@ function readSelection(source, docPath, component, exports, errors) {
     const where = `${docPath}: ${component} ### ${title}`
     const listStart = scope.findIndex((line) => line.trim() === `### ${title}`)
     if (listStart === -1) {
+      if (title !== REQUIRED_SELECTION_LIST) continue
       errors.push(`${docPath}: ${component} selection is missing ### ${title}`)
       return null
     }

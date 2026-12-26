@@ -44,4 +44,4 @@ import { Button, Checkbox, Popover } from '@canon/react'
 
 ## Playground
 
-아래 미리보기에서 버튼을 조작하고 Light, Dark 테마를 바꿀 수 있습니다.
+아래 미리보기에서 버튼을 조작할 수 있습니다.

@@ -1,7 +1,7 @@
 'use client'
 
 import { SegmentedControl, SegmentedControlOption, Tab, TabList, TabPanel, Tabs, ToggleButton } from '@canon/react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { choiceSizes, getChoicePlaygroundModel } from '../lib/choice-playground.mjs'
 
 export function TabsPlayground() {
@@ -47,24 +47,12 @@ function ChoicePreview({ name, size, label, items }) {
 
 function ChoicePlayground({ component }) {
   const [size, setSize] = useState('md')
-  const [dark, setDark] = useState(false)
   const [resetCount, setResetCount] = useState(0)
   const [copyStatus, setCopyStatus] = useState('Copy JSX')
-  const model = getChoicePlaygroundModel(component, size, dark)
-
-  useEffect(() => {
-    const root = document.documentElement
-    const previousTheme = root.getAttribute('data-theme')
-    root.setAttribute('data-theme', model.theme)
-    return () => {
-      if (previousTheme === null) root.removeAttribute('data-theme')
-      else root.setAttribute('data-theme', previousTheme)
-    }
-  }, [model.theme])
+  const model = getChoicePlaygroundModel(component, size)
 
   function reset() {
     setSize('md')
-    setDark(false)
     setResetCount((count) => count + 1)
     setCopyStatus('Copy JSX')
   }
@@ -91,10 +79,6 @@ function ChoicePlayground({ component }) {
               {choiceSizes.map((size) => <option key={size} value={size}>{size}</option>)}
             </select>
           </label>
-          <label>
-            <input type="checkbox" checked={dark} onChange={(event) => setDark(event.target.checked)} />
-            Dark theme
-          </label>
           <div className="playground-actions">
             <button type="button" onClick={reset}>Reset</button>
             <button type="button" onClick={copyJsx}>{copyStatus}</button>
@@ -104,7 +88,6 @@ function ChoicePlayground({ component }) {
         <div className="playground-preview">
           <div className="playground-preview-toolbar">
             <span>Preview</span>
-            <span>{model.theme} theme</span>
           </div>
           <div className={`playground-preview-stage playground-${component}-stage`}>
             <ChoicePreview key={resetCount} {...model} />

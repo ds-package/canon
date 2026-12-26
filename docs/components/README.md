@@ -19,19 +19,19 @@ Canon이 제공하는 React 컴포넌트와 공개 prop 목록입니다. prop의
 | --- | --- | --- | --- | --- |
 | [Button](./button.md) | `ButtonProps` | `children`, `variant`, `size`, `leadingIcon`, `trailingIcon`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-label`, `aria-labelledby`, `aria-describedby` | 현재 화면에서 동작을 실행합니다. | 디자인 정리 필요 |
 | [IconButton](./icon-button.md) | `IconButtonProps` | `icon`, `aria-label`, `variant`, `shape`, `size`, `disabled`, `pending`, `pendingLabel`, `className`, `id`, `form`, `name`, `value`, `type`, `autoFocus`, `onPress`, `aria-labelledby`, `aria-describedby` | 아이콘만으로 동작을 실행합니다. | 디자인 정리 필요 |
-| Checkbox | `CheckboxProps` | `children`, `description`, `errorMessage`, `indeterminate`, `disabled`, `required`, `invalid`, `name`, `value`, `form`, `checked`, `defaultChecked`, `onCheckedChange`, `readOnly` | 항목을 하나씩 선택하거나 해제합니다. | 디자인 정리 필요 |
-| RadioGroup | `RadioGroupProps` | `children`, `label`, `description`, `errorMessage`, `orientation`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 여러 선택지 중 하나를 고릅니다. | 디자인 정리 필요 |
-| RadioOption | `RadioOptionProps` | `value`, `children`, `description`, `disabled` | RadioGroup의 선택지 하나입니다. | 디자인 정리 필요 |
-| SelectItem | `SelectItemProps` | `id`, `children`, `textValue`, `disabled` | Select 목록의 항목 하나입니다. | 디자인 정리 필요 |
-| Select | `SelectProps` | `children`, `label`, `description`, `errorMessage`, `placeholder`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `autoFocus`, `onFocus`, `onBlur`, `value`, `defaultValue`, `onValueChange` | 정해진 목록에서 하나를 고릅니다. | 디자인 정리 필요 |
-| Switch | `SwitchProps` | `children`, `description`, `disabled`, `name`, `value`, `form`, `checked`, `defaultChecked`, `onCheckedChange`, `readOnly` | 설정을 즉시 켜고 끕니다. | 디자인 정리 필요 |
-| TextField | `TextFieldProps` | `label`, `description`, `errorMessage`, `type`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `autoComplete`, `placeholder`, `autoFocus`, `onFocus`, `onBlur`, `inputMode`, `pattern`, `minLength`, `maxLength`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 한 줄 텍스트를 입력합니다. | 디자인 정리 필요 |
-| TextArea | `TextAreaProps` | `label`, `description`, `errorMessage`, `placeholder`, `rows`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 여러 줄 텍스트를 입력합니다. | 디자인 정리 필요 |
-| NumberField | `NumberFieldProps` | `label`, `description`, `errorMessage`, `size`, `minValue`, `maxValue`, `step`, `formatOptions`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 숫자를 입력합니다. | 디자인 정리 필요 |
-| DialogClose | `DialogCloseProps` | `children`, `aria-label` | Dialog를 닫습니다. | 디자인 정리 필요 |
-| Dialog | `DialogProps` | `children`, `closeOnInteractOutside`, `closeOnEscape` | 화면 위에 열어 집중이 필요한 작업을 처리합니다. | 디자인 정리 필요 |
-| DialogTrigger | `DialogTriggerProps` | `children`, `open`, `defaultOpen`, `onOpenChange` | 버튼과 Dialog를 연결합니다. | 디자인 정리 필요 |
-| DialogTitle, DialogDescription, DialogBody, DialogFooter | 내부 공통 타입 | `children` | Dialog의 제목, 설명, 본문, 하단 action 영역을 구성합니다. | 디자인 정리 필요 |
+| [Checkbox](./checkbox.md) | `CheckboxProps` | `children`, `description`, `errorMessage`, `indeterminate`, `disabled`, `required`, `invalid`, `name`, `value`, `form`, `checked`, `defaultChecked`, `onCheckedChange`, `readOnly` | 항목을 하나씩 선택하거나 해제합니다. | 문서 있음 |
+| [RadioGroup](./radio-group.md) | `RadioGroupProps` | `children`, `label`, `description`, `errorMessage`, `orientation`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 여러 선택지 중 하나를 고릅니다. | 문서 있음 |
+| RadioOption | `RadioOptionProps` | `value`, `children`, `description`, `disabled` | RadioGroup의 선택지 하나입니다. | 문서 있음 |
+| SelectItem | `SelectItemProps` | `id`, `children`, `textValue`, `disabled` | Select 목록의 항목 하나입니다. | 문서 있음 |
+| [Select](./select.md) | `SelectProps` | `children`, `label`, `description`, `errorMessage`, `placeholder`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `autoFocus`, `onFocus`, `onBlur`, `value`, `defaultValue`, `onValueChange` | 정해진 목록에서 하나를 고릅니다. | 문서 있음 |
+| [Switch](./switch.md) | `SwitchProps` | `children`, `description`, `disabled`, `name`, `value`, `form`, `checked`, `defaultChecked`, `onCheckedChange`, `readOnly` | 설정을 즉시 켜고 끕니다. | 문서 있음 |
+| [TextField](./text-field.md) | `TextFieldProps` | `label`, `description`, `errorMessage`, `type`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `autoComplete`, `placeholder`, `autoFocus`, `onFocus`, `onBlur`, `inputMode`, `pattern`, `minLength`, `maxLength`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 한 줄 텍스트를 입력합니다. | 문서 있음 |
+| [TextArea](./text-area.md) | `TextAreaProps` | `label`, `description`, `errorMessage`, `placeholder`, `rows`, `size`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 여러 줄 텍스트를 입력합니다. | 문서 있음 |
+| [NumberField](./number-field.md) | `NumberFieldProps` | `label`, `description`, `errorMessage`, `size`, `minValue`, `maxValue`, `step`, `formatOptions`, `disabled`, `required`, `invalid`, `name`, `form`, `value`, `defaultValue`, `onValueChange`, `readOnly` | 숫자를 입력합니다. | 문서 있음 |
+| DialogClose | `DialogCloseProps` | `children`, `aria-label` | Dialog를 닫습니다. | 문서 있음 |
+| [Dialog](./dialog.md) | `DialogProps` | `children`, `closeOnInteractOutside`, `closeOnEscape` | 화면 위에 열어 집중이 필요한 작업을 처리합니다. | 문서 있음 |
+| DialogTrigger | `DialogTriggerProps` | `children`, `open`, `defaultOpen`, `onOpenChange` | 버튼과 Dialog를 연결합니다. | 문서 있음 |
+| DialogTitle, DialogDescription, DialogBody, DialogFooter | 내부 공통 타입 | `children` | Dialog의 제목, 설명, 본문, 하단 action 영역을 구성합니다. | 문서 있음 |
 | [Link](./link.md) | `LinkProps` | `children`, `href`, `target`, `newWindowLabel` | 다른 위치로 이동합니다. | 문서 있음 |
 | [Field](./field.md) | `FieldProps` | `label`, `description`, `errorMessage`, `invalid`, `disabled`, `children` | 레이블과 설명, 오류 메시지를 폼 컨트롤에 연결합니다. | 문서 있음 |
 | [Menu](./menu.md) | `MenuProps` | `trigger`, `children`, `open`, `defaultOpen`, `onOpenChange` | 명령 목록을 엽니다. | 문서 있음 |

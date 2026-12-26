@@ -48,6 +48,11 @@ function isEmptyContent(content: ReactNode) {
 }
 
 /**
+ * <!-- canon:selection source=docs/components/checkbox.md -->
+ * ### 언제 쓰나
+ * - 항목을 하나씩 선택하거나 해제할 때 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 하나의 독립적인 결정을 받거나 목록의 항목을 각각 선택하는 checkbox다.
  *
  * ### 제약

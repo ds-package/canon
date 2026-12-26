@@ -52,6 +52,11 @@ function isEmptyContent(content: ReactNode) {
 }
 
 /**
+ * <!-- canon:selection source=docs/components/radio-group.md -->
+ * ### 언제 쓰나
+ * - 여러 선택지 중 하나를 고를 때 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 서로 배타적인 선택지 중 하나를 고르는 group이다.
  *
  * ### 제약

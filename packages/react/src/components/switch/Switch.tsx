@@ -34,6 +34,11 @@ type SwitchUncontrolledProps = {
 export type SwitchProps = SwitchBaseProps & (SwitchControlledProps | SwitchUncontrolledProps)
 
 /**
+ * <!-- canon:selection source=docs/components/switch.md -->
+ * ### 언제 쓰나
+ * - 설정을 즉시 켜고 끌 때 씁니다.
+ * <!-- /canon:selection -->
+ *
  * 설정을 켜거나 끄고 변경을 즉시 적용하는 switch다.
  *
  * ### 제약

@@ -24,7 +24,7 @@
 | `docs/lib/` | 문서 색인, 내비게이션 그룹, 검색, playground 상태 모델과 테스트. 아래 `lib/` 절 참고 |
 
 ### app/
-- `layout.jsx`: `globals.css`를 불러오고 `getDocumentIndex()`로 만든 색인을 `DocsShell`에 넘긴다. `<html lang="ko">`, 기본 title은 `Canon`이다.
+- `layout.jsx`: `globals.css`를 불러오고 `getDocumentIndex()`로 만든 색인을 `DocsShell`에 넘긴다. `<html lang="ko">`, 기본 title은 `Canon`이다. `appearanceScript`를 head에서 실행해 저장한 테마와 모서리 모양을 첫 그리기 전에 적용한다.
 - `page.jsx`: `getDocument('/')`, 즉 `DESIGN.md`를 `MarkdownPage`로 그린다.
 - `docs/page.jsx`: `/docs` 라우트로 `docs/README.md`를 그린다.
 - `docs/[...slug]/page.jsx`: 나머지 모든 `/docs/*`. `dynamicParams = false`이고 `generateStaticParams()`가 `route`가 `/docs/`로 시작하는 문서마다 한 페이지를 만든다. 색인에 없는 경로는 `notFound()`다.
@@ -32,36 +32,42 @@
 - `globals.css`: `@canon/tokens/css`와 `@canon/react/styles.css`를 import하고 shell, markdown, search, `.playground-*` 스타일을 모두 담는다. 색은 `--semantic-*`, 반경은 `--radius-*` 토큰만 쓴다. 새 playground는 `.playground-<name>-stage` 클래스를 여기에 추가한다.
 
 ### components/
-- `ContentDetailsPlayground.jsx`: Thumbnail, Timestamp, HoverCard, MetadataList 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `InteractiveCardPlayground.jsx`: ClickableCard, SelectableCard, SelectableCardGroup, InfoTip 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `GroupPlayground.jsx`: ButtonGroup, ToggleButtonGroup, AvatarGroup, VisuallyHidden 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다. 서버 컴포넌트에서 묶음과 자식을 전달하는 사례를 검증한다.
-- `NavigationGroupsPlayground.jsx`: Toolbar, Outline, OverflowList 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다. OverflowList 예제는 목록 너비를 바꾸고 더 보기 메뉴를 연다.
-- `DataPlayground.jsx`: EmptyState, Pagination, ProgressBar, Table 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `TypographyStatusPlayground.jsx`: Blockquote, Code, Kbd, StatusDot 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `ContentNavigationPlayground.jsx`: Accordion, Avatar, Breadcrumb, Skeleton 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `SelectionStepsPlayground.jsx`: ComboBox, Slider, Stepper, Tag 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
+- `AppearanceControls.jsx`: 상단바에서 Canon SegmentedControl로 테마와 모서리 모양을 고른다. 선택을 `localStorage`에 저장하고 `html`의 `data-theme`과 `data-shape`에 반영한다.
+- `FormControlsPlayground.jsx`: Checkbox, RadioGroup, Select, Switch, TextField, TextArea, NumberField 예제를 구성한다.
+- `DialogPlayground.jsx`: 열고 닫을 수 있는 Dialog 예제를 `OverlayPlayground.jsx`에서 보여 준다.
+- `InteractiveCardPlayground.jsx`: ClickableCard, SelectableCard, SelectableCardGroup, InfoTip 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `GroupPlayground.jsx`: ButtonGroup, ToggleButtonGroup, AvatarGroup, VisuallyHidden 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다. 서버 컴포넌트에서 묶음과 자식을 전달하는 사례를 검증한다.
+- `NavigationGroupsPlayground.jsx`: Toolbar, Outline, OverflowList 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다. OverflowList 예제는 목록 너비를 바꾸고 더 보기 메뉴를 연다.
+- `DataPlayground.jsx`: EmptyState, Pagination, ProgressBar, Table 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `TypographyStatusPlayground.jsx`: Blockquote, Code, Kbd, StatusDot 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `ContentPlayground.jsx`: Link, Divider, Card, ListItem 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `ContentNavigationPlayground.jsx`: Accordion, Avatar, Breadcrumb, Skeleton 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `SelectionStepsPlayground.jsx`: ComboBox, Slider, Stepper, Tag 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `ContentDetailsPlayground.jsx`: Thumbnail, Timestamp, HoverCard, MetadataList 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
 - `ContentNavigationPlayground.jsx`는 서버 컴포넌트로 유지해 정적 빌드에서 `@canon/react`의 서버 컴포넌트 import를 검증한다.
-- `LayoutPlayground.jsx`: AspectRatio, FormLayout, Grid, Section 예제가 PrimitivesPlayground의 테마 전환과 미리보기 틀을 사용한다.
-- `PrimitivesPlayground.jsx`: Text, Heading, Stack 예제가 테마 전환과 미리보기 틀을 공유한다.
-- `FeedbackPlayground.jsx`: Badge, Banner, Spinner, Toast 예제가 테마 전환과 미리보기 틀을 공유한다.
-- `DocsShell.jsx`: 서버 컴포넌트. `groupNavigationDocuments`로 내비게이션을 한 번 만들어 상단바(`DocsAreaNavigation`, `Search`, GitHub 링크), `SidebarNavigation`, `<main>`을 배치한다.
+- `LayoutPlayground.jsx`: AspectRatio, FormLayout, Grid, Section 예제가 PrimitivesPlayground의 미리보기 틀을 사용한다.
+- `PrimitivesPlayground.jsx`: Text, Heading, Stack 예제가 미리보기 틀을 공유한다.
+- `FeedbackPlayground.jsx`: Badge, Banner, Spinner, Toast 예제가 미리보기 틀을 공유한다.
+- `DocsShell.jsx`: 서버 컴포넌트. `groupNavigationDocuments`로 내비게이션을 한 번 만들어 상단바(`DocsAreaNavigation`, `Search`, `AppearanceControls`, GitHub 링크), `SidebarNavigation`, `<main>`을 배치한다.
 - `DocsAreaNavigation.jsx`, `SidebarNavigation.jsx`: `'use client'`. `usePathname()`으로 모드(`home`/`docs`/`components`)를 구해 상단 Docs·Components 활성 표시와 사이드바 섹션을 바꾼다. component 모드에서는 일반 문서 섹션을 숨기고 `/docs/components`(`docs/components/README.md`)를 `Overview`로 표시한다. 모바일은 `<details>` disclosure다.
 - `Search.jsx`: `'use client'`. 문서 색인을 props로 받아 `searchDocuments`로 걸러 상위 결과 링크를 보여 준다.
 - `MarkdownPage.jsx`: `react-markdown` + `remark-gfm`. 링크는 `toWebHref(href, document.sourcePath)`로 바꿔 `/`로 시작하면 `next/link`, 아니면 `<a>`다.
-- `ChoicePlayground.jsx`: `TabsPlayground`, `SegmentedControlPlayground`, `ToggleButtonPlayground`가 크기, 테마, Reset, Copy JSX를 공유한다. 미리보기와 JSX는 `lib/choice-playground.mjs`의 같은 예시를 쓴다.
+- `ChoicePlayground.jsx`: `TabsPlayground`, `SegmentedControlPlayground`, `ToggleButtonPlayground`가 크기, Reset, Copy JSX를 공유한다. 미리보기와 JSX는 `lib/choice-playground.mjs`의 같은 예시를 쓴다.
 - `ButtonPlayground.jsx`: `'use client'`. `ButtonPlayground`와 `IconButtonPlayground`(`initialComponent: 'icon'`) 두 export가 한 파일에 있다. `@canon/react`를 직접 import해 미리보기를 그리고, 상태 계산은 `lib/button-playground.mjs`에 위임한다. 화면에는 control, Reset, `Copy JSX`, 미리보기, 복사용 JSX 코드가 나온다.
-- Menu, Popover, Tooltip의 Playground는 `OverlayPlayground.jsx`에서 테마와 예제 JSX를 보여 준다.
+- Menu, Popover, Tooltip의 Playground는 `OverlayPlayground.jsx`에서 미리보기와 예제 JSX를 보여 준다.
 
 ### lib/
+- `appearance.mjs`: 테마와 모서리 모양의 선택지, 루트 속성 변경 함수, 저장값을 읽는 초기 스크립트를 제공한다.
+- `form-controls-playground.mjs`: 입력 미리보기에서 고를 크기와 상태를 정의한다.
+- `dialog-playground.mjs`: Dialog 미리보기에 표시하는 JSX 예시를 제공한다.
 - `selection-steps-playground.mjs`: Tag의 의미색과 Stepper의 주문 단계 예제를 제공한다.
 - `feedback-playground.mjs`: 상태 색 예제와 Spinner 크기 목록을 제공한다.
 - `content-navigation-playground.mjs`: Avatar 크기와 Skeleton 모양 예제를 제공한다.
 - `docs.mjs`: `readDocuments()`가 `DESIGN.md`와 repo `docs/` 아래 모든 `.md`를 재귀로 읽되 `PRIVATE_DOCS_DIRECTORY`(`docs/maintainers`)는 건너뛴다. `sourceToRoute`는 `DESIGN.md` → `/`, `docs/README.md` → `/docs`처럼 매핑한다(`README`는 디렉터리 route). `toWebHref`는 상대 `.md` 링크를 web route로(`docs/maintainers/` 문서는 제외), 그 밖의 repo 경로와 `docs/maintainers/` 문서 링크를 `https://github.com/ds-package/canon/(blob|tree)/main/...`으로 바꾼다. `parseDocument`는 frontmatter의 `navigation`, `navigationOrder`, 첫 heading(title), headings, 검색용 body를 뽑는다. `getDocumentIndex()`는 `markdown` 본문을 뺀 색인이다.
 - `navigation.mjs`: 사이드바 섹션 키는 `getting-started`, `foundation`, `architecture`, 컴포넌트는 `navigation: component`다. `navigationOrder`가 없으면 맨 뒤에서 title 순이다. `/docs/components`는 컴포넌트 목록 맨 앞으로 옮긴다.
 - `search.mjs`: 모든 검색어가 title·headings·body 중 하나에 있어야 하고 점수는 title 3, headings 2, body 1이다. 기본 8건이다.
-- `button-playground.mjs`: `initialButtonPlaygroundState`(동결 객체, 기본 `variant: 'secondary'`, `size: 'lg'`)와 `getButtonPlaygroundModel(state)`. 모델은 미리보기 props, theme, 복사용 `jsx` 문자열을 돌려주는 순수 함수다. `component`가 `'icon'`이면 IconButton 모델이고 `destructive` variant는 `secondary`로 바꾼다.
-- `choice-playground.mjs`: `getChoicePlaygroundModel(component, size, dark)`가 Tabs, SegmentedControl, ToggleButton의 미리보기 항목과 테마, 복사용 JSX를 만든다.
+- `button-playground.mjs`: `initialButtonPlaygroundState`(동결 객체, 기본 `variant: 'secondary'`, `size: 'lg'`)와 `getButtonPlaygroundModel(state)`. 모델은 미리보기 props와 복사용 `jsx` 문자열을 돌려주는 순수 함수다. `component`가 `'icon'`이면 IconButton 모델이고 `destructive` variant는 `secondary`로 바꾼다.
+- `choice-playground.mjs`: `getChoicePlaygroundModel(component, size)`가 Tabs, SegmentedControl, ToggleButton의 미리보기 항목과 복사용 JSX를 만든다.
 - `docs.test.mjs`: 아래 Testing Requirements 참고.
 
 ## For AI Agents
@@ -87,7 +93,7 @@
 
 ### Common Patterns
 - 한 playground는 쌍이다: 순수 상태 모델(`lib/*.mjs`, 테스트 대상)과 그것을 그리는 `'use client'` 컴포넌트.
-- 컴포넌트는 `useState(initial…State)`, `setOption`, `copyJsx`(`navigator.clipboard`, 상태 문구 `Copy JSX`/`Copied`/`Copy failed`)를 같은 형태로 쓴다. dark 옵션을 두고 `useEffect`로 `document.documentElement`의 `data-theme`을 바꾸고 정리 시 되돌린다.
+- 컴포넌트는 `useState(initial…State)`, `setOption`, `copyJsx`(`navigator.clipboard`, 상태 문구 `Copy JSX`/`Copied`/`Copy failed`)를 같은 형태로 쓴다.
 - 컴포넌트와 lib는 `.jsx`/`.mjs`이며 import 경로에 확장자를 쓴다.
 - 검색과 파서의 `shortcut:` 주석은 의도된 단순화다(어휘 검색만 지원).
 

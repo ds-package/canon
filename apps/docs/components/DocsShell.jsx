@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { groupNavigationDocuments } from '../lib/navigation.mjs'
+import { AppearanceControls } from './AppearanceControls.jsx'
 import { DocsAreaNavigation } from './DocsAreaNavigation.jsx'
 import { Search } from './Search.jsx'
 import { SidebarNavigation } from './SidebarNavigation.jsx'
@@ -14,6 +15,7 @@ export function DocsShell({ children, documents }) {
         <Link className="brand" href="/">Canon</Link>
         <DocsAreaNavigation navigation={navigation} />
         <Search documents={documents} />
+        <AppearanceControls />
         <a href="https://github.com/ds-package/canon">GitHub</a>
       </header>
       <SidebarNavigation navigation={navigation} />

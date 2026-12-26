@@ -1,3 +1,5 @@
+import { DialogPlayground } from '../../../components/DialogPlayground.jsx'
+import { CheckboxPlayground, NumberFieldPlayground, RadioGroupPlayground, SelectPlayground, SwitchPlayground, TextAreaPlayground, TextFieldPlayground } from '../../../components/FormControlsPlayground.jsx'
 import { notFound } from 'next/navigation'
 
 import { ButtonPlayground, IconButtonPlayground } from '../../../components/ButtonPlayground.jsx'
@@ -25,6 +27,14 @@ import { OutlinePlayground, OverflowListPlayground, ToolbarPlayground } from '..
 import { AvatarGroupPlayground, ButtonGroupPlayground, ToggleButtonGroupPlayground, VisuallyHiddenPlayground } from '../../../components/GroupPlayground.jsx'
 
 const playgrounds = {
+  '/docs/components/dialog': DialogPlayground,
+  '/docs/components/number-field': NumberFieldPlayground,
+  '/docs/components/text-area': TextAreaPlayground,
+  '/docs/components/text-field': TextFieldPlayground,
+  '/docs/components/switch': SwitchPlayground,
+  '/docs/components/select': SelectPlayground,
+  '/docs/components/radio-group': RadioGroupPlayground,
+  '/docs/components/checkbox': CheckboxPlayground,
   '/docs/components/blockquote': BlockquotePlayground,
   '/docs/components/code': CodePlayground,
   '/docs/components/kbd': KbdPlayground,

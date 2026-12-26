@@ -21,6 +21,7 @@ a:focus-visible, .search input:focus-visible { outline: var(--border-width-focus
 .topnav a { padding: 7px var(--spacing-100); border-radius: var(--radius-md); color: var(--semantic-text-low); }
 .topnav a:hover { background: var(--semantic-overlay-hover); color: var(--semantic-text-default); text-decoration: none; }
 .topnav a[data-active="true"], .topnav a[aria-current="page"] { background: var(--semantic-surface-accent); color: var(--semantic-text-default); font-weight: 600; }
+.appearance-controls { display: flex; flex-wrap: wrap; gap: var(--spacing-100); }
 .topbar > :last-child { margin-left: auto; }
 .sidebar { position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); padding: 24px 16px; overflow-y: auto; border-right: var(--border-width-default) solid var(--semantic-border-default); background: var(--semantic-surface-tinted); }
 .sidebar nav, .mobile-navigation nav { display: grid; gap: 28px; }
@@ -200,6 +201,16 @@ a:focus-visible, .search input:focus-visible { outline: var(--border-width-focus
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-100);
+}
+
+.playground-input-example {
+  display: grid;
+  gap: var(--spacing-200);
+  inline-size: min(100%, 36ch);
+}
+
+.playground-dialog-stage {
+  min-height: 280px;
 }
 
 .playground-thumbnail-stage {
