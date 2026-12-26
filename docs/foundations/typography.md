@@ -5,7 +5,7 @@ navigationOrder: 2
 ---
 # Typography
 
-폰트는 Pretendard Variable이다. 텍스트 스타일은 역할과 실제 글자 크기로 이름을 붙인 29개다.
+폰트는 Pretendard Variable이다. 텍스트 스타일은 역할과 실제 글자 크기로 이름을 붙인 31개다.
 
 ## 1. Text styles
 
@@ -29,6 +29,8 @@ navigationOrder: 2
 | Label | `Label/18 SemiBold` | 18px / 28px | SemiBold | 0% |
 | Label | `Label/16` | 16px / 24px | Medium | 0% |
 | Label | `Label/16 SemiBold` | 16px / 24px | SemiBold | 0% |
+| Label | `Label/15` | 15px / 22px | Medium | 0% |
+| Label | `Label/15 SemiBold` | 15px / 22px | SemiBold | 0% |
 | Label | `Label/14` | 14px / 20px | Medium | 0% |
 | Label | `Label/14 SemiBold` | 14px / 20px | SemiBold | 0% |
 | Label | `Label/13` | 13px / 18px | Medium | 0% |
@@ -49,7 +51,6 @@ navigationOrder: 2
    - 이유: 같은 역할의 굵기를 스타일마다 다시 판단하지 않게 한다.
 3. **강조는 Body와 Label에만 두고, 이름에 굵기 `SemiBold`를 그대로 쓴다.**
    - 이유: 기본 스타일과 강조 스타일의 관계를 두 역할 안에서만 예측할 수 있게 한다.
-   - 옛 이름 `Strong`은 `@canon/tokens`에 deprecated 토큰(`typography.body.16.strong`, `--typography-body-16-strong-*`)으로만 남아 있다. 새 코드는 `semibold`를 쓴다.
 4. **10px, 11px, 12px는 Label과 Caption에서 쓴다.** Label은 배지, 태그, 탭에 쓴다.
    - 이유: 작은 크기에서도 컨트롤용 글자와 보조 설명의 역할을 구분한다.
 
