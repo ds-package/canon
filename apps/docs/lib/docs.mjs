@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
-const repositoryUrl = 'https://github.com/ds-package/canon'
+const repositoryUrl = 'https://github.com/whatever-you-like-hub/canon'
 const PRIVATE_DOCS_DIRECTORY = 'docs/maintainers'
 let documentsPromise
 
