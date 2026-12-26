@@ -64,3 +64,8 @@
   white-space: nowrap;
   overflow: hidden;
 }
+
+/* Stepper 제목은 입력 라벨 클래스를 빌려 쓰지만 굵기는 SemiBold로 유지한다. */
+.canon-stepper > .canon-field-label {
+  font-weight: var(--typography-label-14-semibold-font-weight);
+}
