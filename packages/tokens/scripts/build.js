@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..')
 // 값은 :root에 적용하는 기본 모드이고, 나머지 모드는 [data-<axis>="<mode>"]가 된다.
 export const AXES = { tint: 'cool', brand: 'default', shape: 'default' }
 
-const toKebab = (segment) =>
+export const toKebab = (segment) =>
   String(segment)
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .replace(/[.\s]+/g, '-')
