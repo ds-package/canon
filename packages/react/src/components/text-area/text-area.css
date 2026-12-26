@@ -65,6 +65,11 @@
   border-width: var(--border-width-selected);
 }
 
+.canon-text-area-input[data-focus-visible] {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
+}
+
 .canon-text-area[data-invalid] .canon-text-area-input {
   border-color: var(--semantic-status-negative-default);
 }

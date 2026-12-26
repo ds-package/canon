@@ -61,6 +61,11 @@
   border-width: var(--border-width-selected);
 }
 
+.canon-number-field-group:has(.canon-number-field-input[data-focus-visible]) {
+  outline: var(--border-width-focus) solid var(--semantic-border-focus);
+  outline-offset: var(--spacing-050);
+}
+
 .canon-number-field-input {
   flex: 1;
   min-width: 0;
