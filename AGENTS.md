@@ -23,7 +23,7 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 | Directory | Purpose |
 |-----------|---------|
 | `packages/` | 배포 패키지 `tokens`, `react`, `cli` (see `packages/AGENTS.md`) |
-| `apps/` | docs 사이트 `apps/docs` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
+| `apps/` | docs 사이트 `apps/docs`와 시안 도구 `apps/drafts` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
 | `scripts/` | 패키지 소비 검증 테스트와 문서 검증기 (see `scripts/AGENTS.md`) |
 | `.github/` | CI, docs 배포, 릴리스 workflow (see `.github/AGENTS.md`) |
 | `docs/` | 설계 규칙과 결정의 정본 Markdown. AGENTS.md를 둘 수 없어 아래 "docs/"에서 설명한다. |
