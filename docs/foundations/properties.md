@@ -219,3 +219,149 @@ controlled 값과 default 값은 함께 받지 않습니다. `readOnly`인 contr
 - `DialogTrigger`에는 트리거(native `button` 또는 Canon `Button`)와 `Dialog`를 이 순서로 넣습니다.
 - Dialog의 제목, 설명, 본문, 푸터는 각각 rich `children`으로 구성합니다.
 - `DialogClose`의 `children`은 선택 사항입니다. 생략하면 닫기 아이콘을 표시하며 `aria-label`을 지정합니다.
+
+### iOS and Android
+
+모바일은 Button, IconButton, Checkbox, Switch, TextField를 구현했습니다(SwiftUI `CanonUI`, Compose `canon.ui`). 번역 원칙은 [Mobile foundation 결정](../decisions/mobile-foundation.md)이 정하고, 아직 구현하지 않은 컴포넌트의 signature는 [Mobile components 결정](../decisions/mobile-components.md)이 정합니다. 컴포넌트를 구현하면 이 절에 표를 추가합니다.
+
+- 지원 범위는 SwiftUI와 Compose이며 최소 버전은 iOS 16과 Android minSdk 26입니다.
+- 잘못된 사용은 가능한 한 타입으로 막습니다. 런타임 검사는 debug assertion으로 두고 production crash를 만들지 않습니다.
+- 컴포넌트는 [Mobile tokens 결정](../decisions/mobile-tokens.md)의 생성 토큰을 `CanonTheme` 진입점으로만 읽습니다.
+- 모바일 구현의 치수, 상태 색, pending 표시, 아이콘, 필수 문구는 [Mobile components 결정](../decisions/mobile-components.md)의 Button 절, Checkbox와 Switch 절, TextField 절이 정합니다.
+- Checkbox의 체크·혼합 아이콘은 모바일에서 Phosphor `bold`로 그립니다. [Icons](./icons.md)의 컨트롤 안 `bold` 규칙과 같습니다. React는 아직 regular weight로 그립니다.
+
+#### Button
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `children` | `_ label: String` | `label: String` |
+| `onPress` | trailing `action` closure | `onClick` |
+| `variant` | `CanonButtonVariant` `.primary/.secondary/.quiet/.destructive`, 기본 `.secondary` | `CanonButtonVariant` `Primary/Secondary/Quiet/Destructive`, 기본 `Secondary` |
+| `size` | `CanonButtonSize` `.sm/.md/.lg`, 기본 `.lg` | `CanonButtonSize` `Sm/Md/Lg`, 기본 `Lg` |
+| `leadingIcon`, `trailingIcon` | `Image?` | `Painter?` |
+| `disabled` | `.disabled()` | `enabled` |
+| `pending`, `pendingLabel` | `Bool`, `String = "Loading"` | 같음 |
+
+```swift
+CanonButton(_ label: String, variant: CanonButtonVariant = .secondary, size: CanonButtonSize = .lg,
+            leadingIcon: Image? = nil, trailingIcon: Image? = nil,
+            pending: Bool = false, pendingLabel: String = "Loading", action: @escaping () -> Void)
+```
+
+```kotlin
+@Composable fun CanonButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier,
+    enabled: Boolean = true, variant: CanonButtonVariant = CanonButtonVariant.Secondary,
+    size: CanonButtonSize = CanonButtonSize.Lg, leadingIcon: Painter? = null,
+    trailingIcon: Painter? = null, pending: Boolean = false, pendingLabel: String = "Loading")
+```
+
+- 의도적으로 없는 것: rich children, `xs`, `xl`(모바일 제공 여부 미정), `type`·`form`·`name`·`value`, `className`, `id`, `autoFocus`, `aria-*`. 링크 이동은 Button이 아니라 navigation API가 맡습니다.
+- debug assertion(Compose는 debug check): `label`이 비어 있거나, `pending`일 때 `pendingLabel`이 비어 있으면 실패합니다. [Mobile components 결정](../decisions/mobile-components.md) 결정 13의 빈 문자열 검사입니다.
+
+#### IconButton
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `icon` | `_ icon: Image`, 필수 | `icon: Painter`, 필수 |
+| 접근 가능한 이름 | `accessibilityLabel: String`, 필수 init 인자 | `contentDescription: String`, non-null 필수 |
+| `variant` | `CanonIconButtonVariant` `.primary/.secondary/.quiet`, 기본 `.secondary` | `CanonIconButtonVariant` `Primary/Secondary/Quiet`, 기본 `Secondary` |
+| `shape` | `CanonIconButtonShape` `.square/.round`, 기본 `.square` | `Square/Round`, 기본 `Square` |
+| `size`, `disabled`, `pending`, `pendingLabel`, `onPress` | Button과 같습니다 | Button과 같습니다 |
+
+```swift
+CanonIconButton(_ icon: Image, accessibilityLabel: String, variant: CanonIconButtonVariant = .secondary,
+                shape: CanonIconButtonShape = .square, size: CanonButtonSize = .lg,
+                pending: Bool = false, pendingLabel: String = "Loading", action: @escaping () -> Void)
+```
+
+```kotlin
+@Composable fun CanonIconButton(onClick: () -> Unit, icon: Painter, contentDescription: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, variant: CanonIconButtonVariant = CanonIconButtonVariant.Secondary,
+    shape: CanonIconButtonShape = CanonIconButtonShape.Square, size: CanonButtonSize = CanonButtonSize.Lg,
+    pending: Boolean = false, pendingLabel: String = "Loading")
+```
+
+- 이름 없는 IconButton은 init과 함수 signature에서 만들 수 없습니다. 빈 문자열과 공백만 있는 이름은 debug assertion입니다.
+- 의도적으로 없는 것: 보이는 label, `leadingIcon`, `trailingIcon`, nullable 이름, `destructive`. 아이콘만 있는 위험 동작은 label이 있는 Button을 씁니다.
+
+#### Checkbox
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `children` | `_ label: String` | `label: String` |
+| `checked`, `onCheckedChange` | `checked: Binding<Bool>` | `checked: Boolean`, `onCheckedChange: (Boolean) -> Unit` |
+| `indeterminate` | `Bool = false` | 같음 |
+| `description` | `String?` | `String?` |
+| `required` | `Bool = false` | 같음 |
+| `invalid`, `errorMessage` | `validation: CanonValidation = .valid` | `validation: CanonValidation = CanonValidation.Valid` |
+| `disabled` | `.disabled()` | `enabled` |
+| `readOnly` | 없음 | 없음 |
+
+```swift
+CanonCheckbox(_ label: String, checked: Binding<Bool>, indeterminate: Bool = false,
+              description: String? = nil, required: Bool = false, validation: CanonValidation = .valid)
+```
+
+```kotlin
+@Composable fun CanonCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, indeterminate: Boolean = false,
+    description: String? = null, required: Boolean = false, validation: CanonValidation = CanonValidation.Valid)
+```
+
+- 탭은 `!checked`를 씁니다. `indeterminate` 해제와 하위 항목 갱신은 호출자가 합니다. 세 번째 값 타입(`ToggleableState`)을 public으로 받지 않습니다.
+- 접근성: iOS는 [Mobile foundation 결정](../decisions/mobile-foundation.md)대로 button trait과 `accessibilityValue`(checked, unchecked, mixed)이고, Compose는 `triStateToggleable(role = Role.Checkbox)`입니다.
+- 의도적으로 없는 것: `readOnly`, `name`·`value`·`form`, `defaultChecked`.
+
+#### Switch
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `children` | `_ label: String` | `label: String` |
+| `checked`, `onCheckedChange` | `checked: Binding<Bool>` | `checked`, `onCheckedChange` |
+| `description` | `String?` | `String?` |
+| `disabled` | `.disabled()` | `enabled` |
+
+```swift
+CanonSwitch(_ label: String, checked: Binding<Bool>, description: String? = nil)
+```
+
+```kotlin
+@Composable fun CanonSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, description: String? = null)
+```
+
+- 의도적으로 없는 것: `required`, `validation`, `readOnly`. React의 `required`·`invalid`·`errorMessage` 미지원과 같고 `readOnly`는 [Mobile components 결정](../decisions/mobile-components.md) 결정 11에 따라 없습니다.
+
+#### TextField
+
+| 공통 계약 | SwiftUI | Compose |
+| --- | --- | --- |
+| `label`, `placeholder`, `description` | `String`, `String?`, `String?` | 같음 |
+| `value`, `onValueChange` | `text: Binding<String>` | `value: String`, `onValueChange: (String) -> Unit` |
+| (React 번역 차용) `type` | `type: CanonTextFieldType`, `.text/.search/.email/.password/.url/.tel` | `CanonTextFieldType`, `Text/Search/Email/Password/Url/Tel` |
+| `size`, `required`, `invalid`·`errorMessage` | `CanonFieldSize`, `Bool`, `CanonValidation` | 같음 |
+| `readOnly` | `readOnly: Bool = false` | `readOnly: Boolean = false` |
+| `disabled` | `.disabled()` | `enabled` |
+| React `autoComplete` | native `.textContentType()`(field에 붙입니다) | 미정 |
+
+`type`은 공통 계약이 아니라 위 「Native form, focus, and extra props」 표에 있는 React prop입니다. 모바일도 keyboard 종류, 자동 수정, secure entry를 고를 입력 종류가 필요하고 React의 값 집합이 두 플랫폼 keyboard 유형에 그대로 대응하므로 이름과 값 집합을 빌립니다.
+
+```swift
+CanonTextField(_ label: String, text: Binding<String>, type: CanonTextFieldType = .text,
+    placeholder: String? = nil, description: String? = nil, size: CanonFieldSize = .md,
+    required: Bool = false, readOnly: Bool = false, validation: CanonValidation = .valid)
+```
+
+```kotlin
+@Composable fun CanonTextField(value: String, onValueChange: (String) -> Unit, label: String,
+    modifier: Modifier = Modifier, enabled: Boolean = true, readOnly: Boolean = false,
+    type: CanonTextFieldType = CanonTextFieldType.Text, placeholder: String? = null,
+    description: String? = null, size: CanonFieldSize = CanonFieldSize.Md, required: Boolean = false,
+    validation: CanonValidation = CanonValidation.Valid,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default, keyboardActions: KeyboardActions = KeyboardActions.Default)
+```
+
+- `type`은 keyboard, 자동 수정, secure entry를 정합니다. Compose는 `keyboardOptions.keyboardType`이 `KeyboardType.Unspecified`일 때만 `type`으로 채웁니다.
+- SwiftUI는 keyboard와 IME 특성을 native modifier(`.submitLabel`, `.onSubmit`, `.textInputAutocapitalization`)로 받고, Compose는 Material과 같은 `keyboardOptions`, `keyboardActions`로 받습니다. 각 플랫폼 관례가 다르므로 맞추지 않습니다. 2026-11-22 구현에서 SwiftUI `.textContentType`, `.submitLabel`, `.focused`가 Canon field 내부 입력에 전달되고, Compose `Modifier.focusRequester`가 내부 입력에 focus를 옮기는 것을 테스트로 확인했습니다.
+- SwiftUI read-only는 SwiftUI `TextField`에 편집 불가 모드가 없어 field 모양 안에 `textSelection(.enabled)` 텍스트로 그립니다. Compose는 native `readOnly`를 씁니다.
+- 의도적으로 없는 것: `pattern`, `minLength`, `maxLength`, `inputMode`, prefix·suffix, clear button, password reveal, `name`·`form`. 길이 제한은 호출자가 binding이나 callback에서 처리합니다.
