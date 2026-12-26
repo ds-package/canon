@@ -22,7 +22,8 @@
         "2xl": { "$value": "16px" },
         "3xl": { "$value": "20px" },
         "full": { "$value": "9999px" },
-        "4xl": { "$value": "24px" }
+        "4xl": { "$value": "24px" },
+        "5xl": { "$value": "{size.26}" }
       }
     },
     "sharp": {
@@ -46,7 +47,8 @@
         "2xl": { "$value": "12px" },
         "3xl": { "$value": "14px" },
         "full": { "$value": "9999px" },
-        "4xl": { "$value": "16px" }
+        "4xl": { "$value": "16px" },
+        "5xl": { "$value": "{size.18}" }
       }
     }
   }

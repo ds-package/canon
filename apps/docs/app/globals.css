@@ -12,7 +12,7 @@
 body { margin: 0; background: var(--semantic-background-default); color: var(--semantic-text-default); }
 a { color: var(--semantic-text-link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-focus); outline-offset: 2px; }
+a:focus-visible, .search input:focus-visible { outline: var(--border-width-focus) solid var(--semantic-border-focus); outline-offset: var(--spacing-050); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 .docs-shell { min-height: 100vh; display: grid; grid-template: 56px minmax(0, 1fr) / 272px minmax(0, 1fr); }
 .topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: var(--border-width-default) solid var(--semantic-border-default); position: sticky; top: 0; z-index: 2; background: var(--semantic-background-default); }
@@ -117,7 +117,7 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--semantic-border-
   .sidebar { display: none; }
   .mobile-navigation { display: block; border-bottom: var(--border-width-default) solid var(--semantic-border-default); }
   .mobile-navigation summary { padding: var(--spacing-150) var(--spacing-250); cursor: pointer; color: var(--semantic-text-default); font-weight: 600; }
-  .mobile-navigation summary:focus-visible { outline: 2px solid var(--semantic-border-focus); outline-offset: -2px; }
+  .mobile-navigation summary:focus-visible { outline: var(--border-width-focus) solid var(--semantic-border-focus); outline-offset: calc(-1 * var(--border-width-focus)); }
   .mobile-navigation nav { max-height: min(65vh, 520px); padding: 8px 12px 20px; overflow-y: auto; }
   .content { padding: 32px 20px 64px; }
   .markdown h1 { font-size: 30px; }

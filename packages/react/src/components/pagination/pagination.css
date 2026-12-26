@@ -72,7 +72,7 @@
 .canon-pagination-page[data-focus-visible],
 .canon-pagination-control[data-focus-visible] {
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--border-width-focus);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-pagination-control[aria-disabled="true"] {

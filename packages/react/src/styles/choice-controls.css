@@ -35,7 +35,7 @@
   position: relative;
   z-index: 1;
   outline: var(--border-width-focus) solid var(--semantic-border-focus);
-  outline-offset: var(--border-width-focus);
+  outline-offset: var(--spacing-050);
 }
 
 .canon-segmented-control-option[data-disabled],
