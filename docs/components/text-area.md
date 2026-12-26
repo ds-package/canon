@@ -19,7 +19,7 @@ import { TextArea } from '@canon/react'
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - `rows`는 처음 보이는 줄 수만 정하고 입력 길이를 제한하지 않습니다. 양의 정수이며 기본값은 `4`입니다.
 - `label`은 보이며 필수입니다. `placeholder`로 대신하지 않습니다.

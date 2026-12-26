@@ -154,7 +154,7 @@ Checkbox, Switch, RadioOption의 `children`은 보이는 단일 label이므로 �
 
 #### React differences
 
-공통 계약을 아직 React에 옮기지 않은 항목입니다. 각 컴포넌트 문서는 현재 React 값을 설명합니다. 반경 단계는 [Color의 radius 표](./color.md#4-size-tokens)를 따릅니다. Button과 IconButton 행의 Figma 값은 2026-11-23에 Canon Figma 파일에서 직접 읽었습니다. 입력의 좌우 여백은 2026-12-25에 공유된 Figma 값을 기록합니다.
+공통 계약을 아직 React에 옮기지 않은 항목입니다. 각 컴포넌트 문서는 현재 React 값을 설명합니다. 반경 단계는 [Color의 radius 표](./color.md)를 따릅니다. Button과 IconButton 행의 Figma 값은 2026-11-23에 Canon Figma 파일에서 직접 읽었습니다. 입력의 좌우 여백은 2026-12-25에 공유된 Figma 값을 기록합니다.
 
 | 항목 | 공통 계약 | 현재 React | Figma | 상태 |
 | --- | --- | --- | --- | --- |

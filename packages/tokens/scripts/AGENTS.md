@@ -21,7 +21,7 @@
 
 ### Working In This Directory
 - 이 디렉터리에서 npm으로 나가는 파일은 `build.js` 하나다(`files: "scripts/build.js"`). 다른 파일을 import하는 로컬 모듈을 `build.js`에 추가하면 배포본이 깨진다.
-- `build.js`는 `cssPath`, `toKebab`, `AXES`를 export한다. `build-mobile.js`가 `cssPath`와 `AXES`를 import하지만 `build.js`는 다른 로컬 파일을 import하지 않는다.
+- `build.js`는 `cssPath`, `toKebab`, `AXES`를 export한다. `build-mobile.js`가 `cssPath`와 `AXES`를, `scripts/docs/validate.mjs`(CSS token 변수 존재 검사)가 이 export를 import하지만 `build.js`는 다른 로컬 파일을 import하지 않는다.
 - CSS 변수명 규칙은 `build.js`에만 있다. `cssPath`가 `shape.<mode>` 접두사와 `semantic`/축의 모드 세그먼트를 제거하고, 마지막이 `default`인 `typography` 경로는 그 세그먼트를 제거한다. 모든 세그먼트는 kebab-case로 바뀐다.
 - `:root`에는 프리미티브, typography, 축의 기본 모드, `semantic.light`가 들어간다. 축의 다른 모드는 `[data-<axis>="<mode>"]`, 다크는 `[data-theme="dark"]`와 `@media (prefers-color-scheme: dark)`의 `:root:not([data-theme="light"])`에 나온다. 테스트는 이 셀렉터 모양에 정규식으로 의존한다.
 - Tailwind 프리셋은 `semantic.light`, `color`, `spacing`, 기본 `brand`·`shape`, `shadow`, `font`, `line-height`, `letter-spacing`만 담고 값은 `var(--...)`이다. `size`, `control.height`, `icon.size`, `border.width`는 CSS 변수로만 나온다.
