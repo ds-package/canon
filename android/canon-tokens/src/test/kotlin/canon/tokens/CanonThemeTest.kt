@@ -72,7 +72,8 @@ class CanonThemeTest {
         val styles = CanonTypography::class.java.declaredMethods
             .filter { it.name.startsWith("get") && it.returnType == androidx.compose.ui.text.TextStyle::class.java }
             .map { it.name to it.invoke(CanonTypography) as androidx.compose.ui.text.TextStyle }
-        assertEquals(29, styles.size)
+        // 개수는 토큰 JSON을 따라 바뀌므로 고정하지 않는다. 생성 파일과 JSON의 일치는 build-mobile.test.js가 검사한다.
+        assertTrue(styles.isNotEmpty())
         val weights = setOf(FontWeight.W400, FontWeight.W500, FontWeight.W600, FontWeight.W700)
         for ((name, style) in styles) {
             assertSame(name, Pretendard, style.fontFamily)
