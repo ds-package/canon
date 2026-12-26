@@ -117,9 +117,9 @@ final class CanonButtonTests: XCTestCase {
     func testThemeShapeChangesTheCornerRadius() {
         let sharp = bitmap(CanonButton("Save", size: .md) {}.canonTheme(shape: .sharp))
         let standard = bitmap(CanonButton("Save", size: .md) {}.canonTheme(shape: .default))
-        // md의 보이는 영역은 y = 2에서 시작한다. 그 아래 5pt 지점의 왼쪽 끝은 sharp(8pt)에서 일부 채워지고 default(10pt)에서 비어 있다.
-        XCTAssertNotEqual(sharp.rgba(0, 7)[3], 0)
-        XCTAssertEqual(standard.rgba(0, 7)[3], 0)
+        // md의 보이는 영역은 y = 2에서 시작한다. 그 아래 4pt 지점의 왼쪽 끝은 sharp(8pt)에서 일부 채워지고 default(10pt)에서 비어 있다.
+        XCTAssertNotEqual(sharp.rgba(0, 6)[3], 0)
+        XCTAssertEqual(standard.rgba(0, 6)[3], 0)
     }
 
     func testPendingRendersWithoutTheLabel() {
