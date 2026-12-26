@@ -1,4 +1,4 @@
-// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 2.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
+// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 3.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
 import SwiftUI
 
 /// shape 축 모드의 모서리 반경 스케일(pt)이다.
