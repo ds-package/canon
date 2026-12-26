@@ -17,7 +17,7 @@ navigationOrder: 5
 
 - `semantic.light`와 `semantic.dark`는 같은 51개 경로를 가진다. 축 참조는 light가 `tint.cool.*`와 `brand.default.*`, dark가 `brand.default.*`뿐이다. 둘 다 `status.informative.default` → `{color.blue.600}`처럼 프리미티브 `color.*`도 직접 참조한다. 토큰 JSON에서 dark의 cool과 warm은 같은 중립색을 쓴다.
 - 색 값은 `#dc1727` 같은 hex와 `rgba(220, 23, 39, 0.08)` 같은 rgba다.
-- `typography.*`는 29개 합성 스타일이다. `fontSize`와 `lineHeight`는 px이고 `letterSpacing`은 em(`letter-spacing.tight` = `-0.02em`)이다.
+- `typography.*`는 31개 합성 스타일이다. `fontSize`와 `lineHeight`는 px이고 `letterSpacing`은 em(`letter-spacing.tight` = `-0.02em`)이다.
 - `shadow.*`는 CSS `box-shadow` 문자열이고, 여러 층과 음수 spread(`shadow.md`의 `-1px`)를 가진다.
 - `packages/react/styles.css`는 `semantic` 색, `spacing`, `radius`, `typography`, `shadow`(`shadow.sm`, `shadow.lg`, `shadow.xl`)와 크기 토큰 `control.height`, `icon.size`, `border.width`를 소비하고 프리미티브 색을 직접 쓰지 않는다.
 
@@ -41,7 +41,7 @@ token 이름을 public prop으로 만들지 않는다. prop은 [Component Proper
 | 12 | 행간·자간 | 행간은 iOS에서 Dynamic Type으로 배율한 행 높이로 계산하고, Compose에서 글자 크기에 대한 비율 `em`으로 쓴다. 자간은 두 플랫폼 모두 em 기준을 유지한다. 공식은 아래 단위 변환 절에 있다. |
 | 13 | shadow | 출력은 CSS 층 목록(`x`, `y`, `blur`, `spread`, `color`)을 그대로 보존한다. iOS는 층마다 SwiftUI `.shadow(color:radius:x:y:)`로 그리고 spread는 버린다. Compose는 층마다 `Modifier.dropShadow(shape, shadow)`와 `Shadow(radius, spread, offset, color)`로 그린다. `shape`는 그림자를 그리는 컴포넌트의 radius 토큰으로 만든 모양이다. elevation 기반 `Modifier.shadow`는 쓰지 않는다. |
 | 14 | Pretendard | Pretendard 1.3.9의 static OTF 네 개(Regular 400, Medium 500, SemiBold 600, Bold 700)를 수정하지 않고 번들한다. iOS는 SwiftPM `.process` resource로 넣고 `CTFontManagerRegisterFontsForURL`로 process scope에 등록한다. Android는 `res/font/`에 넣는다. |
-| 15 | Dynamic Type | 29개 스타일은 모두 `Font.custom(_:size:relativeTo:)`로 만들고, `relativeTo`는 기본(Large) 크기가 가장 가까운 `Font.TextStyle`로 정한다. 크기가 똑같이 가까우면 더 큰 쪽을 고른다. 토큰 출력은 배율 상한을 두지 않는다. |
+| 15 | Dynamic Type | 31개 스타일은 모두 `Font.custom(_:size:relativeTo:)`로 만들고, `relativeTo`는 기본(Large) 크기가 가장 가까운 `Font.TextStyle`로 정한다. 크기가 똑같이 가까우면 더 큰 쪽을 고른다. 토큰 출력은 배율 상한을 두지 않는다. |
 | 16 | Android 모듈과 package | 저장소 루트 `android/`에 독립 Gradle 빌드(`android/settings.gradle.kts`)를 둔다. 토큰은 `:canon-tokens` 모듈이고, 컴포넌트는 이후 `:canon-ui` 모듈에 둔다. 두 모듈은 `Package.swift`의 `CanonTokens`, `CanonUI` target과 1:1이다. pnpm workspace(`packages/*`, `apps/*`)와 섞지 않으려고 `packages/` 밖에 둔다. Kotlin package는 `canon.tokens`와 `canon.ui`다. `:canon-tokens`의 생성 Kotlin은 `src/generated/kotlin/`에 두고 main source set에 등록하며, 손으로 작성하는 코드는 `src/main/kotlin/`에 둔다. 두 곳 모두 디렉터리가 package와 일치한다. Maven groupId를 정하면 그 앞에 groupId를 붙인다. 정하기 전에는 다른 조직 도메인을 package 이름으로 쓰지 않는다. |
 
 ## 생성 API 모양

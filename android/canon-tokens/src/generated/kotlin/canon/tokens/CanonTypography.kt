@@ -78,14 +78,6 @@ object CanonTypography {
         letterSpacing = (0).em,
         lineHeightStyle = CanonLineHeightStyle,
     )
-    val body13Strong: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 13.sp,
-        lineHeight = (20f / 13f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
     val body14: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W400,
@@ -95,14 +87,6 @@ object CanonTypography {
         lineHeightStyle = CanonLineHeightStyle,
     )
     val body14Semibold: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 14.sp,
-        lineHeight = (22f / 14f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
-    val body14Strong: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W600,
         fontSize = 14.sp,
@@ -126,14 +110,6 @@ object CanonTypography {
         letterSpacing = (0).em,
         lineHeightStyle = CanonLineHeightStyle,
     )
-    val body16Strong: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 16.sp,
-        lineHeight = (26f / 16f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
     val body18: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W400,
@@ -143,14 +119,6 @@ object CanonTypography {
         lineHeightStyle = CanonLineHeightStyle,
     )
     val body18Semibold: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 18.sp,
-        lineHeight = (28f / 18f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
-    val body18Strong: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W600,
         fontSize = 18.sp,
@@ -190,14 +158,6 @@ object CanonTypography {
         letterSpacing = (0).em,
         lineHeightStyle = CanonLineHeightStyle,
     )
-    val label12Strong: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 12.sp,
-        lineHeight = (16f / 12f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
     val label13: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W500,
@@ -207,14 +167,6 @@ object CanonTypography {
         lineHeightStyle = CanonLineHeightStyle,
     )
     val label13Semibold: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 13.sp,
-        lineHeight = (18f / 13f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
-    val label13Strong: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W600,
         fontSize = 13.sp,
@@ -238,11 +190,19 @@ object CanonTypography {
         letterSpacing = (0).em,
         lineHeightStyle = CanonLineHeightStyle,
     )
-    val label14Strong: TextStyle = TextStyle(
+    val label15: TextStyle = TextStyle(
+        fontFamily = Pretendard,
+        fontWeight = FontWeight.W500,
+        fontSize = 15.sp,
+        lineHeight = (22f / 15f).em,
+        letterSpacing = (0).em,
+        lineHeightStyle = CanonLineHeightStyle,
+    )
+    val label15Semibold: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W600,
-        fontSize = 14.sp,
-        lineHeight = (20f / 14f).em,
+        fontSize = 15.sp,
+        lineHeight = (22f / 15f).em,
         letterSpacing = (0).em,
         lineHeightStyle = CanonLineHeightStyle,
     )
@@ -262,14 +222,6 @@ object CanonTypography {
         letterSpacing = (0).em,
         lineHeightStyle = CanonLineHeightStyle,
     )
-    val label16Strong: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 16.sp,
-        lineHeight = (24f / 16f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
     val label18: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W500,
@@ -279,14 +231,6 @@ object CanonTypography {
         lineHeightStyle = CanonLineHeightStyle,
     )
     val label18Semibold: TextStyle = TextStyle(
-        fontFamily = Pretendard,
-        fontWeight = FontWeight.W600,
-        fontSize = 18.sp,
-        lineHeight = (28f / 18f).em,
-        letterSpacing = (0).em,
-        lineHeightStyle = CanonLineHeightStyle,
-    )
-    val label18Strong: TextStyle = TextStyle(
         fontFamily = Pretendard,
         fontWeight = FontWeight.W600,
         fontSize = 18.sp,
