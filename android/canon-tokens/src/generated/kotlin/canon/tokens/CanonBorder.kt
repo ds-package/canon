@@ -7,7 +7,7 @@ import androidx.compose.ui.unit.dp
 /** 테두리 두께(dp)다. CSS px 값을 숫자 그대로 옮긴다. */
 object CanonBorder {
     val widthDefault: Dp = 1.dp
-    val widthStrong: Dp = 2.dp
-    val widthSelected: Dp = 2.dp
-    val widthFocus: Dp = 2.dp
+    val widthStrong: Dp = 1.dp
+    val widthSelected: Dp = 1.dp
+    val widthFocus: Dp = 1.dp
 }

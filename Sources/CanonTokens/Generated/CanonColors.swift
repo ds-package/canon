@@ -27,6 +27,7 @@ public struct CanonColors: Equatable, Sendable {
     public let borderDefault: Color
     public let borderEmphasis: Color
     public let borderFocus: Color
+    public let borderSelected: Color
     public let borderDisabled: Color
     public let controlNeutral: Color
     public let controlAccent: Color
@@ -80,10 +81,11 @@ public struct CanonColors: Equatable, Sendable {
             iconInverse: Primitive.white, // {color.white}
             borderDefault: tint.borderDefault, // {tint.cool.border.default}
             borderEmphasis: tint.borderEmphasis, // {tint.cool.border.emphasis}
-            borderFocus: brand.c600, // {brand.default.600}
+            borderFocus: Primitive.blue600, // {color.blue.600}
+            borderSelected: brand.c950, // {brand.default.950}
             borderDisabled: tint.borderDisabled, // {tint.cool.border.disabled}
             controlNeutral: tint.controlNeutral, // {tint.cool.control.neutral}
-            controlAccent: brand.c600, // {brand.default.600}
+            controlAccent: brand.c1000, // {brand.default.1000}
             controlDisabled: tint.controlDisabled, // {tint.cool.control.disabled}
             controlSelected: Primitive.gray1000, // {color.gray.1000}
             controlSelectedHover: Primitive.gray950, // {color.gray.950}
@@ -117,7 +119,7 @@ public struct CanonColors: Equatable, Sendable {
             backgroundInverse: Primitive.white, // {color.white}
             backgroundLow: Primitive.gray1100, // {color.gray.1100}
             surfaceDefault: Primitive.gray1000, // {color.gray.1000}
-            surfaceRaised: Primitive.gray950, // {color.gray.950}
+            surfaceRaised: Primitive.gray975, // {color.gray.975}
             surfaceOverlay: Primitive.gray900, // {color.gray.900}
             surfaceTinted: Primitive.gray950, // {color.gray.950}
             surfaceAccent: brand.c950, // {brand.default.950}
@@ -136,10 +138,11 @@ public struct CanonColors: Equatable, Sendable {
             iconInverse: Primitive.black, // {color.black}
             borderDefault: Primitive.gray950, // {color.gray.950}
             borderEmphasis: Primitive.gray800, // {color.gray.800}
-            borderFocus: brand.c300, // {brand.default.300}
+            borderFocus: Primitive.blue300, // {color.blue.300}
+            borderSelected: brand.c50, // {brand.default.50}
             borderDisabled: Primitive.gray1000, // {color.gray.1000}
             controlNeutral: Primitive.gray950, // {color.gray.950}
-            controlAccent: brand.c600, // {brand.default.600}
+            controlAccent: brand.c400, // {brand.default.400}
             controlDisabled: Primitive.gray1000, // {color.gray.1000}
             controlSelected: Primitive.gray50, // {color.gray.50}
             controlSelectedHover: Primitive.gray100, // {color.gray.100}

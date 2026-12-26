@@ -35,7 +35,7 @@ class CanonThemeTest {
     @Test
     fun shapeSelectionUsesTheModeRadius() {
         assertEquals(CanonRadius.Sharp, CanonRadius.of(CanonShape.Sharp))
-        assertNotEquals(CanonRadius.of(CanonShape.Default).radiusMd, CanonRadius.of(CanonShape.Soft).radiusMd)
+        assertNotEquals(CanonRadius.of(CanonShape.Default).radiusMd, CanonRadius.of(CanonShape.Sharp).radiusMd)
     }
 
     @Test

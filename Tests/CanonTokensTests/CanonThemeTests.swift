@@ -42,10 +42,10 @@ final class CanonThemeTests: XCTestCase {
     }
 
     func testAxisSelectionUsesTheModePalettes() {
-        let warm = CanonTheme(tint: .warm, shape: .soft)
+        let warm = CanonTheme(tint: .warm, shape: .sharp)
         XCTAssertEqual(warm.light, CanonColors.light(tint: .warm, brand: .default))
         XCTAssertEqual(warm.dark, CanonColors.dark(tint: .warm, brand: .default))
-        XCTAssertEqual(warm.radius, CanonRadius.soft)
+        XCTAssertEqual(warm.radius, CanonRadius.sharp)
         XCTAssertNotEqual(CanonTheme().light.surfaceDefault, warm.light.surfaceDefault)
         XCTAssertEqual(CanonTheme().light.statusInformativeDefault, warm.light.statusInformativeDefault)
     }

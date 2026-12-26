@@ -18,9 +18,24 @@ data class CanonRadius(
     val radius3xl: Dp,
     val radiusFull: Dp,
     val radius4xl: Dp,
+    val radius5xl: Dp,
 ) {
     internal companion object {
         val Default = CanonRadius(
+            radiusNone = 0.dp,
+            radiusXs = 4.dp,
+            radiusSm = 6.dp,
+            radiusMd = 8.dp,
+            radiusLg = 10.dp,
+            radiusXl = 12.dp,
+            radius2xl = 16.dp,
+            radius3xl = 20.dp,
+            radiusFull = 9999.dp,
+            radius4xl = 24.dp,
+            radius5xl = 26.dp,
+        )
+
+        val Sharp = CanonRadius(
             radiusNone = 0.dp,
             radiusXs = 2.dp,
             radiusSm = 4.dp,
@@ -30,39 +45,13 @@ data class CanonRadius(
             radius2xl = 12.dp,
             radius3xl = 14.dp,
             radiusFull = 9999.dp,
-            radius4xl = 24.dp,
-        )
-
-        val Sharp = CanonRadius(
-            radiusNone = 0.dp,
-            radiusXs = 0.dp,
-            radiusSm = 0.dp,
-            radiusMd = 2.dp,
-            radiusLg = 4.dp,
-            radiusXl = 6.dp,
-            radius2xl = 8.dp,
-            radius3xl = 10.dp,
-            radiusFull = 9999.dp,
-            radius4xl = 12.dp,
-        )
-
-        val Soft = CanonRadius(
-            radiusNone = 0.dp,
-            radiusXs = 4.dp,
-            radiusSm = 6.dp,
-            radiusMd = 8.dp,
-            radiusLg = 10.dp,
-            radiusXl = 12.dp,
-            radius2xl = 16.dp,
-            radius3xl = 24.dp,
-            radiusFull = 9999.dp,
-            radius4xl = 24.dp,
+            radius4xl = 16.dp,
+            radius5xl = 18.dp,
         )
 
         fun of(shape: CanonShape): CanonRadius = when (shape) {
             CanonShape.Default -> Default
             CanonShape.Sharp -> Sharp
-            CanonShape.Soft -> Soft
         }
     }
 }

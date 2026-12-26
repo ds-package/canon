@@ -221,7 +221,7 @@ internal data class CanonFieldMetrics(val height: Dp, val horizontalPadding: Dp,
     }
 
     companion object {
-        val labelStyle: TextStyle = CanonTypography.label14Strong
+        val labelStyle: TextStyle = CanonTypography.label14Semibold
 
         fun of(size: CanonFieldSize): CanonFieldMetrics = when (size) {
             CanonFieldSize.Sm -> CanonFieldMetrics(CanonControl.heightSm, CanonSpacing.spacing100, CanonTypography.label13)

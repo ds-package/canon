@@ -192,7 +192,7 @@ struct CanonFieldPalette: Equatable {
 
 /// size별 치수다. 값은 React `styles.css`의 TextField size와 같은 토큰이다.
 struct CanonFieldMetrics: Equatable {
-    static let labelStyle = CanonTypography.label14Strong
+    static let labelStyle = CanonTypography.label14Semibold
 
     let size: CanonFieldSize
     let height: CGFloat

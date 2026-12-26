@@ -4,7 +4,7 @@ import SwiftUI
 /// 테두리 두께(pt)다. CSS px 값을 숫자 그대로 옮긴다.
 public enum CanonBorder {
     public static let widthDefault: CGFloat = 1
-    public static let widthStrong: CGFloat = 2
-    public static let widthSelected: CGFloat = 2
-    public static let widthFocus: CGFloat = 2
+    public static let widthStrong: CGFloat = 1
+    public static let widthSelected: CGFloat = 1
+    public static let widthFocus: CGFloat = 1
 }

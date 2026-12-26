@@ -31,6 +31,7 @@ data class CanonColors(
     val borderDefault: Color,
     val borderEmphasis: Color,
     val borderFocus: Color,
+    val borderSelected: Color,
     val borderDisabled: Color,
     val controlNeutral: Color,
     val controlAccent: Color,
@@ -84,10 +85,11 @@ internal fun lightColors(tint: TintPalette, brand: BrandPalette) = CanonColors(
     iconInverse = Primitive.White, // {color.white}
     borderDefault = tint.borderDefault, // {tint.cool.border.default}
     borderEmphasis = tint.borderEmphasis, // {tint.cool.border.emphasis}
-    borderFocus = brand.c600, // {brand.default.600}
+    borderFocus = Primitive.Blue600, // {color.blue.600}
+    borderSelected = brand.c950, // {brand.default.950}
     borderDisabled = tint.borderDisabled, // {tint.cool.border.disabled}
     controlNeutral = tint.controlNeutral, // {tint.cool.control.neutral}
-    controlAccent = brand.c600, // {brand.default.600}
+    controlAccent = brand.c1000, // {brand.default.1000}
     controlDisabled = tint.controlDisabled, // {tint.cool.control.disabled}
     controlSelected = Primitive.Gray1000, // {color.gray.1000}
     controlSelectedHover = Primitive.Gray950, // {color.gray.950}
@@ -120,7 +122,7 @@ internal fun darkColors(tint: TintPalette, brand: BrandPalette) = CanonColors(
     backgroundInverse = Primitive.White, // {color.white}
     backgroundLow = Primitive.Gray1100, // {color.gray.1100}
     surfaceDefault = Primitive.Gray1000, // {color.gray.1000}
-    surfaceRaised = Primitive.Gray950, // {color.gray.950}
+    surfaceRaised = Primitive.Gray975, // {color.gray.975}
     surfaceOverlay = Primitive.Gray900, // {color.gray.900}
     surfaceTinted = Primitive.Gray950, // {color.gray.950}
     surfaceAccent = brand.c950, // {brand.default.950}
@@ -139,10 +141,11 @@ internal fun darkColors(tint: TintPalette, brand: BrandPalette) = CanonColors(
     iconInverse = Primitive.Black, // {color.black}
     borderDefault = Primitive.Gray950, // {color.gray.950}
     borderEmphasis = Primitive.Gray800, // {color.gray.800}
-    borderFocus = brand.c300, // {brand.default.300}
+    borderFocus = Primitive.Blue300, // {color.blue.300}
+    borderSelected = brand.c50, // {brand.default.50}
     borderDisabled = Primitive.Gray1000, // {color.gray.1000}
     controlNeutral = Primitive.Gray950, // {color.gray.950}
-    controlAccent = brand.c600, // {brand.default.600}
+    controlAccent = brand.c400, // {brand.default.400}
     controlDisabled = Primitive.Gray1000, // {color.gray.1000}
     controlSelected = Primitive.Gray50, // {color.gray.50}
     controlSelectedHover = Primitive.Gray100, // {color.gray.100}

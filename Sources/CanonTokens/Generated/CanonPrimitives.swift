@@ -164,6 +164,7 @@ enum Primitive {
     static let gray800 = Color(.sRGB, red: 113 / 255, green: 113 / 255, blue: 113 / 255, opacity: 1)
     static let gray900 = Color(.sRGB, red: 89 / 255, green: 89 / 255, blue: 89 / 255, opacity: 1)
     static let gray950 = Color(.sRGB, red: 67 / 255, green: 67 / 255, blue: 67 / 255, opacity: 1)
+    static let gray975 = Color(.sRGB, red: 56 / 255, green: 56 / 255, blue: 56 / 255, opacity: 1)
     static let gray1000 = Color(.sRGB, red: 45 / 255, green: 45 / 255, blue: 45 / 255, opacity: 1)
     static let gray1100 = Color(.sRGB, red: 26 / 255, green: 26 / 255, blue: 26 / 255, opacity: 1)
     static let warm50 = Color(.sRGB, red: 247 / 255, green: 245 / 255, blue: 241 / 255, opacity: 1)

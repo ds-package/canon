@@ -13,8 +13,23 @@ public struct CanonRadius: Equatable, Sendable {
     public let radius3xl: CGFloat
     public let radiusFull: CGFloat
     public let radius4xl: CGFloat
+    public let radius5xl: CGFloat
 
     static let `default` = CanonRadius(
+        radiusNone: 0,
+        radiusXs: 4,
+        radiusSm: 6,
+        radiusMd: 8,
+        radiusLg: 10,
+        radiusXl: 12,
+        radius2xl: 16,
+        radius3xl: 20,
+        radiusFull: 9999,
+        radius4xl: 24,
+        radius5xl: 26
+    )
+
+    static let sharp = CanonRadius(
         radiusNone: 0,
         radiusXs: 2,
         radiusSm: 4,
@@ -24,40 +39,14 @@ public struct CanonRadius: Equatable, Sendable {
         radius2xl: 12,
         radius3xl: 14,
         radiusFull: 9999,
-        radius4xl: 24
-    )
-
-    static let sharp = CanonRadius(
-        radiusNone: 0,
-        radiusXs: 0,
-        radiusSm: 0,
-        radiusMd: 2,
-        radiusLg: 4,
-        radiusXl: 6,
-        radius2xl: 8,
-        radius3xl: 10,
-        radiusFull: 9999,
-        radius4xl: 12
-    )
-
-    static let soft = CanonRadius(
-        radiusNone: 0,
-        radiusXs: 4,
-        radiusSm: 6,
-        radiusMd: 8,
-        radiusLg: 10,
-        radiusXl: 12,
-        radius2xl: 16,
-        radius3xl: 24,
-        radiusFull: 9999,
-        radius4xl: 24
+        radius4xl: 16,
+        radius5xl: 18
     )
 
     static func of(_ shape: CanonShape) -> CanonRadius {
         switch shape {
         case .`default`: return `default`
         case .sharp: return sharp
-        case .soft: return soft
         }
     }
 }

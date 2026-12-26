@@ -16,7 +16,6 @@ public enum CanonBrand: Hashable, Sendable {
 public enum CanonShape: Hashable, Sendable {
     case `default`
     case sharp
-    case soft
 }
 
 /// tint 축의 모드별 팔레트다. semantic 색이 현재 모드의 팔레트를 참조한다.
@@ -82,18 +81,18 @@ struct BrandPalette: Equatable, Sendable {
     let c1000: Color
 
     static let `default` = BrandPalette(
-        c50: Primitive.blue50, // {color.blue.50}
-        c100: Primitive.blue100, // {color.blue.100}
-        c200: Primitive.blue200, // {color.blue.200}
-        c300: Primitive.blue300, // {color.blue.300}
-        c400: Primitive.blue400, // {color.blue.400}
-        c500: Primitive.blue500, // {color.blue.500}
-        c600: Primitive.blue600, // {color.blue.600}
-        c700: Primitive.blue700, // {color.blue.700}
-        c800: Primitive.blue800, // {color.blue.800}
-        c900: Primitive.blue900, // {color.blue.900}
-        c950: Primitive.blue950, // {color.blue.950}
-        c1000: Primitive.blue1000 // {color.blue.1000}
+        c50: Primitive.gray50, // {color.gray.50}
+        c100: Primitive.gray100, // {color.gray.100}
+        c200: Primitive.gray200, // {color.gray.200}
+        c300: Primitive.gray300, // {color.gray.300}
+        c400: Color(.sRGB, red: 212 / 255, green: 212 / 255, blue: 212 / 255, opacity: 1),
+        c500: Primitive.gray700, // {color.gray.700}
+        c600: Color(.sRGB, red: 110 / 255, green: 110 / 255, blue: 110 / 255, opacity: 1),
+        c700: Color(.sRGB, red: 100 / 255, green: 100 / 255, blue: 100 / 255, opacity: 1),
+        c800: Primitive.gray900, // {color.gray.900}
+        c900: Color(.sRGB, red: 78 / 255, green: 78 / 255, blue: 78 / 255, opacity: 1),
+        c950: Primitive.gray950, // {color.gray.950}
+        c1000: Color(.sRGB, red: 24 / 255, green: 24 / 255, blue: 24 / 255, opacity: 1)
     )
 
     static func of(_ mode: CanonBrand) -> BrandPalette {

@@ -54,10 +54,10 @@ token 이름을 public prop으로 만들지 않는다. prop은 [Component Proper
 | `semantic.light.control.selected-pressed` | `--semantic-control-selected-pressed` | `CanonColors.controlSelectedPressed` |
 | `semantic.light.overlay.hover-inverse` | `--semantic-overlay-hover-inverse` | `CanonColors.overlayHoverInverse` |
 | `spacing.025`, `spacing.1200` | `--spacing-025`, `--spacing-1200` | `CanonSpacing.spacing025`, `CanonSpacing.spacing1200` |
-| `shape.soft.radius.2xl`, `shape.default.radius.md` | `--radius-2xl`, `--radius-md` | `CanonRadius.radius2xl`, `CanonRadius.radiusMd` |
+| `shape.sharp.radius.2xl`, `shape.default.radius.md` | `--radius-2xl`, `--radius-md` | `CanonRadius.radius2xl`, `CanonRadius.radiusMd` |
 | `shadow.lg` | `--shadow-lg` | `CanonShadow.shadowLg` |
 | `control.height.md`, `icon.size.18`, `border.width.focus` | `--control-height-md`, `--icon-size-18`, `--border-width-focus` | `CanonControl.heightMd`, `CanonIcon.size18`, `CanonBorder.widthFocus` |
-| `typography.body.16.default`, `typography.body.16.strong` | `--typography-body-16-*`, `--typography-body-16-strong-*` | `CanonTypography.body16`, `CanonTypography.body16Strong` |
+| `typography.body.16.default`, `typography.body.16.semibold` | `--typography-body-16-*`, `--typography-body-16-semibold-*` | `CanonTypography.body16`, `CanonTypography.body16Semibold` |
 
 semantic 색은 축 팔레트를 인자로 받는 함수로 생성해 CSS 별칭 체인을 그대로 옮긴다. 축 모드가 늘어도 생성 코드는 조합 수만큼 늘지 않고 모드 수만큼만 늘어난다.
 
@@ -137,11 +137,11 @@ iOS 16을 지원하므로 iOS 17 이상의 `@Entry` macro 대신 `EnvironmentKey
 | `heading.30` | `.title` |
 | `heading.24` | `.title2` |
 | `heading.20` | `.title3` |
-| `body.18`, `label.18` (default, strong) | `.body` |
-| `body.16`, `label.16` (default, strong) | `.callout` |
-| `body.14`, `label.14` (default, strong) | `.subheadline` |
-| `body.13`, `label.13` (default, strong) | `.footnote` |
-| `label.12` (default, strong), `caption.12` | `.caption` |
+| `body.18`, `label.18` (default, semibold) | `.body` |
+| `body.16`, `label.16` (default, semibold) | `.callout` |
+| `body.14`, `label.14` (default, semibold) | `.subheadline` |
+| `body.13`, `label.13` (default, semibold) | `.footnote` |
+| `label.12` (default, semibold), `caption.12` | `.caption` |
 | `label.11`, `label.10`, `caption.11`, `caption.10` | `.caption2` |
 
 배율 곡선은 플랫폼에 맡긴다. HIG 표에서 AX5일 때 Large Title은 34pt에서 60pt(약 1.8배), Body는 17pt에서 53pt(약 3.1배)가 된다. 그래서 큰 제목은 덜 커지고 본문은 많이 커진다. Android 14 이상은 시스템이 최대 200%까지 비선형 배율을 적용하고, Canon은 sp와 em만 써서 이 곡선을 그대로 따른다. 토큰은 상한을 두지 않는다. 높이가 고정된 맥락에서 `dynamicTypeSize(...DynamicTypeSize.accessibility3)` 같은 범위 제한을 둘지는 컴포넌트마다 정하고, 제한할 때는 large content viewer를 함께 검토한다.

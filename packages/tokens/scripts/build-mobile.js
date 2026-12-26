@@ -261,7 +261,8 @@ export const mobileModel = (allTokens) => {
   const shapeModes = modesOf(shapeTokens, 1)
   if (!shapeModes.includes(AXES.shape)) throw new Error(`shape has no default mode ${AXES.shape}`)
   const radius = shapeModes.map((mode) => {
-    const tokens = shapeTokens.filter((token) => token.path[1] === mode)
+    // shape의 corner(CSS corner-shape 곡선과 배율)는 모바일로 옮기지 않고 radius만 생성한다.
+    const tokens = shapeTokens.filter((token) => token.path[1] === mode && token.path[2] === 'radius')
     return {
       mode,
       members: memberNames(tokens.map((token) => cssRest(token.path, 'radius')), 'radius')

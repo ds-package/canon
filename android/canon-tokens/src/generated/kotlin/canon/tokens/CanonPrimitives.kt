@@ -166,6 +166,7 @@ internal object Primitive {
     val Gray800 = Color(0xFF717171)
     val Gray900 = Color(0xFF595959)
     val Gray950 = Color(0xFF434343)
+    val Gray975 = Color(0xFF383838)
     val Gray1000 = Color(0xFF2D2D2D)
     val Gray1100 = Color(0xFF1A1A1A)
     val Warm50 = Color(0xFFF7F5F1)

@@ -18,8 +18,7 @@ enum class CanonBrand {
 /** 모서리 반경 축의 모드다. 기본 모드(`Default`)가 web `:root`의 값이다. */
 enum class CanonShape {
     Default,
-    Sharp,
-    Soft
+    Sharp
 }
 
 /** tint 축의 모드별 팔레트다. semantic 색이 현재 모드의 팔레트를 참조한다. */
@@ -88,18 +87,18 @@ internal data class BrandPalette(
 ) {
     companion object {
         val Default = BrandPalette(
-            c50 = Primitive.Blue50, // {color.blue.50}
-            c100 = Primitive.Blue100, // {color.blue.100}
-            c200 = Primitive.Blue200, // {color.blue.200}
-            c300 = Primitive.Blue300, // {color.blue.300}
-            c400 = Primitive.Blue400, // {color.blue.400}
-            c500 = Primitive.Blue500, // {color.blue.500}
-            c600 = Primitive.Blue600, // {color.blue.600}
-            c700 = Primitive.Blue700, // {color.blue.700}
-            c800 = Primitive.Blue800, // {color.blue.800}
-            c900 = Primitive.Blue900, // {color.blue.900}
-            c950 = Primitive.Blue950, // {color.blue.950}
-            c1000 = Primitive.Blue1000, // {color.blue.1000}
+            c50 = Primitive.Gray50, // {color.gray.50}
+            c100 = Primitive.Gray100, // {color.gray.100}
+            c200 = Primitive.Gray200, // {color.gray.200}
+            c300 = Primitive.Gray300, // {color.gray.300}
+            c400 = Color(0xFFD4D4D4),
+            c500 = Primitive.Gray700, // {color.gray.700}
+            c600 = Color(0xFF6E6E6E),
+            c700 = Color(0xFF646464),
+            c800 = Primitive.Gray900, // {color.gray.900}
+            c900 = Color(0xFF4E4E4E),
+            c950 = Primitive.Gray950, // {color.gray.950}
+            c1000 = Color(0xFF181818),
         )
 
         fun of(mode: CanonBrand): BrandPalette = when (mode) {
