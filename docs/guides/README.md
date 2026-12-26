@@ -63,6 +63,10 @@ Badge, Spinner, ToastProvider, Banner의 사용 기준은 [Components](../compon
 [Toolbar](../components/toolbar.md)는 관련 동작을 한 줄에 모아 화살표 키로 탐색할 때 쓴다.
 [Outline](../components/outline.md)은 같은 페이지의 제목으로 이동할 때 쓴다.
 [OverflowList](../components/overflow-list.md)는 가로 폭이 부족하면 뒤쪽 항목을 접을 때 쓴다.
+[Thumbnail](../components/thumbnail.md)은 카드나 목록에서 이미지로 내용을 미리 보여 줄 때 쓴다.
+[Timestamp](../components/timestamp.md)는 날짜와 시각을 기계가 읽을 수 있는 값과 함께 보여 줄 때 쓴다.
+[HoverCard](../components/hover-card.md)는 링크에 포인터나 키보드 포커스를 두고 보충 내용을 볼 때 쓴다.
+[MetadataList](../components/metadata-list.md)는 이름과 값의 쌍을 목록으로 보여 줄 때 쓴다.
 
 ## Guides
 
