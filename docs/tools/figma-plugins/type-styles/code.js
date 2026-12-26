@@ -23,6 +23,8 @@ const SPEC = [
   ['Label/18 SemiBold', 18, 28, 'SemiBold', 0],
   ['Label/16', 16, 24, 'Medium', 0],
   ['Label/16 SemiBold', 16, 24, 'SemiBold', 0],
+  ['Label/15', 15, 22, 'Medium', 0],
+  ['Label/15 SemiBold', 15, 22, 'SemiBold', 0],
   ['Label/14', 14, 20, 'Medium', 0],
   ['Label/14 SemiBold', 14, 20, 'SemiBold', 0],
   ['Label/13', 13, 18, 'Medium', 0],

@@ -22,7 +22,7 @@ import { RadioGroup, RadioOption } from '@canon/react'
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - 자식은 `RadioOption`만 받고, 하나 이상이어야 하며 `value`가 겹치면 안 됩니다.
 - `label`은 보이는 group 이름이며 비어 있으면 안 됩니다.

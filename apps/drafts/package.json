@@ -1,0 +1,26 @@
+{
+  "name": "@canon/drafts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "draft": "node scripts/cli.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "dependencies": {
+    "@canon/react": "workspace:*",
+    "@canon/tokens": "workspace:*",
+    "@phosphor-icons/react": "2.1.10",
+    "react": "19.3.1",
+    "react-aria-components": "1.22.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "esbuild": "0.27.7",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -1,8 +1,8 @@
 .canon-text-area-input {
   box-sizing: border-box;
   width: 100%;
-  border: var(--border-width-default) solid var(--semantic-border-default);
-  background: var(--semantic-surface-default);
+  border: var(--border-width-default) solid transparent;
+  background: var(--semantic-control-neutral);
   color: var(--semantic-text-default);
   outline: none;
   resize: vertical;
@@ -71,7 +71,7 @@
 }
 
 .canon-text-area-input:hover:not(:disabled, :focus) {
-  border-color: var(--semantic-border-emphasis);
+  background-image: linear-gradient(var(--semantic-overlay-hover), var(--semantic-overlay-hover));
 }
 
 .canon-text-area-input:focus {
@@ -84,7 +84,7 @@
 }
 
 .canon-text-area[data-disabled] .canon-text-area-input {
-  border-color: var(--semantic-border-disabled);
+  border-color: transparent;
   background: var(--semantic-control-disabled);
   color: var(--semantic-text-disabled);
   cursor: not-allowed;
@@ -92,8 +92,4 @@
 
 .canon-text-area[data-disabled] .canon-text-area-input::placeholder {
   color: var(--semantic-text-disabled);
-}
-
-.canon-text-area[data-readonly] .canon-text-area-input {
-  background: var(--semantic-surface-tinted);
 }

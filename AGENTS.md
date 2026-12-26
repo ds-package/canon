@@ -16,6 +16,7 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 | `tsconfig.base.json` | 각 패키지 `tsconfig.json`이 확장하는 공통 TypeScript 설정(`strict`, `moduleResolution: bundler`). |
 | `.npmrc` | `auto-install-peers=true`, `strict-peer-dependencies=false`. |
 | `pnpm-lock.yaml` | 잠금 파일. CI는 `pnpm install --frozen-lockfile`로 설치한다. |
+| `Package.swift` | Swift Package manifest. `CanonTokens`와 `CanonUI` library(iOS 16)를 `Sources/`에서 빌드한다(`docs/decisions/mobile-tokens.md` 결정 2). |
 | `primitive-color-palette.svg` | 프리미티브 컬러 팔레트를 그린 정적 이미지. 다른 파일이 참조하지 않는다. |
 
 ## Subdirectories
@@ -23,8 +24,11 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 | Directory | Purpose |
 |-----------|---------|
 | `packages/` | 배포 패키지 `tokens`, `react`, `cli` (see `packages/AGENTS.md`) |
-| `apps/` | docs 사이트 `apps/docs` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
+| `apps/` | docs 사이트 `apps/docs`와 시안 도구 `apps/drafts` (see `apps/AGENTS.md`. `apps/docs` 안에는 AGENTS.md를 둘 수 없어 이 파일이 전체를 설명한다) |
 | `scripts/` | 패키지 소비 검증 테스트와 문서 검증기 (see `scripts/AGENTS.md`) |
+| `Sources/` | `Package.swift`의 Swift target 소스. 토큰 생성 파일 `CanonTokens/Generated/`, 손으로 작성하는 `CanonTheme` 진입점, Pretendard resource, 컴포넌트 `CanonUI/` (see `Sources/AGENTS.md`) |
+| `Tests/` | `Package.swift`의 Swift test target (see `Tests/AGENTS.md`) |
+| `android/` | 독립 Gradle 빌드(Gradle 8.13 wrapper)와 `:canon-tokens`, `:canon-ui` 모듈. pnpm workspace 밖이다 (see `android/AGENTS.md`) |
 | `.github/` | CI, docs 배포, 릴리스 workflow (see `.github/AGENTS.md`) |
 | `docs/` | 설계 규칙과 결정의 정본 Markdown. AGENTS.md를 둘 수 없어 아래 "docs/"에서 설명한다. |
 | `.changeset/` | 배포할 변경 기록. AGENTS.md를 둘 수 없어 아래 ".changeset/"에서 설명한다. |
@@ -55,8 +59,9 @@ Canon 디자인 시스템의 pnpm monorepo다. 디자인 토큰(`@canon/tokens`)
 ### Testing Requirements
 
 - `pnpm check`: `pnpm test && pnpm test:docs && pnpm typecheck`. CI와 `pnpm release`가 같은 명령을 쓴다.
-- `pnpm test`: `packages/*`를 빌드한 뒤 `@canon/react`의 vitest와 `node --test` 묶음(토큰 빌드·프리뷰, Figma 플러그인, 패키지 소비 검증)을 실행한다.
-- `pnpm test:docs`: 문서 검증기와 선택 주석 생성기의 테스트, 문서 검증(`node scripts/docs/validate.mjs`), 선택 주석 최신성 검사(`node scripts/docs/sync-comments.mjs --check`), docs 앱 테스트, docs 정적 빌드를 차례로 실행한다. `docs/`, `DESIGN.md`, `apps/docs`, `packages/react/src`의 public interface를 바꿨다면 실행한다.
+- `pnpm test`: `packages/*`를 빌드한 뒤 `@canon/react`의 vitest와 `node --test` 묶음(토큰 빌드·프리뷰, Figma 플러그인, 패키지 소비 검증, 시안 도구)을 실행한다.
+- `pnpm test:docs`: 문서 검증기, 선택 주석 생성기, 정합성 hook의 테스트, 문서 검증(`node scripts/docs/validate.mjs`), 선택 주석 최신성 검사(`node scripts/docs/sync-comments.mjs --check`), docs 앱 테스트, docs 정적 빌드를 차례로 실행한다. `docs/`, `DESIGN.md`, `apps/docs`, `packages/react/src`의 public interface를 바꿨다면 실행한다.
+- Claude Code hook: `.claude/settings.json`이 파일 수정 뒤(PostToolUse)와 종료 전(Stop)에 `scripts/hooks/consistency.mjs`를 실행해 문서 검증과 선택 주석 최신성을 검사하고, 실패하면 오류를 에이전트에게 돌려준다. `typescript`가 설치되지 않은 checkout에서는 경고만 하고 건너뛴다. 자세한 동작은 `scripts/AGENTS.md`의 `hooks/` 행이 설명한다.
 - `pnpm sync:comments`: `docs/components/<component>.md`의 `## 선택` 절로 `packages/react/src`의 JSDoc 생성 영역을 다시 쓴다.
 - `pnpm typecheck`: 모든 workspace에서 `tsc --noEmit`을 실행한다.
 - 로컬에서 컴포넌트를 볼 때는 `pnpm install`, `pnpm build` 뒤 `pnpm dev`로 `http://localhost:3000/docs/components/<컴포넌트>/`를 연다(Playground 등록은 `apps/docs/app/docs/[...slug]/page.jsx`에서 확인한다). `@canon/react`에는 watch가 없으므로 컴포넌트를 고친 뒤 `pnpm --filter @canon/react build`를 다시 실행한다.

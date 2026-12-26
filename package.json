@@ -8,14 +8,14 @@
     "test:package": "pnpm test",
     "dev": "pnpm -r dev",
     "lint": "pnpm -r lint",
-    "test": "pnpm --filter './packages/*' build && pnpm --filter @canon/react test && node --test packages/tokens/scripts/*.test.js packages/tokens/preview/*.test.js docs/tools/figma-plugins/*/*.test.js scripts/*.test.js scripts/package-consumption.test.mjs",
+    "test": "pnpm --filter './packages/*' build && pnpm --filter @canon/react test && node --test packages/tokens/scripts/*.test.js packages/tokens/preview/*.test.js docs/tools/figma-plugins/*/*.test.js scripts/*.test.js scripts/package-consumption.test.mjs apps/drafts/scripts/*.test.mjs",
     "typecheck": "pnpm -r exec tsc --noEmit",
     "check": "pnpm test && pnpm test:docs && pnpm typecheck",
     "changeset": "changeset",
-    "version": "changeset version",
+    "version": "changeset version && node packages/tokens/scripts/build-mobile.js",
     "release": "pnpm check && changeset publish",
     "sync:comments": "node scripts/docs/sync-comments.mjs",
-    "test:docs": "node --test scripts/docs/validate.test.mjs scripts/docs/sync-comments.test.mjs && node scripts/docs/validate.mjs && node scripts/docs/sync-comments.mjs --check && pnpm --filter @canon/docs test && pnpm --filter @canon/docs... build"
+    "test:docs": "node --test scripts/docs/validate.test.mjs scripts/docs/sync-comments.test.mjs scripts/hooks/consistency.test.mjs && node scripts/docs/validate.mjs && node scripts/docs/sync-comments.mjs --check && pnpm --filter @canon/docs test && pnpm --filter @canon/docs... build"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.1",

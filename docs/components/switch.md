@@ -19,7 +19,7 @@ import { Switch } from '@canon/react'
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - `children`은 보이는 label이며 비어 있지 않은 텍스트여야 합니다.
 - `checked`와 `defaultChecked`는 함께 쓸 수 없습니다. `readOnly`가 아닌 controlled `checked`에는 `onCheckedChange`가 필요합니다.
