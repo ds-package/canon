@@ -191,7 +191,7 @@ light 값은 `tint=cool` 기준이다. `*` 표시는 「5. Values that differ fr
 | --- | --- | --- |
 | `border/default` | gray/200 | gray/950 |
 | `border/emphasis` | gray/400 | gray/800 |
-| `border/focus` | blue/600 | blue/500 |
+| `border/focus` | blue/600 | blue/300 |
 | `border/selected` | brand/950 | brand/50 |
 | `border/disabled` | gray/100 | gray/1000 |
 | `overlay/hover` | blackAlpha/50 | whiteAlpha/50 |
