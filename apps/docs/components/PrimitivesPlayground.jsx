@@ -23,7 +23,7 @@ export function TextPlayground() {
         {bodySizes.map((size) => (
           <Stack key={size} gap="025">
             <Text as="p" size={size}>{size} · 본문</Text>
-            <Text as="p" size={size} strong>{size} Strong · 강조하는 본문</Text>
+            <Text as="p" size={size} weight="semibold">{size} SemiBold · 강조하는 본문</Text>
             <Text as="p" size={size} color="low">{size} Low · 보조 설명</Text>
           </Stack>
         ))}

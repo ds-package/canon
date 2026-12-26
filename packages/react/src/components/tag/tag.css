@@ -7,11 +7,11 @@
   border: var(--border-width-default) solid transparent;
   --canon-corner-radius: var(--radius-md);
   border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
-  font-family: var(--typography-label-12-strong-font-family);
-  font-size: var(--typography-label-12-strong-font-size);
-  font-weight: var(--typography-label-12-strong-font-weight);
-  letter-spacing: var(--typography-label-12-strong-letter-spacing);
-  line-height: var(--typography-label-12-strong-line-height);
+  font-family: var(--typography-label-12-semibold-font-family);
+  font-size: var(--typography-label-12-semibold-font-size);
+  font-weight: var(--typography-label-12-semibold-font-weight);
+  letter-spacing: var(--typography-label-12-semibold-letter-spacing);
+  line-height: var(--typography-label-12-semibold-line-height);
   overflow-wrap: anywhere;
 }
 

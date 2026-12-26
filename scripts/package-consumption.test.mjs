@@ -552,7 +552,7 @@ test('packed packages work from a consumer project', async (t) => {
   assert.match(reactCss, /\.canon-text\s*\{[^}]*color: var\(--semantic-text-default\)/)
   assert.match(reactCss, /\.canon-text\[data-color="low"\]\s*\{[^}]*color: var\(--semantic-text-low\)/)
   assert.match(reactCss, /\.canon-heading\[data-size="36"\]\s*\{[^}]*font-size: var\(--typography-heading-36-font-size\)/)
-  assert.match(reactCss, /\.canon-text\[data-size="13"\]\[data-strong\]\s*\{[^}]*font-weight: var\(--typography-body-13-strong-font-weight\)/)
+  assert.match(reactCss, /\.canon-text\[data-size="13"\]\[data-weight="semibold"\]\s*\{[^}]*font-weight: var\(--typography-body-13-semibold-font-weight\)/)
   assert.match(reactCss, /\.canon-stack\[data-gap="025"\]\s*\{\s*gap: var\(--spacing-025\)/)
   assert.match(reactCss, /\.canon-stack\[data-align="center"\]\s*\{\s*align-items: center/)
   for (const component of ['link', 'divider', 'card', 'list', 'list-item']) {

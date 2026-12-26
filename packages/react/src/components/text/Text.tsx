@@ -5,7 +5,7 @@ export interface TextProps {
   as?: 'span' | 'p'
   size?: 13 | 14 | 16 | 18
   color?: 'default' | 'low'
-  strong?: boolean
+  weight?: 'regular' | 'semibold'
 }
 
 /**
@@ -25,9 +25,9 @@ export interface TextProps {
  * ### 예시
  * `<Text as="p" size={16}>새 보고서를 확인하세요.</Text>`
  */
-export function Text({ children, as: Element = 'span', size = 16, color = 'default', strong = false }: TextProps) {
+export function Text({ children, as: Element = 'span', size = 16, color = 'default', weight = 'regular' }: TextProps) {
   return (
-    <Element className="canon-text" data-color={color} data-size={size} data-strong={strong || undefined}>
+    <Element className="canon-text" data-color={color} data-size={size} data-weight={weight === 'semibold' ? weight : undefined}>
       {children}
     </Element>
   )

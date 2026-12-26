@@ -22,10 +22,10 @@
   border-radius: var(--canon-corner-rendered-radius, var(--canon-corner-radius));
   background: transparent;
   color: inherit;
-  font-family: var(--typography-body-14-strong-font-family);
-  font-size: var(--typography-body-14-strong-font-size);
-  font-weight: var(--typography-body-14-strong-font-weight);
-  line-height: var(--typography-body-14-strong-line-height);
+  font-family: var(--typography-body-14-semibold-font-family);
+  font-size: var(--typography-body-14-semibold-font-size);
+  font-weight: var(--typography-body-14-semibold-font-weight);
+  line-height: var(--typography-body-14-semibold-line-height);
   text-align: start;
 }
 

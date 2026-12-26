@@ -22,7 +22,7 @@ prop은 제품이 정하는 의미를 드러냅니다. interaction 중에 바뀌
 | `size` | 크기. Button과 IconButton은 `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`, TextField, TextArea, Select, NumberField는 `'sm' \| 'md' \| 'lg' \| 'xl'`, Tabs, SegmentedControl, ToggleButton은 `'sm' \| 'md' \| 'lg'`, Text는 `13 \| 14 \| 16 \| 18`, Heading은 `20 \| 24 \| 30 \| 36`, Thumbnail은 `'sm' \| 'md' \| 'lg'` | 컴포넌트별로 정합니다. | 컴포넌트가 제공하는 밀도나 글자 크기를 선택합니다. | 의미, 아이콘 모양, 반응형 breakpoint를 값에 넣지 않습니다. |
 | `as` | Text를 렌더할 요소. `'span' \| 'p'` | `span` | 문단에서 `p`를 씁니다. | 제목 계층을 표현하는 데 쓰지 않습니다. |
 | `color` | Text의 글자 색 역할. `'default' \| 'low'` | `default` | 일반 표면 위 본문과 보조 설명을 구분합니다. | 상태나 상호작용을 표현하는 데 쓰지 않습니다. |
-| `strong` | Body Strong 스타일 적용 여부 | `false` | Text의 굵기를 높입니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
+| `weight` | Text의 굵기. `'regular' \| 'semibold'` | `regular` | `semibold`는 같은 크기의 Body SemiBold 스타일을 씁니다. | 글자 크기를 바꾸는 데 쓰지 않습니다. |
 | `level` | Heading의 제목 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 시각 크기를 정하는 데 쓰지 않습니다. |
 | `level` | EmptyState 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |
 | `level` | Section 제목의 계층. `1`부터 `6` | 필수 | 문서 구조에 맞는 제목 요소를 고릅니다. | 제목의 시각 크기를 정하는 데 쓰지 않습니다. |

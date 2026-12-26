@@ -13,11 +13,11 @@
 }
 
 .canon-form-layout-legend {
-  font-family: var(--typography-label-16-strong-font-family);
-  font-size: var(--typography-label-16-strong-font-size);
-  font-weight: var(--typography-label-16-strong-font-weight);
-  letter-spacing: var(--typography-label-16-strong-letter-spacing);
-  line-height: var(--typography-label-16-strong-line-height);
+  font-family: var(--typography-label-16-semibold-font-family);
+  font-size: var(--typography-label-16-semibold-font-size);
+  font-weight: var(--typography-label-16-semibold-font-weight);
+  letter-spacing: var(--typography-label-16-semibold-letter-spacing);
+  line-height: var(--typography-label-16-semibold-line-height);
   padding: 0;
   margin-block-end: var(--canon-form-layout-gap, var(--spacing-100));
 }

@@ -19,7 +19,7 @@
 
 .canon-table caption,
 .canon-table th {
-  font-weight: var(--typography-body-14-strong-font-weight);
+  font-weight: var(--typography-body-14-semibold-font-weight);
 }
 
 .canon-table caption {

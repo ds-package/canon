@@ -6,7 +6,7 @@ import { Text } from '../../index'
 afterEach(cleanup)
 
 test('renders a neutral span by default and a paragraph with the low text role on request', () => {
-  render(<><Text>본문</Text><Text as="p" size={13} strong color="low">보조 설명</Text></>)
+  render(<><Text>본문</Text><Text as="p" size={13} weight="semibold" color="low">보조 설명</Text></>)
 
   const body = screen.getByText('본문')
   expect(body.tagName).toBe('SPAN')
@@ -16,6 +16,6 @@ test('renders a neutral span by default and a paragraph with the low text role o
   expect(paragraph.textContent).toBe('보조 설명')
   expect(paragraph.getAttribute('data-color')).toBe('low')
   expect(paragraph.getAttribute('data-size')).toBe('13')
-  expect(paragraph.getAttribute('data-strong')).toBe('true')
-  expect(body.hasAttribute('data-strong')).toBe(false)
+  expect(paragraph.getAttribute('data-weight')).toBe('semibold')
+  expect(body.hasAttribute('data-weight')).toBe(false)
 })

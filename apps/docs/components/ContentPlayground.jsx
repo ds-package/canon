@@ -41,13 +41,13 @@ export function CardPlayground() {
       <Stack gap="150">
         <Card>
           <Stack gap="025">
-            <Text size={16} strong>주간 보고서</Text>
+            <Text size={16} weight="semibold">주간 보고서</Text>
             <Text size={14} color="low">이번 주에 공유한 자료입니다.</Text>
           </Stack>
         </Card>
         <Card variant="tinted">
           <Stack gap="025">
-            <Text size={16} strong>함께 볼 자료</Text>
+            <Text size={16} weight="semibold">함께 볼 자료</Text>
             <Text size={14} color="low">보고서에 인용한 자료입니다.</Text>
           </Stack>
         </Card>

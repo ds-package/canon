@@ -10,7 +10,7 @@ export function ToolbarPlayground() {
     <PrimitivesPlayground>
       <Stack gap="300">
         <Stack gap="100">
-          <Text strong>가로</Text>
+          <Text weight="semibold">가로</Text>
           <Toolbar aria-label="편집 도구">
             <ButtonGroup aria-label="클립보드">
               <Button size="sm">복사</Button>
@@ -22,7 +22,7 @@ export function ToolbarPlayground() {
           </Toolbar>
         </Stack>
         <Stack gap="100">
-          <Text strong>세로</Text>
+          <Text weight="semibold">세로</Text>
           <Toolbar aria-label="보기 도구" orientation="vertical">
             <IconButton size="sm" aria-label="확대" icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>} />
             <Divider aria-hidden />
