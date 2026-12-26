@@ -10,7 +10,7 @@ export function LinkPlayground() {
       <Stack gap="150">
         <Text as="p" size={16}>시작하려면 <Link href="../../">사용 가이드</Link>를 읽어 보세요.</Text>
         <Text as="p" size={16}>
-          <Link href="https://github.com/ds-package/canon" target="_blank" newWindowLabel="새 탭에서 열림">
+          <Link href="https://github.com/whatever-you-like-hub/canon" target="_blank" newWindowLabel="새 탭에서 열림">
             GitHub에서 Canon 저장소 보기
           </Link>
         </Text>

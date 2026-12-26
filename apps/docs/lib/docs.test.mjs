@@ -208,9 +208,9 @@ test('maps authored source paths and relative Markdown links to stable web route
   assert.equal(sourceToRoute('docs/color.md'), '/docs/color')
   assert.equal(toWebHref('./typography.md#roles', 'docs/color.md'), '/docs/typography#roles')
   assert.equal(toWebHref('../DESIGN.md', 'docs/README.md'), '/')
-  assert.equal(toWebHref('./maintainers/figma-workflow.md#1-environment', 'docs/README.md'), 'https://github.com/ds-package/canon/blob/main/docs/maintainers/figma-workflow.md#1-environment')
-  assert.equal(toWebHref('./tools/ramps.py', 'docs/color.md'), 'https://github.com/ds-package/canon/blob/main/docs/tools/ramps.py')
-  assert.equal(toWebHref('./tools/figma-plugins/type-styles', 'docs/typography.md'), 'https://github.com/ds-package/canon/tree/main/docs/tools/figma-plugins/type-styles')
+  assert.equal(toWebHref('./maintainers/figma-workflow.md#1-environment', 'docs/README.md'), 'https://github.com/whatever-you-like-hub/canon/blob/main/docs/maintainers/figma-workflow.md#1-environment')
+  assert.equal(toWebHref('./tools/ramps.py', 'docs/color.md'), 'https://github.com/whatever-you-like-hub/canon/blob/main/docs/tools/ramps.py')
+  assert.equal(toWebHref('./tools/figma-plugins/type-styles', 'docs/typography.md'), 'https://github.com/whatever-you-like-hub/canon/tree/main/docs/tools/figma-plugins/type-styles')
   assert.equal(toWebHref('https://react-aria.adobe.com/', 'docs/README.md'), 'https://react-aria.adobe.com/')
 })
 

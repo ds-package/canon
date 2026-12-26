@@ -16,7 +16,7 @@ export function DocsShell({ children, documents }) {
         <DocsAreaNavigation navigation={navigation} />
         <Search documents={documents} />
         <AppearanceControls />
-        <a href="https://github.com/ds-package/canon">GitHub</a>
+        <a href="https://github.com/whatever-you-like-hub/canon">GitHub</a>
       </header>
       <SidebarNavigation navigation={navigation} />
       <main className="content">{children}</main>
