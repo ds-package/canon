@@ -185,7 +185,7 @@ test('intentional contrast overrides stay pinned while Figma values are synchron
 
 test('focus and selected borders use separate palettes', () => {
   assert.equal(rootVariables.get('--semantic-border-focus'), 'var(--color-blue-600)')
-  assert.equal(darkVariables.get('--semantic-border-focus'), 'var(--color-blue-500)')
+  assert.equal(darkVariables.get('--semantic-border-focus'), 'var(--color-blue-300)')
   assert.equal(rootVariables.get('--semantic-border-selected'), 'var(--brand-950)')
   assert.equal(darkVariables.get('--semantic-border-selected'), 'var(--brand-50)')
 })
@@ -279,6 +279,7 @@ test('focus border remains distinguishable on common component canvases', () => 
     '--semantic-surface-default',
     '--semantic-surface-raised',
     '--semantic-surface-overlay',
+    '--semantic-surface-tinted',
   ]
 
   for (const [theme, variables] of [
@@ -287,11 +288,9 @@ test('focus border remains distinguishable on common component canvases', () => 
     ['dark', darkVariables],
   ]) {
     for (const canvas of canvases) {
-      // Figma의 dark overlay 조합은 1.89:1이다. 다른 배경은 3:1 이상을 유지한다.
-      const floor = theme === 'dark' && canvas === '--semantic-surface-overlay' ? 1.8905 : 3
       assert.ok(
-        contrastRatio(variables, '--semantic-border-focus', canvas) >= floor,
-        `${theme} focus border contrast is below ${floor}:1 against ${canvas}`,
+        contrastRatio(variables, '--semantic-border-focus', canvas) >= 3,
+        `${theme} focus border contrast is below 3:1 against ${canvas}`,
       )
     }
   }
