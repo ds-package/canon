@@ -8,7 +8,7 @@ export function MarkdownPage({ document }) {
   return (
     <article className="markdown">
       <Markdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
         components={{
           a: ({ href = '', children }) => {
             const target = toWebHref(href, document.sourcePath)
