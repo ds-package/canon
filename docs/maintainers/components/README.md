@@ -131,7 +131,7 @@ prop이 아닌 property는 아래 경우에만 둡니다. 그 밖의 property는
 - [공개 CSS 진입점](../../../packages/react/styles.css)은 패키지에 포함된 파일을 기존 적용 순서로 읽습니다.
 - Select는 [공통 property 계약](../../foundations/properties.md)에서 시작해 [구현·테스트·CSS](../../../packages/react/src/components/select/)를 확인합니다.
 - Select의 폼 사용 예시와 설치 검증은 [패키지 소비 테스트](../../../scripts/package-consumption.test.mjs)에서 확인합니다.
-- 전체 확인 명령은 [Getting started의 Local verification](../../README.md#local-verification)에 있습니다.
+- 전체 확인 명령은 [Getting started](../../README.md)의 Local verification에 있습니다.
 
 ## Overlay
 

@@ -19,7 +19,7 @@ import { Checkbox } from '@canon/react'
 
 ## Props
 
-[컴포넌트 목록](./README.md#implementation-coverage-matrix)에서 공개 props를 확인합니다.
+[컴포넌트 목록](./README.md)에서 공개 props를 확인합니다.
 
 - `children`은 보이는 label이며 비어 있지 않은 텍스트여야 합니다.
 - `invalid`에는 사용자가 해결할 수 있는 `errorMessage`가 필요합니다.
