@@ -4,7 +4,7 @@
 **Generated:** 2026-11-22 · **Updated:** 2026-11-28
 
 ## Purpose
-`@canon/react`는 Canon의 React 런타임 컴포넌트 패키지다. `react-aria-components` 위에 Canon의 공개 props 계약을 얹고, 스타일은 `@canon/tokens`의 CSS 변수를 쓰는 `styles.css` 하나로 제공한다. 현재 React가 구현된 유일한 플랫폼 번역이며, 공개 props의 공통 의미 정본은 `docs/foundations/properties.md`이고 `docs/components/README.md`의 coverage matrix가 공개 props 목록을 기록한다.
+`@canon/react`는 Canon의 React 런타임 컴포넌트 패키지다. `react-aria-components` 위에 Canon의 공개 props 계약을 얹고, 스타일은 `@canon/tokens`의 CSS 변수를 쓰는 `styles.css` 하나로 제공한다. React는 모든 컴포넌트를 구현한 플랫폼 번역이며(모바일은 Button, IconButton, Checkbox, Switch, TextField만 구현했다), 공개 props의 공통 의미 정본은 `docs/foundations/properties.md`이고 `docs/components/README.md`의 coverage matrix가 공개 props 목록을 기록한다.
 
 ## Key Files
 
