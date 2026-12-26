@@ -1,4 +1,4 @@
-// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 2.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
+// 생성된 파일이다. 직접 고치지 않는다. 원본은 @canon/tokens 3.0.0이고 packages/tokens/scripts/build-mobile.js가 만든다.
 import SwiftUI
 
 /// 합성 글자 스타일이다. 크기와 행 높이는 Dynamic Type 기준(Large) 값(pt)이다.
